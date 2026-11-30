@@ -19,25 +19,30 @@ function distanciaKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-// `almacen` es opcional (por defecto, el localStorage del navegador); sirve para las pruebas
-function guardar(lugar, almacen) {
-  try { (almacen || globalThis.localStorage).setItem(CLAVE, JSON.stringify(lugar)); } catch (e) { /* sin almacenamiento: no pasa nada */ }
-}
-
 // El almacenamiento (localStorage) es el mismo para todas las páginas de cm-ca.github.io (el blog, otras apps…), así que lo guardado
 // no es de fiar: solo se acepta un lugar con coordenadas reales, y de él solo lat, lon, el nombre (texto corto) y un origen conocido.
+// La misma limpieza se aplica al guardar, para que nada más largo o más raro que eso llegue a escribirse.
 const ORIGENES = ["gps", "busqueda"];
 const NOMBRE_MAXIMO = 120;
 
-function cargar(almacen) {
+function limpiar(l) {
+  if (!l || typeof l !== "object" || !Number.isFinite(l.lat) || !Number.isFinite(l.lon) || Math.abs(l.lat) > 90 || Math.abs(l.lon) > 180) return null;
+  const lugar = { lat: l.lat, lon: l.lon };
+  if (typeof l.nombre === "string") lugar.nombre = l.nombre.slice(0, NOMBRE_MAXIMO);
+  if (ORIGENES.includes(l.origen)) lugar.origen = l.origen;
+  return lugar;
+}
+
+// `almacen` es opcional (por defecto, el localStorage del navegador); sirve para las pruebas
+function guardar(lugar, almacen) {
   try {
-    const l = JSON.parse((almacen || globalThis.localStorage).getItem(CLAVE));
-    if (!l || typeof l !== "object" || !Number.isFinite(l.lat) || !Number.isFinite(l.lon) || Math.abs(l.lat) > 90 || Math.abs(l.lon) > 180) return null;
-    const lugar = { lat: l.lat, lon: l.lon };
-    if (typeof l.nombre === "string") lugar.nombre = l.nombre.slice(0, NOMBRE_MAXIMO);
-    if (ORIGENES.includes(l.origen)) lugar.origen = l.origen;
-    return lugar;
-  } catch (e) { return null; }
+    const limpio = limpiar(lugar);
+    if (limpio) (almacen || globalThis.localStorage).setItem(CLAVE, JSON.stringify(limpio));
+  } catch (e) { /* sin almacenamiento: no pasa nada */ }
+}
+
+function cargar(almacen) {
+  try { return limpiar(JSON.parse((almacen || globalThis.localStorage).getItem(CLAVE))); } catch (e) { return null; }
 }
 
 export { CLAVE, coordenadas, distanciaKm, guardar, cargar };
