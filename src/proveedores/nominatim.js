@@ -16,14 +16,18 @@ function urlNombre(lat, lon) {
   return "https://nominatim.openstreetmap.org/reverse?" + p;
 }
 
+// La respuesta viene de fuera: solo valen los textos (lo demás se ignora) y el nombre no pasa de NOMBRE_MAXIMO caracteres
+const NOMBRE_MAXIMO = 120;
+const texto = (x) => (typeof x === "string" && x.trim() !== "" ? x : "");
+
 // Respuesta de Nominatim -> "Vigo, Galicia" (o null si no hay población)
 function nombreDesdeRespuesta(json) {
   const a = json && json.address;
-  if (!a) return null;
-  const ciudad = a.city || a.town || a.village || a.municipality || a.hamlet || a.suburb || a.county;
+  if (!a || typeof a !== "object") return null;
+  const ciudad = texto(a.city) || texto(a.town) || texto(a.village) || texto(a.municipality) || texto(a.hamlet) || texto(a.suburb) || texto(a.county);
   if (!ciudad) return null;
-  const region = a.state || a.region;
-  return region && region !== ciudad ? ciudad + ", " + region : ciudad;
+  const region = texto(a.state) || texto(a.region);
+  return (region && region !== ciudad ? ciudad + ", " + region : ciudad).slice(0, NOMBRE_MAXIMO);
 }
 
 // Devuelve el nombre o null si no se ha podido averiguar (la app sigue funcionando)

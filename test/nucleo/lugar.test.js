@@ -110,3 +110,48 @@ prueba("cargar no deja pasar un nombre que no es texto, uno larguísimo ni un or
   assert.equal(L.cargar(almacenCon({ lat: 1, lon: 2, origen: "<img src=x onerror=alert(1)>" })).origen, undefined);
   assert.equal(L.cargar(almacenCon({ lat: 1, lon: 2, origen: { a: 1 } })).origen, undefined);
 });
+
+// Lo que llega de fuera (respuestas de Nominatim y de la búsqueda, lo que se teclea) se acota antes de usarlo y de guardarlo.
+prueba("nombre desde Nominatim: solo texto (una ciudad o una región que no lo sean no valen) y como mucho 120 caracteres", () => {
+  assert.equal(L.nombreDesdeRespuesta({ address: { city: { a: 1 }, state: "Galicia" } }), null);
+  assert.equal(L.nombreDesdeRespuesta({ address: { city: ["Vigo"], state: "Galicia" } }), null);
+  assert.equal(L.nombreDesdeRespuesta({ address: { city: "Vigo", state: { a: 1 } } }), "Vigo");
+  assert.equal(L.nombreDesdeRespuesta({ address: { city: 5, town: "Baiona" } }), "Baiona", "si la primera opción no es texto, se mira la siguiente");
+  assert.equal(L.nombreDesdeRespuesta({ address: "<img src=x>" }), null);
+  const largo = L.nombreDesdeRespuesta({ address: { city: "Z".repeat(3e6), state: "W" } });
+  assert.ok(largo.length <= 120, "largo: " + largo.length);
+});
+
+prueba("buscar ciudad: del texto escrito solo se manda lo que cabe en un nombre de ciudad (100 caracteres)", () => {
+  const u = new URL(L.urlBusqueda("A".repeat(100000)));
+  assert.equal(u.searchParams.get("name").length, 100);
+  assert.ok(u.href.length < 400, "la dirección mide " + u.href.length);
+  assert.equal(new URL(L.urlBusqueda("  Vigo  ")).searchParams.get("name"), "Vigo", "sin espacios sobrantes");
+});
+
+prueba("guardar un lugar: el nombre se recorta a 120 caracteres y lo que no es texto no se guarda", () => {
+  let guardado = null;
+  const almacen = { setItem: (k, v) => { guardado = JSON.parse(v); } };
+  L.guardar({ lat: 1, lon: 2, nombre: "Y".repeat(3e6), origen: "gps" }, almacen);
+  assert.equal(guardado.nombre.length, 120);
+  L.guardar({ lat: 1, lon: 2, nombre: { a: 1 }, origen: "gps", extra: "x" }, almacen);
+  assert.deepEqual(guardado, { lat: 1, lon: 2, origen: "gps" });
+});
+
+prueba("resultados de la búsqueda: solo nombres de texto, coordenadas reales, textos de 120 caracteres como mucho y no más de 10 resultados", () => {
+  const r = L.resultadosDesdeRespuesta({ results: [
+    { name: { a: 1 }, latitude: 1, longitude: 2 },
+    { name: "Lejos", latitude: 1e9, longitude: 0 },
+    { name: "Texto", latitude: "42", longitude: "-8" },
+    { name: "Vigo", latitude: 42.2, longitude: -8.7, country: { x: 1 }, admin1: "Galicia", admin2: ["x"] },
+    { name: "L".repeat(5000), latitude: 1, longitude: 2, admin1: "R".repeat(5000) }
+  ] });
+  assert.deepEqual(r.map((x) => x.nombre.length), [4, 120]);
+  assert.equal(r[0].nombre, "Vigo");
+  assert.equal(r[0].detalle, "Galicia");
+  assert.equal(r[0].texto, "Vigo, Galicia");
+  assert.ok(r[1].detalle.length <= 120 && r[1].texto.length <= 120);
+  const mil = Array.from({ length: 1000 }, (_, i) => ({ name: "Ciudad " + i, latitude: 42, longitude: -8 }));
+  assert.equal(L.resultadosDesdeRespuesta({ results: mil }).length, 10);
+  ["texto", 5, { length: 1e9, 0: { name: "x" } }, null, true].forEach((x) => assert.deepEqual(L.resultadosDesdeRespuesta({ results: x }), [], "results = " + JSON.stringify(x)));
+});
