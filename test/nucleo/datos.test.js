@@ -6,6 +6,7 @@ import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from ".
 import * as Datos from "../../src/nucleo/datos.js";
 import { datosIncluidos, IDIOMAS_DE_DATOS } from "../../src/datos-incluidos.js";
 import { DIBUJOS } from "../../src/dibujos/index.js";
+import { FOTOS } from "../../src/fotos/index.js";
 
 const prueba = it;
 const copia = (x) => JSON.parse(JSON.stringify(x));
@@ -189,6 +190,27 @@ prueba("lecciones: bloque desconocido, sin texto o dibujo sin alt", () => {
   assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo" }); }), ".texto"));
   assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "dibujo", id: "modos", pie: "Un pie" }); }), ".alt"));
   assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "lista", items: [] }); }), ".items"));
+});
+
+const FOTO = Object.keys(FOTOS)[0];
+
+prueba("lecciones: una foto debe existir en src/fotos/ y llevar su texto alternativo y su pie", () => {
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: "inventada", alt: "a", pie: "p" }); }), "la foto «inventada» no existe"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", pie: "p", alt: "a" }); }), ".id"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, pie: "p" }); }), ".alt"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a" }); }), ".pie"));
+  assert.deepEqual(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a", pie: "p" }); }), []);
+  // El alt y el pie de una foto no cuentan para el límite de palabras
+  assert.ok(!contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
+});
+
+prueba("lecciones: Fotografía urbana enseña con dos fotos las luces quemadas y las protegidas, en español y en inglés", () => {
+  for (const idioma of idiomasDeDatos()) {
+    const l = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId["fotografia-urbana"];
+    const fotos = l.bloques.filter((b) => b.tipo === "foto");
+    assert.deepEqual(fotos.map((b) => b.id), ["arbol-luces-quemadas", "arbol-luces-protegidas"], idioma);
+    fotos.forEach((b) => { assert.ok(FOTOS[b.id], idioma + ": " + b.id); assert.ok(b.alt.length > 40 && b.pie.length > 20, idioma + ": " + b.id + " lleva alt y pie de verdad"); });
+  }
 });
 
 prueba("lecciones: términos del glosario", () => {
