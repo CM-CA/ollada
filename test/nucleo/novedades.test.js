@@ -93,6 +93,13 @@ it("lo guardado se limpia: solo ids que existen y revisiones con forma de revisi
   assert.equal(etiquetaDe(e, B), "nueva");
 });
 
+it("si de lo guardado no vale ninguna lección, es como un primer uso: no salen todas como nuevas", () => {
+  const crudo = JSON.stringify({ abiertas: { a: "mal", b: 5, fantasma: "", "__proto__": "" }, vistas: { a: "" } });
+  const e = leerEstado(almacen({ [CLAVE_LECCIONES]: crudo }), TODAS);
+  assert.deepEqual(e, estadoInicial(TODAS));
+  TODAS.forEach((l) => assert.equal(etiquetaDe(e, l), null, l.id));
+});
+
 it("lo guardado roto o con otra forma es como un primer uso y no revienta", () => {
   const raros = ["", "no es json", "null", "5", "\"texto\"", "[]", "[1,2]", "{}", "{\"abiertas\":5}", "{\"abiertas\":[],\"vistas\":[]}", "{\"vistas\":{\"a\":\"\"}}", "{".repeat(10000)];
   raros.forEach((r) => {

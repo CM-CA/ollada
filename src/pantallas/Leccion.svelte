@@ -6,6 +6,7 @@
   import Dibujo from "../componentes/Dibujo.svelte";
   import Foto from "../componentes/Foto.svelte";
   import Simulador from "../componentes/Simulador.svelte";
+  import { abrirLeccion, leccionVista, cambiarVista } from "../estado/lecciones.svelte.js";
 
   // Una lección: sus bloques en orden. Cada tipo de bloque tiene su sitio abajo; los textos admiten términos del glosario tocables.
   let { id } = $props();
@@ -14,7 +15,7 @@
   const leccion = $derived(leccionPorId(config, id));
   let titulo = $state();
 
-  onMount(() => { window.scrollTo(0, 0); titulo.focus(); });
+  onMount(() => { window.scrollTo(0, 0); titulo.focus(); if (leccion) abrirLeccion(id); });
 </script>
 
 <div class="pagina">
@@ -62,5 +63,12 @@
         </aside>
       {/if}
     {/each}
+
+    <div class="marcar-vista">
+      {#if leccionVista(id)}<span class="marca-vista" data-testid="leccion-vista"><span aria-hidden="true">✓</span>{etiquetas.vista}</span>{/if}
+      <button type="button" data-accion="marcar-vista" onclick={() => cambiarVista(id)}>
+        {leccionVista(id) ? etiquetas.quitarVista : etiquetas.marcarVista}
+      </button>
+    </div>
   {/if}
 </div>

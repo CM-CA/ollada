@@ -37,7 +37,11 @@ function limpiar(crudo, lecciones) {
     Object.keys(o).forEach((k) => { if (ids.has(k) && valida(o[k])) salida[k] = o[k]; });
     return salida;
   };
-  return { abiertas: filtrar(crudo.abiertas), vistas: filtrar(crudo.vistas) };
+  const abiertas = filtrar(crudo.abiertas);
+  // Un estado de verdad conoce al menos una lección que existe: si no queda ninguna, estaba roto y es como un primer uso
+  // (si no, todas las lecciones saldrían como nuevas de golpe)
+  if (ids.size && !Object.keys(abiertas).length) return null;
+  return { abiertas, vistas: filtrar(crudo.vistas) };
 }
 
 function almacenPorDefecto() {
