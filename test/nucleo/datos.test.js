@@ -248,6 +248,16 @@ prueba("lecciones: límites de palabras, minutos y público", () => {
   assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.noExiste = ""; }), "etiquetas.noExiste"));
 });
 
+prueba("lecciones: la revisión es opcional y, si está, una fecha (con -N si hay dos el mismo día); las etiquetas de novedades son obligatorias", () => {
+  const poner = (r) => (c) => { c.lecciones.porId[LECCION].revision = r; };
+  ["2026-12-01", "2026-12-01-2"].forEach((r) => assert.deepEqual(errores(poner(r)), [], r));
+  assert.deepEqual(errores((c) => { delete c.lecciones.porId[LECCION].revision; }), []);
+  ["ayer", "", "2026-12-1", 5, null, ["2026-12-01"]].forEach((r) => assert.ok(contiene(errores(poner(r)), ".revision"), JSON.stringify(r)));
+  ["nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades"].forEach((k) => {
+    assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas[k] = ""; }), "etiquetas." + k), k);
+  });
+});
+
 prueba("lecciones: la primera lección enseña la regla corta y los nombres según la marca", () => {
   const l = cargarDatos().lecciones.porId[LECCION];
   const idea = l.bloques.find((b) => b.tipo === "idea");

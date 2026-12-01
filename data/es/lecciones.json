@@ -12,7 +12,13 @@
     "pruebalo": "Pruébalo hoy",
     "volver": "← Aprender",
     "noExiste": "No encuentro esa lección",
-    "aprendePorQue": "Aprende por qué estos ajustes"
+    "aprendePorQue": "Aprende por qué estos ajustes",
+    "nueva": "Nueva",
+    "actualizada": "Actualizada",
+    "vista": "Vista",
+    "marcarVista": "Marcar como vista",
+    "quitarVista": "Quitar de vistas",
+    "hayNovedades": "lecciones nuevas o actualizadas"
   },
   "grupos": [
     {
