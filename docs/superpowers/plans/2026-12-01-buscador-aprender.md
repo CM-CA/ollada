@@ -42,7 +42,7 @@
 
 ## Tarea 3: la pantalla
 
-**Archivos:** crear `src/componentes/FilaLeccion.svelte`, `src/estado/busqueda.svelte.js`, `test/e2e/compilada/buscador.e2e.cjs`; modificar `src/pantallas/Aprender.svelte`, `src/estilos/aprender.css`, `test/e2e/compilada/aprender.e2e.cjs`, `test/e2e/fixtures/texto-es.json` (regenerada).
+**Archivos:** crear `src/componentes/FilaLeccion.svelte`, `src/estado/busqueda.svelte.js`, `test/e2e/compilada/aprender-buscador.e2e.cjs`; modificar `src/pantallas/Aprender.svelte`, `src/estilos/aprender.css`, `test/e2e/compilada/aprender.e2e.cjs`, `test/e2e/fixtures/texto-es.json` (regenerada).
 
 - [ ] Rojas (e2e): «Empieza aquí» primero, con contador que sube al marcar una lección como vista; con perfil de móvil no sale «La rueda de modos» y con cámara no sale «Toca para enfocar»; escribir «iso» enseña el término y las lecciones con su idea clave, y la lista de grupos desaparece; sin resultados el mensaje con la consulta literal (sin interpretar HTML); Borrar vuelve a la lista; al abrir una lección y volver la consulta sigue; Enter no recarga; 320 px sin desbordes, claro y oscuro; en inglés.
 - [ ] Código: `FilaLeccion` (las mismas clases que ya había), el campo (`type="search"`, etiqueta para lectores, `role="search"`), región de estado `role="status"` con el número de lecciones.

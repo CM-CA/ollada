@@ -47,6 +47,8 @@ export const etiquetaPara = (config, para) => config.lecciones.indice.etiquetas.
 
 // Los textos con huecos («{n}», «{q}»): se rellenan con una función para que lo que escribe la persona («$&», «$1»…) no se interprete
 const poner = (texto, huecos) => Object.entries(huecos).reduce((t, [k, v]) => t.replace("{" + k + "}", () => String(v)), texto);
-export const textoSinResultados = (config, q) => poner(config.lecciones.indice.etiquetas.sinResultados, { q });
+// La consulta se repite en el mensaje, recortada si es larguísima (para que el mensaje no crezca ni desborde)
+const MAX_ECO = 60;
+export const textoSinResultados = (config, q) => poner(config.lecciones.indice.etiquetas.sinResultados, { q: q.length > MAX_ECO ? q.slice(0, MAX_ECO) + "…" : q });
 export const textoProgreso = (config, n, total) => poner(config.lecciones.indice.etiquetas.progreso, { n, total });
 export const textoResultados = (config, n) => poner(config.lecciones.indice.etiquetas.resultados, { n });

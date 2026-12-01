@@ -46,7 +46,7 @@ export function crearIndice(config) {
     };
   });
   const terminos = Object.keys(config.glosario || {}).map((id) => ({
-    id, termino: config.glosario[id].termino, texto: config.glosario[id].texto,
+    id, termino: textoPlano(config.glosario[id].termino), texto: textoPlano(config.glosario[id].texto),
     clave: " " + normalizar(config.glosario[id].termino + " " + id) + " "
   }));
   return { lecciones, terminos };

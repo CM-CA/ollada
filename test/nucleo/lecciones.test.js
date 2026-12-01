@@ -77,3 +77,11 @@ prueba("lecciones: los textos con huecos se rellenan sin interpretar los símbol
     assert.ok(!t.includes("{q}") || q.includes("{q}"), "sin hueco sin rellenar: " + t);
   });
 });
+
+prueba("lecciones: el mensaje sin resultados repite la consulta, pero recortada si es larguísima", () => {
+  const c = cargarDatos();
+  assert.ok(textoSinResultados(c, "x".repeat(60)).includes("«" + "x".repeat(60) + "»"), "con 60 caracteres, entera");
+  const largo = textoSinResultados(c, "x".repeat(500));
+  assert.ok(largo.includes("«" + "x".repeat(60) + "…»"), "con más, recortada y con puntos suspensivos");
+  assert.ok(largo.length < 200, "el mensaje no crece con la consulta (" + largo.length + ")");
+});

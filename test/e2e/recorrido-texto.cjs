@@ -100,7 +100,8 @@ async function recorrer({ b, base, locale = "es-ES", viewport, conDibujos = fals
     const { ctx, p } = await ab({ perfil: MOVIL, lugar: LUGAR });
     await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones a");
     salida["aprender"] = await texto(p, conDibujos);
-    const ids = await p.$$eval("ol.lecciones a", (as) => as.map((a) => a.getAttribute("href").replace("#/aprender/", "")));
+    // «Empieza aquí» repite lecciones de los grupos: cada una se recorre una vez
+    const ids = [...new Set(await p.$$eval("ol.lecciones a", (as) => as.map((a) => a.getAttribute("href").replace("#/aprender/", ""))))];
     for (const id of ids) {
       await p.goto(base + "#/aprender/" + id); await p.waitForSelector(".bloque-parrafo, .bloque-lista");
       salida["leccion/" + id] = await texto(p, conDibujos);
