@@ -18,18 +18,42 @@
     "vista": "Vista",
     "marcarVista": "Marcar como vista",
     "quitarVista": "Quitar de vistas",
-    "hayNovedades": "lecciones nuevas o actualizadas"
+    "hayNovedades": "lecciones nuevas o actualizadas",
+    "buscar": "Buscar",
+    "buscarAyuda": "Buscar: ISO, contraluz, enfoque…",
+    "borrarBusqueda": "Borrar la búsqueda",
+    "glosario": "Glosario",
+    "resultados": "Lecciones: {n}",
+    "sinResultados": "No hay nada sobre «{q}». Prueba con otra palabra, por ejemplo ISO, enfoque o contraluz.",
+    "progreso": "{n} de {total} vistas"
+  },
+  "empieza": {
+    "titulo": "Empieza aquí",
+    "subtitulo": "Lo básico, para quien empieza.",
+    "lecciones": [
+      "la-rueda-de-modos",
+      "el-manual-de-verdad",
+      "simulador-de-exposicion",
+      "toca-para-enfocar-y-exponer",
+      "luz-baja-y-modo-noche",
+      "lo-basico-de-la-composicion"
+    ]
   },
   "grupos": [
     {
-      "id": "basico",
-      "titulo": "Lo básico",
-      "subtitulo": "Para quien dispara con cámara.",
+      "id": "ajustes",
+      "titulo": "Ajustes y equipo",
+      "subtitulo": "Para recordar qué hace cada ajuste y cuándo usarlo.",
       "lecciones": [
         "la-rueda-de-modos",
         "el-manual-de-verdad",
         "simulador-de-exposicion",
+        "modos-de-medicion",
         "como-usar-el-histograma",
+        "modos-de-enfoque",
+        "raw-y-jpeg",
+        "distancias-focales",
+        "larga-exposicion-y-filtros",
         "parasol-y-filtro-uv"
       ]
     },
@@ -64,35 +88,37 @@
       ]
     },
     {
-      "id": "tecnica",
-      "titulo": "Técnica",
-      "subtitulo": "Ajustes y equipo, con más detalle.",
+      "id": "lugares",
+      "titulo": "Lugares",
+      "subtitulo": "Paisaje, ciudad, arquitectura y viajes.",
       "lecciones": [
-        "raw-y-jpeg",
-        "modos-de-medicion",
-        "modos-de-enfoque",
-        "larga-exposicion-y-filtros",
-        "distancias-focales"
+        "fotografia-de-paisaje",
+        "fotografia-urbana",
+        "fotografia-de-arquitectura",
+        "fotografia-de-viajes"
       ]
     },
     {
-      "id": "tipos",
-      "titulo": "Tipos de fotografía",
-      "subtitulo": "Qué cuidar según lo que fotografíes.",
+      "id": "personas",
+      "titulo": "Personas y animales",
+      "subtitulo": "Retrato, familia, mascotas, fauna y deporte.",
       "lecciones": [
-        "fotografia-de-paisaje",
-        "fotografia-deportiva",
-        "fotografia-urbana",
-        "fotografia-nocturna",
         "fotografia-de-retrato",
-        "fotografia-de-arquitectura",
-        "fotografia-macro",
-        "astrofotografia",
-        "fauna-y-aves",
+        "familia-y-ninos",
         "fotografia-de-mascotas",
-        "fotografia-de-viajes",
+        "fauna-y-aves",
+        "fotografia-deportiva"
+      ]
+    },
+    {
+      "id": "cerca-noche",
+      "titulo": "De cerca y de noche",
+      "subtitulo": "Macro, comida, noche y estrellas.",
+      "lecciones": [
+        "fotografia-macro",
         "fotografia-de-comida",
-        "familia-y-ninos"
+        "fotografia-nocturna",
+        "astrofotografia"
       ]
     }
   ]

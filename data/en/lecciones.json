@@ -18,18 +18,42 @@
     "vista": "Seen",
     "marcarVista": "Mark as seen",
     "quitarVista": "Unmark as seen",
-    "hayNovedades": "new or updated lessons"
+    "hayNovedades": "new or updated lessons",
+    "buscar": "Search",
+    "buscarAyuda": "Search: ISO, backlight, focus…",
+    "borrarBusqueda": "Clear the search",
+    "glosario": "Glossary",
+    "resultados": "Lessons: {n}",
+    "sinResultados": "Nothing about “{q}”. Try another word, for example ISO, focus or backlight.",
+    "progreso": "{n} of {total} seen"
+  },
+  "empieza": {
+    "titulo": "Start here",
+    "subtitulo": "The basics, for anyone starting out.",
+    "lecciones": [
+      "la-rueda-de-modos",
+      "el-manual-de-verdad",
+      "simulador-de-exposicion",
+      "toca-para-enfocar-y-exponer",
+      "luz-baja-y-modo-noche",
+      "lo-basico-de-la-composicion"
+    ]
   },
   "grupos": [
     {
-      "id": "basico",
-      "titulo": "The basics",
-      "subtitulo": "For those who shoot with a camera.",
+      "id": "ajustes",
+      "titulo": "Settings and gear",
+      "subtitulo": "To remember what each setting does and when to use it.",
       "lecciones": [
         "la-rueda-de-modos",
         "el-manual-de-verdad",
         "simulador-de-exposicion",
+        "modos-de-medicion",
         "como-usar-el-histograma",
+        "modos-de-enfoque",
+        "raw-y-jpeg",
+        "distancias-focales",
+        "larga-exposicion-y-filtros",
         "parasol-y-filtro-uv"
       ]
     },
@@ -64,35 +88,37 @@
       ]
     },
     {
-      "id": "tecnica",
-      "titulo": "Technique",
-      "subtitulo": "Settings and gear, in more detail.",
+      "id": "lugares",
+      "titulo": "Places",
+      "subtitulo": "Landscape, city, architecture and travel.",
       "lecciones": [
-        "raw-y-jpeg",
-        "modos-de-medicion",
-        "modos-de-enfoque",
-        "larga-exposicion-y-filtros",
-        "distancias-focales"
+        "fotografia-de-paisaje",
+        "fotografia-urbana",
+        "fotografia-de-arquitectura",
+        "fotografia-de-viajes"
       ]
     },
     {
-      "id": "tipos",
-      "titulo": "Types of photography",
-      "subtitulo": "What to look out for, depending on what you photograph.",
+      "id": "personas",
+      "titulo": "People and animals",
+      "subtitulo": "Portrait, family, pets, wildlife and sports.",
       "lecciones": [
-        "fotografia-de-paisaje",
-        "fotografia-deportiva",
-        "fotografia-urbana",
-        "fotografia-nocturna",
         "fotografia-de-retrato",
-        "fotografia-de-arquitectura",
-        "fotografia-macro",
-        "astrofotografia",
-        "fauna-y-aves",
+        "familia-y-ninos",
         "fotografia-de-mascotas",
-        "fotografia-de-viajes",
+        "fauna-y-aves",
+        "fotografia-deportiva"
+      ]
+    },
+    {
+      "id": "cerca-noche",
+      "titulo": "Close-up and night",
+      "subtitulo": "Macro, food, night and stars.",
+      "lecciones": [
+        "fotografia-macro",
         "fotografia-de-comida",
-        "familia-y-ninos"
+        "fotografia-nocturna",
+        "astrofotografia"
       ]
     }
   ]

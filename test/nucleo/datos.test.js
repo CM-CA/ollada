@@ -297,9 +297,10 @@ prueba("dibujos: se validan los textos de cada dibujo y que la lección cite un 
 const textoDeLeccion = (l) => l.bloques.flatMap((b) => b.items || [b.texto]).filter(Boolean).join(" ").replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1");
 const dibujosDe = (l) => l.bloques.filter((b) => b.tipo === "dibujo").map((b) => b.id);
 
-prueba("lecciones: «Lo básico» trae las de cámara, en orden (el simulador va tras «El manual de verdad»)", () => {
-  const g = cargarDatos().lecciones.indice.grupos.find((x) => x.id === "basico");
-  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "simulador-de-exposicion", "como-usar-el-histograma", "parasol-y-filtro-uv"]);
+prueba("lecciones: «Ajustes y equipo» trae los ajustes en orden (el simulador va tras «El manual de verdad»)", () => {
+  const g = cargarDatos().lecciones.indice.grupos.find((x) => x.id === "ajustes");
+  assert.equal(g.titulo, "Ajustes y equipo");
+  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "simulador-de-exposicion", "modos-de-medicion", "como-usar-el-histograma", "modos-de-enfoque", "raw-y-jpeg", "distancias-focales", "larga-exposicion-y-filtros", "parasol-y-filtro-uv"]);
 });
 
 /* ---------- El simulador de exposición: un tipo de bloque con su propio texto ---------- */
@@ -349,15 +350,51 @@ prueba("lecciones: Simulador de exposición", () => {
   assert.ok(/Sol|sol/.test(texto) && /Interior|interior/.test(texto), "el reto usa la luz de interior");
 });
 
-prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, después de «Lo básico»", () => {
-  const grupos = cargarDatos().lecciones.indice.grupos;
-  assert.deepEqual(grupos.map((g) => g.id), ["basico", "movil", "composicion", "luz", "tecnica", "tipos"]);
+prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, después de «Ajustes y equipo»", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const grupos = indice.grupos;
+  assert.deepEqual(grupos.map((g) => g.id), ["ajustes", "movil", "composicion", "luz", "lugares", "personas", "cerca-noche"]);
   assert.equal(grupos[1].titulo, "Para el móvil");
   assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
-  // Las lecciones de cada grupo son del equipo del grupo: ninguna de móvil entre las de cámara y al revés
-  const porId = cargarDatos().lecciones.porId;
-  grupos[0].lecciones.forEach((id) => assert.equal(porId[id].para, "camara", id));
+  // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
   grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son las 32
+  const ids = grupos.flatMap((g) => g.lecciones);
+  assert.equal(ids.length, 32);
+  assert.equal(new Set(ids).size, 32);
+});
+
+prueba("lecciones: «Tipos de fotografía» se parte en tres grupos, al final, y sus lecciones son para todos", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const g = (id) => indice.grupos.find((x) => x.id === id);
+  assert.deepEqual(indice.grupos.map((x) => x.titulo).slice(-3), ["Lugares", "Personas y animales", "De cerca y de noche"]);
+  assert.deepEqual(g("lugares").lecciones, ["fotografia-de-paisaje", "fotografia-urbana", "fotografia-de-arquitectura", "fotografia-de-viajes"]);
+  assert.deepEqual(g("personas").lecciones, ["fotografia-de-retrato", "familia-y-ninos", "fotografia-de-mascotas", "fauna-y-aves", "fotografia-deportiva"]);
+  assert.deepEqual(g("cerca-noche").lecciones, ["fotografia-macro", "fotografia-de-comida", "fotografia-nocturna", "astrofotografia"]);
+  ["lugares", "personas", "cerca-noche"].forEach((id) => g(id).lecciones.forEach((l) => assert.equal(porId[l].para, "todos", l)));
+});
+
+prueba("lecciones: «Empieza aquí» es una lista aparte con lo básico, y todas sus lecciones están también en un grupo", () => {
+  const { indice } = cargarDatos().lecciones;
+  assert.equal(indice.empieza.titulo, "Empieza aquí");
+  assert.deepEqual(indice.empieza.lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "simulador-de-exposicion", "toca-para-enfocar-y-exponer", "luz-baja-y-modo-noche", "lo-basico-de-la-composicion"]);
+  const enGrupos = new Set(indice.grupos.flatMap((g) => g.lecciones));
+  indice.empieza.lecciones.forEach((id) => assert.ok(enGrupos.has(id), id));
+});
+
+prueba("lecciones: «Empieza aquí» y las etiquetas del buscador, validadas", () => {
+  assert.ok(contiene(errores((c) => { delete c.lecciones.indice.empieza; }), "empieza"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.titulo = ""; }), "empieza.titulo"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.subtitulo = ""; }), "empieza.subtitulo"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones = []; }), "empieza.lecciones"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones.push("fantasma"); }), "fantasma"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones.push("la-rueda-de-modos"); }), "repetida"));
+  ["buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso"].forEach((k) => {
+    assert.ok(contiene(errores((c) => { delete c.lecciones.indice.etiquetas[k]; }), "etiquetas." + k), k);
+  });
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.resultados = "Lecciones"; }), "etiquetas.resultados"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.sinResultados = "Nada"; }), "etiquetas.sinResultados"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.progreso = "{n} vistas"; }), "etiquetas.progreso"));
 });
 
 prueba("lecciones: toca para enfocar y exponer", () => {
@@ -409,15 +446,6 @@ prueba("lecciones: zoom y lentes", () => {
   [/0,5x/, /zoom digital/i, /recorta/i, /según tu móvil/i].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(l.bloques.some((b) => b.tipo === "idea") && l.bloques.some((b) => b.tipo === "pruebalo"), "lleva idea clave y «pruébalo hoy»");
   assert.deepEqual(dibujosDe(l), ["zoom"]);
-});
-
-prueba("lecciones: el grupo «Tipos de fotografía» va el último y sus lecciones son para todos", () => {
-  const datos = cargarDatos();
-  const g = datos.lecciones.indice.grupos.find((x) => x.id === "tipos");
-  assert.ok(g, "falta el grupo tipos");
-  assert.equal(g.titulo, "Tipos de fotografía");
-  assert.deepEqual(g.lecciones, ["fotografia-de-paisaje", "fotografia-deportiva", "fotografia-urbana", "fotografia-nocturna", "fotografia-de-retrato", "fotografia-de-arquitectura", "fotografia-macro", "astrofotografia", "fauna-y-aves", "fotografia-de-mascotas", "fotografia-de-viajes", "fotografia-de-comida", "familia-y-ninos"]);
-  g.lecciones.forEach((id) => assert.equal(datos.lecciones.porId[id].para, "todos", id));
 });
 
 prueba("lecciones: fotografía de paisaje", () => {
@@ -608,19 +636,6 @@ prueba("lecciones: balance de blancos", () => {
   assert.ok(!/\b(Canon|Nikon|Sony|EOS|iPhone)\b/.test(texto), "no ata la lección a una marca");
   assert.ok(/en muchos móviles|según tu móvil/i.test(texto), "dice dónde cambia de un móvil a otro");
   assert.ok(texto.split(/\s+/).length <= 450, "pasa de 450 palabras");
-});
-
-prueba("lecciones: el grupo «Técnica» va entre La luz y los tipos", () => {
-  const datos = cargarDatos();
-  const g = datos.lecciones.indice.grupos.find((x) => x.id === "tecnica");
-  assert.ok(g, "falta el grupo tecnica");
-  assert.equal(g.titulo, "Técnica");
-  assert.deepEqual(g.lecciones, ["raw-y-jpeg", "modos-de-medicion", "modos-de-enfoque", "larga-exposicion-y-filtros", "distancias-focales"]);
-  assert.equal(datos.lecciones.porId["raw-y-jpeg"].para, "todos");
-  assert.equal(datos.lecciones.porId["modos-de-medicion"].para, "camara");
-  assert.equal(datos.lecciones.porId["modos-de-enfoque"].para, "camara");
-  assert.equal(datos.lecciones.porId["larga-exposicion-y-filtros"].para, "camara");
-  assert.equal(datos.lecciones.porId["distancias-focales"].para, "todos");
 });
 
 const comunes = (l, titulo, dibujo, extra = []) => {
