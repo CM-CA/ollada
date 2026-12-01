@@ -24,6 +24,18 @@
       "texto": "With a long [[velocidad|shutter]] time, several seconds, for example, water comes out like a silky veil, clouds stretch and car lights leave trails. What doesn't move stays sharp."
     },
     {
+      "tipo": "foto",
+      "id": "fuente-agua-congelada",
+      "alt": "A fountain lit in purple at night. At 1/125 s the jets look like separate drops frozen in the air; there are street lamps and buildings behind.",
+      "pie": "1/125 s (f/5.6, ISO 6400): the water freezes into separate drops."
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-agua-en-velo",
+      "alt": "The same fountain at 1 s. The jets melt into soft arcs, like a veil; the buildings behind stay sharp and the street lamps have star shapes.",
+      "pie": "1 s (f/32, ISO 1600), with the camera supported: the water melts into a veil and what is still stays sharp. With the aperture that closed, the lamps get stars."
+    },
+    {
       "tipo": "subtitulo",
       "texto": "The essentials"
     },

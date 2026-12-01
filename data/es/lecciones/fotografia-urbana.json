@@ -47,16 +47,32 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Con luces fuertes y zonas muy oscuras, las luces tienden a salir como manchas blancas sin detalle."
+      "texto": "Las luces fuertes tienden a salir como manchas blancas sin detalle."
     },
     {
       "tipo": "lista",
       "items": [
-        "Protege las luces: baja la exposición hasta que se vea el detalle en lo más brillante; lo oscuro se quedará oscuro. En cámara, con la [[compensacion|compensación]] negativa (por ejemplo -1); en muchos móviles, toca la luz más fuerte y baja el brillo.",
-        "Mejor en la [[hora-azul|hora azul]]: el cielo aún tiene color y hay menos diferencia entre él y las luces.",
-        "Abre la apertura todo lo que puedas, sube el [[iso|ISO]] y, a pulso, no bajes de 1/100 s. Con un trípode y un tiempo largo, los coches dejan estelas de luz.",
+        "Protege las luces: baja la exposición hasta que se vea el detalle en lo más brillante; lo oscuro se quedará oscuro. En cámara, con la [[compensacion|compensación]] negativa: empieza por -1 y, si hace falta, baja hasta -2; en muchos móviles, toca la luz más fuerte y baja el brillo.",
+        "Mejor en la [[hora-azul|hora azul]]: el cielo aún tiene color y contrasta menos con las luces.",
+        "Abre la apertura todo lo que puedas, sube el [[iso|ISO]] solo lo justo (con luces fuertes, 400 a 800 suele bastar) y, a pulso, no bajes de 1/100 s. Con un trípode y un tiempo largo, los coches dejan estelas de luz.",
         "Limpia la lente y quita el filtro UV: una mancha o un filtro hacen halos con las luces."
       ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si te sale así"
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-quemada",
+      "alt": "La fuente iluminada de morado, de noche, con la exposición subida un paso. Las farolas son manchas blancas con halo, el agua se ve pálida, casi blanca, y el cielo es naranja y brumoso.",
+      "pie": "+1 (1,6 s, ISO 400): las farolas se queman, el agua se lava hacia el blanco y el cielo se vuelve naranja y brumoso."
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-protegida",
+      "alt": "La misma fuente con la exposición bajada un paso. El agua mantiene un morado intenso, las farolas conservan su forma y el cielo y los árboles son casi negros.",
+      "pie": "-1, dos pasos menos que la anterior (también 1,6 s e ISO 400): el agua conserva el color, las farolas tienen forma y lo oscuro se queda oscuro."
     },
     {
       "tipo": "subtitulo",
@@ -76,7 +92,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Elige un rincón con farolas. Haz una foto y otra con el brillo más bajo, tocando la luz más fuerte, y compara. Si sale alguien reconocible y vas a publicarla, pregúntale antes."
+      "texto": "Elige un rincón con farolas. Haz una foto y otra con el brillo más bajo, tocando la luz más fuerte, y compara. Si sale alguien reconocible, pregúntale antes de publicarla."
     }
   ]
 }

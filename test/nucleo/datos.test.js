@@ -6,6 +6,7 @@ import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from ".
 import * as Datos from "../../src/nucleo/datos.js";
 import { datosIncluidos, IDIOMAS_DE_DATOS } from "../../src/datos-incluidos.js";
 import { DIBUJOS } from "../../src/dibujos/index.js";
+import { FOTOS } from "../../src/fotos/index.js";
 
 const prueba = it;
 const copia = (x) => JSON.parse(JSON.stringify(x));
@@ -189,6 +190,45 @@ prueba("lecciones: bloque desconocido, sin texto o dibujo sin alt", () => {
   assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo" }); }), ".texto"));
   assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "dibujo", id: "modos", pie: "Un pie" }); }), ".alt"));
   assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "lista", items: [] }); }), ".items"));
+});
+
+const FOTO = Object.keys(FOTOS)[0];
+
+prueba("lecciones: una foto debe existir en src/fotos/ y llevar su texto alternativo y su pie", () => {
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: "inventada", alt: "a", pie: "p" }); }), "la foto «inventada» no existe"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", pie: "p", alt: "a" }); }), ".id"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, pie: "p" }); }), ".alt"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a" }); }), ".pie"));
+  assert.deepEqual(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a", pie: "p" }); }), []);
+  // El alt y el pie de una foto no cuentan para el límite de palabras
+  assert.ok(!contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
+});
+
+// Las fotos de las lecciones son de una misma fuente de Vigo, de noche, y van por pares con el mismo encuadre (se comparan a simple vista)
+const FOTOS_DE_LECCION = {
+  "fotografia-urbana": ["fuente-quemada", "fuente-protegida"], // «Si te sale así»: +1 y -1, mismo tiempo e ISO
+  "larga-exposicion-y-filtros": ["fuente-agua-congelada", "fuente-agua-en-velo"] // 1/125 s y 1 s
+};
+
+prueba("lecciones: Fotografía urbana y Larga exposición enseñan con dos fotos de la fuente, en español y en inglés", () => {
+  for (const idioma of idiomasDeDatos()) {
+    for (const [id, esperadas] of Object.entries(FOTOS_DE_LECCION)) {
+      const fotos = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId[id].bloques.filter((b) => b.tipo === "foto");
+      assert.deepEqual(fotos.map((b) => b.id), esperadas, idioma + " " + id);
+      fotos.forEach((b) => { assert.ok(FOTOS[b.id], idioma + ": " + b.id); assert.ok(b.alt.length > 60 && b.pie.length > 40, idioma + ": " + b.id + " lleva alt y pie de verdad"); });
+    }
+  }
+});
+
+prueba("lecciones: «Si te sale así» de Fotografía urbana va antes de las dos fotos y las explica con las cifras de cada una", () => {
+  for (const idioma of idiomasDeDatos()) {
+    const b = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId["fotografia-urbana"].bloques;
+    const i = b.findIndex((x) => x.tipo === "foto");
+    assert.equal(b[i - 1].tipo, "subtitulo", idioma + ": un subtítulo justo antes de la primera foto");
+    assert.equal(b[i + 1].tipo, "foto", idioma + ": las dos fotos van seguidas");
+    assert.ok(/\+1/.test(b[i].pie) && /-1/.test(b[i + 1].pie), idioma + ": el pie de cada foto dice su compensación");
+    assert.ok(/1[,.]6 s/.test(b[i].pie) && /ISO 400/.test(b[i + 1].pie), idioma + ": y el tiempo y el ISO, que son los mismos");
+  }
 });
 
 prueba("lecciones: términos del glosario", () => {
@@ -402,7 +442,7 @@ prueba("lecciones: fotografía urbana", () => {
   assert.equal(l.titulo, "Fotografía urbana");
   assert.ok(l.minutos >= 2 && l.minutos <= 3);
   const texto = textoDeLeccion(l);
-  [/líneas guía/i, /marco/i, /charco de luz/i, /1\/200/, /f\/5,6/, /f\/8/, /ISO/, /hora dorada/i, /permiso/i, /niños/i, /borr/i, /pellizc/i, /esper/i, /hora azul/i, /compensación/i, /1\/100/, /estelas/i, /filtro UV/i, /brillo/i].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  [/líneas guía/i, /marco/i, /charco de luz/i, /1\/200/, /f\/5,6/, /f\/8/, /ISO/, /hora dorada/i, /permiso/i, /niños/i, /borr/i, /pellizc/i, /esper/i, /hora azul/i, /compensación/i, /1\/100/, /estelas/i, /filtro UV/i, /brillo/i, /Si te sale así/, /empieza por -1/i, /hasta -2/, /400 a 800/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(l.bloques.some((b) => b.tipo === "idea") && l.bloques.some((b) => b.tipo === "pruebalo"), "lleva idea clave y «pruébalo hoy»");
   assert.deepEqual(dibujosDe(l), ["urbana", "luces"]);
   assert.ok(!/\b(Canon|Nikon|Sony|EOS)\b/.test(texto), "no ata la lección a una marca de cámara");

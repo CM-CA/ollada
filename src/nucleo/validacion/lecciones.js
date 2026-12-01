@@ -3,11 +3,12 @@
  * y el tope de palabras).
  */
 import { DIBUJOS } from "../../dibujos/index.js";
+import { FOTOS } from "../../fotos/index.js";
 import { esNumero, esTexto, esObjeto } from "./base.js";
 import { revisarTerminos, contarPalabras } from "./terminos.js";
 
 const PARA_LECCION = ["camara", "movil", "todos"];
-const BLOQUES_LECCION = ["subtitulo", "parrafo", "lista", "idea", "dibujo", "simulador", "pruebalo"];
+const BLOQUES_LECCION = ["subtitulo", "parrafo", "lista", "idea", "dibujo", "foto", "simulador", "pruebalo"];
 
 // Los simuladores que sabe dibujar la app (src/componentes/Simulador.svelte) y los textos que cada uno necesita
 export const SIMULADORES = ["exposicion"];
@@ -44,6 +45,10 @@ function validarLeccion(l, id, glosario, errores) {
     } else if (b.tipo === "dibujo") {
       if (!/^[a-z0-9-]+$/.test(b.id || "")) errores.push(a + ".id: falta (solo letras minúsculas, números y guiones)");
       else if (!DIBUJOS[b.id]) errores.push(a + ".id: el dibujo «" + b.id + "» no existe (hay " + Object.keys(DIBUJOS).join(", ") + ")");
+      ["alt", "pie"].forEach((k) => { if (!esTexto(b[k])) errores.push(a + "." + k + ": falta el texto"); });
+    } else if (b.tipo === "foto") {
+      if (!/^[a-z0-9-]+$/.test(b.id || "")) errores.push(a + ".id: falta (solo letras minúsculas, números y guiones)");
+      else if (!Object.hasOwn(FOTOS, b.id)) errores.push(a + ".id: la foto «" + b.id + "» no existe (hay " + Object.keys(FOTOS).join(", ") + ")");
       ["alt", "pie"].forEach((k) => { if (!esTexto(b[k])) errores.push(a + "." + k + ": falta el texto"); });
     } else if (b.tipo === "simulador") {
       validarSimulador(b, a, errores);

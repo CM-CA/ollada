@@ -24,6 +24,18 @@
       "texto": "Con un tiempo de [[velocidad|obturación]] largo, de varios segundos, por ejemplo, el agua sale como un velo sedoso, las nubes se estiran y las luces de los coches dejan estelas. Lo que no se mueve sigue nítido."
     },
     {
+      "tipo": "foto",
+      "id": "fuente-agua-congelada",
+      "alt": "Una fuente iluminada de morado, de noche. Con 1/125 s, los chorros se ven como gotas sueltas, congeladas en el aire; al fondo hay farolas y edificios.",
+      "pie": "1/125 s (f/5,6, ISO 6400): el agua se congela en gotas sueltas."
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-agua-en-velo",
+      "alt": "La misma fuente con un tiempo de 1 s. Los chorros se funden en arcos suaves, como un velo; los edificios del fondo siguen nítidos y las farolas tienen forma de estrella.",
+      "pie": "1 s (f/32, ISO 1600), con la cámara apoyada: el agua se funde en un velo y lo quieto sigue nítido. Con la apertura tan cerrada, las farolas salen con estrellas."
+    },
+    {
       "tipo": "subtitulo",
       "texto": "Lo imprescindible"
     },
