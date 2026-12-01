@@ -75,12 +75,17 @@ ejecutar("pwa", async ({ b, base }) => {
   const favicon = await (await ctx.request.get(new URL("favicon.svg", base).href)).text();
   ok(/#1f2740/i.test(favicon) && /#ee7d2f/i.test(favicon) && /#7f9be0/i.test(favicon) && !/#1d2b44|#f5a623|#8fb4ff/i.test(favicon), "favicon.svg con los mismos colores");
 
-  titulo("presupuesto de peso: fuentes e imágenes caben en 150 000 bytes y todas están en la lista de archivos del service worker (los dibujos de las lecciones son SVG dentro del JavaScript y no cuentan aquí)");
+  titulo("presupuesto de peso: fuentes e imágenes caben en 150 000 bytes y todas están en la lista de archivos del service worker (los dibujos de las lecciones son SVG dentro del JavaScript y no cuentan aquí; las fotos de las lecciones, de src/fotos/, tienen su propio tope en test/nucleo/fotos.test.js y tampoco)");
   const archivos = [];
   const recorrer = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const ruta = path.join(dir, e.name); if (e.isDirectory()) recorrer(ruta); else if (/\.(woff2|webp)$/.test(e.name)) archivos.push(ruta); } };
   recorrer(dist);
-  const total = archivos.reduce((suma, a) => suma + fs.statSync(a).size, 0);
-  ok(archivos.length >= 24 && total < 150000, archivos.length + " archivos .woff2 y .webp, " + total + " bytes (límite 150 000)");
+  // Las fotos de las lecciones salen en dist/assets/ con su huella («fuente-quemada-BdvMy6Ie.webp»): se cuentan aparte, con su propio tope
+  const fotosDeLeccion = fs.readdirSync(path.join(__dirname, "..", "..", "..", "src", "fotos")).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5));
+  const esFotoDeLeccion = (ruta) => fotosDeLeccion.some((id) => new RegExp("^" + id + "-[A-Za-z0-9_-]+\\.webp$").test(path.basename(ruta)));
+  const propios = archivos.filter((a) => !esFotoDeLeccion(a));
+  const total = propios.reduce((suma, a) => suma + fs.statSync(a).size, 0);
+  ok(archivos.length - propios.length === fotosDeLeccion.length, fotosDeLeccion.length + " fotos de lecciones, contadas aparte (" + (archivos.length - propios.length) + " en dist/)");
+  ok(propios.length >= 24 && total < 150000, propios.length + " archivos .woff2 y .webp, " + total + " bytes (límite 150 000)");
   const sw = fs.readFileSync(path.join(dist, "sw.js"), "utf8");
   const lista = JSON.parse(/const ARCHIVOS = (\[[\s\S]*?\]);/.exec(sw)[1]);
   const sinCachear = archivos.map((a) => path.relative(dist, a).split(path.sep).join("/")).filter((a) => !lista.includes(a));

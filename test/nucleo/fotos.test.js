@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { it } from "vitest";
 import { FOTOS } from "../../src/fotos/index.js";
+import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from "../../scripts/datos-de-disco.mjs";
 
 const RAIZ = path.resolve(import.meta.dirname, "../..");
 const CARPETA = path.join(RAIZ, "src", "fotos");
@@ -60,4 +61,11 @@ prueba("fotos: la prueba de lectura de WebP detecta lo que debe (un EXIF colado 
   const con = Buffer.concat([base, exif]); con.writeUInt32LE(con.length - 8, 4);
   assert.ok(leerWebp(con).trozos.includes("EXIF"));
   assert.throws(() => leerWebp(Buffer.from("no soy un webp, de verdad que no")));
+});
+
+prueba("fotos: cada foto la usa alguna lección, en todos los idiomas (no se guarda en el móvil nada que no se vea)", () => {
+  for (const idioma of idiomasDeDatos()) {
+    const usadas = new Set(Object.values(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId).flatMap((l) => l.bloques.filter((b) => b.tipo === "foto").map((b) => b.id)));
+    assert.deepEqual([...usadas].sort(), Object.keys(FOTOS).sort(), idioma);
+  }
 });

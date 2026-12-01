@@ -47,16 +47,32 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "With strong lights and very dark areas, the lights tend to come out as white blobs with no detail."
+      "texto": "Strong lights tend to come out as white blobs with no detail."
     },
     {
       "tipo": "lista",
       "items": [
-        "Protect the lights: lower the exposure until you can see detail in the brightest part; the dark parts will stay dark. On a camera, with negative [[compensacion|exposure compensation]] (for example -1); on many phones, tap the strongest light and lower the brightness.",
-        "Better in the [[hora-azul|blue hour]]: the sky still has color and there is less difference between it and the lights.",
-        "Open the aperture as much as you can, raise the [[iso|ISO]] and, handheld, don't go below 1/100 s. With a tripod and a long shutter speed, cars leave trails of light.",
-        "Clean the lens and take off the UV filter: a smudge or a filter makes halos around lights."
+        "Protect the lights: lower the exposure until you can see detail in the brightest part; the dark parts will stay dark. On a camera, with negative [[compensacion|exposure compensation]]: start at -1 and, if needed, go down to -2; on many phones, tap the strongest light and lower the brightness.",
+        "Better in the [[hora-azul|blue hour]]: the sky still has color and there is less contrast with the lights.",
+        "Open the aperture as much as you can, raise the [[iso|ISO]] only as needed (with strong lights, 400 to 800 often does) and, handheld, don't go below 1/100 s. With a tripod and a long time, cars leave light trails.",
+        "Clean the lens and take off the UV filter: a smudge or filter makes halos around lights."
       ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it looks like this"
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-quemada",
+      "alt": "The fountain lit in purple at night, with the exposure raised one stop. The street lamps are white blobs with a halo, the water looks pale, almost white, and the sky is orange and hazy.",
+      "pie": "+1 (1.6 s, ISO 400): the lamps burn out, the water washes out toward white and the sky turns hazy orange."
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-protegida",
+      "alt": "The same fountain with the exposure lowered one stop. The water keeps a deep purple, the lamps keep their shape and the sky and trees are almost black.",
+      "pie": "-1, two stops less than the one before (also 1.6 s and ISO 400): the water keeps its color, the lamps keep their shape and the dark stays dark."
     },
     {
       "tipo": "subtitulo",
@@ -76,7 +92,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pick a spot with street lamps. Take one photo and another with the brightness lowered, by tapping the strongest light, and compare. If a recognizable person appears and you're going to publish it, ask them first."
+      "texto": "Pick a spot with street lamps. Take a photo, then another with the brightness lowered (tap the strongest light), and compare. If someone recognizable appears, ask them before publishing."
     }
   ]
 }
