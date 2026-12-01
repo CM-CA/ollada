@@ -155,8 +155,9 @@ ejecutar("novedades", async ({ b, base }) => {
     await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
     await p.addStyleTag({ content: "* { font-family: 'DejaVu Sans', sans-serif !important; }" });
     ok(await sinDesbordar(p), esquema + ": la lista no se sale de la pantalla");
-    const cajas = await p.evaluate(() => [...document.querySelectorAll(".lec-etq")].map((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth; }));
-    ok(cajas.length === 3 && cajas.every(Boolean), esquema + ": las tres etiquetas caben");
+    // Una lección de «Empieza aquí» sale también en su grupo: pueden verse más de tres etiquetas, de tres clases
+    const cajas = await p.evaluate(() => [...document.querySelectorAll(".lec-etq")].map((e) => { const r = e.getBoundingClientRect(); return { tipo: e.dataset.etiqueta, cabe: r.left >= 0 && r.right <= window.innerWidth }; }));
+    ok(new Set(cajas.map((c) => c.tipo)).size === 3 && cajas.every((c) => c.cabe), esquema + ": las tres clases de etiqueta caben (" + cajas.length + " a la vista)");
     const colores = await p.evaluate(() => { const e = document.querySelector(".lec-nueva"); const s = getComputedStyle(e); return [s.backgroundColor, s.color]; });
     ok(colores[0] !== colores[1], esquema + ": «Nueva» tiene el fondo y el texto de distinto color (" + colores.join(" / ") + ")");
     const dot = await p.locator("[data-testid=punto-novedades]").boundingBox();

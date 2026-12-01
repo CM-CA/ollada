@@ -92,3 +92,19 @@ details.licencia { margin-top: 10px; padding: 4px 16px; background: var(--tarjet
 details.licencia summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-height: 44px; padding: 8px 0; box-sizing: border-box; cursor: pointer; font: 700 16px/1.3 var(--cuerpo); }
 details.licencia summary small { color: var(--suave); font: 500 14.5px/1.3 var(--cuerpo); }
 details.licencia pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--suave); font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+/* El buscador de Aprender, su estado («Lecciones: 3»), los términos del glosario que salen al buscar y el contador de «Empieza aquí» */
+.buscador { position: relative; margin: 0 0 8px; }
+.buscador input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 48px 10px 14px; border: 1px solid var(--borde); border-radius: 12px; background: var(--tarjeta); color: var(--texto); font: 16px/1.3 var(--cuerpo); -webkit-appearance: none; appearance: none; }
+.buscador input::placeholder { color: var(--suave); opacity: 1; }
+.buscador input::-webkit-search-cancel-button, .buscador input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.buscador input:focus-visible { outline: 3px solid var(--azul-hora); outline-offset: 2px; }
+.borrar-busqueda { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--suave); font: 400 26px/1 var(--cuerpo); cursor: pointer; }
+.borrar-busqueda:focus-visible { outline: 3px solid var(--azul-hora); outline-offset: 0; }
+.apr-estado { margin: 10px 0 0; color: var(--suave); font-size: 15px; overflow-wrap: anywhere; }
+.apr-progreso { margin: -6px 0 10px; color: var(--suave); font: 700 14px/1.3 var(--cuerpo); }
+.glosario-res { margin: 0 0 14px; padding: 0 16px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; }
+.glosario-res div { padding: 14px 0; }
+.glosario-res div + div { border-top: 1px solid var(--borde); }
+.glosario-res dt { font: 700 17px/1.25 var(--cuerpo); }
+.glosario-res dd { margin: 4px 0 0; color: var(--suave); font-size: 15px; line-height: 1.45; }
+.lec-r strong { color: var(--texto); font-weight: 700; }

@@ -89,8 +89,12 @@ export function validarLecciones(config, errores) {
   const ix = L.indice;
   ["titulo", "subtitulo"].forEach((k) => { if (!esTexto(ix[k])) errores.push("lecciones.json." + k + ": falta el texto"); });
   const et = ix.etiquetas || {};
-  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue", "nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
+  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue", "nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades", "buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
   if (!esTexto(et.minutos) || !et.minutos.includes("{n}")) errores.push("lecciones.json.etiquetas.minutos: falta el texto (debe llevar el hueco {n})");
+  // Los textos del buscador y del contador llevan huecos que la pantalla rellena
+  [["resultados", ["{n}"]], ["sinResultados", ["{q}"]], ["progreso", ["{n}", "{total}"]]].forEach(([k, huecos]) => {
+    if (esTexto(et[k])) huecos.forEach((h) => { if (!et[k].includes(h)) errores.push("lecciones.json.etiquetas." + k + ": debe llevar el hueco " + h); });
+  });
   PARA_LECCION.forEach((k) => { if (!esTexto((et.para || {})[k])) errores.push("lecciones.json.etiquetas.para." + k + ": falta el texto"); });
   if (!Array.isArray(ix.grupos) || !ix.grupos.length) { errores.push("lecciones.json.grupos: debe haber al menos un grupo"); return; }
   const vistas = new Set();
@@ -107,4 +111,19 @@ export function validarLecciones(config, errores) {
       validarLeccion(l, id, config.glosario || {}, errores);
     });
   });
+  validarEmpieza(ix.empieza, vistas, errores);
 }
+
+// «Empieza aquí»: título, subtítulo y lecciones que ya están en algún grupo (y sin repetir)
+function validarEmpieza(e, enGrupos, errores) {
+  if (!esObjeto(e)) { errores.push("lecciones.json.empieza: falta (título, subtítulo y lecciones)"); return; }
+  ["titulo", "subtitulo"].forEach((k) => { if (!esTexto(e[k])) errores.push("lecciones.json.empieza." + k + ": falta el texto"); });
+  if (!Array.isArray(e.lecciones) || !e.lecciones.length) { errores.push("lecciones.json.empieza.lecciones: debe haber al menos una"); return; }
+  const propias = new Set();
+  e.lecciones.forEach((id) => {
+    if (propias.has(id)) errores.push("lecciones.json.empieza.lecciones: «" + id + "» está repetida");
+    propias.add(id);
+    if (!enGrupos.has(id)) errores.push("lecciones.json.empieza.lecciones: la lección «" + id + "» no está en ningún grupo");
+  });
+}
+

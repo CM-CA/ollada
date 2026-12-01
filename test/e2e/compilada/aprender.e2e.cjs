@@ -55,13 +55,17 @@ ejecutar("aprender", async ({ b, base }) => {
     const l = await p.evaluate(() => ({
       h1: document.querySelector("h1").textContent.trim(), grupo: (document.querySelector("h3:not(.selector-idioma h3)") || { textContent: "" }).textContent.trim(),
       grupos: [...document.querySelectorAll("h3:not(.selector-idioma h3)")].map((h) => h.textContent.trim()),
-      filas: [...document.querySelectorAll("ol.lecciones li a")].map((a) => ({ href: a.getAttribute("href"), t: a.querySelector(".lec-t").textContent.trim(), min: a.querySelector(".lec-min").textContent.trim(), r: a.querySelector(".lec-r").textContent.trim() })),
+      filas: [...document.querySelectorAll("ol.lecciones:not([data-grupo='empieza']) li a")].map((a) => ({ href: a.getAttribute("href"), t: a.querySelector(".lec-t").textContent.trim(), min: a.querySelector(".lec-min").textContent.trim(), r: a.querySelector(".lec-r").textContent.trim() })),
+      empieza: [...document.querySelectorAll("ol.lecciones[data-grupo='empieza'] li a")].map((a) => a.getAttribute("href").replace("#/aprender/", "")),
       foco: document.activeElement && document.activeElement.tagName, scroll: window.scrollY
     }));
     ok(l.h1 === "Aprender", "el título es «Aprender» (" + l.h1 + ")");
-    ok(l.grupo === "Lo básico", "el primer grupo es «Lo básico» (" + l.grupo + ")");
-    ok(l.grupos.join("|") === INDICE.grupos.map((g) => g.titulo).join("|") && l.grupos[1] === "Para el móvil", "los grupos, aparte y en orden: " + l.grupos.join(" | "));
-    ok(l.filas.length === TOTAL, "tantas filas como lecciones del índice (" + l.filas.length + " y " + TOTAL + ")");
+    ok(l.grupo === INDICE.empieza.titulo, "lo primero de la lista es «Empieza aquí» (" + l.grupo + ")");
+    ok(l.grupos.join("|") === [INDICE.empieza.titulo].concat(INDICE.grupos.map((g) => g.titulo)).join("|") && l.grupos[2] === "Para el móvil", "«Empieza aquí» y los grupos, en orden: " + l.grupos.join(" | "));
+    ok(l.filas.length === TOTAL, "tantas filas en los grupos como lecciones del índice (" + l.filas.length + " y " + TOTAL + ")");
+    // El perfil de PERFIL es de cámara: «Empieza aquí» no lleva las de móvil
+    const paraCamara = INDICE.empieza.lecciones.filter((id) => ["todos", "camara"].includes(LECCIONES[id].para));
+    ok(l.empieza.join() === paraCamara.join() && !l.empieza.includes("toca-para-enfocar-y-exponer"), "«Empieza aquí», con perfil de cámara: " + l.empieza.join(", "));
     ok(l.filas[0].href === "#/aprender/la-rueda-de-modos" && l.filas[0].t === "La rueda de modos" && l.filas[0].min === "3 min" && l.filas[0].r.length > 0, "la primera fila: " + JSON.stringify(l.filas[0]));
     ok(l.foco === "H1" && l.scroll === 0, "el foco va al título y la ventana está arriba (" + l.foco + ", " + l.scroll + ")");
     ok((await activo(p)).join() === "Aprender", "Aprender pasa a ser el activo (" + (await activo(p)) + ")");
@@ -202,7 +206,7 @@ ejecutar("aprender", async ({ b, base }) => {
     ok(Object.keys(ESPERADAS).every((id) => IDS.includes(id) && TITULOS[id] === ESPERADAS[id][0] && PARA[id] === ESPERADAS[id][1]), "el índice trae las lecciones esperadas, con su título y para quién son (" + IDS.join(", ") + ")");
     const { ctx, p } = await nuevaPagina(b, { viewport: { width: 320, height: 800 }, perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
-    const filas = await p.evaluate(() => [...document.querySelectorAll("ol.lecciones li a")].map((a) => a.querySelector(".lec-t").textContent.trim()));
+    const filas = await p.evaluate(() => [...document.querySelectorAll("ol.lecciones:not([data-grupo='empieza']) li a")].map((a) => a.querySelector(".lec-t").textContent.trim()));
     ok(JSON.stringify(filas) === JSON.stringify(IDS.map((id) => TITULOS[id])), "la lista las muestra en orden: " + filas.join(" | "));
     for (const id of IDS) {
       await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");

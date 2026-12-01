@@ -3,16 +3,30 @@
 // La revisión de una lección (la fecha del último cambio que merece avisar, en `revision`) o «» si no tiene
 const revisionDe = (l) => (typeof l.revision === "string" ? l.revision : "");
 
+// Lo que se ve de una lección en su fila de la lista
+const filaDe = (porId, id) => {
+  const l = porId[id];
+  return { id, titulo: l.titulo, resumen: l.resumen, minutos: l.minutos, para: l.para, revision: revisionDe(l) };
+};
+
 // La lista agrupada, con lo que se ve de cada lección en su fila.
 export function listaDeLecciones(config) {
   const { indice, porId } = config.lecciones;
   return indice.grupos.map((g) => ({
     id: g.id, titulo: g.titulo, subtitulo: g.subtitulo,
-    lecciones: g.lecciones.map((id) => {
-      const l = porId[id];
-      return { id, titulo: l.titulo, resumen: l.resumen, minutos: l.minutos, para: l.para, revision: revisionDe(l) };
-    })
+    lecciones: g.lecciones.map((id) => filaDe(porId, id))
   }));
+}
+
+// «Empieza aquí»: lo básico, que repite lecciones de los grupos. Con el equipo de la persona («movil» o «camara», lo que respondió en Hoy)
+// salen las que son para todos o para ese equipo (una rueda de modos no existe en un móvil); con cualquier otro valor, que es no saberlo, salen todas.
+export function empiezaAqui(config, equipo) {
+  const { indice, porId } = config.lecciones;
+  const conocido = equipo === "movil" || equipo === "camara";
+  return {
+    id: "empieza", titulo: indice.empieza.titulo, subtitulo: indice.empieza.subtitulo,
+    lecciones: indice.empieza.lecciones.map((id) => filaDe(porId, id)).filter((l) => !conocido || l.para === "todos" || l.para === equipo)
+  };
 }
 
 // Todas las lecciones, en el orden de la lista, con lo que hace falta para saber cuáles son nuevas o están actualizadas: { id, revision }
@@ -30,3 +44,11 @@ export function leccionPorId(config, id) {
 // «3 min» y «Para cámara», con los textos de lecciones.json
 export const etiquetaMinutos = (config, n) => config.lecciones.indice.etiquetas.minutos.replace("{n}", n);
 export const etiquetaPara = (config, para) => config.lecciones.indice.etiquetas.para[para];
+
+// Los textos con huecos («{n}», «{q}»): se rellenan con una función para que lo que escribe la persona («$&», «$1»…) no se interprete
+const poner = (texto, huecos) => Object.entries(huecos).reduce((t, [k, v]) => t.replace("{" + k + "}", () => String(v)), texto);
+// La consulta se repite en el mensaje, recortada si es larguísima (para que el mensaje no crezca ni desborde)
+const MAX_ECO = 60;
+export const textoSinResultados = (config, q) => poner(config.lecciones.indice.etiquetas.sinResultados, { q: q.length > MAX_ECO ? q.slice(0, MAX_ECO) + "…" : q });
+export const textoProgreso = (config, n, total) => poner(config.lecciones.indice.etiquetas.progreso, { n, total });
+export const textoResultados = (config, n) => poner(config.lecciones.indice.etiquetas.resultados, { n });
