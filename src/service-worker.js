@@ -1,6 +1,6 @@
 /*
- * Service worker de la app (plantilla). Al compilar, scripts/pwa.mjs rellena la versión y la lista de archivos
- * (las dos constantes de abajo) y lo escribe como dist/sw.js. No es un módulo de la app: lo carga el navegador por su cuenta.
+ * Service worker de la app (plantilla). Al compilar, scripts/pwa.mjs rellena la versión, la huella de la app y la lista de archivos
+ * (las tres constantes de abajo) y lo escribe como dist/sw.js. No es un módulo de la app: lo carga el navegador por su cuenta.
  *
  * Qué hace:
  *  - Al instalarse guarda en caché TODOS los archivos de la app (página, JS, CSS, imágenes, iconos). Con eso abre sin red.
@@ -9,10 +9,13 @@
  *  - Una versión nueva se instala en segundo plano y ESPERA: no sustituye a la actual hasta que la persona
  *    pulsa «Actualizar» en el aviso de la app (mensaje «saltar-espera»). Así nunca cambia la app a medio uso
  *    ni queda una mezcla de archivos viejos y nuevos.
+ *  - A quien le pregunte (mensaje «version») le dice la huella de la app de esta versión. La app la compara con la suya: si es la misma,
+ *    solo han cambiado las lecciones y no se avisa; el service worker espera y entra solo la próxima vez que se abra la app.
  */
 "use strict";
 
 const VERSION = "__VERSION__";
+const APP = "__APP__"; // la huella de la app (sin las lecciones); la comparan la app y el service worker nuevo
 const ARCHIVOS = __ARCHIVOS__; // relativos a este archivo
 const PREFIJO = "luz-y-foto-";
 const CACHE = PREFIJO + VERSION;
@@ -40,6 +43,11 @@ self.addEventListener("activate", (evento) => {
 self.addEventListener("message", (evento) => {
   const tipo = evento.data && evento.data.tipo;
   if (tipo === "saltar-espera") self.skipWaiting();
+  else if (tipo === "version") {
+    // La respuesta va por el canal que manda quien pregunta (así no depende de cuál sea la página ni de quién controle a quién)
+    const puerto = evento.ports && evento.ports[0];
+    if (puerto) puerto.postMessage({ app: APP });
+  }
 });
 
 self.addEventListener("fetch", (evento) => {

@@ -12,7 +12,13 @@
     "pruebalo": "Try it today",
     "volver": "← Learn",
     "noExiste": "I can't find that lesson",
-    "aprendePorQue": "Learn why these settings"
+    "aprendePorQue": "Learn why these settings",
+    "nueva": "New",
+    "actualizada": "Updated",
+    "vista": "Seen",
+    "marcarVista": "Mark as seen",
+    "quitarVista": "Unmark as seen",
+    "hayNovedades": "new or updated lessons"
   },
   "grupos": [
     {

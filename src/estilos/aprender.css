@@ -9,6 +9,19 @@
 .lecciones { list-style: none; margin: 0; padding: 0 16px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; }
 .lecciones li + li { border-top: 1px solid var(--borde); }
 .lecciones a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; min-height: 44px; padding: 16px 0; color: var(--texto); text-decoration: none; }
+/* Lo que la persona no ha visto de una lección: «Nueva» (relleno), «Actualizada» (contorno) o «✓ Vista» (verde); una línea sobre el título */
+.lec-etq { grid-column: 1 / -1; justify-self: start; margin-bottom: 4px; font: 800 13px/1.2 var(--cuerpo); }
+.lec-nueva, .lec-actualizada { padding: 3px 9px; border-radius: 999px; border: 2px solid var(--texto); }
+.lec-nueva { background: var(--texto); color: var(--tarjeta); }
+.lec-actualizada { color: var(--texto); }
+.lec-vista { color: var(--verde); }
+.lec-vista span, .marca-vista span { margin-right: 4px; }
+.nav-icono { position: relative; display: inline-flex; }
+.nav-punto { position: absolute; top: -2px; right: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 0 2px var(--tarjeta); }
+.marcar-vista { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 22px 0 6px; }
+.marca-vista { color: var(--verde); font: 800 16px/1.2 var(--cuerpo); }
+.marcar-vista button { min-height: 44px; padding: 0 18px; border: 2px solid var(--texto); border-radius: 999px; background: transparent; color: var(--texto); font: 700 16px/1.2 var(--cuerpo); cursor: pointer; }
+.marcar-vista button:focus-visible { outline: 3px solid var(--azul-hora); outline-offset: 2px; }
 .lec-t { font: 700 18px/1.25 var(--cuerpo); }
 .lec-min { color: var(--suave); font: 600 14px/1.2 var(--cuerpo); white-space: nowrap; }
 .lec-r { grid-column: 1 / -1; color: var(--suave); font-size: 15px; line-height: 1.4; }

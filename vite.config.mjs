@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { erroresDeDatos } from "./scripts/validar-datos.mjs";
-import { servicioSinConexion } from "./scripts/pwa.mjs";
+import { servicioSinConexion, huellaApp } from "./scripts/pwa.mjs";
 import { datosDeVersion } from "./scripts/version.mjs";
 
 // Si los datos de data/ (cada idioma) tienen un error, la compilación se detiene y lo explica:
@@ -54,15 +54,19 @@ function politicaDeSeguridad() {
 // Para ensayar otra ruta: `vite build --base=/otra/ruta/`.
 // La versión (de package.json) y el commit y la fecha del último cambio se meten en la app para que se vean en el aviso legal (src/version.js).
 const version = datosDeVersion(import.meta.dirname);
+// La huella de la app: la de todo menos las lecciones. Va dentro de la app y del service worker (sw.js) y es lo que decide si una versión nueva
+// merece el aviso «Hay una versión nueva» (cambió la app) o no (solo cambiaron lecciones). Ver scripts/pwa.mjs y src/nucleo/actualizacion.js.
+const app = huellaApp(import.meta.dirname);
 
 export default defineConfig(({ command }) => ({
   base: command === "build" ? "/ollada/" : "/",
   define: {
     __OLLADA_VERSION__: JSON.stringify(version.version),
     __OLLADA_COMMIT__: JSON.stringify(version.commit),
-    __OLLADA_FECHA__: JSON.stringify(version.fecha)
+    __OLLADA_FECHA__: JSON.stringify(version.fecha),
+    __OLLADA_APP__: JSON.stringify(app)
   },
-  plugins: [svelte(), validarDatos(), politicaDeSeguridad(), servicioSinConexion()],
+  plugins: [svelte(), validarDatos(), politicaDeSeguridad(), servicioSinConexion({ app })],
   // assetsInlineLimit: 0 -> las imágenes pequeñas (las lunas, algún cielo) no se meten dentro del JS en base64:
   // cada una es un archivo de dist/ y el service worker la guarda por separado.
   build: { target: "es2022", assetsInlineLimit: 0 }

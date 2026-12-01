@@ -48,3 +48,44 @@ it("la versión es la misma con el mismo contenido y cambia con cualquier cambio
   const sinIcono = { ...base }; delete sinIcono["icon.png"];
   assert.notEqual(v({}), construirServiceWorker(carpetaDePrueba(sinIcono)).version, "se quita un archivo");
 });
+
+it("la huella de la app es la que se indica (o, si no se indica, la versión) y la plantilla la lleva puesta", () => {
+  const c = carpetaDePrueba(base);
+  const sinApp = construirServiceWorker(c);
+  assert.equal(sinApp.app, sinApp.version, "sin huella de la app, todo cambio cuenta como cambio de la app (ante la duda, se avisa)");
+  const conApp = construirServiceWorker(c, "abc123abc123");
+  assert.equal(conApp.app, "abc123abc123");
+  assert.equal(conApp.version, sinApp.version, "la versión de los archivos no depende de ella");
+  assert.ok(!conApp.texto.includes("__APP__"), "no quedan marcadores sin rellenar");
+  const contexto = { self: { location: new URL("https://x.test/app/sw.js"), addEventListener() {} }, caches: {}, URL, Request };
+  vm.runInNewContext(conApp.texto + "\n;globalThis.__salida = { APP };", contexto);
+  assert.equal(contexto.__salida.APP, "abc123abc123");
+});
+
+// El service worker con un «self» falso: devuelve los oyentes que registra y un `self.skipWaiting` que cuenta las llamadas
+function service(app) {
+  const oyentes = {}; const llamadas = { saltar: 0 };
+  const yo = { location: new URL("https://x.test/app/sw.js"), addEventListener: (n, f) => { oyentes[n] = f; }, skipWaiting: () => { llamadas.saltar++; } };
+  vm.runInNewContext(construirServiceWorker(carpetaDePrueba(base), app).texto, { self: yo, caches: {}, URL, Request });
+  return { oyentes, llamadas };
+}
+
+it("el mensaje «version» se contesta por el canal que llega con la huella de la app, y no hace nada más", () => {
+  const { oyentes, llamadas } = service("abc123abc123");
+  const respuestas = [];
+  oyentes.message({ data: { tipo: "version" }, ports: [{ postMessage: (m) => respuestas.push(m) }] });
+  assert.deepEqual(JSON.parse(JSON.stringify(respuestas)), [{ app: "abc123abc123" }]); // JSON: los objetos vienen de otro contexto de ejecución
+  assert.equal(llamadas.saltar, 0, "preguntar la versión no activa el service worker");
+});
+
+it("mensajes raros no revientan el service worker ni lo activan", () => {
+  const { oyentes, llamadas } = service("abc123abc123");
+  const respuestas = [];
+  const puerto = { postMessage: (m) => respuestas.push(m) };
+  [undefined, { data: null }, { data: 5 }, { data: { tipo: {} } }, { data: { tipo: "otra" }, ports: [puerto] }, { data: { tipo: "version" } }, { data: { tipo: "version" }, ports: [] }, { data: { tipo: "version" }, ports: [null] }]
+    .forEach((e) => assert.doesNotThrow(() => oyentes.message(e || { data: undefined })));
+  assert.deepEqual(respuestas, []);
+  assert.equal(llamadas.saltar, 0);
+  oyentes.message({ data: { tipo: "saltar-espera" } });
+  assert.equal(llamadas.saltar, 1, "«saltar-espera» sigue activándolo");
+});

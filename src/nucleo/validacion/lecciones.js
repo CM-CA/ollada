@@ -6,6 +6,7 @@ import { DIBUJOS } from "../../dibujos/index.js";
 import { FOTOS } from "../../fotos/index.js";
 import { esNumero, esTexto, esObjeto } from "./base.js";
 import { revisarTerminos, contarPalabras } from "./terminos.js";
+import { REVISION } from "../novedades.js";
 
 const PARA_LECCION = ["camara", "movil", "todos"];
 const BLOQUES_LECCION = ["subtitulo", "parrafo", "lista", "idea", "dibujo", "foto", "simulador", "pruebalo"];
@@ -26,6 +27,8 @@ function validarLeccion(l, id, glosario, errores) {
   ["titulo", "resumen"].forEach((k) => { if (!esTexto(l[k])) errores.push(d + "." + k + ": falta el texto"); });
   if (!esNumero(l.minutos) || l.minutos < 1 || l.minutos > 10) errores.push(d + ".minutos: debe ser un número de 1 a 10");
   if (!PARA_LECCION.includes(l.para)) errores.push(d + ".para: debe ser uno de " + PARA_LECCION.join(", "));
+  // La revisión es opcional: la fecha del último cambio que merece avisar en Aprender («Actualizada»); igual en todos los idiomas
+  if (Object.hasOwn(l, "revision") && !(typeof l.revision === "string" && REVISION.test(l.revision))) errores.push(d + ".revision: debe ser una fecha AAAA-MM-DD (con -N detrás si hay dos cambios el mismo día) o no estar");
   if (!Array.isArray(l.bloques) || !l.bloques.length) { errores.push(d + ".bloques: debe haber al menos uno"); return; }
   let palabras = 0;
   const texto = (t, donde) => {
@@ -86,7 +89,7 @@ export function validarLecciones(config, errores) {
   const ix = L.indice;
   ["titulo", "subtitulo"].forEach((k) => { if (!esTexto(ix[k])) errores.push("lecciones.json." + k + ": falta el texto"); });
   const et = ix.etiquetas || {};
-  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
+  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue", "nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
   if (!esTexto(et.minutos) || !et.minutos.includes("{n}")) errores.push("lecciones.json.etiquetas.minutos: falta el texto (debe llevar el hueco {n})");
   PARA_LECCION.forEach((k) => { if (!esTexto((et.para || {})[k])) errores.push("lecciones.json.etiquetas.para." + k + ": falta el texto"); });
   if (!Array.isArray(ix.grupos) || !ix.grupos.length) { errores.push("lecciones.json.grupos: debe haber al menos un grupo"); return; }
