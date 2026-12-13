@@ -4,6 +4,7 @@
   "resumen": "Which mode to use and when, without getting confused.",
   "minutos": 3,
   "para": "camara",
+  "revision": "2026-12-13",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -43,7 +44,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Move to M when the light doesn't change and you have time: the moon at night with the camera on a tripod, for example. With light that changes fast, like a sunset's, M forces you to keep adjusting the settings and you miss the photo."
+      "texto": "Move to M when the light doesn't change and you have time: the moon at night with the camera on a tripod, for example. At sunset the light changes fast and M makes you adjust the settings often; even so, people who master it prefer it, because the exposure doesn't shift every time you reframe. If you can't keep up, go back to Av with -1 compensation."
     },
     {
       "tipo": "parrafo",

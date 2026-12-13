@@ -16,7 +16,7 @@ const camara = (extra) => {
   Object.keys(extra || {}).forEach((k) => { p = Perfil.responder(def, p, k, extra[k]); });
   return p;
 };
-const receta = (genero, perfil, tripodeHoy, semaforo) => Recetas.construir(cfg, genero, Perfil.efectivo(perfil, tripodeHoy), semaforo);
+const receta = (genero, perfil, tripodeHoy, semaforo, objetivoHoy) => Recetas.construir(cfg, genero, Perfil.efectivo(perfil, tripodeHoy, objetivoHoy), semaforo);
 
 /* ---------- Perfil ---------- */
 
@@ -70,6 +70,33 @@ prueba("trípode «a veces» depende del interruptor de hoy", () => {
   assert.equal(Perfil.efectivo(camara({ tripode: "si" }), "no").tripode, "si");
 });
 
+prueba("objetivo: con un solo tipo de objetivo se sabe cuál es; con dos manda el que se lleva hoy", () => {
+  const lente = (objetivos, hoy) => Perfil.efectivo(camara({ objetivos }), "no", hoy).lente;
+  assert.equal(lente(["tele"]), "tele");
+  assert.equal(lente(["kit"]), "angular");
+  assert.equal(lente(["angular"]), "angular");
+  assert.equal(lente(["kit", "angular"]), "angular");
+  assert.equal(lente([]), "angular", "sin responder: gran angular, que vale para casi todo");
+  assert.equal(lente(["otro"]), "angular");
+  assert.equal(lente(["tele", "otro"]), "tele");
+  assert.equal(lente(["kit", "tele"], "tele"), "tele");
+  assert.equal(lente(["kit", "tele"], "angular"), "angular");
+  assert.equal(lente(["kit", "tele"], undefined), "angular", "sin elegir, gran angular");
+  assert.equal(lente(["tele"], "angular"), "tele", "con un solo tipo, lo de hoy no cuenta");
+  assert.equal(Perfil.efectivo(Perfil.nuevo(def), "no", "tele").lente, undefined, "el móvil no tiene objetivos");
+});
+
+prueba("objetivo: solo se pregunta cuál lleva hoy quien tiene teleobjetivo y otro objetivo más", () => {
+  const varios = (objetivos) => Perfil.variosObjetivos(camara({ objetivos }));
+  assert.equal(varios(["kit", "tele"]), true);
+  assert.equal(varios(["tele", "angular"]), true);
+  assert.equal(varios(["tele"]), false);
+  assert.equal(varios(["kit", "angular"]), false);
+  assert.equal(varios(["tele", "otro"]), false, "«otro» no cuenta como ancho ni como tele");
+  assert.equal(varios([]), false);
+  assert.equal(Perfil.variosObjetivos(Perfil.nuevo(def)), false, "el móvil no tiene objetivos");
+});
+
 prueba("existe(): falso hasta que se guarda; resumen con los textos elegidos", () => {
   const a = almacenFalso();
   assert.equal(Perfil.existe(a), false);
@@ -101,31 +128,89 @@ prueba("sin configurar (móvil por defecto): receta de móvil con textos de «Pr
 prueba("atardecer con cámara: con trípode f/11 e ISO 100; sin trípode f/8 e ISO automático", () => {
   const con = receta("atardecer", camara({ tripode: "si", nivel: "controlo" }));
   const sin = receta("atardecer", camara({ tripode: "no", nivel: "controlo" }));
-  assert.equal(con.id, "camara-tripode");
+  assert.equal(con.id, "camara-angular-tripode");
   assert.ok(con.pasos.some((p) => p.texto === "f/11") && con.pasos.some((p) => p.texto === "ISO 100"));
-  assert.equal(sin.id, "camara-sin-tripode");
+  assert.equal(sin.id, "camara-angular-sin-tripode");
   assert.ok(sin.pasos.some((p) => p.texto === "f/8") && sin.pasos.some((p) => /ISO auto/.test(p.texto)));
   assert.match(sin.nota, /1,6/);
 });
 
-prueba("los tres niveles escriben el mismo paso con distinta explicación", () => {
-  const t = (nivel) => receta("atardecer", camara({ tripode: "si", marca: "canon", nivel })).pasos[1].texto;
-  assert.match(t("empiezo"), /^Sube el número f/);
+prueba("medio y experto escriben el mismo ajuste con distinta explicación", () => {
+  const t = (nivel) => receta("atardecer", camara({ tripode: "si", marca: "canon", nivel })).pasos.find((p) => p.titulo === "Apertura").texto;
   assert.match(t("defiendo"), /^f\/11:/);
   assert.equal(t("controlo"), "f/11");
 });
 
-prueba("nombre del modo según la marca", () => {
-  const modo = (marca) => receta("atardecer", camara({ tripode: "si", marca, nivel: "controlo" })).pasos[0].texto;
-  assert.equal(modo("canon"), "Av");
-  assert.equal(modo("nikon"), "A");
-  assert.equal(modo("sony"), "A");
-  assert.match(modo("desconocida"), /^Av \(en Nikon y Sony se llama A\)/);
-  const tv = receta("luna", camara({ marca: "nikon", objetivos: ["tele"], tripode: "no", nivel: "controlo" })).pasos[0].texto;
-  assert.equal(tv, "S");
+prueba("el nivel decide el modo: principiante automático, medio Av o Tv, experto manual", () => {
+  const modo = (nivel, marca) => receta("atardecer", camara({ tripode: "si", marca, nivel, objetivos: ["kit"] })).pasos[0].texto;
+  assert.match(modo("empiezo", "canon"), /^Gira la rueda de modos al automático \(A\+\)/);
+  assert.match(modo("empiezo", "nikon"), /^Gira la rueda de modos al automático \(AUTO\)/);
+  assert.match(modo("empiezo", "sony"), /\(AUTO\)/);
+  assert.match(modo("empiezo", "desconocida"), /\(AUTO o A\+\)/);
+  assert.match(modo("defiendo", "canon"), /\[\[modo-av\|Av\]\]/);
+  assert.equal(modo("controlo", "canon"), "M");
+  assert.equal(modo("controlo", "nikon"), "M", "M se llama igual en todas las marcas");
 });
 
-prueba("luna: tele + trípode = manual; tele sin trípode = Tv; sin tele = Av y consejo de paisaje", () => {
+prueba("el nivel decide también cuántos pasos hay: el automático no habla de apertura ni de ISO; el manual lleva la velocidad", () => {
+  const titulos = (nivel, extra) => receta("atardecer", camara(Object.assign({ tripode: "si", objetivos: ["kit"], nivel }, extra))).pasos.map((p) => p.titulo);
+  const auto = titulos("empiezo");
+  ["Apertura", "ISO", "Compensación", "Velocidad", "Medición"].forEach((t) => assert.ok(!auto.includes(t), "el automático no lleva «" + t + "»"));
+  assert.ok(auto.length >= 3, auto.join(", "));
+  assert.deepEqual(titulos("defiendo").filter((t) => ["Apertura", "Compensación", "ISO", "Velocidad"].includes(t)), ["Apertura", "Compensación", "ISO"]);
+  const m = titulos("controlo");
+  ["Apertura", "ISO", "Velocidad", "Medición"].forEach((t) => assert.ok(m.includes(t), "el manual lleva «" + t + "»"));
+  assert.ok(!m.includes("Compensación"), "con trípode en M no hay compensación");
+});
+
+prueba("la receta del experto sin trípode deja la compensación (M con ISO automático) y la del experto con trípode acaba con qué hacer si la luz baja deprisa", () => {
+  const sin = receta("atardecer", camara({ tripode: "no", nivel: "controlo", marca: "canon" }));
+  assert.ok(sin.pasos.some((p) => p.titulo === "Compensación" && /-1 EV/.test(p.texto)));
+  const con = receta("atardecer", camara({ tripode: "si", nivel: "controlo", marca: "canon" }));
+  const ultimo = con.pasos[con.pasos.length - 1];
+  assert.equal(ultimo.titulo, "Si no llegas");
+  assert.match(ultimo.texto, /Av con -1 EV/);
+});
+
+prueba("nombre del modo según la marca (nivel medio)", () => {
+  const modo = (marca) => receta("atardecer", camara({ tripode: "si", marca, nivel: "defiendo" })).pasos[0].texto;
+  assert.match(modo("canon"), /\[\[modo-av\|Av\]\]/);
+  assert.match(modo("nikon"), /\[\[modo-av\|A\]\]/);
+  assert.match(modo("sony"), /\[\[modo-av\|A\]\]/);
+  assert.match(modo("desconocida"), /\[\[modo-av\|Av \(en Nikon y Sony se llama A\)\]\]/);
+  const tv = receta("luna", camara({ marca: "nikon", objetivos: ["tele"], tripode: "no", nivel: "defiendo" })).pasos[0].texto;
+  assert.match(tv, /\[\[modo-tv\|S\]\]/);
+});
+
+prueba("el objetivo decide la receta de atardecer y amanecer: angular = paisaje (f/11), tele = detalles (f/8)", () => {
+  ["atardecer", "amanecer"].forEach((g) => {
+    const ang = receta(g, camara({ tripode: "si", nivel: "controlo", objetivos: ["kit"] }));
+    const tele = receta(g, camara({ tripode: "si", nivel: "controlo", objetivos: ["tele"] }));
+    assert.equal(ang.id, "camara-angular-tripode", g);
+    assert.equal(tele.id, "camara-tele-tripode", g);
+    assert.ok(ang.pasos.some((p) => p.texto === "f/11"), g + ": angular f/11");
+    assert.ok(tele.pasos.some((p) => p.texto === "f/8"), g + ": tele f/8");
+    assert.match(ang.buscar, /paisaje/, g);
+    assert.match(ang.buscar, /primer plano/, g);
+    assert.match(tele.buscar, /detalles/, g);
+    assert.match(tele.buscar, /8 %/, g);
+    const sin = (objetivos) => receta(g, camara({ tripode: "no", nivel: "controlo", objetivos }));
+    assert.equal(sin(["kit"]).id, "camara-angular-sin-tripode", g);
+    assert.equal(sin(["tele"]).id, "camara-tele-sin-tripode", g);
+    assert.ok(sin(["tele"]).pasos.some((p) => /1\/320/.test(p.texto)), g + ": tele a pulso, velocidad mínima 1/320");
+  });
+  assert.match(receta("atardecer", camara({ tripode: "si", objetivos: ["tele"] })).nota, /trípode/, "con tele el sol se mueve deprisa por el encuadre");
+});
+
+prueba("con kit y tele, la receta sigue al objetivo de hoy; el móvil no tiene «qué buscar»", () => {
+  const p = camara({ tripode: "si", nivel: "controlo", objetivos: ["kit", "tele"] });
+  assert.equal(receta("atardecer", p, "no", "verde", "tele").id, "camara-tele-tripode");
+  assert.equal(receta("atardecer", p, "no", "verde", "angular").id, "camara-angular-tripode");
+  assert.equal(receta("atardecer", p).id, "camara-angular-tripode", "sin elegir, gran angular");
+  assert.equal(receta("atardecer", Perfil.nuevo(def)).buscar, null);
+});
+
+prueba("luna: tele + trípode, tele sin trípode y objetivo normal son tres variantes; el experto, en M con trípode", () => {
   const a = receta("luna", camara({ objetivos: ["tele"], tripode: "si", nivel: "controlo" }));
   assert.equal(a.id, "camara-tele-tripode");
   assert.deepEqual(a.pasos.map((p) => p.texto), ["M", "f/8", "ISO 100", "1/250–1/500", "MF con zoom en pantalla", "Disparador a 2 s"]);
@@ -133,6 +218,27 @@ prueba("luna: tele + trípode = manual; tele sin trípode = Tv; sin tele = Av y 
   const k = receta("luna", camara({ objetivos: ["kit"], tripode: "si" }));
   assert.equal(k.id, "camara-sin-tele");
   assert.match(k.nota, /paisaje/);
+});
+
+prueba("luna con tele y trípode: el principiante y el medio usan Av (el automático falla con la luna) y el experto M", () => {
+  const r = (nivel) => receta("luna", camara({ objetivos: ["tele"], tripode: "si", nivel, marca: "canon" }));
+  assert.match(r("empiezo").pasos[0].texto, /^Gira la rueda de modos a Av\./);
+  assert.match(r("empiezo").pasos[0].texto, /automático falla/);
+  assert.match(r("defiendo").pasos[0].texto, /\[\[modo-av\|Av\]\]/);
+  assert.ok(r("empiezo").pasos.some((p) => p.titulo === "Compensación" && /-2/.test(p.texto)), "con Av la luna lleva -2");
+  assert.ok(!r("controlo").pasos.some((p) => p.titulo === "Compensación"), "en M no hay compensación");
+  assert.ok(!r("empiezo").pasos.some((p) => p.titulo === "Velocidad"), "en Av la cámara elige la velocidad");
+});
+
+prueba("luna con el objetivo normal: el principiante usa el automático y encuadra la luna junto a algo", () => {
+  const r = receta("luna", camara({ objetivos: ["kit"], tripode: "si", nivel: "empiezo", marca: "canon" }));
+  assert.match(r.pasos[0].texto, /automático \(A\+\)/);
+  assert.ok(r.pasos.length >= 3, r.pasos.map((p) => p.titulo).join(", "));
+  assert.match(r.nota, /paisaje/);
+});
+
+prueba("en automático se avisa del flash, que puede saltar solo", () => {
+  ["atardecer", "amanecer"].forEach((g) => assert.match(receta(g, camara({ tripode: "si", nivel: "empiezo", marca: "canon" })).pasos[0].texto, /flash/i, g));
 });
 
 prueba("luna con móvil: nota de que sin tele saldrá pequeña", () => {
@@ -163,12 +269,13 @@ prueba("todas las combinaciones de perfil dan receta sin llaves {} ni corchetes 
       for (const objetivos of [[], ["kit"], ["tele"], ["tele", "angular"]])
         for (const tripode of ["si", "aveces", "no"])
           for (const nivel of ["empiezo", "defiendo", "controlo"])
-            for (const g of ["atardecer", "luna"])
-              for (const hoy of ["si", "no"]) {
+            for (const g of ["amanecer", "atardecer", "luna"])
+              for (const hoy of ["si", "no"])
+                for (const objetivoHoy of ["tele", "angular"]) {
                 const p = { equipo, marca, objetivos, tripode, nivel, respondidas: ["equipo"] };
-                const r = receta(g, p, hoy, "verde");
+                const r = receta(g, p, hoy, "verde", objetivoHoy);
                 assert.ok(r && r.pasos.length >= 3, JSON.stringify(p) + " " + g);
-                const todo = r.pasos.map((x) => x.texto).concat(r.nota || [], r.avisos).join(" ");
+                const todo = r.pasos.map((x) => x.texto).concat(r.nota || [], r.buscar || [], r.avisos).join(" ");
                 assert.ok(!/[{}]/.test(todo), "llave sin resolver: " + todo);
                 assert.ok(!/\[\[(?![a-z0-9-]+\|[^\]]+\]\])/.test(todo), "término mal escrito: " + todo);
                 n++;

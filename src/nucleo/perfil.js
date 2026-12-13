@@ -88,10 +88,21 @@ function existe(almacen) {
   } catch (e) { return false; }
 }
 
-// Perfil «de hoy»: con trípode «a veces», manda el interruptor de la pantalla ("si" o "no")
-function efectivo(perfil, tripodeHoy) {
+// Tipos de objetivo del perfil: teleobjetivo («tele») y ancho (el de kit o un gran angular). «otro» no cuenta en ninguno.
+const tieneTele = (p) => Array.isArray(p.objetivos) && p.objetivos.includes("tele");
+const tieneAncho = (p) => Array.isArray(p.objetivos) && (p.objetivos.includes("kit") || p.objetivos.includes("angular"));
+
+// ¿Hay que preguntar qué objetivo lleva hoy? Sí si tiene teleobjetivo y además uno ancho (igual que con el trípode «a veces»)
+function variosObjetivos(perfil) {
+  return perfil.equipo === "camara" && tieneTele(perfil) && tieneAncho(perfil);
+}
+
+// Perfil «de hoy»: con trípode «a veces», manda el interruptor de la pantalla ("si" o "no"). Con cámara se añade `lente`:
+// «tele» (hoy toca buscar detalles) o «angular» (paisaje). Con los dos tipos de objetivo manda el de hoy y, sin elegir, angular.
+function efectivo(perfil, tripodeHoy, objetivoHoy) {
   const p = Object.assign({}, perfil);
   if (p.tripode === "aveces") p.tripode = tripodeHoy === "si" ? "si" : "no";
+  if (p.equipo === "camara") p.lente = variosObjetivos(p) ? (objetivoHoy === "tele" ? "tele" : "angular") : (tieneTele(p) ? "tele" : "angular");
   return p;
 }
 
@@ -104,4 +115,4 @@ function resumen(def, perfil) {
   }).filter(Boolean).join(" · ");
 }
 
-export { CLAVE, nuevo, preguntasVisibles, responder, estaConfigurado, normalizar, cargar, guardar, existe, efectivo, resumen };
+export { CLAVE, nuevo, preguntasVisibles, responder, estaConfigurado, normalizar, cargar, guardar, existe, efectivo, variosObjetivos, resumen };

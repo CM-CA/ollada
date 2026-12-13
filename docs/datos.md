@@ -31,15 +31,17 @@ Cada idioma de la app tiene su carpeta con **los mismos archivos**: `data/es/` (
 Cada receta tiene una lista de **variantes**. Se prueban en orden y gana la primera cuya condición `si` se cumple con el perfil del usuario:
 
 ```json
-{ "id": "camara-tele-tripode", "titulo": "Con teleobjetivo y trípode",
-  "si": { "equipo": "camara", "objetivos": "tele", "tripode": "si" },
+{ "id": "camara-tele-tripode", "titulo": "Con cámara y trípode · detalles",
+  "si": { "equipo": "camara", "lente": "tele", "tripode": "si" },
+  "buscar": "Hoy toca buscar detalles. …",
   "pasos": [ ... ] }
 ```
 
-- `si` compara con las respuestas del perfil. Con una lista (como `objetivos`), basta con que la contenga.
+- `si` compara con las respuestas del perfil. Con una lista (como `objetivos`), basta con que la contenga. Además de las respuestas, puede preguntar por `lente`: «angular» (el de kit o un gran angular; también cuando no se ha respondido) o «tele». Con teleobjetivo y otro objetivo a la vez, manda el que se lleva hoy (la receta ofrece «¿Qué objetivo llevas hoy?», como con el trípode «a veces»).
 - La **primera** variante debe poder darse para el móvil (`"si": {"equipo": "movil"}`) y la **última** es la general de cámara (`"si": {"equipo": "camara"}`), para que siempre haya receta.
-- Cada **paso** tiene un `titulo` y un texto para cada nivel: `empiezo` (la acción, sin jerga), `defiendo` (con una frase de explicación) y `controlo` (solo el ajuste).
-- En los textos, `{Av}` y `{Tv}` se cambian por el nombre del modo de la marca (Canon: Av y Tv; Nikon y Sony: A y S). `[[iso|ISO]]` crea un término tocable que enseña la definición de `glosario.json`.
+- Cada **paso** tiene un `titulo` y un texto para cada nivel: `empiezo` (la acción, sin jerga), `defiendo` (con una frase de explicación) y `controlo` (solo el ajuste). **El nivel decide el modo:** principiante, automático; medio, Av o Tv; experto, M. Por eso un paso puede llevar `niveles` (por ejemplo `["controlo"]`): solo se muestra a esos niveles y solo lleva su texto (la «Velocidad» es del experto; la «Compensación», del medio). Cada nivel tiene que ver algún paso.
+- `buscar` (opcional) es el «Qué buscar hoy» de la variante: paisaje con un angular, detalles con un tele.
+- En los textos, `{Av}`, `{Tv}` y `{Auto}` se cambian por el nombre del modo de la marca (Canon: Av, Tv y A+; Nikon y Sony: A, S y AUTO). `[[iso|ISO]]` crea un término tocable que enseña la definición de `glosario.json`.
 - `avisos` lista los avisos fijos que se muestran (sus textos están en `recetas/comun.json`). Los que figuran en `soloCamara` no se enseñan a quien usa el móvil.
 - `segunSemaforo` es el consejo de «verde», «ámbar» y «rojo».
 - Con trípode «a veces», la pantalla ofrece un interruptor «¿Llevas el trípode hoy?».

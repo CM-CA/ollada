@@ -46,109 +46,329 @@
       "nota": "In the cold and damp the lens fogs up: bring a soft cloth and wipe it before you start."
     },
     {
-      "id": "camara-tripode",
-      "titulo": "With camera and tripod",
+      "id": "camara-angular-tripode",
+      "titulo": "With camera and tripod · landscape",
       "si": {
         "equipo": "camara",
+        "lente": "angular",
         "tripode": "si"
       },
       "leccion": "la-rueda-de-modos",
+      "nota": "In the cold and damp the lens fogs up: bring a soft cloth and wipe it before you start.",
+      "buscar": "Today is for landscapes. Put something in the foreground (rocks, a railing, a person) and keep the horizon in the lower third. At 18 mm the sun takes up less than 1% of the photo's width: it's just a dot, so don't make it the only thing you look at.",
       "pasos": [
         {
           "titulo": "Mode",
-          "empiezo": "Turn the mode dial to {Av}.",
+          "empiezo": "Turn the mode dial to Auto ({Auto}). If your camera has the no-flash version (the crossed-out lightning bolt), even better: the flash won't reach the sky.",
           "defiendo": "Turn the mode dial to [[modo-av|{Av}]]: you choose the aperture and the camera works out the rest.",
-          "controlo": "{Av}"
+          "controlo": "M"
         },
         {
           "titulo": "Aperture",
-          "empiezo": "Raise the f-number to f/11: turn the dial until the screen shows f/11.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "f/11: it closes the diaphragm, so everything comes out sharp and the sun looks like a star ([[apertura|more about aperture]]).",
           "controlo": "f/11"
         },
         {
           "titulo": "Compensation",
-          "empiezo": "Lower the exposure compensation to -1 (the button with +/-).",
-          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out.",
-          "controlo": "-1 EV"
+          "niveles": [
+            "defiendo"
+          ],
+          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out."
         },
         {
           "titulo": "ISO",
-          "empiezo": "Set the ISO to 100.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "ISO 100: with a tripod you can use a low [[iso|ISO]]; the photo comes out clean even if it takes longer.",
           "controlo": "ISO 100"
         },
         {
+          "titulo": "Shutter speed",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Start at 1/125 s and adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+        },
+        {
           "titulo": "Focus",
-          "empiezo": "Focus on a point on the horizon, not on the sun.",
+          "empiezo": "Aim at the horizon, press the shutter button halfway until it beeps and, without letting go, frame the shot.",
           "defiendo": "Focus on the horizon so everything comes out sharp; after that, don't move the camera.",
-          "controlo": "Spot AF on the horizon"
+          "controlo": "Spot AF on the horizon, then MF to lock it"
         },
         {
           "titulo": "Metering",
-          "empiezo": "Meter the light on the sky, next to the sun (spot metering, if your camera has it).",
-          "defiendo": "[[medicion|Spot metering]] on the sky keeps the scene from coming out dark because of the sun.",
-          "controlo": "Spot on the sky next to the sun"
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Spot on the sky next to the sun, only as a guide: the histogram rules"
         },
         {
           "titulo": "Trick",
           "empiezo": "Turn on the 2-second timer.",
           "defiendo": "The [[disparador|timer]] keeps your finger from moving the camera.",
           "controlo": "2 s timer"
+        },
+        {
+          "titulo": "Several shots",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Take several shots, moving the framing a little: auto changes how bright the photo comes out depending on how much sun is in the frame."
+        },
+        {
+          "titulo": "If you can't keep up",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "The light drops fast: check the [[histograma|histogram]] every few minutes. If you can't keep up, switch to {Av} at -1 EV."
         }
-      ],
-      "nota": "In the cold and damp the lens fogs up: bring a soft cloth and wipe it before you start."
+      ]
     },
     {
-      "id": "camara-sin-tripode",
-      "titulo": "With camera, no tripod",
+      "id": "camara-tele-tripode",
+      "titulo": "With camera and tripod · details",
       "si": {
-        "equipo": "camara"
+        "equipo": "camara",
+        "lente": "tele",
+        "tripode": "si"
       },
       "leccion": "la-rueda-de-modos",
-      "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
+      "nota": "In the cold and damp the lens fogs up: bring a soft cloth and wipe it before you start. With a telephoto lens the sun moves quickly across the frame: loosen the tripod head and reframe every few minutes.",
+      "buscar": "Today is for details. With a telephoto lens the sun comes out big (at 200 mm it takes up about 8% of the photo's width on an APS-C camera): look for silhouettes, a boat, a bird or layers of hills or islands.",
       "pasos": [
         {
           "titulo": "Mode",
-          "empiezo": "Turn the mode dial to {Av}.",
+          "empiezo": "Turn the mode dial to Auto ({Auto}). If your camera has the no-flash version (the crossed-out lightning bolt), even better: the flash won't reach the sky.",
           "defiendo": "Turn the mode dial to [[modo-av|{Av}]]: you choose the aperture and the camera works out the rest.",
-          "controlo": "{Av}"
+          "controlo": "M"
         },
         {
           "titulo": "Aperture",
-          "empiezo": "Raise the f-number to f/8.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "f/8: with a telephoto lens it's a good middle ground between sharpness and light ([[apertura|more about aperture]]).",
+          "controlo": "f/8"
+        },
+        {
+          "titulo": "Compensation",
+          "niveles": [
+            "defiendo"
+          ],
+          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out."
+        },
+        {
+          "titulo": "ISO",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "ISO 100: with a tripod you can use a low [[iso|ISO]]; the photo comes out clean even if it takes longer.",
+          "controlo": "ISO 100"
+        },
+        {
+          "titulo": "Shutter speed",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Start at 1/250 s and adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+        },
+        {
+          "titulo": "Focus",
+          "empiezo": "Aim at something with contrast (a rock, a boat), not at the sun, and press the shutter button halfway until it beeps; without letting go, frame the shot.",
+          "defiendo": "Focus on something with contrast (a rock, a boat), not on the sun: with a telephoto lens any miss shows a lot. If the autofocus hesitates, switch to [[enfoque-manual|manual focus]] with on-screen zoom.",
+          "controlo": "MF with on-screen zoom on a high-contrast edge"
+        },
+        {
+          "titulo": "Metering",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Spot on the sky next to the sun, only as a guide: the histogram rules"
+        },
+        {
+          "titulo": "Trick",
+          "empiezo": "Turn on the 2-second timer.",
+          "defiendo": "The [[disparador|timer]] keeps your finger from moving the camera.",
+          "controlo": "2 s timer"
+        },
+        {
+          "titulo": "Several shots",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Take several shots, moving the framing a little: auto changes how bright the photo comes out depending on how much sun is in the frame."
+        },
+        {
+          "titulo": "If you can't keep up",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "The light drops fast: check the [[histograma|histogram]] every few minutes. If you can't keep up, switch to {Av} at -1 EV."
+        }
+      ]
+    },
+    {
+      "id": "camara-tele-sin-tripode",
+      "titulo": "With camera, no tripod · details",
+      "si": {
+        "equipo": "camara",
+        "lente": "tele"
+      },
+      "leccion": "la-rueda-de-modos",
+      "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
+      "buscar": "Today is for details. With a telephoto lens the sun comes out big (at 200 mm it takes up about 8% of the photo's width on an APS-C camera): look for silhouettes, a boat, a bird or layers of hills or islands.",
+      "pasos": [
+        {
+          "titulo": "Mode",
+          "empiezo": "Turn the mode dial to Auto ({Auto}). If your camera has the no-flash version (the crossed-out lightning bolt), even better: the flash won't reach the sky.",
+          "defiendo": "Turn the mode dial to [[modo-av|{Av}]]: you choose the aperture and the camera works out the rest.",
+          "controlo": "M"
+        },
+        {
+          "titulo": "Aperture",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "f/8: it keeps the scene sharp without asking for as much light as f/11 ([[apertura|more about aperture]]).",
           "controlo": "f/8"
         },
         {
           "titulo": "Compensation",
-          "empiezo": "Lower the exposure compensation to -1 (the button with +/-).",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out.",
-          "controlo": "-1 EV"
+          "controlo": "-1 EV (in M with auto ISO, if your camera allows it)"
         },
         {
           "titulo": "ISO",
-          "empiezo": "Leave the ISO on auto and set a limit of 800 in the menu.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "Without a tripod you need speed: auto [[iso|ISO]] keeps it up and the limit avoids too much grain.",
-          "controlo": "ISO auto, max. 800"
+          "controlo": "ISO auto, max. 1600"
+        },
+        {
+          "titulo": "Shutter speed",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "At least 1/320 s at 200 mm; if the ISO reaches its limit, open the aperture more."
         },
         {
           "titulo": "Focus",
-          "empiezo": "Focus on a point on the horizon, not on the sun.",
-          "defiendo": "Focus on the horizon so everything comes out sharp.",
-          "controlo": "Spot AF on the horizon"
+          "empiezo": "Aim at something with contrast (a rock, a boat), not at the sun, and press the shutter button halfway until it beeps; without letting go, frame the shot.",
+          "defiendo": "Focus on something with contrast (a rock, a boat), not on the sun: with a telephoto lens any miss shows a lot.",
+          "controlo": "Spot AF on a high-contrast edge"
         },
         {
           "titulo": "Metering",
-          "empiezo": "Leave the metering as it comes (evaluative).",
-          "defiendo": "[[medicion|Evaluative metering]] looks at the whole scene and doesn't demand as steady a hand.",
-          "controlo": "Evaluative"
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Evaluative (spot on the sky next to the sun if the scene has a lot of contrast)"
         },
         {
           "titulo": "Trick",
           "empiezo": "Rest the camera against a wall or a post and tuck your elbows against your body.",
           "defiendo": "The steadier it is, the less likely it is to come out blurred.",
           "controlo": "Firm support, elbows in"
+        },
+        {
+          "titulo": "Several shots",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Take several shots, moving the framing a little: auto changes how bright the photo comes out depending on how much sun is in the frame."
+        }
+      ]
+    },
+    {
+      "id": "camara-angular-sin-tripode",
+      "titulo": "With camera, no tripod · landscape",
+      "si": {
+        "equipo": "camara"
+      },
+      "leccion": "la-rueda-de-modos",
+      "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
+      "buscar": "Today is for landscapes. Put something in the foreground (rocks, a railing, a person) and keep the horizon in the lower third. At 18 mm the sun takes up less than 1% of the photo's width: it's just a dot, so don't make it the only thing you look at.",
+      "pasos": [
+        {
+          "titulo": "Mode",
+          "empiezo": "Turn the mode dial to Auto ({Auto}). If your camera has the no-flash version (the crossed-out lightning bolt), even better: the flash won't reach the sky.",
+          "defiendo": "Turn the mode dial to [[modo-av|{Av}]]: you choose the aperture and the camera works out the rest.",
+          "controlo": "M"
+        },
+        {
+          "titulo": "Aperture",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "f/8: it keeps the scene sharp without asking for as much light as f/11 ([[apertura|more about aperture]]).",
+          "controlo": "f/8"
+        },
+        {
+          "titulo": "Compensation",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out.",
+          "controlo": "-1 EV (in M with auto ISO, if your camera allows it)"
+        },
+        {
+          "titulo": "ISO",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "Without a tripod you need speed: auto [[iso|ISO]] keeps it up and the limit avoids too much grain.",
+          "controlo": "ISO auto, max. 800"
+        },
+        {
+          "titulo": "Shutter speed",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "At least 1/30 s at 18 mm; with more zoom, faster (the note below says how much)."
+        },
+        {
+          "titulo": "Focus",
+          "empiezo": "Aim at the horizon, press the shutter button halfway until it beeps and, without letting go, frame the shot.",
+          "defiendo": "Focus on the horizon so everything comes out sharp.",
+          "controlo": "Spot AF on the horizon"
+        },
+        {
+          "titulo": "Metering",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Evaluative (spot on the sky next to the sun if the scene has a lot of contrast)"
+        },
+        {
+          "titulo": "Trick",
+          "empiezo": "Rest the camera against a wall or a post and tuck your elbows against your body.",
+          "defiendo": "The steadier it is, the less likely it is to come out blurred.",
+          "controlo": "Firm support, elbows in"
+        },
+        {
+          "titulo": "Several shots",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Take several shots, moving the framing a little: auto changes how bright the photo comes out depending on how much sun is in the frame."
         }
       ]
     }

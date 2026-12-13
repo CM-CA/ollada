@@ -3,13 +3,17 @@
  * nivel de explicación que le toca. El contenido está en data/recetas/ y data/glosario.json.
  *
  * Marcas en los textos:
- *   {Av}, {Tv}      nombre del modo según la marca (Canon: Av/Tv; Nikon y Sony: A/S)
- *   [[id|texto]]    término del glosario, tocable en la pantalla
+ *   {Av}, {Tv}, {Auto}  nombre del modo según la marca (Canon: Av/Tv/A+; Nikon: A/S/AUTO; Sony: A/S/AUTO)
+ *   [[id|texto]]        término del glosario, tocable en la pantalla
  *
  * Cada variante puede llevar `leccion`: el id de la lección de data/lecciones/ que explica por qué esos ajustes.
  * Cada variante lleva `si`: condiciones sobre el perfil. Se prueban en orden y gana la primera que
  * se cumple. Un valor de texto debe coincidir; si el campo del perfil es una lista (objetivos),
- * basta con que la contenga.
+ * basta con que la contenga. Además del perfil, `si` puede preguntar por `lente` («angular» o «tele», ver perfil.efectivo).
+ *
+ * El nivel del usuario decide el modo: principiante = automático, medio = Av/Tv, experto = M. Por eso un paso puede llevar `niveles`
+ * (los niveles en los que se muestra; sin él, se muestra en todos) y cada paso tiene un texto para cada uno de esos niveles.
+ * Una variante puede llevar `buscar`: qué buscar hoy con ese objetivo (paisaje con un angular, detalles con un tele).
  */
 const TERMINO = /\[\[([a-z0-9-]+)\|([^\]]*)\]\]/g;
 
@@ -51,14 +55,17 @@ function construir(config, generoId, perfil, semaforo) {
   if (!variante) return null;
 
   const modos = config.perfil.marcas[perfil.marca] || config.perfil.marcas.desconocida;
-  const poner = (t) => t.replace(/\{(Av|Tv)\}/g, (_, k) => modos[k]);
+  const poner = (t) => t.replace(/\{(Av|Tv|Auto)\}/g, (_, k) => modos[k]);
   const comun = config.recetas.comun;
   const soloCamara = comun.soloCamara || [];
 
   return {
     id: variante.id,
     titulo: variante.titulo,
-    pasos: variante.pasos.map((p) => ({ titulo: p.titulo, texto: poner(p[perfil.nivel] || p.empiezo) })),
+    pasos: variante.pasos
+      .filter((p) => !p.niveles || p.niveles.includes(perfil.nivel))
+      .map((p) => ({ titulo: p.titulo, texto: poner(p[perfil.nivel] || p.empiezo) })),
+    buscar: variante.buscar ? poner(variante.buscar) : null,
     nota: variante.nota ? poner(variante.nota) : null,
     leccion: variante.leccion || null, // la lección a la que enlaza la receta («Aprende por qué estos ajustes»)
     avisos: (receta.avisos || [])

@@ -3,12 +3,18 @@
     "pasos": "Steps",
     "nota": "Keep in mind",
     "avisos": "Warnings",
-    "segunSemaforo": "According to the traffic light"
+    "segunSemaforo": "According to the traffic light",
+    "buscar": "What to look for today"
   },
   "tripodeHoy": {
     "pregunta": "Are you bringing the tripod today?",
     "si": "Yes, I'm bringing it today",
     "no": "No, not today"
+  },
+  "objetivoHoy": {
+    "pregunta": "Which lens are you bringing today?",
+    "angular": "The kit lens or a wide angle",
+    "tele": "The telephoto lens"
   },
   "soloCamara": [
     "formato"

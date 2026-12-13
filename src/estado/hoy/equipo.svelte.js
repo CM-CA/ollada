@@ -1,5 +1,5 @@
 /*
- * El perfil de equipo de la pantalla Hoy: el asistente de una pregunta por pantalla, el resumen del equipo y el trípode de hoy.
+ * El perfil de equipo de la pantalla Hoy: el asistente de una pregunta por pantalla, el resumen del equipo y el trípode y el objetivo de hoy.
  */
 import * as Perfil from "../../nucleo/perfil.js";
 import { config } from "../datos.js";
@@ -48,3 +48,5 @@ export function accionAsistente(que) {
 }
 
 export function elegirTripode(valor) { hoy.tripodeHoy = valor; hoy.recetaAbierta = true; repintar(); }
+// El objetivo que se lleva hoy, para quien tiene teleobjetivo y otro más: «angular» (paisaje) o «tele» (detalles)
+export function elegirObjetivo(valor) { hoy.objetivoHoy = valor; hoy.recetaAbierta = true; repintar(); }

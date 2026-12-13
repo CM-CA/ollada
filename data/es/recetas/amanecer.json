@@ -46,109 +46,329 @@
       "nota": "Con el frío y la humedad la lente se empaña: lleva un paño suave y límpiala antes de empezar."
     },
     {
-      "id": "camara-tripode",
-      "titulo": "Con cámara y trípode",
+      "id": "camara-angular-tripode",
+      "titulo": "Con cámara y trípode · paisaje",
       "si": {
         "equipo": "camara",
+        "lente": "angular",
         "tripode": "si"
       },
       "leccion": "la-rueda-de-modos",
+      "nota": "Con el frío y la humedad la lente se empaña: lleva un paño suave y límpiala antes de empezar.",
+      "buscar": "Hoy toca paisaje. Pon algo en primer plano (rocas, una barandilla, una persona) y deja el horizonte en el tercio inferior. A 18 mm el sol ocupa menos del 1 % del ancho de la foto: es solo un punto, que no sea lo único que mires.",
       "pasos": [
         {
           "titulo": "Modo",
-          "empiezo": "Gira la rueda de modos a {Av}.",
+          "empiezo": "Gira la rueda de modos al automático ({Auto}). Si tu cámara tiene la versión sin flash (el rayo tachado), mejor: el flash no llega hasta el cielo.",
           "defiendo": "Gira la rueda de modos a [[modo-av|{Av}]]: tú eliges la apertura y la cámara calcula el resto.",
-          "controlo": "{Av}"
+          "controlo": "M"
         },
         {
           "titulo": "Apertura",
-          "empiezo": "Sube el número f hasta f/11: gira la rueda hasta que la pantalla muestre f/11.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "f/11: cierra el diafragma, así todo sale nítido y el sol se ve como una estrella ([[apertura|más sobre la apertura]]).",
           "controlo": "f/11"
         },
         {
           "titulo": "Compensación",
-          "empiezo": "Baja la compensación de exposición a -1 (el botón con +/-).",
-          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro.",
-          "controlo": "-1 EV"
+          "niveles": [
+            "defiendo"
+          ],
+          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro."
         },
         {
           "titulo": "ISO",
-          "empiezo": "Pon el ISO en 100.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "ISO 100: con trípode puedes usar un [[iso|ISO]] bajo; la foto sale limpia aunque tarde más.",
           "controlo": "ISO 100"
         },
         {
+          "titulo": "Velocidad",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Empieza en 1/125 s y ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+        },
+        {
           "titulo": "Enfoque",
-          "empiezo": "Enfoca un punto en el horizonte, no en el sol.",
+          "empiezo": "Apunta al horizonte, pulsa el disparador a medias hasta que suene el pitido y, sin soltarlo, encuadra.",
           "defiendo": "Enfoca el horizonte para que todo quede nítido; después no muevas la cámara.",
-          "controlo": "AF puntual en el horizonte"
+          "controlo": "AF puntual en el horizonte y luego MF, para fijarlo"
         },
         {
           "titulo": "Medición",
-          "empiezo": "Mide la luz en el cielo, junto al sol (medición puntual, si tu cámara la tiene).",
-          "defiendo": "La [[medicion|medición puntual]] sobre el cielo evita que la escena salga oscura por culpa del sol.",
-          "controlo": "Puntual en el cielo junto al sol"
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Puntual en el cielo junto al sol, solo de guía: manda el histograma"
         },
         {
           "titulo": "Truco",
           "empiezo": "Activa el disparador a 2 segundos.",
           "defiendo": "El [[disparador|disparador]] evita que el dedo mueva la cámara.",
           "controlo": "Disparador a 2 s"
+        },
+        {
+          "titulo": "Varias fotos",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Haz varias fotos moviendo un poco el encuadre: el automático cambia lo claro que sale según cuánto sol entre."
+        },
+        {
+          "titulo": "Si no llegas",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "La luz baja deprisa: mira el [[histograma|histograma]] cada pocos minutos. Si no te da tiempo, pasa a {Av} con -1 EV."
         }
-      ],
-      "nota": "Con el frío y la humedad la lente se empaña: lleva un paño suave y límpiala antes de empezar."
+      ]
     },
     {
-      "id": "camara-sin-tripode",
-      "titulo": "Con cámara, sin trípode",
+      "id": "camara-tele-tripode",
+      "titulo": "Con cámara y trípode · detalles",
       "si": {
-        "equipo": "camara"
+        "equipo": "camara",
+        "lente": "tele",
+        "tripode": "si"
       },
       "leccion": "la-rueda-de-modos",
-      "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
+      "nota": "Con el frío y la humedad la lente se empaña: lleva un paño suave y límpiala antes de empezar. Con teleobjetivo el sol se mueve deprisa por el encuadre: afloja el cabezal del trípode y reencuadra cada pocos minutos.",
+      "buscar": "Hoy toca buscar detalles. Con teleobjetivo el sol sale grande (a 200 mm ocupa alrededor del 8 % del ancho de la foto en una cámara APS-C): busca siluetas, una barca, un pájaro o capas de monte o de islas.",
       "pasos": [
         {
           "titulo": "Modo",
-          "empiezo": "Gira la rueda de modos a {Av}.",
+          "empiezo": "Gira la rueda de modos al automático ({Auto}). Si tu cámara tiene la versión sin flash (el rayo tachado), mejor: el flash no llega hasta el cielo.",
           "defiendo": "Gira la rueda de modos a [[modo-av|{Av}]]: tú eliges la apertura y la cámara calcula el resto.",
-          "controlo": "{Av}"
+          "controlo": "M"
         },
         {
           "titulo": "Apertura",
-          "empiezo": "Sube el número f hasta f/8.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "f/8: con teleobjetivo es un buen punto medio entre nitidez y luz ([[apertura|más sobre la apertura]]).",
+          "controlo": "f/8"
+        },
+        {
+          "titulo": "Compensación",
+          "niveles": [
+            "defiendo"
+          ],
+          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro."
+        },
+        {
+          "titulo": "ISO",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "ISO 100: con trípode puedes usar un [[iso|ISO]] bajo; la foto sale limpia aunque tarde más.",
+          "controlo": "ISO 100"
+        },
+        {
+          "titulo": "Velocidad",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Empieza en 1/250 s y ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+        },
+        {
+          "titulo": "Enfoque",
+          "empiezo": "Apunta a algo con contraste (una roca, un barco), no al sol, y pulsa el disparador a medias hasta que suene el pitido; sin soltarlo, encuadra.",
+          "defiendo": "Enfoca algo con contraste (una roca, un barco), no el sol: con teleobjetivo cualquier fallo se nota mucho. Si el enfoque duda, pasa a [[enfoque-manual|enfoque manual]] con zoom en pantalla.",
+          "controlo": "MF con zoom en pantalla sobre un borde con contraste"
+        },
+        {
+          "titulo": "Medición",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Puntual en el cielo junto al sol, solo de guía: manda el histograma"
+        },
+        {
+          "titulo": "Truco",
+          "empiezo": "Activa el disparador a 2 segundos.",
+          "defiendo": "El [[disparador|disparador]] evita que el dedo mueva la cámara.",
+          "controlo": "Disparador a 2 s"
+        },
+        {
+          "titulo": "Varias fotos",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Haz varias fotos moviendo un poco el encuadre: el automático cambia lo claro que sale según cuánto sol entre."
+        },
+        {
+          "titulo": "Si no llegas",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "La luz baja deprisa: mira el [[histograma|histograma]] cada pocos minutos. Si no te da tiempo, pasa a {Av} con -1 EV."
+        }
+      ]
+    },
+    {
+      "id": "camara-tele-sin-tripode",
+      "titulo": "Con cámara, sin trípode · detalles",
+      "si": {
+        "equipo": "camara",
+        "lente": "tele"
+      },
+      "leccion": "la-rueda-de-modos",
+      "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
+      "buscar": "Hoy toca buscar detalles. Con teleobjetivo el sol sale grande (a 200 mm ocupa alrededor del 8 % del ancho de la foto en una cámara APS-C): busca siluetas, una barca, un pájaro o capas de monte o de islas.",
+      "pasos": [
+        {
+          "titulo": "Modo",
+          "empiezo": "Gira la rueda de modos al automático ({Auto}). Si tu cámara tiene la versión sin flash (el rayo tachado), mejor: el flash no llega hasta el cielo.",
+          "defiendo": "Gira la rueda de modos a [[modo-av|{Av}]]: tú eliges la apertura y la cámara calcula el resto.",
+          "controlo": "M"
+        },
+        {
+          "titulo": "Apertura",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "f/8: deja la escena nítida sin pedir tanta luz como f/11 ([[apertura|más sobre la apertura]]).",
           "controlo": "f/8"
         },
         {
           "titulo": "Compensación",
-          "empiezo": "Baja la compensación de exposición a -1 (el botón con +/-).",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro.",
-          "controlo": "-1 EV"
+          "controlo": "-1 EV (en M con ISO automático, si tu cámara lo permite)"
         },
         {
           "titulo": "ISO",
-          "empiezo": "Deja el ISO en automático y ponle un tope de 800 en el menú.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "Sin trípode necesitas velocidad: el [[iso|ISO]] automático la mantiene y el tope evita demasiado grano.",
-          "controlo": "ISO auto, máx. 800"
+          "controlo": "ISO auto, máx. 1600"
+        },
+        {
+          "titulo": "Velocidad",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Mínimo 1/320 s a 200 mm; si el ISO llega al tope, abre más la apertura."
         },
         {
           "titulo": "Enfoque",
-          "empiezo": "Enfoca un punto en el horizonte, no en el sol.",
-          "defiendo": "Enfoca el horizonte para que todo quede nítido.",
-          "controlo": "AF puntual en el horizonte"
+          "empiezo": "Apunta a algo con contraste (una roca, un barco), no al sol, y pulsa el disparador a medias hasta que suene el pitido; sin soltarlo, encuadra.",
+          "defiendo": "Enfoca algo con contraste (una roca, un barco), no el sol: con teleobjetivo cualquier fallo se nota mucho.",
+          "controlo": "AF puntual en un borde con contraste"
         },
         {
           "titulo": "Medición",
-          "empiezo": "Deja la medición como viene (evaluativa).",
-          "defiendo": "La [[medicion|medición evaluativa]] mira toda la escena y no pide tanto pulso.",
-          "controlo": "Evaluativa"
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Evaluativa (puntual en el cielo junto al sol si la escena tiene mucho contraste)"
         },
         {
           "titulo": "Truco",
           "empiezo": "Apoya la cámara en una pared o un poste y pega los codos al cuerpo.",
           "defiendo": "Cuanto más firme esté, menos probabilidad de que salga movida.",
           "controlo": "Apoyo firme, codos pegados"
+        },
+        {
+          "titulo": "Varias fotos",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Haz varias fotos moviendo un poco el encuadre: el automático cambia lo claro que sale según cuánto sol entre."
+        }
+      ]
+    },
+    {
+      "id": "camara-angular-sin-tripode",
+      "titulo": "Con cámara, sin trípode · paisaje",
+      "si": {
+        "equipo": "camara"
+      },
+      "leccion": "la-rueda-de-modos",
+      "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
+      "buscar": "Hoy toca paisaje. Pon algo en primer plano (rocas, una barandilla, una persona) y deja el horizonte en el tercio inferior. A 18 mm el sol ocupa menos del 1 % del ancho de la foto: es solo un punto, que no sea lo único que mires.",
+      "pasos": [
+        {
+          "titulo": "Modo",
+          "empiezo": "Gira la rueda de modos al automático ({Auto}). Si tu cámara tiene la versión sin flash (el rayo tachado), mejor: el flash no llega hasta el cielo.",
+          "defiendo": "Gira la rueda de modos a [[modo-av|{Av}]]: tú eliges la apertura y la cámara calcula el resto.",
+          "controlo": "M"
+        },
+        {
+          "titulo": "Apertura",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "f/8: deja la escena nítida sin pedir tanta luz como f/11 ([[apertura|más sobre la apertura]]).",
+          "controlo": "f/8"
+        },
+        {
+          "titulo": "Compensación",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro.",
+          "controlo": "-1 EV (en M con ISO automático, si tu cámara lo permite)"
+        },
+        {
+          "titulo": "ISO",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
+          "defiendo": "Sin trípode necesitas velocidad: el [[iso|ISO]] automático la mantiene y el tope evita demasiado grano.",
+          "controlo": "ISO auto, máx. 800"
+        },
+        {
+          "titulo": "Velocidad",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Mínimo 1/30 s a 18 mm; con más zoom, más rápida (la nota de abajo dice cuánto)."
+        },
+        {
+          "titulo": "Enfoque",
+          "empiezo": "Apunta al horizonte, pulsa el disparador a medias hasta que suene el pitido y, sin soltarlo, encuadra.",
+          "defiendo": "Enfoca el horizonte para que todo quede nítido.",
+          "controlo": "AF puntual en el horizonte"
+        },
+        {
+          "titulo": "Medición",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Evaluativa (puntual en el cielo junto al sol si la escena tiene mucho contraste)"
+        },
+        {
+          "titulo": "Truco",
+          "empiezo": "Apoya la cámara en una pared o un poste y pega los codos al cuerpo.",
+          "defiendo": "Cuanto más firme esté, menos probabilidad de que salga movida.",
+          "controlo": "Apoyo firme, codos pegados"
+        },
+        {
+          "titulo": "Varias fotos",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Haz varias fotos moviendo un poco el encuadre: el automático cambia lo claro que sale según cuánto sol entre."
         }
       ]
     }

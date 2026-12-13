@@ -39,6 +39,12 @@ ejecutar("perfil", async ({ b, hoy }) => {
   ok(/Explicada para nivel medio/.test(await txt(p, "#receta summary")), "la receta dice para qué nivel está explicada: " + (await txt(p, "#receta summary")).replace(/\n/g, " / "));
   ok(/modos a A:/.test(rec), "el modo usa el nombre de Nikon (A): " + rec.split("\n").find((l) => /rueda/.test(l)));
   ok(await p.locator("#receta [data-tripode]").count() === 2, "interruptor de trípode hoy visible (a veces)");
+  ok(await p.locator("#receta [data-objetivo]").count() === 2, "con kit y tele aparece «¿Qué objetivo llevas hoy?»");
+  ok(/Qué buscar hoy/.test(rec) && /Hoy toca paisaje/.test(rec), "sin elegir objetivo, toca paisaje (el de kit)");
+  await p.click("#receta [data-objetivo=tele]");
+  ok(/detalles/.test(await txt(p, "#receta summary")) && /Hoy toca buscar detalles/.test(await txt(p, "#receta")), "con el teleobjetivo de hoy, la receta es de detalles: " + (await txt(p, "#receta summary")).replace(/\n/g, " / "));
+  ok(await p.locator("#receta").evaluate((e) => e.open), "la receta sigue abierta tras cambiar de objetivo");
+  await p.click("#receta [data-objetivo=angular]");
   await p.click("#receta [data-tripode=si]");
   ok(/Con cámara y trípode/.test(await txt(p, "#receta")), "con trípode hoy cambia la variante");
   ok(await p.locator("#receta").evaluate((e) => e.open), "la receta sigue abierta tras cambiar");
@@ -59,6 +65,12 @@ ejecutar("perfil", async ({ b, hoy }) => {
   ok(/teleobjetivo y trípode/.test(l) && /1\/250–1\/500/.test(l), "luna con tele y trípode, nivel experto");
   ok(/Explicada para nivel experto/.test(await txt(p, "#receta summary")), "la receta de un experto lo dice");
   ok(await p.locator("#receta [data-tripode]").count() === 0, "sin interruptor (trípode: sí)");
+  ok(await p.locator("#receta [data-objetivo]").count() === 0, "con un solo tipo de objetivo no se pregunta cuál lleva hoy");
+  await p.click("[data-tab=atardecer]");
+  if (!(await p.locator("#receta").evaluate((e) => e.open))) await p.click("#receta summary");
+  const ex = await txt(p, "#receta");
+  ok(/Con cámara y trípode · detalles/.test(await txt(p, "#receta summary")), "experto con tele y trípode: receta de detalles");
+  ok(/Modo\. M/.test(ex) && /Velocidad\./.test(ex) && /Si no llegas\./.test(ex) && !/Compensación\./.test(ex), "el experto ve el manual (modo M, velocidad, sin compensación) y qué hacer si no llega");
   ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
   await ctx.close();
 
@@ -98,6 +110,31 @@ ejecutar("perfil", async ({ b, hoy }) => {
   await p.goto(hoy); await p.waitForSelector(".veredicto");
   await p.click("[data-tab=atardecer]");
   ok(await p.locator("#receta").count() === 0 && await p.locator("[data-accion=equipo]").count() === 1, "si no consta ninguna respuesta, se trata como sin configurar");
+  ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+  await ctx.close();
+
+  titulo("E: el nivel decide el modo: principiante en automático, medio en Av, experto en M");
+  const con = (nivel) => ({ perfil: { equipo: "camara", marca: "canon", objetivos: ["kit"], tripode: "no", nivel, respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] } });
+  ({ ctx, p } = await nuevo(b, con("empiezo")));
+  await p.goto(hoy); await p.waitForSelector(".veredicto");
+  await p.click("[data-tab=atardecer]"); await p.click("#receta summary");
+  let r = await txt(p, "#receta");
+  ok(/Gira la rueda de modos al automático \(A\+\)/.test(r) && /flash/.test(r), "principiante: automático y aviso del flash");
+  ok(!/Apertura\./.test(r) && !/ISO\./.test(r) && !/Compensación\./.test(r), "principiante: sin apertura, ISO ni compensación");
+  ok(await p.locator("#receta [data-objetivo]").count() === 0, "un solo tipo de objetivo: no se pregunta");
+  ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+  await ctx.close();
+  ({ ctx, p } = await nuevo(b, con("defiendo")));
+  await p.goto(hoy); await p.waitForSelector(".veredicto");
+  await p.click("[data-tab=atardecer]"); await p.click("#receta summary");
+  r = await txt(p, "#receta");
+  ok(/Gira la rueda de modos a Av:/.test(r) && /Apertura\. f\/8:/.test(r) && /Compensación\./.test(r) && !/Velocidad\./.test(r), "medio: Av, apertura y compensación, sin velocidad");
+  await ctx.close();
+  ({ ctx, p } = await nuevo(b, con("controlo")));
+  await p.goto(hoy); await p.waitForSelector(".veredicto");
+  await p.click("[data-tab=atardecer]"); await p.click("#receta summary");
+  r = await txt(p, "#receta");
+  ok(/Modo\. M/.test(r) && /Velocidad\./.test(r) && /ISO auto, máx\. 800/.test(r) && /-1 EV/.test(r), "experto sin trípode: M con ISO automático y -1 EV");
   ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
   await ctx.close();
 });
