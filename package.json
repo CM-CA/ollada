@@ -1,6 +1,6 @@
 {
   "name": "ollada",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "PWA para decidir si salir a fotografiar el atardecer o la luna y con qué ajustes",
   "license": "PolyForm-Noncommercial-1.0.0",
