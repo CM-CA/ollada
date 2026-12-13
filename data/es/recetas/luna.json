@@ -43,15 +43,15 @@
       "titulo": "Con teleobjetivo y trípode",
       "si": {
         "equipo": "camara",
-        "objetivos": "tele",
+        "lente": "tele",
         "tripode": "si"
       },
       "leccion": "el-manual-de-verdad",
       "pasos": [
         {
           "titulo": "Modo",
-          "empiezo": "Gira la rueda de modos a M.",
-          "defiendo": "En [[modo-m|M]] tú lo controlas todo. En automático la cámara sobreexpone la luna, porque la rodea el cielo oscuro.",
+          "empiezo": "Gira la rueda de modos a {Av}. Con la luna el automático falla (la deja como una mancha blanca): por eso usamos este modo.",
+          "defiendo": "Gira la rueda de modos a [[modo-av|{Av}]]. En automático la cámara sobreexpone la luna, porque la rodea el cielo oscuro.",
           "controlo": "M"
         },
         {
@@ -61,6 +61,15 @@
           "controlo": "f/8"
         },
         {
+          "titulo": "Compensación",
+          "niveles": [
+            "empiezo",
+            "defiendo"
+          ],
+          "empiezo": "Baja la compensación de exposición a -2 (el botón con +/-): así la luna no sale como una mancha blanca.",
+          "defiendo": "[[compensacion|-2]]: la luna es muy clara sobre un cielo negro y la cámara la sobreexpone."
+        },
+        {
           "titulo": "ISO",
           "empiezo": "Pon el ISO en 100.",
           "defiendo": "La luna da mucha luz: no hace falta un [[iso|ISO]] alto.",
@@ -68,8 +77,9 @@
         },
         {
           "titulo": "Velocidad",
-          "empiezo": "Pon la velocidad entre 1/250 y 1/500 segundos.",
-          "defiendo": "Con esa [[velocidad|velocidad]] la luna sale nítida aunque se mueva por el cielo.",
+          "niveles": [
+            "controlo"
+          ],
           "controlo": "1/250–1/500"
         },
         {
@@ -91,16 +101,23 @@
       "titulo": "Con teleobjetivo, sin trípode",
       "si": {
         "equipo": "camara",
-        "objetivos": "tele"
+        "lente": "tele"
       },
       "leccion": "la-rueda-de-modos",
       "nota": "Con teleobjetivo cualquier temblor se nota mucho. Busca un apoyo firme y dispara varias veces: alguna saldrá nítida.",
       "pasos": [
         {
           "titulo": "Modo",
-          "empiezo": "Gira la rueda de modos a {Tv}.",
+          "empiezo": "Gira la rueda de modos a {Tv}. Con la luna el automático falla (la deja como una mancha blanca): por eso usamos este modo.",
           "defiendo": "En [[modo-tv|{Tv}]] tú eliges la velocidad, que es lo que importa sin trípode.",
-          "controlo": "{Tv}"
+          "controlo": "M"
+        },
+        {
+          "titulo": "Apertura",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "f/8"
         },
         {
           "titulo": "Velocidad",
@@ -110,15 +127,18 @@
         },
         {
           "titulo": "Compensación",
+          "niveles": [
+            "empiezo",
+            "defiendo"
+          ],
           "empiezo": "Baja la compensación de exposición a -2 (el botón con +/-).",
-          "defiendo": "[[compensacion|-2]]: oscurece un poco para que no se queme lo más claro.",
-          "controlo": "-2 EV"
+          "defiendo": "[[compensacion|-2]]: oscurece un poco para que no se queme lo más claro."
         },
         {
           "titulo": "ISO",
           "empiezo": "Deja el ISO en automático y ponle un tope de 3200 en el menú.",
           "defiendo": "El [[iso|ISO]] automático mantiene la velocidad rápida; el tope limita el grano.",
-          "controlo": "ISO auto, máx. 3200"
+          "controlo": "ISO 320 de partida (ajusta con el [[histograma|histograma]])"
         },
         {
           "titulo": "Truco",
@@ -139,27 +159,48 @@
       "pasos": [
         {
           "titulo": "Modo",
-          "empiezo": "Gira la rueda de modos a {Av}.",
+          "empiezo": "Gira la rueda de modos al automático ({Auto}), mejor en su versión sin flash (el rayo tachado) si la tiene: el flash no llega hasta la luna.",
           "defiendo": "Gira la rueda de modos a [[modo-av|{Av}]]: tú eliges la apertura y la cámara calcula el resto.",
-          "controlo": "{Av}"
+          "controlo": "M"
+        },
+        {
+          "titulo": "Enfoque",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Apunta a un edificio o un árbol, pulsa el disparador a medias hasta que suene el pitido y, sin soltarlo, encuadra con la luna."
         },
         {
           "titulo": "Apertura",
-          "empiezo": "Sube el número f hasta f/8. Sin trípode, usa el número más bajo que tengas.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "f/8 da buena nitidez; sin trípode conviene abrir al máximo para poder usar una [[apertura|apertura]] grande y velocidad rápida.",
           "controlo": "f/8 (sin trípode, la máxima apertura)"
         },
         {
           "titulo": "Compensación",
-          "empiezo": "Baja la compensación de exposición a -2 (el botón con +/-).",
-          "defiendo": "[[compensacion|-2]]: oscurece un poco para que no se queme lo más claro.",
-          "controlo": "-2 EV"
+          "niveles": [
+            "defiendo"
+          ],
+          "defiendo": "[[compensacion|-2]]: oscurece un poco para que no se queme lo más claro."
         },
         {
           "titulo": "ISO",
-          "empiezo": "Con trípode, ISO 100. Sin trípode, ISO automático con tope de 3200.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "Con trípode el [[iso|ISO]] puede ser bajo; sin él, el automático mantiene la velocidad y el tope limita el grano.",
           "controlo": "ISO 100 (sin trípode, auto máx. 3200)"
+        },
+        {
+          "titulo": "Velocidad",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Empieza en 1/125 s con f/8 e ISO 100 y ajusta con el [[histograma|histograma]]."
         },
         {
           "titulo": "Truco",

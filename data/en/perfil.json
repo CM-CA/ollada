@@ -94,7 +94,7 @@
     {
       "id": "nivel",
       "titulo": "How much experience do you have?",
-      "ayuda": "It changes how much the recipes explain.",
+      "ayuda": "It changes the mode I suggest and how much is explained: beginner, auto; intermediate, Av or Tv; expert, manual.",
       "opciones": [
         {
           "id": "empiezo",
@@ -124,19 +124,23 @@
   "marcas": {
     "canon": {
       "Av": "Av",
-      "Tv": "Tv"
+      "Tv": "Tv",
+      "Auto": "A+"
     },
     "nikon": {
       "Av": "A",
-      "Tv": "S"
+      "Tv": "S",
+      "Auto": "AUTO"
     },
     "sony": {
       "Av": "A",
-      "Tv": "S"
+      "Tv": "S",
+      "Auto": "AUTO"
     },
     "desconocida": {
       "Av": "Av (called A on Nikon and Sony)",
-      "Tv": "Tv (called S on Nikon and Sony)"
+      "Tv": "Tv (called S on Nikon and Sony)",
+      "Auto": "AUTO or A+"
     }
   }
 }

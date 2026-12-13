@@ -3,12 +3,18 @@
     "pasos": "Pasos",
     "nota": "Ten en cuenta",
     "avisos": "Avisos",
-    "segunSemaforo": "Según el semáforo"
+    "segunSemaforo": "Según el semáforo",
+    "buscar": "Qué buscar hoy"
   },
   "tripodeHoy": {
     "pregunta": "¿Llevas el trípode hoy?",
     "si": "Sí, hoy lo llevo",
     "no": "No, hoy no"
+  },
+  "objetivoHoy": {
+    "pregunta": "¿Qué objetivo llevas hoy?",
+    "angular": "El de kit o un gran angular",
+    "tele": "El teleobjetivo"
   },
   "soloCamara": [
     "formato"

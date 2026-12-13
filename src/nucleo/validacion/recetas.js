@@ -6,6 +6,9 @@ import { esTexto, esObjeto } from "./base.js";
 import { NIVELES_USUARIO } from "./perfil.js";
 import { revisarTerminos } from "./terminos.js";
 
+// Lo que el perfil de hoy añade para elegir variante: el objetivo que se lleva (ver perfil.efectivo)
+const LENTES = ["angular", "tele"];
+
 export function validarRecetas(config, errores) {
   const r = config.recetas || {};
   const c = r.comun;
@@ -20,7 +23,8 @@ export function validarRecetas(config, errores) {
   Object.keys(avisos).forEach((k) => { if (!esTexto(avisos[k])) errores.push("recetas/comun.avisos." + k + ": falta el texto"); else revisar(avisos[k], "recetas/comun.avisos." + k); });
   (c.soloCamara || []).forEach((k) => { if (!esTexto(avisos[k])) errores.push("recetas/comun.soloCamara: «" + k + "» no es un aviso de recetas/comun.json"); });
   ["pregunta", "si", "no"].forEach((k) => { if (!esTexto((c.tripodeHoy || {})[k])) errores.push("recetas/comun.tripodeHoy." + k + ": falta el texto"); });
-  ["pasos", "nota", "avisos", "segunSemaforo"].forEach((k) => { if (!esTexto((c.titulos || {})[k])) errores.push("recetas/comun.titulos." + k + ": falta el texto"); });
+  ["pregunta", "angular", "tele"].forEach((k) => { if (!esTexto((c.objetivoHoy || {})[k])) errores.push("recetas/comun.objetivoHoy." + k + ": falta el texto"); });
+  ["pasos", "nota", "avisos", "segunSemaforo", "buscar"].forEach((k) => { if (!esTexto((c.titulos || {})[k])) errores.push("recetas/comun.titulos." + k + ": falta el texto"); });
 
   ((config.indice || {}).orden || []).forEach((id) => {
     const g = r[id];
@@ -35,14 +39,33 @@ export function validarRecetas(config, errores) {
       if (!esTexto(v.id)) errores.push(a + ".id: falta");
       if (!esTexto(v.titulo)) errores.push(a + ".titulo: falta el texto");
       if (!esObjeto(v.si)) errores.push(a + ".si: falta (condiciones sobre el perfil)");
+      else {
+        if ("lente" in v.si && !LENTES.includes(v.si.lente)) errores.push(a + ".si.lente: debe ser " + LENTES.join(" o "));
+        if ("nivel" in v.si && !NIVELES_USUARIO.includes(v.si.nivel)) errores.push(a + ".si.nivel: debe ser uno de estos: " + NIVELES_USUARIO.join(", "));
+      }
       if (!Array.isArray(v.pasos) || !v.pasos.length) { errores.push(a + ".pasos: debe haber al menos uno"); return; }
       v.pasos.forEach((p, j) => {
-        if (!esTexto(p.titulo)) errores.push(a + ".pasos[" + j + "].titulo: falta el texto");
+        const b = a + ".pasos[" + j + "]";
+        if (!esTexto(p.titulo)) errores.push(b + ".titulo: falta el texto");
+        // Un paso con «niveles» solo se muestra en esos niveles y solo lleva su texto; sin «niveles», se muestra en los tres
+        let niveles = NIVELES_USUARIO;
+        if (p.niveles !== undefined) {
+          if (!Array.isArray(p.niveles) || !p.niveles.length || p.niveles.some((n) => !NIVELES_USUARIO.includes(n))) {
+            errores.push(b + ".niveles: debe ser una lista con alguno de estos niveles: " + NIVELES_USUARIO.join(", "));
+          } else niveles = p.niveles;
+        }
         NIVELES_USUARIO.forEach((n) => {
-          if (!esTexto(p[n])) errores.push(a + ".pasos[" + j + "]." + n + ": falta el texto para este nivel");
-          else revisar(p[n], a + ".pasos[" + j + "]." + n);
+          if (niveles.includes(n)) {
+            if (!esTexto(p[n])) errores.push(b + "." + n + ": falta el texto para este nivel");
+            else revisar(p[n], b + "." + n);
+          } else if (p[n] !== undefined) errores.push(b + "." + n + ": este paso no se muestra en ese nivel (mira «niveles»), sobra el texto");
         });
       });
+      // Cada nivel tiene que ver algún paso: el usuario elige nivel en el perfil y no puede quedarse sin receta
+      NIVELES_USUARIO.forEach((n) => {
+        if (!v.pasos.some((p) => !Array.isArray(p.niveles) || p.niveles.includes(n))) errores.push(a + ".pasos: ningún paso para el nivel «" + n + "»");
+      });
+      if (v.buscar !== undefined) { if (!esTexto(v.buscar)) errores.push(a + ".buscar: debe ser un texto"); else revisar(v.buscar, a + ".buscar"); }
       if (v.nota !== undefined) { if (!esTexto(v.nota)) errores.push(a + ".nota: debe ser un texto"); else revisar(v.nota, a + ".nota"); }
       if (v.leccion !== undefined && !(esTexto(v.leccion) && leccionesDelIndice.includes(v.leccion))) {
         errores.push(a + ".leccion: «" + v.leccion + "» no es una lección de lecciones.json (la receta enlaza a una lección con su id)");

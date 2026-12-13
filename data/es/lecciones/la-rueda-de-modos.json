@@ -4,6 +4,7 @@
   "resumen": "Qué modo usar y cuándo, sin liarte.",
   "minutos": 3,
   "para": "camara",
+  "revision": "2026-12-13",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -43,7 +44,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pasa a M cuando la luz no cambia y tienes tiempo: la luna de noche con la cámara sobre un trípode, por ejemplo. Con una luz que cambia rápido, como la de un atardecer, M te obliga a retocar los ajustes sin parar y se te escapa la foto."
+      "texto": "Pasa a M cuando la luz no cambia y tienes tiempo: la luna de noche con la cámara sobre un trípode, por ejemplo. En un atardecer la luz cambia rápido y M te obliga a retocar los ajustes a menudo; aun así, quien lo domina lo prefiere, porque la exposición no se mueve cada vez que reencuadras. Si no te da tiempo, vuelve a Av con -1 de compensación."
     },
     {
       "tipo": "parrafo",

@@ -12,7 +12,7 @@ prueba("lecciones: la lista agrupa y trae lo que se ve en cada fila", () => {
   assert.equal(lista[0].titulo, "Ajustes y equipo");
   assert.equal(lista[0].subtitulo, "Para recordar qué hace cada ajuste y cuándo usarlo.");
   assert.deepEqual(lista[0].lecciones[0], {
-    id: "la-rueda-de-modos", titulo: "La rueda de modos", resumen: "Qué modo usar y cuándo, sin liarte.", minutos: 3, para: "camara", revision: ""
+    id: "la-rueda-de-modos", titulo: "La rueda de modos", resumen: "Qué modo usar y cuándo, sin liarte.", minutos: 3, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || ""
   });
 });
 
@@ -53,7 +53,7 @@ prueba("lecciones: «Empieza aquí» sin perfil trae todas las básicas, con lo 
   assert.equal(e.id, "empieza");
   assert.equal(e.titulo, "Empieza aquí");
   assert.deepEqual(idsDe(e), IDS_EMPIEZA);
-  assert.deepEqual(e.lecciones[0], { id: "la-rueda-de-modos", titulo: "La rueda de modos", resumen: "Qué modo usar y cuándo, sin liarte.", minutos: 3, para: "camara", revision: "" });
+  assert.deepEqual(e.lecciones[0], { id: "la-rueda-de-modos", titulo: "La rueda de modos", resumen: "Qué modo usar y cuándo, sin liarte.", minutos: 3, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || "" });
 });
 
 prueba("lecciones: «Empieza aquí» se adapta al equipo: con móvil sin las de cámara, con cámara sin las de móvil", () => {

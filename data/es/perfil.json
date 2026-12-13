@@ -94,7 +94,7 @@
     {
       "id": "nivel",
       "titulo": "¿Cuánta experiencia tienes?",
-      "ayuda": "Cambia cuánto se explica en las recetas.",
+      "ayuda": "Cambia el modo que te propongo y cuánto se explica: principiante, automático; medio, Av o Tv; experto, manual.",
       "opciones": [
         {
           "id": "empiezo",
@@ -124,19 +124,23 @@
   "marcas": {
     "canon": {
       "Av": "Av",
-      "Tv": "Tv"
+      "Tv": "Tv",
+      "Auto": "A+"
     },
     "nikon": {
       "Av": "A",
-      "Tv": "S"
+      "Tv": "S",
+      "Auto": "AUTO"
     },
     "sony": {
       "Av": "A",
-      "Tv": "S"
+      "Tv": "S",
+      "Auto": "AUTO"
     },
     "desconocida": {
       "Av": "Av (en Nikon y Sony se llama A)",
-      "Tv": "Tv (en Nikon y Sony se llama S)"
+      "Tv": "Tv (en Nikon y Sony se llama S)",
+      "Auto": "AUTO o A+"
     }
   }
 }

@@ -4,7 +4,7 @@
 import { esTexto, esObjeto } from "./base.js";
 
 export const NIVELES_USUARIO = ["empiezo", "defiendo", "controlo"];
-export const MARCAS_MODO = ["Av", "Tv"];
+export const MARCAS_MODO = ["Av", "Tv", "Auto"];
 
 export function validarPerfil(p, errores) {
   if (!esObjeto(p)) { errores.push("perfil.json: falta o no es un objeto"); return; }

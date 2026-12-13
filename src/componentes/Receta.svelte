@@ -1,6 +1,6 @@
 <script>
   import { config } from "../estado/datos.js";
-  import { hoy, abrirAsistente, elegirTripode, resumenEquipo } from "../estado/hoy.svelte.js";
+  import { hoy, abrirAsistente, elegirTripode, elegirObjetivo, resumenEquipo } from "../estado/hoy.svelte.js";
   import * as Perfil from "../nucleo/perfil.js";
   import { construir } from "../nucleo/recetas.js";
   import { leccionPorId, etiquetaMinutos } from "../nucleo/lecciones.js";
@@ -13,7 +13,9 @@
   let { g, nivel } = $props();
 
   const T = config.recetas.comun;
-  const receta = $derived(construir(config, g.id, Perfil.efectivo(hoy.perfil, hoy.tripodeHoy), nivel));
+  const receta = $derived(construir(config, g.id, Perfil.efectivo(hoy.perfil, hoy.tripodeHoy, hoy.objetivoHoy), nivel));
+  // Con teleobjetivo y otro objetivo, hay que saber cuál se lleva hoy: cambia la receta (paisaje o detalles)
+  const variosObjetivos = $derived(Perfil.variosObjetivos(hoy.perfil));
   // La lección a la que enlaza la receta (solo las de cámara llevan una)
   const leccion = $derived(receta && receta.leccion ? leccionPorId(config, receta.leccion) : null);
   const sinPerfil = $derived(!hoy.perfil || !Perfil.estaConfigurado(hoy.perfil));
@@ -43,8 +45,19 @@
         <button type="button" data-tripode="no" aria-pressed={hoy.tripodeHoy !== "si"} onclick={() => elegirTripode("no")}>{T.tripodeHoy.no}</button>
       </div>
     {/if}
+    {#if variosObjetivos}
+      <div class="tripode objetivo-hoy" role="group" aria-label={T.objetivoHoy.pregunta}>
+        <span>{T.objetivoHoy.pregunta}:</span>
+        <button type="button" data-objetivo="angular" aria-pressed={hoy.objetivoHoy !== "tele"} onclick={() => elegirObjetivo("angular")}>{T.objetivoHoy.angular}</button>
+        <button type="button" data-objetivo="tele" aria-pressed={hoy.objetivoHoy === "tele"} onclick={() => elegirObjetivo("tele")}>{T.objetivoHoy.tele}</button>
+      </div>
+    {/if}
     {#if receta.segunSemaforo}
       <p class="consejo"><ConTerminos texto={receta.segunSemaforo} /></p>
+    {/if}
+    {#if receta.buscar}
+      <h3>{T.titulos.buscar}</h3>
+      <p id="buscar-hoy"><ConTerminos texto={receta.buscar} /></p>
     {/if}
     <h3>{T.titulos.pasos}</h3>
     <ol>

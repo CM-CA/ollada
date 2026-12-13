@@ -13,7 +13,7 @@ export const hoy = $state({
   // consultando: hay una petición en curso. sinConexion: no se pudo actualizar y se enseña la previsión guardada ({ cuando, hace })
   consultando: false, sinConexion: null,
   // perfil y receta
-  perfil: null, asistente: null, tripodeHoy: "no", recetaAbierta: false
+  perfil: null, asistente: null, tripodeHoy: "no", objetivoHoy: "angular", recetaAbierta: false
 });
 
 export const generoActual = () => (hoy.pestana ? config.generos[hoy.pestana] : null);

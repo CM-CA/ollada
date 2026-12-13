@@ -43,15 +43,15 @@
       "titulo": "With telephoto lens and tripod",
       "si": {
         "equipo": "camara",
-        "objetivos": "tele",
+        "lente": "tele",
         "tripode": "si"
       },
       "leccion": "el-manual-de-verdad",
       "pasos": [
         {
           "titulo": "Mode",
-          "empiezo": "Turn the mode dial to M.",
-          "defiendo": "In [[modo-m|M]] you control everything. On auto the camera overexposes the moon, because it is surrounded by dark sky.",
+          "empiezo": "Turn the mode dial to {Av}. With the moon, auto fails (it leaves it as a white blob): that's why we use this mode.",
+          "defiendo": "Turn the mode dial to [[modo-av|{Av}]]. On auto the camera overexposes the moon, because it is surrounded by dark sky.",
           "controlo": "M"
         },
         {
@@ -61,6 +61,15 @@
           "controlo": "f/8"
         },
         {
+          "titulo": "Compensation",
+          "niveles": [
+            "empiezo",
+            "defiendo"
+          ],
+          "empiezo": "Lower the exposure compensation to -2 (the button with +/-): that way the moon doesn't come out as a white blob.",
+          "defiendo": "[[compensacion|-2]]: the moon is very bright against a black sky and the camera overexposes it."
+        },
+        {
           "titulo": "ISO",
           "empiezo": "Set the ISO to 100.",
           "defiendo": "The moon gives off a lot of light: you don't need a high [[iso|ISO]].",
@@ -68,8 +77,9 @@
         },
         {
           "titulo": "Shutter speed",
-          "empiezo": "Set the shutter speed between 1/250 and 1/500 seconds.",
-          "defiendo": "With that [[velocidad|shutter speed]] the moon comes out sharp even as it moves across the sky.",
+          "niveles": [
+            "controlo"
+          ],
           "controlo": "1/250–1/500"
         },
         {
@@ -91,16 +101,23 @@
       "titulo": "With telephoto lens, no tripod",
       "si": {
         "equipo": "camara",
-        "objetivos": "tele"
+        "lente": "tele"
       },
       "leccion": "la-rueda-de-modos",
       "nota": "With a telephoto lens any shake shows a lot. Look for a firm support and shoot several times: some will come out sharp.",
       "pasos": [
         {
           "titulo": "Mode",
-          "empiezo": "Turn the mode dial to {Tv}.",
+          "empiezo": "Turn the mode dial to {Tv}. With the moon, auto fails (it leaves it as a white blob): that's why we use this mode.",
           "defiendo": "In [[modo-tv|{Tv}]] you choose the shutter speed, which is what matters without a tripod.",
-          "controlo": "{Tv}"
+          "controlo": "M"
+        },
+        {
+          "titulo": "Aperture",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "f/8"
         },
         {
           "titulo": "Shutter speed",
@@ -110,15 +127,18 @@
         },
         {
           "titulo": "Compensation",
+          "niveles": [
+            "empiezo",
+            "defiendo"
+          ],
           "empiezo": "Lower the exposure compensation to -2 (the button with +/-).",
-          "defiendo": "[[compensacion|-2]]: it darkens a little so the brightest parts don't blow out.",
-          "controlo": "-2 EV"
+          "defiendo": "[[compensacion|-2]]: it darkens a little so the brightest parts don't blow out."
         },
         {
           "titulo": "ISO",
           "empiezo": "Leave the ISO on auto and set a limit of 3200 in the menu.",
           "defiendo": "Auto [[iso|ISO]] keeps the shutter speed fast; the limit holds back the grain.",
-          "controlo": "ISO auto, max. 3200"
+          "controlo": "Start at ISO 320 (adjust with the [[histograma|histogram]])"
         },
         {
           "titulo": "Trick",
@@ -139,27 +159,48 @@
       "pasos": [
         {
           "titulo": "Mode",
-          "empiezo": "Turn the mode dial to {Av}.",
+          "empiezo": "Turn the mode dial to Auto ({Auto}), preferably its no-flash version (the crossed-out lightning bolt) if it has one: the flash won't reach the moon.",
           "defiendo": "Turn the mode dial to [[modo-av|{Av}]]: you choose the aperture and the camera works out the rest.",
-          "controlo": "{Av}"
+          "controlo": "M"
+        },
+        {
+          "titulo": "Focus",
+          "niveles": [
+            "empiezo"
+          ],
+          "empiezo": "Aim at a building or a tree, press the shutter button halfway until it beeps and, without letting go, frame the shot with the moon."
         },
         {
           "titulo": "Aperture",
-          "empiezo": "Raise the f-number to f/8. Without a tripod, use the lowest f-number you have.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "f/8 gives good sharpness; without a tripod it's best to open up all the way to be able to use a large [[apertura|aperture]] and a fast shutter speed.",
           "controlo": "f/8 (without a tripod, the widest aperture)"
         },
         {
           "titulo": "Compensation",
-          "empiezo": "Lower the exposure compensation to -2 (the button with +/-).",
-          "defiendo": "[[compensacion|-2]]: it darkens a little so the brightest parts don't blow out.",
-          "controlo": "-2 EV"
+          "niveles": [
+            "defiendo"
+          ],
+          "defiendo": "[[compensacion|-2]]: it darkens a little so the brightest parts don't blow out."
         },
         {
           "titulo": "ISO",
-          "empiezo": "With a tripod, ISO 100. Without a tripod, auto ISO with a limit of 3200.",
+          "niveles": [
+            "defiendo",
+            "controlo"
+          ],
           "defiendo": "With a tripod the [[iso|ISO]] can be low; without one, auto keeps the shutter speed up and the limit holds back the grain.",
           "controlo": "ISO 100 (without a tripod, auto max. 3200)"
+        },
+        {
+          "titulo": "Shutter speed",
+          "niveles": [
+            "controlo"
+          ],
+          "controlo": "Start at 1/125 s with f/8 and ISO 100 and adjust with the [[histograma|histogram]]."
         },
         {
           "titulo": "Trick",
