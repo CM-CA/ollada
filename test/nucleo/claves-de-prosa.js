@@ -13,7 +13,7 @@ export const CLAVES_DE_PROSA = [
   String.raw`generos\.[^.]+\.fases\.[^.]+\.(nombre|consejo)`,
   String.raw`generos\.[^.]+\.factores\[\]\.(etiqueta|momento)`, String.raw`generos\.[^.]+\.factores\[\]\.frases\[\]\.texto`,
   String.raw`generos\.[^.]+\.frasesNubes\[\]\.texto`, String.raw`generos\.[^.]+\.vetos\[\]\.motivo`,
-  String.raw`generos\.[^.]+\.nieblaVentaja\.frase`, String.raw`generos\.[^.]+\.lluvia\.momento`,
+  String.raw`generos\.[^.]+\.nieblaVentaja\.frase`, String.raw`generos\.[^.]+\.lluvia\.momento`, String.raw`generos\.[^.]+\.casiNueva\.enlace`,
   String.raw`perfil\.bienvenida\.[^.]+`, String.raw`perfil\.marcas\.desconocida\.(Av|Tv)`, String.raw`perfil\.preguntas\[\]\.(titulo|ayuda)`, String.raw`perfil\.preguntas\[\]\.opciones\[\]\.(texto|resumen)`,
   String.raw`glosario\.[^.]+\.(termino|texto)`, String.raw`dibujos\..+`,
   String.raw`recetas\.comun\.titulos\.[^.]+`, String.raw`recetas\.comun\.tripodeHoy\.(pregunta|si|no)`, String.raw`recetas\.comun\.avisos\.[^.]+`,

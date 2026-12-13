@@ -6,8 +6,9 @@
   "luna": {
     "alturaMinGrados": 10,
     "solMaxGrados": -1,
-    "fraccionMinima": 0.03
+    "fraccionMinima": 0.12
   },
+  "casiNueva": { "leccion": "astrofotografia", "enlace": "Tonight, go for the stars" },
   "nubes": { "campo": "total", "verdeMenosDe": 30, "ambarHasta": 60 },
   "lluvia": { "momento": "while the moon is high", "vetoDesde": "fuerte", "ambarSiLluviaDesde": "moderada" },
 
@@ -24,7 +25,7 @@
     "rojo": "Heavily overcast: the moon will barely be visible. Better another night."
   },
   "motivos": {
-    "lunaNueva": "New moon: it is almost invisible. A good night for stars, not for the moon.",
+    "lunaNueva": "Almost new moon: you can barely see it. A good night for stars, not for the moon.",
     "sinLunaAlta": "Tonight the moon won't be high while it is dark.",
     "yaPaso": "There are no hours left tonight with the moon high.",
     "lluviaFuerte": "Heavy rain is expected while the moon is high."

@@ -4,6 +4,7 @@
   "resumen": "A still camera, a wide angle and a dark sky to photograph the stars.",
   "minutos": 3,
   "para": "todos",
+  "revision": "2026-12-13",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -43,7 +44,16 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Switch to [[enfoque-manual|manual focus]], zoom in on the image on the screen on a bright star, a planet or the moon, and turn until the point of light is as small as possible."
+      "texto": "At night autofocus often fails, so focus by hand, using a star as your guide:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Switch to [[enfoque-manual|manual focus]] and point at the brightest star you can see (a planet or the moon works too).",
+        "With the live image on the screen, use digital zoom: magnify the image on the star until you see it nice and big. It is only to see better; the photo doesn't come out zoomed in.",
+        "Turn the focus ring slowly until the star is the smallest, sharpest point of light you can get. If you go past it, turn back.",
+        "Take the zoom off and frame the sky you want. Don't touch the focus ring again: that way the photo comes out in focus."
+      ]
     },
     {
       "tipo": "subtitulo",
@@ -55,7 +65,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "On a clear night, far from the lights, put the camera on a tripod with a wide angle and ISO 3200, and take a photo of about 15 seconds. Zoom in: are the stars dots or streaks? If they're streaks, shorten the time. With your phone, use night mode, rested on something."
+      "texto": "On a clear night, far from the lights, put the camera on a tripod with a wide angle and ISO 3200, focus by hand on the brightest star using the zoom, and take a photo of about 15 seconds. Zoom in: are the stars dots or streaks? If they're streaks, shorten the time. With your phone, use night mode, rested on something."
     }
   ]
 }

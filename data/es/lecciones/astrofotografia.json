@@ -4,6 +4,7 @@
   "resumen": "Cámara fija, gran angular y un cielo oscuro para fotografiar las estrellas.",
   "minutos": 3,
   "para": "todos",
+  "revision": "2026-12-13",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -43,7 +44,16 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pasa a [[enfoque-manual|enfoque manual]], amplía la imagen en la pantalla sobre una estrella brillante, un planeta o la luna, y gira hasta que el punto de luz sea lo más pequeño posible."
+      "texto": "De noche el enfoque automático suele fallar, así que enfoca tú, con una estrella como guía:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pasa a [[enfoque-manual|enfoque manual]] y apunta a la estrella más brillante que veas (también vale un planeta o la luna).",
+        "Con la imagen en directo en la pantalla, haz zoom digital: amplía la imagen sobre la estrella hasta verla bien grande. Es solo para ver mejor; la foto no sale ampliada.",
+        "Gira el aro de enfoque despacio hasta que la estrella sea el punto de luz más pequeño y nítido posible. Si te pasas, vuelve atrás.",
+        "Quita el zoom y encuadra el cielo que quieres. No vuelvas a tocar el aro de enfoque: así la foto sale enfocada."
+      ]
     },
     {
       "tipo": "subtitulo",
@@ -55,7 +65,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Una noche despejada, lejos de las luces, pon la cámara en un trípode con gran angular e ISO 3200, y haz una foto de unos 15 segundos. Amplíala: ¿las estrellas son puntos o rayitas? Si son rayitas, acorta el tiempo. Con el móvil, usa el modo noche apoyado."
+      "texto": "Una noche despejada, lejos de las luces, pon la cámara en un trípode con gran angular e ISO 3200, enfoca a mano la estrella más brillante con el zoom y haz una foto de unos 15 segundos. Amplíala: ¿las estrellas son puntos o rayitas? Si son rayitas, acorta el tiempo. Con el móvil, usa el modo noche apoyado."
     }
   ]
 }

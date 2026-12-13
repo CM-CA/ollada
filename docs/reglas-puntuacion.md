@@ -19,7 +19,7 @@ Una llamada real a Open-Meteo para Vigo (18-nov-2026) mostró que las reglas ini
 - Las **nubes bajas** rondaban el 70 % con frecuencia (Open-Meteo las calcula incluyendo la niebla): el veto se subió a un valor más alto.
 - La **visibilidad** casi siempre superaba los 15 km: ya no reparte puntos, solo avisa de niebla.
 - **Llovizna y tormenta eléctrica**: con ellas sí se puede salir; con lluvia fuerte, no. La tormenta nunca es verde y lleva un aviso de seguridad (cubierto, lejos de zonas altas, sin trípode metálico a la intemperie).
-- Una noche **sin luna alta** o con luna casi nueva no tiene semáforo: se explica por qué en vez de dar una nota que no significa nada.
+- Una noche **sin luna alta** o con luna casi nueva (**menos de un 12 % iluminada**; era el 3 % hasta el 2026-12-13, cuando una luna del 6 % a 13° en pleno anochecer salía como «Se verá bien» y en ciudad no se encontraba) no tiene semáforo: se explica por qué en vez de dar una nota que no significa nada. Con la luna casi nueva el panel tampoco enseña la brújula, la receta ni el consejo de la fase (no hay nada que apuntar) y enlaza a Astrofotografía (`casiNueva` en `data/*/generos/luna.json`).
 
 ## Límites conocidos
 

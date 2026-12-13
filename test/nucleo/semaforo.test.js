@@ -287,13 +287,29 @@ prueba("luna: luna nueva no tiene semáforo", () => {
   assert.match(r.motivo, /nueva/);
 });
 
+// Una luna fina (6 %) a 13° y en pleno anochecer se decía «Se verá bien»; en ciudad casi no se encuentra: el mínimo es el 12 %
+prueba("luna: por debajo del 12 % está casi nueva y no tiene semáforo; con el 12 % ya sí", () => {
+  const datos = respuesta("2026-11-17", 4, { total: 10 });
+  for (const fina of [0.06, 0.07, 0.119]) {
+    const r = LUNA(datos, fina);
+    assert.equal(r.nivel, "ninguno", "fracción " + fina);
+    assert.match(r.motivo, /casi nueva/, "fracción " + fina);
+    assert.equal(r.casiNueva, true, "fracción " + fina + ": la pantalla lo necesita para ocultar brújula y receta");
+  }
+  for (const gruesa of [0.12, 0.13, 0.62]) {
+    assert.notEqual(LUNA(datos, gruesa).nivel, "ninguno", "fracción " + gruesa);
+    assert.ok(!LUNA(datos, gruesa).casiNueva, "fracción " + gruesa);
+  }
+});
+
+
 prueba("luna: existe alguna noche sin luna alta y entonces no hay semáforo", () => {
   const datos = respuesta("2026-12-08", 5, { total: 10 });
   const p = S.prepararPrevision(datos);
   const sinLuna = [];
   for (let i = 0; i < 4; i++) {
     const r = puntuarLuna(p, p.dias[i].puesta, p.dias[i + 1].amanecer, LAT, LON, 0.3);
-    if (r.nivel === "ninguno") sinLuna.push(p.dias[i].fecha);
+    if (r.nivel === "ninguno") { sinLuna.push(p.dias[i].fecha); assert.ok(!r.casiNueva, "sin luna alta no es casi nueva: " + p.dias[i].fecha); }
   }
   assert.ok(sinLuna.length >= 1, "ninguna noche sin luna entre el 8 y el 12 de diciembre");
   console.log("       noches sin luna alta:", sinLuna.join(", "));
@@ -323,6 +339,7 @@ prueba("luna: si ya pasó toda la luna alta de la noche en curso se dice que ya 
   assert.equal(r.nivel, "ninguno");
   assert.equal(r.yaPaso, true);
   assert.match(r.motivo, /Ya no quedan/);
+  assert.ok(!r.casiNueva, "que ya haya pasado la luna no es «casi nueva»: la brújula y la receta siguen sirviendo");
 });
 
 /* ---------- Los datos mandan ---------- */

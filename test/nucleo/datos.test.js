@@ -1,6 +1,7 @@
 // Pruebas de la carga y validación de data/. Se ejecutan con: npm test (o npx vitest run).
 // Mismas comprobaciones que test/datos.test.cjs, pero sobre la lógica nueva (src/).
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { it } from "vitest";
 import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from "../../scripts/datos-de-disco.mjs";
 import * as Datos from "../../src/nucleo/datos.js";
@@ -687,8 +688,12 @@ prueba("lecciones: fotografía macro", () => {
 
 prueba("lecciones: astrofotografía", () => {
   const texto = comunes(cargarDatos().lecciones.porId["astrofotografia"], "Astrofotografía", "astro");
-  [/lejos de las luces/i, /despejad/i, /luna nueva/i, /trípode/i, /temporizador|disparador remoto/i, /gran angular/i, /f\/2,8/, /ISO/, /1600/, /6400/, /segundos/i, /rayitas/i, /enfoque manual/i, /amplía/i, /estrella brillante/i, /RAW/, /balance de blancos/i, /luz roja/i, /en muchos móviles/i, /modo noche/i, /Luz baja y modo noche/, /RAW y JPEG/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  [/lejos de las luces/i, /despejad/i, /luna nueva/i, /trípode/i, /temporizador|disparador remoto/i, /gran angular/i, /f\/2,8/, /ISO/, /1600/, /6400/, /segundos/i, /rayitas/i, /enfoque manual/i, /amplía/i, /estrella más brillante/i, /zoom digital/i, /más pequeño/i, /no vuelvas a tocar/i, /RAW/, /balance de blancos/i, /luz roja/i, /en muchos móviles/i, /modo noche/i, /Luz baja y modo noche/, /RAW y JPEG/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/regla de los 500|regla de los 600|NPF|dos segundos|ojos se adaptan|adaptación/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista)");
+});
+
+prueba("lecciones: astrofotografía lleva la revisión del 13 de diciembre (zoom y enfoque) en los dos idiomas", () => {
+  for (const idioma of ["es", "en"]) assert.equal(JSON.parse(readFileSync("data/" + idioma + "/lecciones/astrofotografia.json", "utf8")).revision, "2026-12-13", idioma);
 });
 
 prueba("lecciones: fauna y aves", () => {
@@ -797,6 +802,19 @@ prueba("glosario: los términos de las lecciones nuevas existen", () => {
   const g = cargarDatos().glosario;
   ["paso-de-luz", "parasol", "filtro-uv"].forEach((id) => {
     assert.ok(g[id] && g[id].termino && g[id].texto, "falta el término «" + id + "»");
+  });
+});
+
+// Con luna casi nueva la pantalla no enseña brújula ni receta y manda a una lección: tiene que ser una que exista
+prueba("luna casi nueva: el enlace a la lección lleva texto y apunta a una lección que existe, en los dos idiomas", () => {
+  let e = errores((c) => { c.generos.luna.casiNueva.leccion = "no-existe"; });
+  assert.ok(contiene(e, "casiNueva.leccion") && contiene(e, "no-existe"), e.join("\n"));
+  e = errores((c) => { delete c.generos.luna.casiNueva.enlace; });
+  assert.ok(contiene(e, "casiNueva.enlace"), e.join("\n"));
+  IDIOMAS_DE_DATOS.forEach((id) => {
+    const l = datosIncluidos(id).generos.luna.casiNueva;
+    assert.equal(l.leccion, "astrofotografia", id);
+    assert.ok(l.enlace.length > 5, id);
   });
 });
 

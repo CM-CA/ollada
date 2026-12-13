@@ -121,11 +121,16 @@ function validarPuntosVentana(g, d, errores) {
   }
 }
 
-function validarNocturno(g, d, errores) {
+function validarNocturno(g, d, errores, leccionesDelIndice) {
   const l = g.luna || {};
   if (!esNumero(l.alturaMinGrados) || l.alturaMinGrados < 0 || l.alturaMinGrados > 90) errores.push(d + ".luna.alturaMinGrados: número entre 0 y 90");
   if (!esNumero(l.solMaxGrados) || l.solMaxGrados > 0) errores.push(d + ".luna.solMaxGrados: número menor o igual que 0");
   if (!esNumero(l.fraccionMinima) || l.fraccionMinima < 0 || l.fraccionMinima >= 1) errores.push(d + ".luna.fraccionMinima: número entre 0 y 1");
+  // Con luna casi nueva la pantalla no enseña brújula ni receta y enlaza a una lección (la de las estrellas)
+  const cn = g.casiNueva || {};
+  if (!esTexto(cn.enlace)) errores.push(d + ".casiNueva.enlace: falta el texto");
+  if (!esTexto(cn.leccion)) errores.push(d + ".casiNueva.leccion: falta el identificador de la lección");
+  else if (!leccionesDelIndice.includes(cn.leccion)) errores.push(d + ".casiNueva.leccion: la lección «" + cn.leccion + "» no está en el índice de lecciones");
   const n = g.nubes || {};
   if (!CAMPOS.includes(n.campo)) errores.push(d + ".nubes.campo: usa " + CAMPOS.join(", "));
   if (!esNumero(n.verdeMenosDe) || !esNumero(n.ambarHasta) || !(n.verdeMenosDe <= n.ambarHasta)) {
@@ -175,7 +180,10 @@ export function validarGeneros(config, errores) {
     if (g.id !== id) errores.push(d + ".id: debe ser «" + id + "» (como el nombre del archivo)");
     validarComunesGenero(g, d, errores);
     if (g.motor === "puntos-ventana") validarPuntosVentana(g, d, errores);
-    if (g.motor === "mejor-hora-nocturna") validarNocturno(g, d, errores);
+    if (g.motor === "mejor-hora-nocturna") {
+      const grupos = ((config.lecciones || {}).indice || {}).grupos;
+      validarNocturno(g, d, errores, Array.isArray(grupos) ? grupos.flatMap((x) => (esObjeto(x) && Array.isArray(x.lecciones) ? x.lecciones : [])) : []);
+    }
   });
   return true;
 }
