@@ -1,5 +1,6 @@
 <script>
-  import { S } from "../estado/datos.js";
+  import { S, config } from "../estado/datos.js";
+  import { leccionPorId, etiquetaMinutos } from "../nucleo/lecciones.js";
   import { hoy } from "../estado/hoy.svelte.js";
   import { evaluarDia, lunaDe } from "../nucleo/dias.js";
   import { indiceFaseLuna } from "../nucleo/cielo.js";
@@ -22,6 +23,9 @@
   const enCurso = $derived(item.inicio <= hoy.ahora);
   const r = $derived(evaluarDia({ S, g, prev: hoy.prev, item, lat: hoy.lat, lon: hoy.lon, ahora: hoy.ahora }));
   const conHoras = $derived(r.nivel !== "ninguno" && !r.sinUtiles);
+  // Con la luna casi nueva no se enseña la brújula, la receta ni el consejo de la fase (no hay nada que apuntar): se manda a la lección de las estrellas
+  const casiNueva = $derived(!!r.casiNueva);
+  const leccionSinLuna = $derived(casiNueva && g.casiNueva ? leccionPorId(config, g.casiNueva.leccion) : null);
   const nota = $derived(conHoras ? t("nocturno.nota", { hora: hm(r.mejorHora), nubes: pct(r.nubes) }) : fase.nombre);
   const fecha = $derived(new Date(item.fecha + "T12:00:00").toLocaleDateString(locale, { day: "numeric", month: "long" }));
 
@@ -40,14 +44,23 @@
 <p class="subtitulo">{t(enCurso ? "nocturno.nocheEnCurso" : "nocturno.noche", { fecha })}</p>
 <Veredicto nivel={r.nivel} titulo={r.titulo} {nota} texto={r.resumen} />
 <Avisos lista={r.avisos} />
-{#if momento}
+{#if leccionSinLuna}
+  <a class="aprende-por-que" id="sinLuna" href="#/aprender/{leccionSinLuna.id}">
+    <span>
+      <span class="apq-t">{g.casiNueva.enlace}</span>
+      <span class="apq-s">{leccionSinLuna.titulo} · <span class="sin-corte">{etiquetaMinutos(config, leccionSinLuna.minutos)}</span></span>
+    </span>
+    <span aria-hidden="true">›</span>
+  </a>
+{/if}
+{#if momento && !casiNueva}
   <Brujula az={momento.az}>
     <p><Plantilla texto={g.brujula.texto} valores={{ direccion: unida(puntoCardinal(momento.az)), grados: Math.round(momento.az) }} negrita={["direccion"]} /></p>
     <p><Plantilla texto={textoAltura} valores={{ altura: Math.round(momento.alt), punos: nPunos }} /></p>
     <p><Plantilla texto={g.brujula.momentos[momento.tipo]} valores={{ hora: hm(momento.t) }} negrita={["hora"]} /></p>
   </Brujula>
 {/if}
-<Receta {g} nivel={r.nivel} />
+{#if !casiNueva}<Receta {g} nivel={r.nivel} />{/if}
 <div class="luna-cab">
   <img class:sur={hoy.lat < 0} src={LUNAS[indiceFaseLuna(lunaDia.fase)]} alt="" width="66" height="66">
   <p><span class="luna-nombre">{fase.nombre}</span><span class="luna-detalle">{t(lunaDia.creciente ? "nocturno.iluminadaCreciente" : "nocturno.iluminadaMenguante", { pct: pct(lunaDia.fraccion * 100) })}</span></p>
@@ -58,7 +71,7 @@
   <dt>{t("nocturno.sePone")}</dt>
   <dd>{#if lunaDia.seSitua}{hm(lunaDia.seSitua.getTime())}<small>{t(lunaDia.seSituaAlDiaSiguiente ? "nocturno.madrugadaHaciaEl" : "nocturno.haciaEl", { direccion: unida(lunaDia.palabraSeSitua) })}</small>{:else}—{/if}</dd>
 </dl>
-<p class="consejo">{fase.consejo}</p>
+{#if !casiNueva}<p class="consejo">{fase.consejo}</p>{/if}
 {#if conHoras}
   <h3>{t("panel.quePesa")}</h3>
   <table>

@@ -8,6 +8,7 @@
     "solMaxGrados": -1,
     "fraccionMinima": 0.12
   },
+  "casiNueva": { "leccion": "astrofotografia", "enlace": "Tonight, go for the stars" },
   "nubes": { "campo": "total", "verdeMenosDe": 30, "ambarHasta": 60 },
   "lluvia": { "momento": "while the moon is high", "vetoDesde": "fuerte", "ambarSiLluviaDesde": "moderada" },
 

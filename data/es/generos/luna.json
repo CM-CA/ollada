@@ -8,6 +8,7 @@
     "solMaxGrados": -1,
     "fraccionMinima": 0.12
   },
+  "casiNueva": { "leccion": "astrofotografia", "enlace": "Esta noche, mejor las estrellas" },
   "nubes": { "campo": "total", "verdeMenosDe": 30, "ambarHasta": 60 },
   "lluvia": { "momento": "cuando la luna está alta", "vetoDesde": "fuerte", "ambarSiLluviaDesde": "moderada" },
 

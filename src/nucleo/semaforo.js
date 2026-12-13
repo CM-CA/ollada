@@ -171,7 +171,8 @@ function crear(config) {
     const ninguno = (motivo, extra) => Object.assign(base, { nivel: "ninguno", motivo, resumen: motivo,
       titulo: g.niveles[extra && extra.yaPaso ? "yaPaso" : "ninguno"] }, extra);
 
-    if (fraccion < g.luna.fraccionMinima) return ninguno(g.motivos.lunaNueva);
+    // `casiNueva`: la pantalla oculta la brújula, la receta y el consejo de fase, que no sirven con una luna que no se ve
+    if (fraccion < g.luna.fraccionMinima) return ninguno(g.motivos.lunaNueva, { casiNueva: true });
     if (!v.length) {
       // Si ya han pasado todas las horas útiles, se dice así en vez de dar a entender que no hubo luna
       const entera = desde !== undefined && ventanaNocturna(g, prev, Object.assign({}, ctx, { desde: undefined })).length > 0;
