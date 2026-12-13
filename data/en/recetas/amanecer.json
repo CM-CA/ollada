@@ -93,7 +93,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Start at 1/125 s and adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+          "controlo": "With f/11 and ISO 100, a ladder by the sun: touching the horizon, 1/60 s; just risen, 1/125 s; already high and strong, 1/250 s. Before it rises, slower. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
         },
         {
           "titulo": "Focus",
@@ -126,7 +126,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "The light drops fast: check the [[histograma|histogram]] every few minutes. If you can't keep up, switch to {Av} at -1 EV."
+          "controlo": "The light rises fast: check the [[histograma|histogram]] every few minutes. If you can't keep up, switch to {Av} at -1 EV."
         }
       ]
     },
@@ -162,7 +162,7 @@
           "niveles": [
             "defiendo"
           ],
-          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out."
+          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out. If the sun's disc comes out big and white, go down to -2."
         },
         {
           "titulo": "ISO",
@@ -178,7 +178,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Start at 1/250 s and adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+          "controlo": "With f/8 and ISO 100, a ladder by the sun: touching the horizon, 1/125 s; just risen, 1/250 s; already high and strong, 1/500 s. Before it rises, slower. If the sun's disc comes out big and white, one step faster. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
         },
         {
           "titulo": "Focus",
@@ -211,7 +211,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "The light drops fast: check the [[histograma|histogram]] every few minutes. If you can't keep up, switch to {Av} at -1 EV."
+          "controlo": "The light rises fast: check the [[histograma|histogram]] every few minutes. If you can't keep up, switch to {Av} at -1 EV (-2 EV if the sun's disc comes out white)."
         }
       ]
     },
@@ -247,8 +247,8 @@
             "defiendo",
             "controlo"
           ],
-          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out.",
-          "controlo": "-1 EV (in M with auto ISO, if your camera allows it)"
+          "defiendo": "[[compensacion|-1]]: it darkens a little so the brightest parts don't blow out. If the sun's disc comes out big and white, go down to -2.",
+          "controlo": "-1 EV (down to -2 EV if the sun's disc comes out white; in M with auto ISO, if your camera allows it)"
         },
         {
           "titulo": "ISO",
@@ -277,7 +277,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Evaluative (spot on the sky next to the sun if the scene has a lot of contrast)"
+          "controlo": "Evaluative (spot on the sky next to the sun if the scene has a lot of contrast; with spot you don't need the -1 EV)"
         },
         {
           "titulo": "Trick",
@@ -355,7 +355,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Evaluative (spot on the sky next to the sun if the scene has a lot of contrast)"
+          "controlo": "Evaluative (spot on the sky next to the sun if the scene has a lot of contrast; with spot you don't need the -1 EV)"
         },
         {
           "titulo": "Trick",
