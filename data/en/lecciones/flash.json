@@ -1,0 +1,66 @@
+{
+  "id": "flash",
+  "titulo": "When to use flash",
+  "resumen": "To fill shadows and bounce the light, not only when you can't see anything.",
+  "minutos": 2,
+  "para": "todos",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "flash",
+      "alt": "Two drawings of a person with flash. In the first (1), direct flash: the light goes straight at the person, looks flat and the shadow falls hard behind. In the second (2), bounced flash: the light goes to the ceiling and comes back soft, with a diffuse shadow.",
+      "pie": "1 Direct: flat light and hard shadow. 2 Bounced: soft light."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Flash is not only for when you can't see anything: it fills shadows, and it almost always looks better if it doesn't point straight at the face."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When yes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Backlight: with someone in front of a window, a soft flash brightens the face without changing the background.",
+        "At night and up close, with a person: it looks better with a shutter speed that isn't too short, so some of the background shows too.",
+        "In a dark room, if you have no other light."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When no"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "From far away: the built-in flash or a phone's only reaches a few metres.",
+        "In museums, at concerts and wherever it is forbidden.",
+        "Against glass or a mirror: the reflection spoils it."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Bounce it and soften it"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If the flash tilts, point it at the ceiling or a white wall: the light spreads and softens. If not, a paper tissue in front softens it a little."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Two settings"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "With flash there is a maximum shutter speed (usually around 1/200 s): faster and a black band appears.",
+        "On a phone, “auto” is better than “always”; night mode often gives a more natural result (see “Low light and night mode”)."
+      ]
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "In a room with a window, take a photo of someone backlit without flash and another with fill flash at low power or bounced. Compare the faces."
+    }
+  ]
+}

@@ -410,5 +410,77 @@
       "A su altura, con luz natural",
       "y un tiempo corto si se mueve"
     ]
+  },
+  "manual": {
+    "rotulos": [
+      "Desenfocada",
+      "Enfocada"
+    ],
+    "lineas": [
+      "La luz es un",
+      "círculo grande",
+      "La luz es un punto",
+      "pequeño y nítido"
+    ]
+  },
+  "horas": {
+    "rotulos": [
+      "Hora dorada",
+      "Hora azul"
+    ],
+    "lineas": [
+      "Sol bajo, luz cálida",
+      "y sombras largas",
+      "Sol puesto, cielo",
+      "azul y luces"
+    ]
+  },
+  "sol": {
+    "rotulos": [
+      "Mides el cielo",
+      "Mides el suelo"
+    ],
+    "lineas": [
+      "Cielo con color,",
+      "suelo en sombra",
+      "Suelo con detalle,",
+      "cielo quemado"
+    ]
+  },
+  "luna": {
+    "rotulos": [
+      "Muy clara",
+      "Bien expuesta"
+    ],
+    "lineas": [
+      "Disco liso,",
+      "sin cráteres",
+      "Se ven los",
+      "cráteres"
+    ]
+  },
+  "flash": {
+    "rotulos": [
+      "Directo",
+      "Rebotado"
+    ],
+    "lineas": [
+      "Luz plana y",
+      "sombra dura",
+      "Luz suave, como",
+      "la de una ventana"
+    ]
+  },
+  "edicion": {
+    "rotulos": [
+      "Antes",
+      "Después"
+    ],
+    "lineas": [
+      "Horizonte torcido",
+      "y mucho aire",
+      "Horizonte recto",
+      "y encuadre cerrado"
+    ]
   }
 }

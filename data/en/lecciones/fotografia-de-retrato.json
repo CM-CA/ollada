@@ -61,6 +61,10 @@
       "texto": "In portrait mode, the blur is made by the phone's software, not the lens, and it can fail on hair, glasses and edges. On many phones, the 2x or 3x lens is more flattering than the regular one, which distorts faces up close."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Related: “When to use flash”."
+    },
+    {
       "tipo": "pruebalo",
       "texto": "Put someone next to a window. Take one photo with the person right against the wall behind them and another with them a few steps away; in both, focus on their eyes. Compare the background."
     }

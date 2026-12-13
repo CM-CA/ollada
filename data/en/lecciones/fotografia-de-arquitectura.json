@@ -61,6 +61,10 @@
       "texto": "Turn on the grid in the camera settings to check that the lines are straight. On many phones, 0.5x is a wide angle: it exaggerates tilted verticals, so use 1x and step back."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Related: “Travel photography” and “Lines and vanishing points”."
+    },
+    {
       "tipo": "pruebalo",
       "texto": "Pick a tall building. Take one photo tilting the camera up and another from farther away, with the camera level. Compare the verticals."
     }

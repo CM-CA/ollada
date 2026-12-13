@@ -276,11 +276,11 @@ ejecutar("aprender", async ({ b, base }) => {
     {
       const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL_MOVIL, lugar: LUGAR });
       await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
-      const DESTINO = { amanecer: ["toca-para-enfocar-y-exponer", "Toca para enfocar y exponer"], atardecer: ["toca-para-enfocar-y-exponer", "Toca para enfocar y exponer"], luna: ["luz-baja-y-modo-noche", "Luz baja y modo noche"] };
+      const DESTINO = { amanecer: ["toca-para-enfocar-y-exponer", "Toca para enfocar y exponer", 3], atardecer: ["toca-para-enfocar-y-exponer", "Toca para enfocar y exponer", 3], luna: ["luz-baja-y-modo-noche", "Luz baja y modo noche", 2] };
       for (const pestana of ["amanecer", "atardecer", "luna"]) {
         const a = await enlaceDe(p, pestana);
-        const [id, titulo] = DESTINO[pestana];
-        ok(a && a.href === "#/aprender/" + id && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes(titulo + " · 2 min"), "con móvil, en " + pestana + ": el enlace a «" + titulo + "» (" + JSON.stringify(a) + ")");
+        const [id, titulo, minutos] = DESTINO[pestana];
+        ok(a && a.href === "#/aprender/" + id && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes(titulo + " · " + minutos + " min"), "con móvil, en " + pestana + ": el enlace a «" + titulo + "» (" + JSON.stringify(a) + ")");
       }
       await p.click("#receta a.aprende-por-que"); await p.waitForSelector(".leccion-meta");
       ok(await hash(p) === "#/aprender/luz-baja-y-modo-noche" && (await p.locator(".leccion-meta").innerText()).endsWith("Para móvil"), "el enlace de la receta de móvil abre su lección (" + await hash(p) + ")");

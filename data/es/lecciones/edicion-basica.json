@@ -1,0 +1,65 @@
+{
+  "id": "edicion-basica",
+  "titulo": "Edición básica",
+  "resumen": "Qué tocar al editar una foto y en qué orden, para mejorarla sin pasarte.",
+  "minutos": 2,
+  "para": "todos",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "edicion",
+      "alt": "Dos dibujos de la misma foto. En el primero (1), antes: el horizonte torcido y mucho aire alrededor. En el segundo (2), después: el horizonte recto y el encuadre cerrado, con las marcas del recorte en las esquinas.",
+      "pie": "1 Antes: horizonte torcido y mucho aire. 2 Después: horizonte recto y encuadre cerrado."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Editar es acabar el trabajo que empezó la cámara, no arreglar una foto mala: pocos ajustes, de uno en uno y con poca fuerza."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Antes de empezar"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Edita una copia, para no perder la original. Si disparaste en [[raw|RAW]], tienes mucho más margen para recuperar luces y sombras."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un orden que funciona"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Recorta y endereza el horizonte (más en «El encuadre»).",
+        "Ajusta la exposición general mirando el [[histograma|histograma]].",
+        "Baja las luces si hay zonas quemadas y sube las sombras si hay zonas muy oscuras.",
+        "Contraste y color: un poco de contraste, y el [[balance-de-blancos|balance de blancos]] si la foto sale azul o naranja. Con la saturación, poco.",
+        "La nitidez, al final y solo un poco."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo parar"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si ves halos alrededor de los bordes, colores que no existen o la piel naranja, retrocede. Compara con la original y quédate con lo que se vea natural; mírala también en otra pantalla."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un estilo propio"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Cuando una foto te quede como quieres, guarda esos ajustes como preajuste («preset») y úsalo en las demás: tus fotos tendrán un aspecto coherente."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Balance de blancos»."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Coge una foto tuya, duplícala y haz solo tres cosas: recortar, ajustar la exposición y subir un poco las sombras. Compárala con la original."
+    }
+  ]
+}

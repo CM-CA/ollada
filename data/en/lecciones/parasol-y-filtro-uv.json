@@ -2,7 +2,7 @@
   "id": "parasol-y-filtro-uv",
   "titulo": "Lens hood and UV filter",
   "resumen": "What each one is for and when each is worth it.",
-  "minutos": 2,
+  "minutos": 3,
   "para": "camara",
   "bloques": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "If you have a UV filter, take two photos of the moon tonight: one with it and one without. See whether any strange reflection appears near the moon."
+      "texto": "If you have a UV filter and there is a moon tonight, take two photos of it: one with the filter and one without. See whether any strange reflection appears near the moon."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "id": "como-usar-el-histograma",
   "titulo": "How to use the histogram",
   "resumen": "A graph that tells you whether a photo has too little or too much light, without trusting the screen.",
-  "minutos": 2,
+  "minutos": 3,
   "para": "camara",
   "bloques": [
     {

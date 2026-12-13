@@ -2,7 +2,7 @@
   "id": "fotografia-de-mascotas",
   "titulo": "Fotografía de mascotas",
   "resumen": "A su altura, con luz suave y paciencia: fotos de tu perro o de tu gato.",
-  "minutos": 3,
+  "minutos": 2,
   "para": "todos",
   "bloques": [
     {
@@ -51,6 +51,10 @@
     {
       "tipo": "parrafo",
       "texto": "Agáchate y toca la pantalla sobre sus ojos para enfocar, como en «Toca para enfocar y exponer». En muchos móviles la ráfaga se hace manteniendo pulsado el botón de disparo: úsala si se mueve."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Fauna y aves»."
     },
     {
       "tipo": "pruebalo",

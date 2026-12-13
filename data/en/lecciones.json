@@ -51,10 +51,12 @@
         "modos-de-medicion",
         "como-usar-el-histograma",
         "modos-de-enfoque",
+        "enfocar-a-mano",
         "raw-y-jpeg",
         "distancias-focales",
         "larga-exposicion-y-filtros",
-        "parasol-y-filtro-uv"
+        "parasol-y-filtro-uv",
+        "flash"
       ]
     },
     {
@@ -83,8 +85,26 @@
       "subtitulo": "How your photo changes with the light you have.",
       "lecciones": [
         "luz-dura-y-luz-suave",
+        "hora-dorada-y-hora-azul",
         "contraluz-y-siluetas",
         "balance-de-blancos"
+      ]
+    },
+    {
+      "id": "cielo",
+      "titulo": "Sun and moon",
+      "subtitulo": "Sunsets, sunrises and the moon: what you see on the Today screen.",
+      "lecciones": [
+        "atardecer-y-amanecer",
+        "fotografiar-la-luna"
+      ]
+    },
+    {
+      "id": "despues",
+      "titulo": "After shooting",
+      "subtitulo": "Editing without spoiling the photo.",
+      "lecciones": [
+        "edicion-basica"
       ]
     },
     {

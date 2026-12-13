@@ -1,0 +1,63 @@
+{
+  "id": "atardecer-y-amanecer",
+  "titulo": "Photographing a sunset or a sunrise",
+  "resumen": "When to arrive, what to meter and how to compose when the sky is in charge.",
+  "minutos": 3,
+  "para": "todos",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "sol",
+      "alt": "Two drawings of the same sunset. In the first (1), you meter the sky: the sky keeps its colours and the ground, with a tree, comes out in shadow. In the second (2), you meter the ground: the ground shows detail and the sky comes out blown out, white.",
+      "pie": "1 Meter the sky: colour above, shadow below. 2 Meter the ground: detail below, blown-out sky."
+    },
+    {
+      "tipo": "idea",
+      "texto": "At sunset the light from the sky is much stronger than the light on the ground: decide what you want to look good and give up the other."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Arrive early and stay late"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Arrive 20 or 30 minutes before the sunset time that Today gives you, to have the camera ready. And don't leave when the sun disappears: the sky often keeps colouring for a few minutes afterwards. A sunrise works the same, in reverse: the colour comes before the sun rises."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What to meter"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Meter the sky, not the sun: with [[medicion|spot metering]], aim at a part of the sky next to the sun. The sun itself will always come out blown out.",
+        "Darken a little with [[compensacion|exposure compensation]] (-1 or -2) so the colours don't wash out.",
+        "Check the [[histograma|histogram]]: if the highlights pile up against the right edge, darken more."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Dark ground: a silhouette"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "When you meter the sky, whatever is on the ground (a tree, a boat, a person) comes out as a silhouette. That usually looks good: let it be the foreground. If you also want to see the ground, wait for the blue hour."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "An empty sky is boring"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Put something in front, and if the sky is the star, leave the horizon in the lower third (more in “The basics of composition”). Today tells you where to look with the compass."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Golden hour and blue hour”, “Metering modes” and “Landscape photography”."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Tomorrow, go out 20 minutes before sunset. Take one photo metering the sky and another metering the ground, with the same framing, and compare them at home."
+    }
+  ]
+}

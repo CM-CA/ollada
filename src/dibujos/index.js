@@ -20,6 +20,12 @@ import largaexp from "./largaexp.js";
 import luces from "./luces.js";
 import luzdura from "./luzdura.js";
 import macro from "./macro.js";
+import manual from "./manual.js";
+import horas from "./horas.js";
+import sol from "./sol.js";
+import luna from "./luna.js";
+import flash from "./flash.js";
+import edicion from "./edicion.js";
 import mascotas from "./mascotas.js";
 import medicion from "./medicion.js";
 import modos from "./modos.js";
@@ -34,4 +40,4 @@ import urbana from "./urbana.js";
 import viajes from "./viajes.js";
 import zoom from "./zoom.js";
 
-export const DIBUJOS = { modos, exposicion, parasol, toca, noche, zoom, paisaje, deporte, urbana, luces, nocturna, retrato, arquitectura, histograma, composicion, encuadre, fuga, luzdura, contraluz, blancos, rawjpeg, medicion, enfoque, largaexp, focales, macro, astro, fauna, mascotas, viajes, comida, familia };
+export const DIBUJOS = { modos, exposicion, parasol, toca, noche, zoom, paisaje, deporte, urbana, luces, nocturna, retrato, arquitectura, histograma, composicion, encuadre, fuga, luzdura, contraluz, blancos, rawjpeg, medicion, enfoque, largaexp, focales, macro, astro, fauna, mascotas, viajes, comida, familia, manual, horas, sol, luna, flash, edicion };

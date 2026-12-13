@@ -2,7 +2,7 @@
   "id": "familia-y-ninos",
   "titulo": "Familia y niños",
   "resumen": "A su altura, con luz natural y un tiempo rápido: fotos de niños jugando, sin posar.",
-  "minutos": 3,
+  "minutos": 2,
   "para": "todos",
   "bloques": [
     {
@@ -52,6 +52,10 @@
     {
       "tipo": "parrafo",
       "texto": "Toca la pantalla sobre su cara para enfocar, como en «Toca para enfocar y exponer». En muchos móviles, con poca luz el movimiento sale borroso: busca una ventana o sal a la luz del día."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Fotografía de retrato»."
     },
     {
       "tipo": "pruebalo",

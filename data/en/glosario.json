@@ -33,7 +33,7 @@
   },
   "enfoque-manual": {
     "termino": "Manual focus",
-    "texto": "Focusing yourself with the ring on the lens. With the moon, zoom in on the image on the screen and turn the ring until the edges and craters look sharp."
+    "texto": "Focusing yourself with the ring on the lens. It helps when autofocus fails: stars, distant lights, the moon or close-ups. Zoom in on the image on the screen and turn the ring until what matters looks sharp."
   },
   "disparador": {
     "termino": "2-second timer",
@@ -73,7 +73,7 @@
   },
   "zoom-digital": {
     "termino": "Digital zoom",
-    "texto": "Cropping part of the photo and enlarging it. It adds no detail: the more it is enlarged, the blurrier or more pixelated it looks. It is the same as cropping afterwards in an editor. Optical zoom, on the other hand, uses a different lens."
+    "texto": "Cropping part of the photo and enlarging it. It adds no detail: the more it is enlarged, the blurrier or more pixelated it looks. It is the same as cropping afterwards in an editor. Optical zoom, on the other hand, uses a different lens. Careful: the magnifier on the camera screen, which enlarges what you see so you can focus, does not change the photo."
   },
   "regla-de-tercios": {
     "termino": "Rule of thirds",

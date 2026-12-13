@@ -38,10 +38,10 @@ prueba("busqueda: textoPlano deja la etiqueta de los términos y nada más", () 
   [undefined, null, 5].forEach((x) => assert.equal(textoPlano(x), ""));
 });
 
-prueba("busqueda: el índice trae las 32 lecciones con su idea clave sin marcas, y los términos del glosario", () => {
+prueba("busqueda: el índice trae las 38 lecciones con su idea clave sin marcas, y los términos del glosario", () => {
   const c = cargarDatos();
   const ix = crearIndice(c);
-  assert.equal(ix.lecciones.length, 32);
+  assert.equal(ix.lecciones.length, 38);
   assert.equal(ix.terminos.length, Object.keys(c.glosario).length);
   ix.lecciones.forEach((l) => {
     assert.ok(l.idea.length > 10, l.id + " sin idea clave");
@@ -118,7 +118,7 @@ prueba("busqueda: lo que escribe la persona es solo texto: nada de lo hostil rom
   hostiles.forEach((q) => {
     const r = buscar(ix, q);
     assert.ok(Array.isArray(r.lecciones) && Array.isArray(r.terminos), q.slice(0, 20));
-    assert.ok(r.lecciones.length < 32, "no devuelve todas con «" + q.slice(0, 20) + "»");
+    assert.ok(r.lecciones.length < 38, "no devuelve todas con «" + q.slice(0, 20) + "»");
   });
   assert.deepEqual(ids(buscar(ix, "a".repeat(10000))), []);
   const t0 = Date.now();

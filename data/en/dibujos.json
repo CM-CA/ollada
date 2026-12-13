@@ -410,5 +410,77 @@
       "At their level, in natural light",
       "and a fast shutter if they move"
     ]
+  },
+  "manual": {
+    "rotulos": [
+      "Out of focus",
+      "In focus"
+    ],
+    "lineas": [
+      "The light is a",
+      "big, soft circle",
+      "The light is a",
+      "small, sharp point"
+    ]
+  },
+  "horas": {
+    "rotulos": [
+      "Golden hour",
+      "Blue hour"
+    ],
+    "lineas": [
+      "Low sun, warm light",
+      "and long shadows",
+      "Sun has set, blue",
+      "sky and lights on"
+    ]
+  },
+  "sol": {
+    "rotulos": [
+      "Meter sky",
+      "Meter ground"
+    ],
+    "lineas": [
+      "Sky with colour,",
+      "ground in shadow",
+      "Ground with detail,",
+      "sky blown out"
+    ]
+  },
+  "luna": {
+    "rotulos": [
+      "Too bright",
+      "Well exposed"
+    ],
+    "lineas": [
+      "Plain disc,",
+      "no craters",
+      "The craters",
+      "show"
+    ]
+  },
+  "flash": {
+    "rotulos": [
+      "Direct",
+      "Bounced"
+    ],
+    "lineas": [
+      "Flat light and",
+      "hard shadow",
+      "Soft light, like",
+      "from a window"
+    ]
+  },
+  "edicion": {
+    "rotulos": [
+      "Before",
+      "After"
+    ],
+    "lineas": [
+      "Tilted horizon",
+      "and lots of air",
+      "Straight horizon",
+      "and a tighter frame"
+    ]
   }
 }

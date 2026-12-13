@@ -2,7 +2,7 @@
   "id": "parasol-y-filtro-uv",
   "titulo": "Parasol y filtro UV",
   "resumen": "Para qué sirven y cuándo merece la pena cada uno.",
-  "minutos": 2,
+  "minutos": 3,
   "para": "camara",
   "bloques": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Si tienes un filtro UV, haz esta noche dos fotos de la luna: una con él y otra sin él. Mira si aparece algún reflejo extraño cerca de la luna."
+      "texto": "Si tienes un filtro UV y esta noche hay luna, haz dos fotos de ella: una con él y otra sin él. Mira si aparece algún reflejo extraño cerca de la luna."
     }
   ]
 }

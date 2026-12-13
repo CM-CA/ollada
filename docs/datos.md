@@ -49,7 +49,7 @@ Para añadir una pregunta o una variante basta con editar estos archivos; para a
 
 ## Las lecciones
 
-La pantalla Aprender sale de `data/es/lecciones.json` (el título, las etiquetas, `empieza` y los `grupos` —hoy `ajustes` («Ajustes y equipo»), `movil` («Para el móvil»), `composicion`, `luz`, `lugares`, `personas` y `cerca-noche`—, cada uno con su `id`, `titulo`, `subtitulo` y la lista de ids de sus `lecciones`, en el orden en que se ven; una lección está en **un solo** grupo) y de un archivo por lección, `data/es/lecciones/<id>.json`, que repite ese `id`:
+La pantalla Aprender sale de `data/es/lecciones.json` (el título, las etiquetas, `empieza` y los `grupos` —hoy `ajustes` («Ajustes y equipo»), `movil` («Para el móvil»), `composicion`, `luz`, `cielo` («Sol y luna»), `despues` («Después de disparar»), `lugares`, `personas` y `cerca-noche`—, cada uno con su `id`, `titulo`, `subtitulo` y la lista de ids de sus `lecciones`, en el orden en que se ven; una lección está en **un solo** grupo) y de un archivo por lección, `data/es/lecciones/<id>.json`, que repite ese `id`:
 
 ```json
 { "id": "la-rueda-de-modos", "titulo": "La rueda de modos", "resumen": "Qué modo usar y cuándo, sin liarte.",
@@ -60,7 +60,8 @@ La pantalla Aprender sale de `data/es/lecciones.json` (el título, las etiquetas
     { "tipo": "parrafo", "texto": "La [[apertura|apertura]] …" } ] }
 ```
 
-- `minutos` va de 1 a 10 y `para` es `camara`, `movil` o `todos`.
+- `minutos` va de 1 a 10 y `para` es `camara`, `movil` o `todos`. **Criterio de los minutos**: hasta 250 palabras de texto, 2 minutos; más, 3 (el simulador, con poco texto pero para jugar con él, 2). Una prueba lo vigila (`test/nucleo/datos.test.js`).
+- **«Para seguir»**: al final de una lección (antes de «Pruébalo hoy») un párrafo corto con los títulos de otras lecciones entre «», para que ninguna quede suelta. Los títulos tienen que ser exactamente los de las lecciones (en inglés, «Related:» y los títulos entre “”).
 - `revision` (opcional, igual en todos los idiomas): la fecha del último cambio que merece avisar, `AAAA-MM-DD` (con `-N` detrás si hay dos el mismo día, `2026-12-01-2`). **Ponla cuando cambies una lección de verdad** (contenido nuevo, una foto, una corrección que cambia lo que se aprende); una errata no la cambia. Aprender enseña «Actualizada» en esa lección a quien ya la había abierto y le quita la marca ✓ Vista si la tenía. Una lección **nueva** no necesita nada: se detecta porque no estaba entre las que la persona ya conocía. Ver «Novedades de lecciones» en [`diseno.md`](diseno.md).
 - Los **bloques** son `subtitulo`, `parrafo` y `idea` (con `texto`), `lista` (con `items`), `pruebalo` (con `texto`: la práctica de «Pruébalo hoy»), `dibujo` (con `id`, `alt` y `pie`) y `simulador` (con `id` —hoy solo `exposicion`—, `alt`, `pie` y `textos`: `luz`, `apertura`, `tiempo`, `iso`, `reiniciar`, `luces` con `sol`, `nublado` e `interior`, `resultado` con `muyOscura`, `oscura`, `bien`, `clara` y `muyClara` —los extremos llevan el hueco `{n}` de los pasos de luz— y tres textos, de menos a más, para `fondo`, `movimiento` y `grano`). Se pintan en el orden en que están.
 - En los textos, `[[id|texto]]` crea un término tocable del glosario, como en las recetas.

@@ -2,7 +2,7 @@
   "id": "como-usar-el-histograma",
   "titulo": "Cómo usar el histograma",
   "resumen": "Un gráfico que te dice si a la foto le falta o le sobra luz, sin fiarte de la pantalla.",
-  "minutos": 2,
+  "minutos": 3,
   "para": "camara",
   "bloques": [
     {

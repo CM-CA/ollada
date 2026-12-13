@@ -64,6 +64,10 @@
       "texto": "On many phones you can shoot RAW: on some it is turned on in the camera settings or in Pro mode, and on others you need a separate app. The files weigh much more. And a phone's JPEG is already so worked on that, unedited, it often looks good."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Related: “Basic editing”."
+    },
+    {
       "tipo": "pruebalo",
       "texto": "If your camera allows it, set RAW+JPEG and take a photo with lots of contrast. Open both in an editor and lift the shadows on each. Compare."
     }

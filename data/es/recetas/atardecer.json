@@ -104,7 +104,7 @@
         "equipo": "camara"
       },
       "leccion": "la-rueda-de-modos",
-      "nota": "Si la velocidad baja de 1/(distancia focal × 1,6) segundos (en una cámara de sensor APS-C), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
+      "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
       "pasos": [
         {
           "titulo": "Modo",

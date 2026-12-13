@@ -64,6 +64,10 @@
       "texto": "En muchos móviles puedes disparar en RAW: en unos se activa en los ajustes de la cámara o en el modo Pro, y en otros hace falta una app aparte. Los archivos pesan mucho más. Y el JPEG del móvil ya viene tan trabajado que, sin editar, suele quedar bien."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Edición básica»."
+    },
+    {
       "tipo": "pruebalo",
       "texto": "Si tu cámara lo permite, pon RAW+JPEG y haz una foto con mucho contraste. Abre las dos en un editor y sube las sombras de cada una. Compara."
     }

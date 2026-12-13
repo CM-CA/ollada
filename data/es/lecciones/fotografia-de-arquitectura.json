@@ -61,6 +61,10 @@
       "texto": "Activa la cuadrícula en los ajustes de la cámara para comprobar que las líneas están rectas. En muchos móviles, el 0,5x es un gran angular: acentúa las verticales inclinadas, así que usa el 1x y aléjate."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Fotografía de viajes» y «Líneas y puntos de fuga»."
+    },
+    {
       "tipo": "pruebalo",
       "texto": "Elige un edificio alto. Haz una foto inclinando la cámara hacia arriba y otra desde más lejos, con la cámara a nivel. Compara las verticales."
     }
