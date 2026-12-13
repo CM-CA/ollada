@@ -67,6 +67,10 @@
       ]
     },
     {
+      "tipo": "parrafo",
+      "texto": "Related: “The mode dial” and “Exposure simulator”."
+    },
+    {
       "tipo": "pruebalo",
       "texto": "Put the camera in M on something firm. Take one photo, another with twice the shutter time and another with half. Compare how much the brightness changes: that is a stop of light."
     }

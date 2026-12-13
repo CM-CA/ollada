@@ -106,7 +106,7 @@
         "equipo": "camara"
       },
       "leccion": "la-rueda-de-modos",
-      "nota": "If the shutter speed drops below 1/(focal length × 1.6) seconds (on an APS-C sensor camera), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
+      "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
       "pasos": [
         {
           "titulo": "Mode",

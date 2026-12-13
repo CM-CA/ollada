@@ -1,0 +1,66 @@
+{
+  "id": "flash",
+  "titulo": "Cuándo usar el flash",
+  "resumen": "Para rellenar sombras y rebotar la luz, no solo cuando no se ve nada.",
+  "minutos": 2,
+  "para": "todos",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "flash",
+      "alt": "Dos dibujos de una persona con flash. En el primero (1), flash directo: la luz va recta a la persona, queda plana y la sombra cae dura detrás. En el segundo (2), flash rebotado: la luz va al techo y vuelve suave, con la sombra difusa.",
+      "pie": "1 Directo: luz plana y sombra dura. 2 Rebotado: luz suave."
+    },
+    {
+      "tipo": "idea",
+      "texto": "El flash no es solo para cuando no se ve nada: sirve para rellenar sombras, y casi siempre queda mejor si no apunta directo a la cara."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo sí"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Contraluz: con alguien delante de una ventana, un flash suave aclara la cara sin cambiar el fondo.",
+        "De noche y de cerca, con una persona: sale mejor con un tiempo no demasiado corto, para que se vea también algo del fondo.",
+        "En interior oscuro, si no tienes otra luz."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo no"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "De lejos: el flash integrado o el del móvil solo llega a unos pocos metros.",
+        "En museos, conciertos y donde lo prohíban.",
+        "Contra un cristal o un espejo: el reflejo lo estropea."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Rebótalo y suavízalo"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si el flash se inclina, apúntalo al techo o a una pared blanca: la luz se reparte y suaviza. Si no, un pañuelo de papel delante lo suaviza un poco."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Dos ajustes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Con flash hay un tiempo máximo (suele rondar 1/200 s): más rápido y sale una banda negra.",
+        "En el móvil, mejor «automático» que «siempre»; a menudo el modo noche da un resultado más natural (mira «Luz baja y modo noche»)."
+      ]
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "En una habitación con una ventana, haz una foto de alguien a contraluz sin flash y otra con flash de relleno a baja potencia o rebotado. Compara las caras."
+    }
+  ]
+}

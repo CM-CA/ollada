@@ -2,7 +2,7 @@
   "id": "familia-y-ninos",
   "titulo": "Family and kids",
   "resumen": "At their level, in natural light and with a fast shutter speed: photos of kids playing, not posing.",
-  "minutos": 3,
+  "minutos": 2,
   "para": "todos",
   "bloques": [
     {
@@ -52,6 +52,10 @@
     {
       "tipo": "parrafo",
       "texto": "Tap the screen on their face to focus, as in “Tap to focus and expose”. On many phones, in low light movement comes out blurry: find a window or go out into daylight."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Portrait photography”."
     },
     {
       "tipo": "pruebalo",

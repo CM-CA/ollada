@@ -50,7 +50,7 @@
     {
       "tipo": "lista",
       "items": [
-        "f/5.6: una apertura intermedia, ni muy abierta ni muy cerrada.",
+        "f/5,6: una apertura intermedia, ni muy abierta ni muy cerrada.",
         "ISO 400: bajo para ser de noche, así que el grano suele ser poco.",
         "1 s: un tiempo largo. Solo sale nítido con la cámara quieta; por eso el trípode."
       ]
@@ -65,6 +65,10 @@
         "Sale oscura: dale un paso más de luz con el ajuste que menos te cueste. Con trípode, alarga el tiempo a 2 s; o sube el ISO a 800 (más grano), o abre a f/4 si tu objetivo llega (menos fondo nítido).",
         "Sale clara o quemada: quítale un paso. Acorta el tiempo a 1/2 s, baja el ISO a 200 o cierra a f/8."
       ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «La rueda de modos» y «Simulador de exposición»."
     },
     {
       "tipo": "pruebalo",

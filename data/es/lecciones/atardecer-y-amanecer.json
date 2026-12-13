@@ -1,0 +1,63 @@
+{
+  "id": "atardecer-y-amanecer",
+  "titulo": "Fotografiar un atardecer o un amanecer",
+  "resumen": "Cuándo llegar, qué medir y cómo componer cuando el cielo manda.",
+  "minutos": 3,
+  "para": "todos",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "sol",
+      "alt": "Dos dibujos del mismo atardecer. En el primero (1), mides el cielo: el cielo conserva sus colores y el suelo, con un árbol, sale en sombra. En el segundo (2), mides el suelo: el suelo se ve con detalle y el cielo sale quemado, blanco.",
+      "pie": "1 Mides el cielo: color arriba, sombra abajo. 2 Mides el suelo: detalle abajo, cielo quemado."
+    },
+    {
+      "tipo": "idea",
+      "texto": "En un atardecer, la luz del cielo es mucho más fuerte que la del suelo: decide qué quieres que se vea bien y sacrifica lo otro."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Llega antes y quédate después"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Llega 20 o 30 minutos antes de la hora de la puesta que te da Hoy, para tener la cámara lista. Y no te vayas cuando el sol desaparece: a menudo el cielo sigue tiñéndose unos minutos después. El amanecer funciona igual, al revés: el color llega antes de que salga el sol."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué medir"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Mide el cielo, no el sol: con [[medicion|medición puntual]], apunta a una zona del cielo junto al sol. El sol en sí saldrá siempre quemado.",
+        "Oscurece un poco con la [[compensacion|compensación]] (-1 o -2) para que los colores no se laven.",
+        "Mira el [[histograma|histograma]]: si las luces se pegan al borde derecho, oscurece más."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Suelo oscuro: una silueta"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Midiendo el cielo, lo que está en el suelo (un árbol, una barca, una persona) sale como una silueta. Es lo que suele quedar bien: deja que sea el primer plano. Si quieres ver también el suelo, espera a la hora azul."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un cielo vacío aburre"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Pon algo delante, y si el cielo es lo que manda, deja el horizonte en el tercio inferior (más en «Lo básico de la composición»). Hoy te dice hacia dónde mirar con la brújula."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Hora dorada y hora azul», «Modos de medición» y «Fotografía de paisaje»."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Mañana, sal 20 minutos antes de la puesta. Haz una foto midiendo el cielo y otra midiendo el suelo, con el mismo encuadre, y compáralas en casa."
+    }
+  ]
+}

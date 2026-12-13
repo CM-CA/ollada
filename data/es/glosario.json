@@ -33,7 +33,7 @@
   },
   "enfoque-manual": {
     "termino": "Enfoque manual",
-    "texto": "Enfocar tú mismo con el aro del objetivo. Con la luna, amplía la imagen en la pantalla y gira hasta que los bordes y los cráteres se vean nítidos."
+    "texto": "Enfocar tú mismo con el aro del objetivo. Sirve cuando el autoenfoque falla: estrellas, luces lejanas, la luna o fotos de cerca. Amplía la imagen en la pantalla y gira hasta ver nítido lo que importa."
   },
   "disparador": {
     "termino": "Disparador a 2 segundos",
@@ -73,7 +73,7 @@
   },
   "zoom-digital": {
     "termino": "Zoom digital",
-    "texto": "Recortar una parte de la foto y agrandarla. No añade detalle: cuanto más se agranda, más borrosa o pixelada sale. Es lo mismo que recortar después en un editor. El zoom óptico, en cambio, usa otra lente."
+    "texto": "Recortar una parte de la foto y agrandarla. No añade detalle: cuanto más se agranda, más borrosa o pixelada sale. Es lo mismo que recortar después en un editor. El zoom óptico, en cambio, usa otra lente. Ojo: la lupa de la pantalla de la cámara, que amplía lo que ves para enfocar, no cambia la foto."
   },
   "regla-de-tercios": {
     "termino": "Regla de los tercios",

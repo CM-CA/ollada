@@ -2,7 +2,7 @@
   "id": "fotografia-de-mascotas",
   "titulo": "Pet photography",
   "resumen": "At their level, in soft light and with patience: photos of your dog or your cat.",
-  "minutos": 3,
+  "minutos": 2,
   "para": "todos",
   "bloques": [
     {
@@ -51,6 +51,10 @@
     {
       "tipo": "parrafo",
       "texto": "Crouch down and tap the screen on its eyes to focus, as in “Tap to focus and expose”. On many phones burst is done by holding down the shutter button: use it if it moves."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Wildlife and birds”."
     },
     {
       "tipo": "pruebalo",

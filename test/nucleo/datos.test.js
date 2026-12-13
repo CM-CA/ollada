@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { it } from "vitest";
 import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from "../../scripts/datos-de-disco.mjs";
 import * as Datos from "../../src/nucleo/datos.js";
+import { contarPalabras } from "../../src/nucleo/validacion/terminos.js";
 import { datosIncluidos, IDIOMAS_DE_DATOS } from "../../src/datos-incluidos.js";
 import { DIBUJOS } from "../../src/dibujos/index.js";
 import { FOTOS } from "../../src/fotos/index.js";
@@ -301,7 +302,7 @@ const dibujosDe = (l) => l.bloques.filter((b) => b.tipo === "dibujo").map((b) =>
 prueba("lecciones: «Ajustes y equipo» trae los ajustes en orden (el simulador va tras «El manual de verdad»)", () => {
   const g = cargarDatos().lecciones.indice.grupos.find((x) => x.id === "ajustes");
   assert.equal(g.titulo, "Ajustes y equipo");
-  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "simulador-de-exposicion", "modos-de-medicion", "como-usar-el-histograma", "modos-de-enfoque", "raw-y-jpeg", "distancias-focales", "larga-exposicion-y-filtros", "parasol-y-filtro-uv"]);
+  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "simulador-de-exposicion", "modos-de-medicion", "como-usar-el-histograma", "modos-de-enfoque", "enfocar-a-mano", "raw-y-jpeg", "distancias-focales", "larga-exposicion-y-filtros", "parasol-y-filtro-uv", "flash"]);
 });
 
 /* ---------- El simulador de exposición: un tipo de bloque con su propio texto ---------- */
@@ -354,15 +355,15 @@ prueba("lecciones: Simulador de exposición", () => {
 prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, después de «Ajustes y equipo»", () => {
   const { indice, porId } = cargarDatos().lecciones;
   const grupos = indice.grupos;
-  assert.deepEqual(grupos.map((g) => g.id), ["ajustes", "movil", "composicion", "luz", "lugares", "personas", "cerca-noche"]);
+  assert.deepEqual(grupos.map((g) => g.id), ["ajustes", "movil", "composicion", "luz", "cielo", "despues", "lugares", "personas", "cerca-noche"]);
   assert.equal(grupos[1].titulo, "Para el móvil");
   assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
   // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
   grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
-  // Todas las lecciones están en un solo grupo (la validación lo exige) y son las 32
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son las 38
   const ids = grupos.flatMap((g) => g.lecciones);
-  assert.equal(ids.length, 32);
-  assert.equal(new Set(ids).size, 32);
+  assert.equal(ids.length, 38);
+  assert.equal(new Set(ids).size, 38);
 });
 
 prueba("lecciones: «Tipos de fotografía» se parte en tres grupos, al final, y sus lecciones son para todos", () => {
@@ -373,6 +374,21 @@ prueba("lecciones: «Tipos de fotografía» se parte en tres grupos, al final, y
   assert.deepEqual(g("personas").lecciones, ["fotografia-de-retrato", "familia-y-ninos", "fotografia-de-mascotas", "fauna-y-aves", "fotografia-deportiva"]);
   assert.deepEqual(g("cerca-noche").lecciones, ["fotografia-macro", "fotografia-de-comida", "fotografia-nocturna", "astrofotografia"]);
   ["lugares", "personas", "cerca-noche"].forEach((id) => g(id).lecciones.forEach((l) => assert.equal(porId[l].para, "todos", l)));
+});
+
+// El criterio de los minutos: hasta 250 palabras de texto, 2 minutos; más, 3. (El simulador tiene poco texto pero se juega con él: 2.)
+prueba("lecciones: los minutos de cada una siguen sus palabras (hasta 250, 2 min; más, 3) y son los mismos en todos los idiomas", () => {
+  const MAX_DOS_MINUTOS = 250;
+  const es = cargarDatos().lecciones.porId;
+  const palabras = (l) => l.bloques.reduce((n, b) => n + [b.texto, ...(b.items || [])].filter(Boolean).reduce((m, t) => m + contarPalabras(t), 0), 0);
+  Object.values(es).forEach((l) => {
+    const esperado = l.bloques.some((b) => b.tipo === "simulador") || palabras(l) <= MAX_DOS_MINUTOS ? 2 : 3;
+    assert.equal(l.minutos, esperado, l.id + ": " + palabras(l) + " palabras y dice " + l.minutos + " min");
+  });
+  idiomasDeDatos().forEach((idioma) => {
+    const otro = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId;
+    Object.keys(es).forEach((id) => assert.equal(otro[id].minutos, es[id].minutos, idioma + "/" + id));
+  });
 });
 
 prueba("lecciones: «Empieza aquí» es una lista aparte con lo básico, y todas sus lecciones están también en un grupo", () => {
@@ -415,7 +431,7 @@ prueba("lecciones: el manual de verdad", () => {
   assert.equal(l.minutos, 3);
   assert.equal(l.para, "camara");
   const texto = textoDeLeccion(l);
-  ["f/5.6", "ISO 400", "1 s", "trípode", "paso"].forEach((t) => assert.ok(texto.includes(t), "no menciona «" + t + "»"));
+  ["f/5,6", "ISO 400", "1 s", "trípode", "paso"].forEach((t) => assert.ok(texto.includes(t), "no menciona «" + t + "»"));
   // El ejemplo vale para cualquier cámara: ni un modelo, ni una distancia focal concreta
   ["Canon EOS", "600D", "55 mm", "8°"].forEach((t) => assert.ok(!texto.includes(t), "el ejemplo no debe llevar «" + t + "»"));
   assert.ok(/un ejemplo, no una receta/i.test(texto), "dice que son ajustes de ejemplo, no una receta");
@@ -597,7 +613,7 @@ prueba("lecciones: el grupo «La luz» va entre Composición y los tipos y sus l
   const g = datos.lecciones.indice.grupos.find((x) => x.id === "luz");
   assert.ok(g, "falta el grupo luz");
   assert.equal(g.titulo, "La luz");
-  assert.deepEqual(g.lecciones, ["luz-dura-y-luz-suave", "contraluz-y-siluetas", "balance-de-blancos"]);
+  assert.deepEqual(g.lecciones, ["luz-dura-y-luz-suave", "hora-dorada-y-hora-azul", "contraluz-y-siluetas", "balance-de-blancos"]);
   g.lecciones.forEach((id) => assert.equal(datos.lecciones.porId[id].para, "todos", id));
 });
 
@@ -791,7 +807,7 @@ prueba("glosario: regla de los tercios", () => {
 prueba("lecciones: parasol y filtro UV", () => {
   const l = cargarDatos().lecciones.porId["parasol-y-filtro-uv"];
   assert.equal(l.titulo, "Parasol y filtro UV");
-  assert.equal(l.minutos, 2);
+  assert.equal(l.minutos, 3);
   assert.equal(l.para, "camara");
   const texto = textoDeLeccion(l);
   assert.ok(/parasol/i.test(texto) && texto.includes("UV"), "habla del parasol y del filtro UV");

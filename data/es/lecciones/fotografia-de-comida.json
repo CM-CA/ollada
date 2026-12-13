@@ -58,6 +58,10 @@
       "texto": "En muchos móviles, tocar la pantalla sobre el plato enfoca y deja ajustar la exposición (más en «Toca para enfocar y exponer»). En un restaurante, busca dentro del local el sitio con mejor luz."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Balance de blancos»."
+    },
+    {
       "tipo": "pruebalo",
       "texto": "Pon un plato junto a una ventana, con la luz entrando de lado, y fotografíalo desde arriba, a 45° y de lado. ¿Cuál le queda mejor? Prueba también con un cartón blanco junto al plato."
     }

@@ -51,10 +51,12 @@
         "modos-de-medicion",
         "como-usar-el-histograma",
         "modos-de-enfoque",
+        "enfocar-a-mano",
         "raw-y-jpeg",
         "distancias-focales",
         "larga-exposicion-y-filtros",
-        "parasol-y-filtro-uv"
+        "parasol-y-filtro-uv",
+        "flash"
       ]
     },
     {
@@ -83,8 +85,26 @@
       "subtitulo": "Cómo cambia la foto con la luz que tienes.",
       "lecciones": [
         "luz-dura-y-luz-suave",
+        "hora-dorada-y-hora-azul",
         "contraluz-y-siluetas",
         "balance-de-blancos"
+      ]
+    },
+    {
+      "id": "cielo",
+      "titulo": "Sol y luna",
+      "subtitulo": "Atardeceres, amaneceres y luna: lo que ves en la pantalla Hoy.",
+      "lecciones": [
+        "atardecer-y-amanecer",
+        "fotografiar-la-luna"
+      ]
+    },
+    {
+      "id": "despues",
+      "titulo": "Después de disparar",
+      "subtitulo": "Retocar sin estropear la foto.",
+      "lecciones": [
+        "edicion-basica"
       ]
     },
     {
