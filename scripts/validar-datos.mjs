@@ -9,7 +9,7 @@
  */
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { validar } from "../src/nucleo/datos.js";
+import { validar, avisos as avisosDeLecciones } from "../src/nucleo/datos.js";
 import { IDIOMAS } from "../src/nucleo/idioma.js";
 import { cargarDeDisco, carpetaDeIdioma, idiomasDeDatos, RAIZ_DATOS as RAIZ_POR_DEFECTO } from "./datos-de-disco.mjs";
 
@@ -33,6 +33,17 @@ export function erroresDeDatos(raiz = RAIZ_DATOS) {
   return errores;
 }
 
+// Los avisos no paran nada: lo que se sale de lo recomendado (una lección de más de 10 minutos de lectura), con el idioma donde está
+export function avisosDeDatos(raiz = RAIZ_DATOS) {
+  const avisos = [];
+  let idiomas = [];
+  try { idiomas = idiomasDeDatos(raiz); } catch { return avisos; } // si no se puede leer, erroresDeDatos ya lo cuenta
+  for (const id of idiomas) {
+    try { avisosDeLecciones(cargarDeDisco(carpetaDeIdioma(id, raiz))).forEach((a) => avisos.push("data/" + id + "/: " + a)); } catch { /* idem */ }
+  }
+  return avisos;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const errores = erroresDeDatos();
   if (errores.length) {
@@ -40,4 +51,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   console.log("Datos correctos (" + idiomasDeDatos(RAIZ_DATOS).join(", ") + ").");
+  avisosDeDatos().forEach((a) => console.warn("Aviso: " + a));
 }

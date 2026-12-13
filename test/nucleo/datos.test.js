@@ -6,6 +6,7 @@ import { it } from "vitest";
 import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from "../../scripts/datos-de-disco.mjs";
 import * as Datos from "../../src/nucleo/datos.js";
 import { contarPalabras } from "../../src/nucleo/validacion/terminos.js";
+import { minutosDeLectura, palabrasDeLeccion } from "../../src/nucleo/validacion/lecciones.js";
 import { datosIncluidos, IDIOMAS_DE_DATOS } from "../../src/datos-incluidos.js";
 import { DIBUJOS } from "../../src/dibujos/index.js";
 import { FOTOS } from "../../src/fotos/index.js";
@@ -301,7 +302,7 @@ prueba("lecciones: términos del glosario", () => {
 });
 
 prueba("lecciones: límites de palabras, minutos y público", () => {
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo", texto: palabrasDe(451) }); }), "palabras"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo", texto: palabrasDe(1751) }); }), "palabras"));
   // El alt y el pie de un dibujo no cuentan para el límite
   assert.ok(!contiene(errores((c) => { bloquesDe(c).push({ tipo: "dibujo", id: "x", alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
   assert.ok(contiene(errores((c) => { c.lecciones.porId[LECCION].minutos = 0; }), "minutos"));
@@ -436,14 +437,11 @@ prueba("lecciones: «Tipos de fotografía» se parte en tres grupos, al final, y
   ["lugares", "personas", "cerca-noche"].forEach((id) => g(id).lecciones.forEach((l) => assert.equal(porId[l].para, "todos", l)));
 });
 
-// El criterio de los minutos: hasta 250 palabras de texto, 2 minutos; más, 3. (El simulador tiene poco texto pero se juega con él: 2.)
-prueba("lecciones: los minutos de cada una siguen sus palabras (hasta 250, 2 min; más, 3) y son los mismos en todos los idiomas", () => {
-  const MAX_DOS_MINUTOS = 250;
+// El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto
+prueba("lecciones: los minutos de cada una siguen sus palabras (hasta 250, 2 min; hasta 450, 3; más, 125 por minuto) y son los mismos en todos los idiomas", () => {
   const es = cargarDatos().lecciones.porId;
-  const palabras = (l) => l.bloques.reduce((n, b) => n + [b.texto, ...(b.items || [])].filter(Boolean).reduce((m, t) => m + contarPalabras(t), 0), 0);
   Object.values(es).forEach((l) => {
-    const esperado = l.bloques.some((b) => b.tipo === "simulador") || palabras(l) <= MAX_DOS_MINUTOS ? 2 : 3;
-    assert.equal(l.minutos, esperado, l.id + ": " + palabras(l) + " palabras y dice " + l.minutos + " min");
+    assert.equal(l.minutos, minutosDeLectura(palabrasDeLeccion(l)), l.id + ": " + palabrasDeLeccion(l) + " palabras y dice " + l.minutos + " min");
   });
   idiomasDeDatos().forEach((idioma) => {
     const otro = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId;

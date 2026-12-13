@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { erroresDeDatos } from "./scripts/validar-datos.mjs";
+import { erroresDeDatos, avisosDeDatos } from "./scripts/validar-datos.mjs";
 import { servicioSinConexion, huellaApp } from "./scripts/pwa.mjs";
 import { datosDeVersion } from "./scripts/version.mjs";
 
@@ -12,6 +12,7 @@ function validarDatos() {
     name: "validar-datos",
     configResolved(config) { compilando = config.command === "build"; },
     buildStart() {
+      avisosDeDatos().forEach((a) => this.warn(a));
       const errores = erroresDeDatos();
       if (!errores.length) return;
       const mensaje = "Hay un error en los datos (data/):\n - " + errores.join("\n - ");

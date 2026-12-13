@@ -25,7 +25,8 @@
     "glosario": "Glosario",
     "resultados": "Lecciones: {n}",
     "sinResultados": "No hay nada sobre «{q}». Prueba con otra palabra, por ejemplo ISO, enfoque o contraluz.",
-    "progreso": "{n} de {total} vistas"
+    "progreso": "{n} de {total} vistas",
+    "indice": "En esta lección"
   },
   "empieza": {
     "titulo": "Empieza aquí",

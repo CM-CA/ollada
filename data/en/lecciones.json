@@ -25,7 +25,8 @@
     "glosario": "Glossary",
     "resultados": "Lessons: {n}",
     "sinResultados": "Nothing about “{q}”. Try another word, for example ISO, focus or backlight.",
-    "progreso": "{n} of {total} seen"
+    "progreso": "{n} of {total} seen",
+    "indice": "In this lesson"
   },
   "empieza": {
     "titulo": "Start here",

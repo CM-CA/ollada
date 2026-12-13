@@ -52,3 +52,15 @@ const MAX_ECO = 60;
 export const textoSinResultados = (config, q) => poner(config.lecciones.indice.etiquetas.sinResultados, { q: q.length > MAX_ECO ? q.slice(0, MAX_ECO) + "…" : q });
 export const textoProgreso = (config, n, total) => poner(config.lecciones.indice.etiquetas.progreso, { n, total });
 export const textoResultados = (config, n) => poner(config.lecciones.indice.etiquetas.resultados, { n });
+
+// El índice de apartados de una lección: sus subtítulos, en orden, con la posición de su bloque (para saltar a él) y sin las marcas del glosario.
+// Con menos de tres apartados no hay índice: no hace falta para moverse por un texto corto.
+export const APARTADOS_PARA_INDICE = 3;
+export function indiceDeLeccion(leccion) {
+  const bloques = leccion && Array.isArray(leccion.bloques) ? leccion.bloques : [];
+  const apartados = bloques
+    .map((b, bloque) => ({ b, bloque }))
+    .filter(({ b }) => b && b.tipo === "subtitulo" && typeof b.texto === "string")
+    .map(({ b, bloque }) => ({ bloque, texto: b.texto.replace(/\[\[[a-z0-9-]+\|([^\]]*)\]\]/g, "$1") }));
+  return apartados.length >= APARTADOS_PARA_INDICE ? apartados : [];
+}

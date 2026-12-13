@@ -1,6 +1,6 @@
 /*
- * Validación de las lecciones de Aprender: el índice (lecciones.json: grupos y etiquetas) y cada lección (bloques, términos, dibujos citados
- * y el tope de palabras).
+ * Validación de las lecciones de Aprender: el índice (lecciones.json: grupos y etiquetas) y cada lección (bloques, términos, dibujos citados,
+ * minutos y el tope de palabras).
  */
 import { DIBUJOS } from "../../dibujos/index.js";
 import { FOTOS } from "../../fotos/index.js";
@@ -18,23 +18,48 @@ const RESULTADOS_SIMULADOR = ["muyOscura", "oscura", "bien", "clara", "muyClara"
 const CON_PASOS_SIMULADOR = ["muyOscura", "muyClara"]; // dicen cuántos pasos de luz: llevan el hueco {n}
 const TRES_NIVELES_SIMULADOR = ["fondo", "movimiento", "grano"];
 
-// Una lección se lee en 2 o 3 minutos: si pasa de aquí, se parte en dos
-export const PALABRAS_MAX_LECCION = 450;
+// Lo que se lee cómodo: unas 125 palabras por minuto. Una lección buena se lee en 10 minutos como máximo (1250 palabras): pasar de ahí avisa.
+// El tope de verdad es 1750: es el margen para trabajar una lección sin que la validación pare, y si pasa de ahí se parte en dos.
+export const PALABRAS_POR_MINUTO = 125;
+export const PALABRAS_RECOMENDADAS_LECCION = 1250;
+export const PALABRAS_MAX_LECCION = 1750;
+export const MINUTOS_MAX_LECCION = Math.ceil(PALABRAS_MAX_LECCION / PALABRAS_POR_MINUTO);
+
+// Las palabras que se leen en una lección: los textos y los elementos de las listas (no el alt ni el pie de un dibujo o una foto, ni el simulador).
+// Un término [[id|texto]] cuenta como su texto.
+const BLOQUES_DE_TEXTO = ["subtitulo", "parrafo", "idea", "pruebalo"];
+export const palabrasDeLeccion = (l) => (Array.isArray(l.bloques) ? l.bloques : []).reduce((n, b) => {
+  if (!esObjeto(b)) return n;
+  const textos = b.tipo === "lista" ? (Array.isArray(b.items) ? b.items : []) : BLOQUES_DE_TEXTO.includes(b.tipo) ? [b.texto] : [];
+  return n + textos.filter(esTexto).reduce((m, t) => m + contarPalabras(t), 0);
+}, 0);
+
+// Los minutos que dice una lección según sus palabras: hasta 250, 2; hasta 450, 3 (las lecciones cortas de siempre); después, a 125 por minuto.
+export const minutosDeLectura = (palabras) => (palabras <= 250 ? 2 : palabras <= 450 ? 3 : Math.ceil(palabras / PALABRAS_POR_MINUTO));
+
+// Las lecciones que pasan de lo recomendado (sin llegar al tope): avisos, no errores. Va sobre datos que pueden estar mal formados, así que no falla.
+export function avisosDeLecciones(config) {
+  const L = config && config.lecciones;
+  if (!esObjeto(L) || !esObjeto(L.indice) || !Array.isArray(L.indice.grupos) || !esObjeto(L.porId)) return [];
+  return L.indice.grupos.flatMap((g) => (esObjeto(g) && Array.isArray(g.lecciones) ? g.lecciones : []))
+    .filter((id) => esObjeto(L.porId[id]))
+    .map((id) => [id, palabrasDeLeccion(L.porId[id])])
+    .filter(([, p]) => p > PALABRAS_RECOMENDADAS_LECCION)
+    .map(([id, p]) => "lecciones/" + id + ": tiene " + p + " palabras y lo recomendado es " + PALABRAS_RECOMENDADAS_LECCION + " como máximo (unos " + PALABRAS_RECOMENDADAS_LECCION / PALABRAS_POR_MINUTO + " minutos de lectura)");
+}
 
 function validarLeccion(l, id, glosario, errores) {
   const d = "lecciones/" + id;
   if (l.id !== id) errores.push(d + ".id: debe ser «" + id + "» (como el nombre del archivo)");
   ["titulo", "resumen"].forEach((k) => { if (!esTexto(l[k])) errores.push(d + "." + k + ": falta el texto"); });
-  if (!esNumero(l.minutos) || l.minutos < 1 || l.minutos > 10) errores.push(d + ".minutos: debe ser un número de 1 a 10");
+  if (!esNumero(l.minutos) || !Number.isInteger(l.minutos) || l.minutos < 1 || l.minutos > MINUTOS_MAX_LECCION) errores.push(d + ".minutos: debe ser un número entero de 1 a " + MINUTOS_MAX_LECCION);
   if (!PARA_LECCION.includes(l.para)) errores.push(d + ".para: debe ser uno de " + PARA_LECCION.join(", "));
   // La revisión es opcional: la fecha del último cambio que merece avisar en Aprender («Actualizada»); igual en todos los idiomas
   if (Object.hasOwn(l, "revision") && !(typeof l.revision === "string" && REVISION.test(l.revision))) errores.push(d + ".revision: debe ser una fecha AAAA-MM-DD (con -N detrás si hay dos cambios el mismo día) o no estar");
   if (!Array.isArray(l.bloques) || !l.bloques.length) { errores.push(d + ".bloques: debe haber al menos uno"); return; }
-  let palabras = 0;
   const texto = (t, donde) => {
     if (!esTexto(t)) { errores.push(donde + ": falta el texto"); return; }
     revisarTerminos(t, donde, glosario, errores);
-    palabras += contarPalabras(t);
   };
   l.bloques.forEach((b, i) => {
     const a = d + ".bloques[" + i + "]";
@@ -59,6 +84,7 @@ function validarLeccion(l, id, glosario, errores) {
       texto(b.texto, a + ".texto");
     }
   });
+  const palabras = palabrasDeLeccion(l);
   if (palabras > PALABRAS_MAX_LECCION) errores.push(d + ": tiene " + palabras + " palabras y el máximo es " + PALABRAS_MAX_LECCION + " (si pasa, se parte en dos lecciones)");
 }
 
@@ -89,7 +115,7 @@ export function validarLecciones(config, errores) {
   const ix = L.indice;
   ["titulo", "subtitulo"].forEach((k) => { if (!esTexto(ix[k])) errores.push("lecciones.json." + k + ": falta el texto"); });
   const et = ix.etiquetas || {};
-  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue", "nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades", "buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
+  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue", "nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades", "buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso", "indice"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
   if (!esTexto(et.minutos) || !et.minutos.includes("{n}")) errores.push("lecciones.json.etiquetas.minutos: falta el texto (debe llevar el hueco {n})");
   // Los textos del buscador y del contador llevan huecos que la pantalla rellena
   [["resultados", ["{n}"]], ["sinResultados", ["{q}"]], ["progreso", ["{n}", "{total}"]]].forEach(([k, huecos]) => {
