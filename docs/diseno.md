@@ -88,7 +88,7 @@ Propuesta y decisiones en [`superpowers/specs/2026-11-22-aprender-design.md`](su
 - Barra inferior: **Hoy y Aprender** (hecho). Lugares, Glosario y Ajustes entrarán cuando existan sus pantallas.
 
 ## Estados a diseñar
-Sin conexión (última previsión con su hora: hecho), sin GPS (elegir a mano), cargando (esqueleto), primera vez sin previsión.
+Sin conexión (última previsión con su hora: hecho; al volver a la app tras 30 min o un cambio de día se pide otra: hecho), sin GPS (elegir a mano), cargando (esqueleto), primera vez sin previsión.
 
 ## Riesgos y respuestas
 - Pérdida de datos: `navigator.storage.persist()`, exportar/importar JSON, recordatorio de copia, instalar la app.

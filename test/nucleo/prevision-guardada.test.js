@@ -51,3 +51,25 @@ it("cuando(): hoy / ayer / otro día, y hace cuánto", () => {
   assert.equal(G.cuando(T0, T0 + 47 * H).hace, "hace 1 día");
   assert.equal(G.cuando(T0, T0 + 50 * H).hace, "hace 2 días");
 });
+
+// Al volver a la app (estaba en segundo plano) hay que pedir otra previsión si la que se ve ya es vieja
+const MIN = 60000;
+
+it("al volver a la app: con menos de 30 min no se pide otra; con 30 min o más, sí", () => {
+  assert.equal(G.haceFaltaRefrescar(T0, T0), false, "recién recibida");
+  assert.equal(G.haceFaltaRefrescar(T0, T0 + 29 * MIN), false, "29 min");
+  assert.equal(G.haceFaltaRefrescar(T0, T0 + 30 * MIN), true, "30 min");
+  assert.equal(G.haceFaltaRefrescar(T0, T0 + 2 * 24 * H), true, "dos días después (la app se quedó abierta desde el viernes)");
+});
+
+it("al volver a la app: si cambió el día se pide otra aunque hayan pasado pocos minutos", () => {
+  const tarde = new Date(2026, 10, 19, 23, 55).getTime(), pasadaLaMedianoche = new Date(2026, 10, 20, 0, 5).getTime();
+  assert.equal(G.haceFaltaRefrescar(tarde, pasadaLaMedianoche), true);
+  assert.equal(G.haceFaltaRefrescar(new Date(2026, 10, 19, 10, 0).getTime(), new Date(2026, 10, 19, 10, 20).getTime()), false, "mismo día y 20 min");
+});
+
+it("al volver a la app: reloj cambiado hacia atrás, o ninguna previsión que ver, también se pide", () => {
+  assert.equal(G.haceFaltaRefrescar(T0, T0 - H), true, "la previsión que se ve sería «del futuro»");
+  for (const nada of [null, undefined, NaN, "ayer", Infinity]) assert.equal(G.haceFaltaRefrescar(nada, T0), true, "sin previsión: " + String(nada));
+  assert.equal(G.haceFaltaRefrescar(T0, NaN), false, "sin hora actual fiable no se insiste");
+});
