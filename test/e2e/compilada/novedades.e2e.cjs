@@ -17,12 +17,14 @@ const CLAVE = "luz-y-foto:lecciones";
 const INDICE = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones.json"), "utf8"));
 const IDS = INDICE.grupos.flatMap((g) => g.lecciones);
 const NUEVA = "zoom-y-lentes", ACTUALIZADA = "la-rueda-de-modos", VISTA = "el-manual-de-verdad", OTRA = "fotografia-urbana";
-// Todas conocidas (con la revisión de ahora, que es «»), salvo la nueva; la actualizada se conoció con otra revisión; una ya vista
+// La revisión de cada lección tal como está en los datos («» si no tiene): así la prueba no depende de qué lecciones se hayan revisado
+const REVISION = (id) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones", id + ".json"), "utf8")).revision || "";
+// Todas conocidas (con la revisión de ahora), salvo la nueva; la actualizada se conoció con otra revisión; una ya vista
 const partida = () => {
   const abiertas = {};
-  IDS.filter((id) => id !== NUEVA).forEach((id) => { abiertas[id] = ""; });
+  IDS.filter((id) => id !== NUEVA).forEach((id) => { abiertas[id] = REVISION(id); });
   abiertas[ACTUALIZADA] = "2026-01-01";
-  return JSON.stringify({ abiertas, vistas: { [VISTA]: "" } });
+  return JSON.stringify({ abiertas, vistas: { [VISTA]: REVISION(VISTA) } });
 };
 
 async function conEstado(b, valor, opciones = {}) {

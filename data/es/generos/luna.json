@@ -6,7 +6,7 @@
   "luna": {
     "alturaMinGrados": 10,
     "solMaxGrados": -1,
-    "fraccionMinima": 0.03
+    "fraccionMinima": 0.12
   },
   "nubes": { "campo": "total", "verdeMenosDe": 30, "ambarHasta": 60 },
   "lluvia": { "momento": "cuando la luna está alta", "vetoDesde": "fuerte", "ambarSiLluviaDesde": "moderada" },
@@ -24,7 +24,7 @@
     "rojo": "Cielo muy cubierto: la luna apenas se verá. Mejor otra noche."
   },
   "motivos": {
-    "lunaNueva": "Luna nueva: casi no se ve. Buena noche para estrellas, no para la luna.",
+    "lunaNueva": "Luna casi nueva: se ve muy poco. Buena noche para estrellas, no para la luna.",
     "sinLunaAlta": "Esta noche la luna no estará alta mientras es de noche.",
     "yaPaso": "Ya no quedan horas de esta noche con la luna alta.",
     "lluviaFuerte": "Se espera lluvia fuerte mientras la luna está alta."
