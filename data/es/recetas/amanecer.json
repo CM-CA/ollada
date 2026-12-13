@@ -93,7 +93,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Empieza en 1/125 s y ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+          "controlo": "Con f/11 e ISO 100, escalera según el sol: tocando el horizonte, 1/60 s; recién salido, 1/125 s; ya alto y fuerte, 1/250 s. Antes de que salga, más lenta. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
         },
         {
           "titulo": "Enfoque",
@@ -126,7 +126,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "La luz baja deprisa: mira el [[histograma|histograma]] cada pocos minutos. Si no te da tiempo, pasa a {Av} con -1 EV."
+          "controlo": "La luz sube deprisa: mira el [[histograma|histograma]] cada pocos minutos. Si no te da tiempo, pasa a {Av} con -1 EV."
         }
       ]
     },
@@ -162,7 +162,7 @@
           "niveles": [
             "defiendo"
           ],
-          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro."
+          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro. Si el disco del sol sale grande y blanco, baja hasta -2."
         },
         {
           "titulo": "ISO",
@@ -178,7 +178,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Empieza en 1/250 s y ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+          "controlo": "Con f/8 e ISO 100, escalera según el sol: tocando el horizonte, 1/125 s; recién salido, 1/250 s; ya alto y fuerte, 1/500 s. Antes de que salga, más lenta. Si el disco del sol sale grande y blanco, un paso más rápida. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
         },
         {
           "titulo": "Enfoque",
@@ -211,7 +211,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "La luz baja deprisa: mira el [[histograma|histograma]] cada pocos minutos. Si no te da tiempo, pasa a {Av} con -1 EV."
+          "controlo": "La luz sube deprisa: mira el [[histograma|histograma]] cada pocos minutos. Si no te da tiempo, pasa a {Av} con -1 EV (-2 EV si el disco del sol sale blanco)."
         }
       ]
     },
@@ -247,8 +247,8 @@
             "defiendo",
             "controlo"
           ],
-          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro.",
-          "controlo": "-1 EV (en M con ISO automático, si tu cámara lo permite)"
+          "defiendo": "[[compensacion|-1]]: oscurece un poco para que no se queme lo más claro. Si el disco del sol sale grande y blanco, baja hasta -2.",
+          "controlo": "-1 EV (hasta -2 EV si el disco del sol sale blanco; en M con ISO automático, si tu cámara lo permite)"
         },
         {
           "titulo": "ISO",
@@ -277,7 +277,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Evaluativa (puntual en el cielo junto al sol si la escena tiene mucho contraste)"
+          "controlo": "Evaluativa (puntual en el cielo junto al sol si la escena tiene mucho contraste; con puntual no hace falta el -1 EV)"
         },
         {
           "titulo": "Truco",
@@ -355,7 +355,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Evaluativa (puntual en el cielo junto al sol si la escena tiene mucho contraste)"
+          "controlo": "Evaluativa (puntual en el cielo junto al sol si la escena tiene mucho contraste; con puntual no hace falta el -1 EV)"
         },
         {
           "titulo": "Truco",

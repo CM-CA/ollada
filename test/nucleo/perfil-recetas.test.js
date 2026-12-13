@@ -172,6 +172,54 @@ prueba("la receta del experto sin trípode deja la compensación (M con ISO auto
   assert.match(ultimo.texto, /Av con -1 EV/);
 });
 
+/* Valores de partida del experto, de las guías y de la tabla de valores de exposición (EV 12-14 antes de la puesta, 12 en la puesta,
+ * 9-11 justo después): una escalera de velocidades según el sol, no un número solo. Con el mismo EV, f/8 es un paso más rápido que f/11. */
+const textoDe = (r, titulo) => (r.pasos.find((p) => p.titulo === titulo) || {}).texto || "";
+const orden = (texto, valores) => valores.map((v) => texto.indexOf(v));
+const creciente = (xs) => xs.every((x, i) => x >= 0 && (i === 0 || x > xs[i - 1]));
+
+prueba("experto con trípode: la velocidad es una escalera según el sol (atardecer: de más rápida a más lenta; amanecer, al revés)", () => {
+  const ang = (g) => textoDe(receta(g, camara({ tripode: "si", nivel: "controlo", objetivos: ["kit"] })), "Velocidad");
+  const tele = (g) => textoDe(receta(g, camara({ tripode: "si", nivel: "controlo", objetivos: ["tele"] })), "Velocidad");
+  assert.ok(creciente(orden(ang("atardecer"), ["1/250", "1/125", "1/60"])), "atardecer angular: " + ang("atardecer"));
+  assert.ok(creciente(orden(tele("atardecer"), ["1/500", "1/250", "1/125"])), "atardecer tele: " + tele("atardecer"));
+  assert.ok(creciente(orden(ang("amanecer"), ["1/60", "1/125", "1/250"])), "amanecer angular: " + ang("amanecer"));
+  assert.ok(creciente(orden(tele("amanecer"), ["1/125", "1/250", "1/500"])), "amanecer tele: " + tele("amanecer"));
+  ["atardecer", "amanecer"].forEach((g) => {
+    assert.match(ang(g), /f\/11/, g);
+    assert.match(tele(g), /f\/8/, g);
+    assert.match(tele(g), /disco/, g + ": con tele, el disco del sol blanco pide un paso más rápido");
+    assert.doesNotMatch(ang(g), /disco/, g);
+    assert.match(ang(g), /histograma/, g + ": sigue mandando el histograma");
+  });
+});
+
+prueba("la última línea del experto habla de la luz que baja en el atardecer y de la que sube en el amanecer", () => {
+  const ultimo = (g) => textoDe(receta(g, camara({ tripode: "si", nivel: "controlo", objetivos: ["kit"] })), "Si no llegas");
+  assert.match(ultimo("atardecer"), /baja deprisa/);
+  assert.match(ultimo("amanecer"), /sube deprisa/);
+  assert.doesNotMatch(ultimo("amanecer"), /baja deprisa/);
+});
+
+prueba("con tele y el sol grande, la compensación admite -2 (medio) y la salida del experto también", () => {
+  ["atardecer", "amanecer"].forEach((g) => {
+    const medio = receta(g, camara({ tripode: "si", nivel: "defiendo", objetivos: ["tele"] }));
+    assert.match(textoDe(medio, "Compensación"), /-2/, g + ": medio con tele");
+    const medioAng = receta(g, camara({ tripode: "si", nivel: "defiendo", objetivos: ["kit"] }));
+    assert.doesNotMatch(textoDe(medioAng, "Compensación"), /-2/, g + ": medio con angular se queda en -1");
+    const exp = receta(g, camara({ tripode: "si", nivel: "controlo", objetivos: ["tele"] }));
+    assert.match(textoDe(exp, "Si no llegas"), /-2 EV/, g + ": experto con tele");
+  });
+});
+
+prueba("puntual y -1 EV son alternativas, no se suman: el experto sin trípode lo dice", () => {
+  ["atardecer", "amanecer"].forEach((g) => ["kit", "tele"].forEach((o) => {
+    const r = receta(g, camara({ tripode: "no", nivel: "controlo", objetivos: [o] }));
+    assert.match(textoDe(r, "Medición"), /puntual.*-1 EV|-1 EV.*puntual/i, g + " " + o);
+    assert.match(textoDe(r, "Medición"), /no hace falta/, g + " " + o);
+  }));
+});
+
 prueba("nombre del modo según la marca (nivel medio)", () => {
   const modo = (marca) => receta("atardecer", camara({ tripode: "si", marca, nivel: "defiendo" })).pasos[0].texto;
   assert.match(modo("canon"), /\[\[modo-av\|Av\]\]/);
