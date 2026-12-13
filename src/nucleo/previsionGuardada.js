@@ -13,6 +13,7 @@ import { locale, t } from "../idioma/index.js";
 const CLAVE = "luz-y-foto:prevision";
 const EDAD_MAXIMA_MS = 48 * 3600000;
 const RADIO_KM = 2; // el GPS no da dos veces exactamente el mismo punto
+const REFRESCO_MS = 30 * 60000; // al volver a la app, una previsión con más edad que esta se vuelve a pedir
 
 const esNumero = (n) => typeof n === "number" && Number.isFinite(n);
 
@@ -42,6 +43,15 @@ function cargar(lat, lon, ahora, almacen) {
 
 const medianoche = (ms) => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
 
+// Al volver a la app (estaba en segundo plano, a veces días), ¿hay que pedir otra previsión? `mostradaEn`: cuándo se recibió la que se ve.
+// Sí si no hay ninguna que ver, si tiene 30 min o más, si es de otro día del dispositivo o si es «del futuro» (reloj cambiado).
+function haceFaltaRefrescar(mostradaEn, ahora) {
+  if (!esNumero(mostradaEn)) return true;
+  if (!esNumero(ahora)) return false;
+  const edad = ahora - mostradaEn;
+  return edad < 0 || edad >= REFRESCO_MS || medianoche(mostradaEn) !== medianoche(ahora);
+}
+
 // Cuándo se guardó y hace cuánto, en palabras: { cuando: "hoy a las 14:32", hace: "hace 3 h" } (o «today at 14:32», «3 h ago»)
 function cuando(guardadaEn, ahora) {
   const d = new Date(guardadaEn);
@@ -52,4 +62,4 @@ function cuando(guardadaEn, ahora) {
   return { cuando: t("guardada.cuando", { dia, hora: hm(guardadaEn) }), hace };
 }
 
-export { CLAVE, EDAD_MAXIMA_MS, RADIO_KM, sirve, guardar, cargar, cuando };
+export { CLAVE, EDAD_MAXIMA_MS, RADIO_KM, REFRESCO_MS, sirve, guardar, cargar, cuando, haceFaltaRefrescar };

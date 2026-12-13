@@ -65,9 +65,10 @@ function sinPrevisionNueva(lat, lon, error) {
 
 export function reintentar() { if (hoy.lugar && !hoy.consultando) consultar(hoy.lugar.lat, hoy.lugar.lon, { conservarVista: true }); }
 
-// Al volver la conexión, o al volver a la app, se reintenta solo si se estaba enseñando la previsión guardada
+// Al volver la conexión, o al volver a la app, se pide otra previsión si se estaba enseñando la guardada o si la que se ve ya es vieja
+// (una app instalada se queda en segundo plano horas o días; sin esto enseñaría la luna y el atardecer del día en que se abrió)
 let escuchando = false;
-function reintentarSiHaceFalta() { if (hoy.sinConexion) reintentar(); }
+function reintentarSiHaceFalta() { if (hoy.sinConexion || Guardada.haceFaltaRefrescar(mostrada, Date.now())) reintentar(); }
 export function escucharConexion() {
   if (escuchando) return;
   escuchando = true;
