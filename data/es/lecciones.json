@@ -47,8 +47,7 @@
         "modos-de-medicion",
         "modos-de-enfoque",
         "raw-y-jpeg",
-        "distancias-focales",
-        "larga-exposicion-y-filtros"
+        "distancias-focales"
       ]
     },
     {
@@ -81,8 +80,7 @@
       "titulo": "Sol y luna",
       "subtitulo": "Atardeceres, amaneceres y luna: lo que ves en la pantalla Hoy.",
       "lecciones": [
-        "atardecer-y-amanecer",
-        "fotografiar-la-luna"
+        "atardecer-y-amanecer"
       ]
     },
     {
@@ -115,8 +113,7 @@
       "lecciones": [
         "fotografia-macro",
         "fotografia-de-comida",
-        "fotografia-nocturna",
-        "astrofotografia"
+        "fotografia-nocturna"
       ]
     }
   ]

@@ -271,10 +271,10 @@ prueba("lecciones: una foto debe existir en src/fotos/ y llevar su texto alterna
 // Las fotos de las lecciones son de una misma fuente de Vigo, de noche, y van por pares con el mismo encuadre (se comparan a simple vista)
 const FOTOS_DE_LECCION = {
   "fotografia-urbana": ["fuente-quemada", "fuente-protegida"], // «Si te sale así»: +1 y -1, mismo tiempo e ISO
-  "larga-exposicion-y-filtros": ["fuente-agua-congelada", "fuente-agua-en-velo"] // 1/125 s y 1 s
+  "fotografia-nocturna": ["fuente-agua-congelada", "fuente-agua-en-velo"] // 1/125 s y 1 s
 };
 
-prueba("lecciones: Fotografía urbana y Larga exposición enseñan con dos fotos de la fuente, en español y en inglés", () => {
+prueba("lecciones: Fotografía urbana y Noche y larga exposición enseñan con dos fotos de la fuente, en español y en inglés", () => {
   for (const idioma of idiomasDeDatos()) {
     for (const [id, esperadas] of Object.entries(FOTOS_DE_LECCION)) {
       const fotos = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId[id].bloques.filter((b) => b.tipo === "foto");
@@ -364,7 +364,7 @@ const dibujosDe = (l) => l.bloques.filter((b) => b.tipo === "dibujo").map((b) =>
 prueba("lecciones: «Ajustes y equipo» trae los ajustes en orden, con las lecciones unidas (modos y manual, medir la luz, enfocar, objetivos)", () => {
   const g = cargarDatos().lecciones.indice.grupos.find((x) => x.id === "ajustes");
   assert.equal(g.titulo, "Ajustes y equipo");
-  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "modos-de-medicion", "modos-de-enfoque", "raw-y-jpeg", "distancias-focales", "larga-exposicion-y-filtros"]);
+  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "modos-de-medicion", "modos-de-enfoque", "raw-y-jpeg", "distancias-focales"]);
 });
 
 /* ---------- El simulador de exposición: un tipo de bloque con su propio texto ---------- */
@@ -407,10 +407,10 @@ prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, despu
   assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
   // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
   grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
-  // Todas las lecciones están en un solo grupo (la validación lo exige) y son las 25
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son las 22
   const ids = grupos.flatMap((g) => g.lecciones);
-  assert.equal(ids.length, 25);
-  assert.equal(new Set(ids).size, 25);
+  assert.equal(ids.length, 22);
+  assert.equal(new Set(ids).size, 22);
 });
 
 prueba("lecciones: «Tipos de fotografía» se parte en tres grupos, al final, y sus lecciones son para todos", () => {
@@ -419,7 +419,7 @@ prueba("lecciones: «Tipos de fotografía» se parte en tres grupos, al final, y
   assert.deepEqual(indice.grupos.map((x) => x.titulo).slice(-3), ["Lugares", "Personas y animales", "De cerca y de noche"]);
   assert.deepEqual(g("lugares").lecciones, ["fotografia-de-paisaje", "fotografia-urbana", "fotografia-de-arquitectura", "fotografia-de-viajes"]);
   assert.deepEqual(g("personas").lecciones, ["fotografia-de-retrato", "familia-y-ninos", "fotografia-de-mascotas", "fauna-y-aves", "fotografia-deportiva"]);
-  assert.deepEqual(g("cerca-noche").lecciones, ["fotografia-macro", "fotografia-de-comida", "fotografia-nocturna", "astrofotografia"]);
+  assert.deepEqual(g("cerca-noche").lecciones, ["fotografia-macro", "fotografia-de-comida", "fotografia-nocturna"]);
   ["lugares", "personas", "cerca-noche"].forEach((id) => g(id).lecciones.forEach((l) => assert.equal(porId[l].para, "todos", l)));
 });
 
@@ -512,20 +512,6 @@ prueba("lecciones: fotografía urbana", () => {
   assert.ok(palabrasDeLeccion(l) <= PALABRAS_RECOMENDADAS_LECCION, "pasa de lo recomendado: " + palabrasDeLeccion(l) + " palabras");
 });
 
-prueba("lecciones: fotografía nocturna", () => {
-  const l = cargarDatos().lecciones.porId["fotografia-nocturna"];
-  assert.equal(l.titulo, "Fotografía nocturna");
-  assert.ok(l.minutos >= 2 && l.minutos <= 3);
-  const texto = textoDeLeccion(l);
-  [/trípode/i, /temporizador/i, /disparador remoto/i, /ISO bajo/, /f\/8/, /f\/11/, /estrellas/i, /segundos/i, /estela/i, /enfoque manual/i, /autoenfoque/i, /amplía/i, /prueba/i, /ISO alto/, /duplicarse/i, /histograma/i, /brillo/i, /El móvil: tocar, luz baja y zoom/, /Medir la luz y comprobarla/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(l.bloques.some((b) => b.tipo === "idea") && l.bloques.some((b) => b.tipo === "pruebalo"), "lleva idea clave y «pruébalo hoy»");
-  assert.deepEqual(dibujosDe(l), ["nocturna"]);
-  assert.ok(!/\b(Canon|Nikon|Sony|EOS)\b/.test(texto), "no ata la lección a una marca de cámara");
-  assert.ok(/en muchos móviles|según tu móvil/i.test(texto), "dice dónde cambia de un móvil a otro");
-  assert.ok(!/batería|vista nocturna/i.test(texto), "lo que tiene una sola fuente se queda fuera (batería, vista nocturna)");
-  assert.ok(texto.split(/\s+/).length <= 450, "pasa de 450 palabras: " + texto.split(/\s+/).length);
-});
-
 prueba("lecciones: fotografía de retrato", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-retrato"];
   assert.equal(l.titulo, "Fotografía de retrato");
@@ -580,9 +566,49 @@ const comunes = (l, titulo, dibujo, extra = []) => {
   return texto;
 };
 
-prueba("lecciones: larga exposición y filtros", () => {
-  const texto = comunes(cargarDatos().lecciones.porId["larga-exposicion-y-filtros"], "Larga exposición y filtros", "largaexp");
-  [/trípode/i, /temporizador/i, /ISO/, /apertura/i, /modo manual/i, /Bulb/, /30 segundos/i, /filtro ND/i, /pasos/i, /1\/8 s/, /8 s/, /sedoso/i, /estelas/i].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
+const revisionDe = (idioma, id) => JSON.parse(readFileSync("data/" + idioma + "/lecciones/" + id + ".json", "utf8")).revision;
+
+prueba("lecciones: Sol y luna (atardecer, amanecer y luna, en una sola, con el sol según el objetivo y la escalera de velocidades)", () => {
+  const texto = unida(cargarDatos().lecciones.porId["atardecer-y-amanecer"], "Sol y luna", ["sol", "luna"], "todos", MARCAS);
+  [/Hoy/, /antes/i, /medición puntual/i, /evaluativa/i, /compensación/i, /-2/, /histograma/i, /silueta/i, /hora azul/i, /brújula/i,
+    /medio grado/i, /menos del 1 %/, /8 %/, /gran angular/i, /tele/i, /primer plano/i, /tercio inferior/i, /nunca mires al sol/i,
+    /1\/250 s/, /1\/125 s/, /1\/60 s/, /1\/500/, /f\/11/, /f\/8/, /al revés/i, /segundos/i, /1\/300 s/,
+    /luna llena/i, /1\/125 s/, /cráteres/i, /400 mm/, /luna fina/i, /Composición/, /Medir la luz y comprobarla/, /Enfocar: automático y a mano/,
+    /El móvil: tocar, luz baja y zoom/, /La luz: dura, suave, dorada y azul/, /Fotografía de paisaje/, /Noche y larga exposición/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  // La medición puntual y la compensación son dos formas de lo mismo: no se suman
+  assert.ok(/no las dos a la vez/i.test(texto), "dice que se elige una forma, no las dos");
+  assert.ok(!/puntual[^.]*y además[^.]*compensación|compensación \(-1 o -2\) para que los colores/i.test(texto), "ya no pide puntual y además compensación");
+  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "atardecer-y-amanecer"), "2026-12-14", idioma);
+});
+
+prueba("lecciones: Noche y larga exposición (fotografía nocturna, astrofotografía y larga exposición y filtros, en una sola)", () => {
+  const texto = unida(cargarDatos().lecciones.porId["fotografia-nocturna"], "Noche y larga exposición", ["largaexp", "nocturna", "astro"], "todos", MARCAS);
+  // Larga exposición y filtros ND
+  [/trípode/i, /temporizador/i, /disparador remoto/i, /ISO/, /apertura/i, /modo manual/i, /Bulb/, /30 segundos/i, /filtro ND/i, /pasos/i, /1\/8 s/, /8 s/, /sedoso/i, /estelas?/i,
+  // De noche
+    /ISO alto/, /ISO lo más bajo posible/i, /f\/8/, /f\/11/, /duplicarse/i, /prueba/i, /histograma/i, /brillo/i, /autoenfoque/i, /enfoque manual/i, /amplía/i,
+  // Estrellas
+    /lejos de las luces/i, /despejad/i, /luna nueva/i, /gran angular/i, /f\/2,8/, /1600/, /6400/, /rayitas/i, /estrella más brillante/i, /zoom digital/i, /más pequeño/i, /no vuelvas a tocar/i, /RAW/, /balance de blancos/i, /luz roja/i,
+  // Móvil y remisiones
+    /en muchos móviles/i, /modo noche/i, /modo astro/i, /El móvil: tocar, luz baja y zoom/, /Medir la luz y comprobarla/, /RAW, color y edición/, /Sol y luna/, /Enfocar: automático y a mano/, /Objetivos, parasol y filtro UV/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/batería|vista nocturna/i.test(texto), "lo que tiene una sola fuente se queda fuera (batería, vista nocturna)");
+  assert.ok(!/regla de los 500|regla de los 600|NPF|dos segundos|ojos se adaptan|adaptación/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista)");
+  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-nocturna"), "2026-12-14", idioma);
+});
+
+prueba("lecciones: «Sol y luna» y «Noche y larga exposición» son para todos, y las tres lecciones de origen ya no existen en ningún idioma", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const g = (id) => indice.grupos.find((x) => x.id === id);
+  assert.deepEqual(g("cielo").lecciones, ["atardecer-y-amanecer"]);
+  assert.equal(porId["atardecer-y-amanecer"].para, "todos");
+  assert.equal(porId["fotografia-nocturna"].para, "todos");
+  for (const idioma of ["es", "en"]) {
+    const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
+    ["fotografiar-la-luna", "astrofotografia", "larga-exposicion-y-filtros"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " ya no existe"));
+  }
 });
 
 prueba("lecciones: Medir la luz y comprobarla (los modos de medición y el histograma, en una sola)", () => {
@@ -671,16 +697,6 @@ prueba("lecciones: fotografía macro", () => {
   assert.ok(!/tubo|hielo|nevera|frío|f\/22|difracción|zoom digital/i.test(texto.replace(/tubos de extensión/gi, "")), "lo que tiene una sola fuente se queda fuera (enfriar insectos, difracción, zoom digital)");
 });
 
-prueba("lecciones: astrofotografía", () => {
-  const texto = comunes(cargarDatos().lecciones.porId["astrofotografia"], "Astrofotografía", "astro");
-  [/lejos de las luces/i, /despejad/i, /luna nueva/i, /trípode/i, /temporizador|disparador remoto/i, /gran angular/i, /f\/2,8/, /ISO/, /1600/, /6400/, /segundos/i, /rayitas/i, /enfoque manual/i, /amplía/i, /estrella más brillante/i, /zoom digital/i, /más pequeño/i, /no vuelvas a tocar/i, /RAW/, /balance de blancos/i, /luz roja/i, /en muchos móviles/i, /modo noche/i, /El móvil: tocar, luz baja y zoom/, /RAW, color y edición/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(!/regla de los 500|regla de los 600|NPF|dos segundos|ojos se adaptan|adaptación/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista)");
-});
-
-prueba("lecciones: astrofotografía lleva la revisión del 13 de diciembre (zoom y enfoque) en los dos idiomas", () => {
-  for (const idioma of ["es", "en"]) assert.equal(JSON.parse(readFileSync("data/" + idioma + "/lecciones/astrofotografia.json", "utf8")).revision, "2026-12-13", idioma);
-});
-
 prueba("lecciones: fauna y aves", () => {
   const texto = comunes(cargarDatos().lecciones.porId["fauna-y-aves"], "Fauna y aves", "fauna");
   [/teleobjetivo/i, /distancia/i, /despacio/i, /bruscos/i, /nido/i, /1\/1000 s/, /apertura/i, /enfoque continuo/i, /ráfaga/i, /ojo/i, /amanecer/i, /atardecer/i, /hora dorada/i, /altura de sus ojos/i, /fondo/i, /en muchos móviles/i, /espera/i, /Objetivos, parasol y filtro UV/, /Fotografía deportiva/, /El móvil: tocar, luz baja y zoom/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -693,10 +709,9 @@ prueba("lecciones: fotografía de mascotas", () => {
   assert.ok(!/ventana|modo retrato|estrés|pelo blanco|sesiones cortas/i.test(texto), "lo que tiene una sola fuente se queda fuera (luz de ventana, modo retrato, señales de estrés, sesiones cortas)");
 });
 
-prueba("lecciones: fauna y aves remite a «Objetivos, parasol y filtro UV» y a la deportiva; astrofotografía, a la nocturna", () => {
+prueba("lecciones: fauna y aves remite a «Objetivos, parasol y filtro UV» y a la deportiva", () => {
   const l = cargarDatos().lecciones.porId;
   assert.ok(/Fotografía deportiva/.test(textoDeLeccion(l["fauna-y-aves"])) && /Objetivos, parasol y filtro UV/.test(textoDeLeccion(l["fauna-y-aves"])));
-  assert.ok(/Fotografía nocturna/.test(textoDeLeccion(l["astrofotografia"])), "astrofotografía no enlaza «Fotografía nocturna»");
 });
 
 prueba("lecciones: fotografía de viajes", () => {
@@ -788,7 +803,7 @@ prueba("luna casi nueva: el enlace a la lección lleva texto y apunta a una lecc
   assert.ok(contiene(e, "casiNueva.enlace"), e.join("\n"));
   IDIOMAS_DE_DATOS.forEach((id) => {
     const l = datosIncluidos(id).generos.luna.casiNueva;
-    assert.equal(l.leccion, "astrofotografia", id);
+    assert.equal(l.leccion, "fotografia-nocturna", id);
     assert.ok(l.enlace.length > 5, id);
   });
 });
