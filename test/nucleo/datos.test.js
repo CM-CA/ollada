@@ -641,9 +641,12 @@ prueba("lecciones: RAW, color y edición (RAW y JPEG, balance de blancos y edici
   const l = cargarDatos().lecciones.porId["raw-y-jpeg"];
   const texto = unida(l, "RAW, color y edición", ["rawjpeg", "blancos", "edicion"], "todos", /\b(Canon|EOS|Samsung|Lightroom)\b/);
   [/sensor/i, /comprim/i, /negativo digital/i, /bandas/i, /RAW\+JPEG/, /luz difícil/i, /bombilla/i, /Kelvin/, /luces mezcladas/i, /modo Pro/i, /histograma/i, /halos/i, /preajuste/i, /Composición/, /La luz: dura, suave, dorada y azul/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  // Snapseed: los nombres de las herramientas, el ejemplo con una foto de hora dorada y el aviso de que los nombres cambian
-  [/Snapseed/, /gratuita/i, /no es destructiva/i, /cambian según el móvil/i, /Recortar y girar/, /Perspectiva/, /Ajustar/, /Selectivo/, /Pincel/, /Curvas/, /Revelado RAW/, /hora dorada/i, /guarda una copia/i].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(/foto de hora dorada/i.test(JSON.stringify(l.bloques)), "lleva el ejemplo de una foto de hora dorada");
+  // Snapseed: los nombres de las herramientas, el ejemplo de editar un retrato y el aviso de que los nombres cambian
+  [/Snapseed/, /gratuita/i, /no es destructiva/i, /cambian según el móvil/i, /Recortar y girar/, /Ajustar/, /Selectivo/, /Retrato/, /Suavizar piel/, /Aclarar ojos/, /Destacar rostro/, /Revelado RAW/, /guarda una copia/i, /Fotografía de retrato/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  const bloques = JSON.stringify(l.bloques);
+  assert.ok(/Un ejemplo: editar un retrato/.test(bloques), "lleva el ejemplo de editar un retrato");
+  assert.ok(!/foto de hora dorada/i.test(bloques), "el ejemplo ya no es una foto de hora dorada");
+  assert.ok(/porcelana/i.test(bloques) && /se reconoce/i.test(bloques), "avisa de no pasarse con la piel y de que la persona se reconozca");
   assert.ok(!/«RAW, color y edición»/.test(texto), "no se cita a sí misma");
 });
 

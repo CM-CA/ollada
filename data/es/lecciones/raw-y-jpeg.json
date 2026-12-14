@@ -2,7 +2,7 @@
   "id": "raw-y-jpeg",
   "titulo": "RAW, color y edición",
   "resumen": "Qué formato elegir, cómo arreglar el color y cómo editar sin pasarte, también en el móvil con Snapseed.",
-  "minutos": 9,
+  "minutos": 10,
   "para": "todos",
   "revision": "2026-12-14",
   "bloques": [
@@ -168,20 +168,20 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Un ejemplo: una foto de hora dorada"
+      "texto": "Un ejemplo: editar un retrato"
     },
     {
       "tipo": "parrafo",
-      "texto": "Es un orden de trabajo, no una receta: cuánto tocar depende de tu foto. Abre la foto en Snapseed y ve a las herramientas:"
+      "texto": "Es un orden de trabajo, no una receta: cuánto tocar depende de tu foto, y en un retrato lo que más se nota es la piel y los ojos. Abre la foto en Snapseed y ve a las herramientas:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Recortar y girar: endereza el horizonte. Si las líneas de un edificio se caen, usa antes Perspectiva.",
-        "Ajustar (en otras versiones, «Ajustar imagen» o «Mejorar foto»): baja un poco las luces si el cielo se quema y sube las sombras para ver el suelo. La calidez, poco o nada: la luz ya es cálida y lo típico es pasarse.",
-        "Selectivo: toca un punto del suelo oscuro y aclara solo ahí; pon otro en el cielo y dale algo de contraste o saturación. Si la zona es irregular, usa el Pincel.",
-        "Curvas (opcional): una «S» muy suave da contraste. La parte izquierda de la curva son las sombras y la derecha, las luces.",
-        "Compara con la original antes de guardar, y guarda una copia en vez de sobrescribirla."
+        "Recortar y girar: endereza la foto (una cabeza o un horizonte torcidos sin querer se notan mucho) y recorta para que la cara quede donde quieres.",
+        "Ajustar (en otras versiones, «Ajustar imagen» o «Mejorar foto»): lo primero es la luz de la cara. Sube un poco las sombras si queda oscura (con una ventana detrás, por ejemplo) y baja las luces si hay zonas quemadas. Mira la piel: si sale naranja o azulada, mueve la calidez poco a poco hasta que parezca la de verdad.",
+        "Selectivo: pon un punto en las ojeras, o en la parte de la cara que haya quedado oscura, y sube el brillo muy poco, solo ahí. Un tutorial usa entre 15 y 17 en las ojeras; más deja una mirada rara.",
+        "Retrato (en algunas versiones, «Mejora de caras»): tiene tres ajustes. «Suavizar piel» uniforma la textura, «Aclarar ojos» enfoca los ojos y aclara el blanco, y «Destacar rostro» ilumina la cara y oscurece lo de alrededor. Quédate corto: un tutorial usa en torno a 30 en suavizar piel y en torno a 35 en aclarar ojos, y avisa de que pasarse deja la piel como de porcelana y un brillo artificial en los ojos. Deja «Destacar rostro» a cero si la cara ya estaba bien iluminada.",
+        "Compara con la original antes de guardar: ¿se sigue viendo la textura de la piel y la persona se reconoce? Guarda una copia en vez de sobrescribirla."
       ]
     },
     {
@@ -190,11 +190,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Para seguir: «La luz: dura, suave, dorada y azul»."
+      "texto": "Para seguir: «Fotografía de retrato» y «La luz: dura, suave, dorada y azul»."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Coge una foto tuya de hora dorada, ábrela en Snapseed y sigue los cinco pasos. Antes de guardar, compárala con la original y quédate con lo que se vea natural."
+      "texto": "Coge un retrato tuyo (o de otra persona, con su permiso), ábrelo en Snapseed y sigue los cinco pasos con poca fuerza. Antes de guardar, compáralo con la original: si la piel parece de plástico o los ojos brillan de más, retrocede."
     }
   ]
 }

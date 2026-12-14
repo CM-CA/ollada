@@ -2,7 +2,7 @@
   "id": "raw-y-jpeg",
   "titulo": "RAW, color and editing",
   "resumen": "Which format to pick, how to fix the color and how to edit without overdoing it, also on a phone with Snapseed.",
-  "minutos": 9,
+  "minutos": 10,
   "para": "todos",
   "revision": "2026-12-14",
   "bloques": [
@@ -168,20 +168,20 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "An example: a golden-hour photo"
+      "texto": "An example: editing a portrait"
     },
     {
       "tipo": "parrafo",
-      "texto": "This is a working order, not a recipe: how much to touch depends on your photo. Open the photo in Snapseed and go to the tools:"
+      "texto": "This is a working order, not a recipe: how much to touch depends on your photo, and in a portrait what shows most is the skin and the eyes. Open the photo in Snapseed and go to the tools:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Crop and rotate: straighten the horizon. If a building's lines lean, use Perspective first.",
-        "Tune Image: lower the highlights a little if the sky is blowing out and raise the shadows to see the ground. Warmth, a little or none: the light is already warm and the usual mistake is overdoing it.",
-        "Selective: tap a point on the dark ground and brighten only there; put another on the sky and give it some contrast or saturation. If the area is irregular, use the Brush.",
-        "Curves (optional): a very gentle “S” adds contrast. The left side of the curve is the shadows and the right side, the highlights.",
-        "Compare with the original before saving, and save a copy instead of overwriting it."
+        "Crop and rotate: straighten the photo (a head or a horizon tilted by accident really shows) and crop so the face sits where you want it.",
+        "Tune Image: first, the light on the face. Raise the shadows a little if it is dark (a window behind the person, say) and lower the highlights if there are blown-out areas. Check the skin: if it comes out orange or bluish, move the warmth little by little until it looks real.",
+        "Selective: put a point on the dark circles under the eyes, or on any part of the face that came out dark, and raise the brightness very little, only there. One tutorial uses between 15 and 17 on the dark circles; more gives an odd look.",
+        "Portrait (in some versions, “Face”): it has three settings. “Skin Smoothing” evens out the texture, “Eye Clarity” sharpens the eyes and brightens the whites, and “Face Spotlight” brightens the face and darkens its surroundings. Keep them low: one tutorial uses around 30 on skin smoothing and around 35 on eye clarity, and warns that overdoing it leaves the skin looking like porcelain and gives the eyes an artificial shine. Leave “Face Spotlight” at zero if the face was already well lit.",
+        "Compare with the original before saving: can you still see the texture of the skin, and would the person recognize themselves? Save a copy instead of overwriting it."
       ]
     },
     {
@@ -190,11 +190,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Related: “Light: hard, soft, golden and blue”."
+      "texto": "Related: “Portrait photography” and “Light: hard, soft, golden and blue”."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Take one of your golden-hour photos, open it in Snapseed and follow the five steps. Before saving, compare it with the original and keep what looks natural."
+      "texto": "Take a portrait of your own (or of someone else, with their permission), open it in Snapseed and follow the five steps with a light hand. Before saving, compare it with the original: if the skin looks like plastic or the eyes glow too much, go back."
     }
   ]
 }
