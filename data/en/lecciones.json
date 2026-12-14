@@ -33,8 +33,6 @@
     "subtitulo": "The basics, for anyone starting out.",
     "lecciones": [
       "la-rueda-de-modos",
-      "el-manual-de-verdad",
-      "simulador-de-exposicion",
       "toca-para-enfocar-y-exponer",
       "luz-baja-y-modo-noche",
       "lo-basico-de-la-composicion"
@@ -47,16 +45,11 @@
       "subtitulo": "To remember what each setting does and when to use it.",
       "lecciones": [
         "la-rueda-de-modos",
-        "el-manual-de-verdad",
-        "simulador-de-exposicion",
         "modos-de-medicion",
-        "como-usar-el-histograma",
         "modos-de-enfoque",
-        "enfocar-a-mano",
         "raw-y-jpeg",
         "distancias-focales",
         "larga-exposicion-y-filtros",
-        "parasol-y-filtro-uv",
         "flash"
       ]
     },

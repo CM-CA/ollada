@@ -15,7 +15,7 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
 
 const PERFIL = { equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const LETRA_ANCHA = "* { font-family: 'DejaVu Sans', sans-serif !important; }";
-const URL = "#/aprender/simulador-de-exposicion";
+const URL = "#/aprender/la-rueda-de-modos";
 
 const lectura = (p) => p.evaluate(() => ({
   resultado: document.querySelector(".sim-frase").textContent.trim(),

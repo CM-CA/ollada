@@ -62,16 +62,16 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
   titulo("B: marcar una lección como vista sube el contador, también tras recargar, y la fila se marca");
   {
     const { ctx, p } = await abrir(b, base, PERFIL_CAMARA);
-    ok((await progreso(p)) === "0 de 4 vistas", "al empezar: «" + (await progreso(p)) + "»");
+    ok((await progreso(p)) === "0 de " + paraEquipo("camara").length + " vistas", "al empezar: «" + (await progreso(p)) + "»");
     await p.click(EMPIEZA + " a[href='#/aprender/la-rueda-de-modos']");
     await p.waitForSelector("[data-accion=marcar-vista]");
     await p.click("[data-accion=marcar-vista]");
     await p.click("a.volver"); await p.waitForSelector("ol.lecciones");
-    ok((await progreso(p)) === "1 de 4 vistas", "tras marcarla: «" + (await progreso(p)) + "»");
+    ok((await progreso(p)) === "1 de " + paraEquipo("camara").length + " vistas", "tras marcarla: «" + (await progreso(p)) + "»");
     const fila = (await filas(p, EMPIEZA))[0];
     ok(fila.id === "la-rueda-de-modos" && /Vista/.test(fila.etq), "la fila lleva «Vista»: " + JSON.stringify(fila));
     await p.reload(); await p.waitForSelector("ol.lecciones");
-    ok((await progreso(p)) === "1 de 4 vistas", "al recargar sigue: «" + (await progreso(p)) + "»");
+    ok((await progreso(p)) === "1 de " + paraEquipo("camara").length + " vistas", "al recargar sigue: «" + (await progreso(p)) + "»");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -95,7 +95,7 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     ok(await p.locator("[data-testid=resultados-estado][role=status]").count() === 1, "el estado es una región «status» (se lee al cambiar)");
 
     await buscar(p, "histograma");
-    ok((await ids(p, RESULTADOS))[0] === "como-usar-el-histograma", "«histograma»: primero la del título");
+    ok((await ids(p, RESULTADOS))[0] === "modos-de-medicion", "«histograma»: primero la que lo lleva en el resumen");
     await buscar(p, "NIÑOS");
     ok((await ids(p, RESULTADOS))[0] === "familia-y-ninos", "«NIÑOS» (mayúsculas y eñe): primero «Familia y niños»");
     await buscar(p, "ninos");
@@ -187,7 +187,7 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
   {
     const { ctx, p } = await abrir(b, base, PERFIL_CAMARA, { locale: "en-US" });
     const t = await p.locator(".pagina").innerText();
-    ok(/Start here/.test(t) && /0 of 4 seen/.test(t), "«Start here» y el contador en inglés");
+    ok(/Start here/.test(t) && new RegExp("0 of " + paraEquipo("camara").length + " seen").test(t), "«Start here» y el contador en inglés");
     ok(await p.getByRole("searchbox", { name: "Search" }).count() === 1, "el campo se llama «Search»");
     await buscar(p, "iso");
     ok(/^Lessons: \d+$/.test(await estado(p)), "estado: «" + (await estado(p)) + "»");

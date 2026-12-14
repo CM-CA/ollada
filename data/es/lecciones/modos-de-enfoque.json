@@ -1,9 +1,10 @@
 {
   "id": "modos-de-enfoque",
-  "titulo": "Modos de enfoque",
-  "resumen": "Cuándo se mueve el enfoque y dónde mira la cámara.",
-  "minutos": 3,
+  "titulo": "Enfocar: automático y a mano",
+  "resumen": "Cuándo se mueve el enfoque, dónde mira la cámara y qué hacer cuando el autoenfoque falla.",
+  "minutos": 5,
   "para": "camara",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Para enfocar bien, decide dos cosas: cuándo enfoca la cámara (el modo) y dónde mira (la zona)."
+      "texto": "Para enfocar bien, decide dos cosas: cuándo enfoca la cámara (el modo) y dónde mira (la zona). Y cuando el autoenfoque no sabe dónde mirar, enfoca tú."
     },
     {
       "tipo": "subtitulo",
@@ -42,19 +43,59 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Ojos y sujetos"
+      "texto": "Ojos, sujetos y un botón aparte"
     },
     {
       "tipo": "parrafo",
       "texto": "Muchas cámaras reconocen caras y ojos, y algunas también animales, aves y vehículos. Activarlo ayuda sobre todo en retratos y con fauna."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Algunas cámaras tienen un botón trasero (AF-ON) que enfoca sin usar el disparador. Así enfocas con el pulgar y el disparador solo dispara."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pon el enfoque simple y haz una foto a alguien parado. Luego pon el continuo y fotografía a alguien que camina hacia ti. Revisa cuál sale nítida."
+    },
+    {
       "tipo": "subtitulo",
-      "texto": "Un botón aparte"
+      "texto": "Cuando el autoenfoque falla"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "De noche: estrellas, luna y luces lejanas. Hay poca luz y poco contraste, y el autoenfoque se pierde.",
+        "De muy cerca, en [[macro|macro]]: a pocos centímetros la cámara duda y es mejor que muevas tú el enfoque.",
+        "Detrás de un cristal o una reja: el autoenfoque suele enfocar lo que está delante.",
+        "Cuando la cámara se pasa la vida adelante y atrás sin fijarse."
+      ]
+    },
+    {
+      "tipo": "dibujo",
+      "id": "manual",
+      "alt": "Dos dibujos de la misma luz lejana sobre un fondo oscuro. En el primero (1), desenfocada, la luz es un círculo grande y difuso. En el segundo (2), enfocada, es un punto pequeño y nítido.",
+      "pie": "1 Desenfocada: un círculo grande. 2 Enfocada: el punto más pequeño."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Enfocar a mano"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pasa a [[enfoque-manual|enfoque manual]]: suele ser un interruptor AF/MF en el objetivo o un ajuste de la cámara.",
+        "Activa la lupa de la pantalla (en muchas cámaras, un botón con una lupa) y amplía la imagen sobre lo que quieres nítido. Solo sirve para ver mejor: la foto no sale ampliada, aunque se parezca al [[zoom-digital|zoom digital]].",
+        "Gira el aro despacio. Pásate y vuelve: has llegado cuando lo enfocado es lo más pequeño y nítido.",
+        "Quita la lupa, encuadra y no vuelvas a tocar el aro."
+      ]
+    },
+    {
+      "tipo": "idea",
+      "texto": "Cuando el autoenfoque no sabe dónde enfocar, enfoca tú: algo está enfocado cuando se ve lo más pequeño y nítido que puede verse."
     },
     {
       "tipo": "parrafo",
-      "texto": "Algunas cámaras tienen un botón trasero (AF-ON) que enfoca sin usar el disparador. Así enfocas con el pulgar y el disparador solo dispara."
+      "texto": "Algunas cámaras ayudan: pintan de color los bordes que están nítidos («focus peaking» o resalte del enfoque), y cuando lo que te importa se colorea, está enfocado. Otras confirman con un punto verde en el visor."
     },
     {
       "tipo": "subtitulo",
@@ -66,7 +107,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pon el enfoque simple y haz una foto a alguien parado. Luego pon el continuo y fotografía a alguien que camina hacia ti. Revisa cuál sale nítida."
+      "texto": "Esta noche, pon la cámara en manual, apunta a la luz más lejana que veas, amplía con la lupa y gira el aro despacio hasta que sea un punto pequeño. Haz una foto y mírala ampliada para comprobarlo."
     }
   ]
 }

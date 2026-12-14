@@ -12,13 +12,13 @@ prueba("lecciones: la lista agrupa y trae lo que se ve en cada fila", () => {
   assert.equal(lista[0].titulo, "Ajustes y equipo");
   assert.equal(lista[0].subtitulo, "Para recordar qué hace cada ajuste y cuándo usarlo.");
   assert.deepEqual(lista[0].lecciones[0], {
-    id: "la-rueda-de-modos", titulo: "La rueda de modos", resumen: "Qué modo usar y cuándo, sin liarte.", minutos: 3, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || ""
+    id: "la-rueda-de-modos", titulo: "Modos de disparo y manual", resumen: "Qué modo usar y qué da (y cuesta) cada ajuste, con un simulador para probarlo.", minutos: 7, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || ""
   });
 });
 
 prueba("lecciones: leccionPorId da la lección completa o null", () => {
   const c = cargarDatos();
-  assert.equal(leccionPorId(c, "la-rueda-de-modos").titulo, "La rueda de modos");
+  assert.equal(leccionPorId(c, "la-rueda-de-modos").titulo, "Modos de disparo y manual");
   assert.ok(leccionPorId(c, "la-rueda-de-modos").bloques.length > 0);
   assert.equal(leccionPorId(c, "xyz"), null);
   assert.equal(leccionPorId(c, undefined), null);
@@ -42,10 +42,10 @@ prueba("lecciones: todasLasLecciones da id y revisión de cada una, en el orden 
   c.lecciones.porId["la-rueda-de-modos"].revision = "2026-12-01";
   assert.equal(todasLasLecciones(c).find((l) => l.id === "la-rueda-de-modos").revision, "2026-12-01");
   assert.equal(listaDeLecciones(c)[0].lecciones[0].revision, "2026-12-01");
-  assert.equal(todasLasLecciones(c).find((l) => l.id === "el-manual-de-verdad").revision, "");
+  assert.equal(todasLasLecciones(c).find((l) => l.id === "flash").revision, "");
 });
 
-const IDS_EMPIEZA = ["la-rueda-de-modos", "el-manual-de-verdad", "simulador-de-exposicion", "toca-para-enfocar-y-exponer", "luz-baja-y-modo-noche", "lo-basico-de-la-composicion"];
+const IDS_EMPIEZA = ["la-rueda-de-modos", "toca-para-enfocar-y-exponer", "luz-baja-y-modo-noche", "lo-basico-de-la-composicion"];
 const idsDe = (g) => g.lecciones.map((l) => l.id);
 
 prueba("lecciones: «Empieza aquí» sin perfil trae todas las básicas, con lo que se ve en cada fila", () => {
@@ -53,13 +53,13 @@ prueba("lecciones: «Empieza aquí» sin perfil trae todas las básicas, con lo 
   assert.equal(e.id, "empieza");
   assert.equal(e.titulo, "Empieza aquí");
   assert.deepEqual(idsDe(e), IDS_EMPIEZA);
-  assert.deepEqual(e.lecciones[0], { id: "la-rueda-de-modos", titulo: "La rueda de modos", resumen: "Qué modo usar y cuándo, sin liarte.", minutos: 3, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || "" });
+  assert.deepEqual(e.lecciones[0], { id: "la-rueda-de-modos", titulo: "Modos de disparo y manual", resumen: "Qué modo usar y qué da (y cuesta) cada ajuste, con un simulador para probarlo.", minutos: 7, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || "" });
 });
 
 prueba("lecciones: «Empieza aquí» se adapta al equipo: con móvil sin las de cámara, con cámara sin las de móvil", () => {
   const c = cargarDatos();
   assert.deepEqual(idsDe(empiezaAqui(c, "movil")), ["toca-para-enfocar-y-exponer", "luz-baja-y-modo-noche", "lo-basico-de-la-composicion"]);
-  assert.deepEqual(idsDe(empiezaAqui(c, "camara")), ["la-rueda-de-modos", "el-manual-de-verdad", "simulador-de-exposicion", "lo-basico-de-la-composicion"]);
+  assert.deepEqual(idsDe(empiezaAqui(c, "camara")), ["la-rueda-de-modos", "lo-basico-de-la-composicion"]);
 });
 
 prueba("lecciones: «Empieza aquí» con un equipo que no existe (o sin saberlo) enseña todas", () => {

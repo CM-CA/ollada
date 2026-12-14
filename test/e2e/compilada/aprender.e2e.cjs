@@ -25,7 +25,7 @@ const LECCIONES = Object.fromEntries(IDS.map((id) => [id, JSON.parse(fs.readFile
 const TITULOS = Object.fromEntries(IDS.map((id) => [id, LECCIONES[id].titulo]));
 const PARA = Object.fromEntries(IDS.map((id) => [id, INDICE.etiquetas.para[LECCIONES[id].para]]));
 // Que los datos de ejemplo no se hayan vaciado: estas lecciones tienen que estar, con su título y su etiqueta
-const ESPERADAS = { "la-rueda-de-modos": ["La rueda de modos", "Para cámara"], "el-manual-de-verdad": ["El manual de verdad", "Para cámara"], "simulador-de-exposicion": ["Simulador de exposición", "Para cámara"], "como-usar-el-histograma": ["Cómo usar el histograma", "Para cámara"], "parasol-y-filtro-uv": ["Parasol y filtro UV", "Para cámara"], "toca-para-enfocar-y-exponer": ["Toca para enfocar y exponer", "Para móvil"], "luz-baja-y-modo-noche": ["Luz baja y modo noche", "Para móvil"], "zoom-y-lentes": ["Zoom y lentes: cuál usar", "Para móvil"], "lo-basico-de-la-composicion": ["Lo básico de la composición", "Para todos"], "el-encuadre": ["El encuadre", "Para todos"], "lineas-y-puntos-de-fuga": ["Líneas y puntos de fuga", "Para todos"], "luz-dura-y-luz-suave": ["Luz dura y luz suave", "Para todos"], "contraluz-y-siluetas": ["Contraluz y siluetas", "Para todos"], "balance-de-blancos": ["Balance de blancos", "Para todos"], "raw-y-jpeg": ["RAW y JPEG", "Para todos"], "modos-de-medicion": ["Modos de medición", "Para cámara"], "modos-de-enfoque": ["Modos de enfoque", "Para cámara"], "larga-exposicion-y-filtros": ["Larga exposición y filtros", "Para cámara"], "distancias-focales": ["Distancias focales", "Para todos"], "fotografia-de-paisaje": ["Fotografía de paisaje", "Para todos"], "fotografia-deportiva": ["Fotografía deportiva", "Para todos"], "fotografia-urbana": ["Fotografía urbana", "Para todos"], "fotografia-nocturna": ["Fotografía nocturna", "Para todos"], "fotografia-de-retrato": ["Fotografía de retrato", "Para todos"], "fotografia-de-arquitectura": ["Fotografía de arquitectura", "Para todos"], "fotografia-macro": ["Fotografía macro", "Para todos"], "astrofotografia": ["Astrofotografía", "Para todos"], "fauna-y-aves": ["Fauna y aves", "Para todos"], "fotografia-de-mascotas": ["Fotografía de mascotas", "Para todos"], "fotografia-de-viajes": ["Fotografía de viajes", "Para todos"], "fotografia-de-comida": ["Fotografía de comida", "Para todos"], "familia-y-ninos": ["Familia y niños", "Para todos"] };
+const ESPERADAS = { "la-rueda-de-modos": ["Modos de disparo y manual", "Para cámara"], "toca-para-enfocar-y-exponer": ["Toca para enfocar y exponer", "Para móvil"], "luz-baja-y-modo-noche": ["Luz baja y modo noche", "Para móvil"], "zoom-y-lentes": ["Zoom y lentes: cuál usar", "Para móvil"], "lo-basico-de-la-composicion": ["Lo básico de la composición", "Para todos"], "el-encuadre": ["El encuadre", "Para todos"], "lineas-y-puntos-de-fuga": ["Líneas y puntos de fuga", "Para todos"], "luz-dura-y-luz-suave": ["Luz dura y luz suave", "Para todos"], "contraluz-y-siluetas": ["Contraluz y siluetas", "Para todos"], "balance-de-blancos": ["Balance de blancos", "Para todos"], "raw-y-jpeg": ["RAW y JPEG", "Para todos"], "modos-de-medicion": ["Medir la luz y comprobarla", "Para cámara"], "modos-de-enfoque": ["Enfocar: automático y a mano", "Para cámara"], "larga-exposicion-y-filtros": ["Larga exposición y filtros", "Para cámara"], "distancias-focales": ["Objetivos, parasol y filtro UV", "Para todos"], "fotografia-de-paisaje": ["Fotografía de paisaje", "Para todos"], "fotografia-deportiva": ["Fotografía deportiva", "Para todos"], "fotografia-urbana": ["Fotografía urbana", "Para todos"], "fotografia-nocturna": ["Fotografía nocturna", "Para todos"], "fotografia-de-retrato": ["Fotografía de retrato", "Para todos"], "fotografia-de-arquitectura": ["Fotografía de arquitectura", "Para todos"], "fotografia-macro": ["Fotografía macro", "Para todos"], "astrofotografia": ["Astrofotografía", "Para todos"], "fauna-y-aves": ["Fauna y aves", "Para todos"], "fotografia-de-mascotas": ["Fotografía de mascotas", "Para todos"], "fotografia-de-viajes": ["Fotografía de viajes", "Para todos"], "fotografia-de-comida": ["Fotografía de comida", "Para todos"], "familia-y-ninos": ["Familia y niños", "Para todos"] };
 
 const activo = (p) => p.evaluate(() => [...document.querySelectorAll("nav.nav-inferior a")].filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.textContent.trim()));
 const hash = (p) => p.evaluate(() => location.hash);
@@ -66,7 +66,7 @@ ejecutar("aprender", async ({ b, base }) => {
     // El perfil de PERFIL es de cámara: «Empieza aquí» no lleva las de móvil
     const paraCamara = INDICE.empieza.lecciones.filter((id) => ["todos", "camara"].includes(LECCIONES[id].para));
     ok(l.empieza.join() === paraCamara.join() && !l.empieza.includes("toca-para-enfocar-y-exponer"), "«Empieza aquí», con perfil de cámara: " + l.empieza.join(", "));
-    ok(l.filas[0].href === "#/aprender/la-rueda-de-modos" && l.filas[0].t === "La rueda de modos" && l.filas[0].min === "3 min" && l.filas[0].r.length > 0, "la primera fila: " + JSON.stringify(l.filas[0]));
+    ok(l.filas[0].href === "#/aprender/la-rueda-de-modos" && l.filas[0].t === "Modos de disparo y manual" && l.filas[0].min === "7 min" && l.filas[0].r.length > 0, "la primera fila: " + JSON.stringify(l.filas[0]));
     ok(l.foco === "H1" && l.scroll === 0, "el foco va al título y la ventana está arriba (" + l.foco + ", " + l.scroll + ")");
     ok((await activo(p)).join() === "Aprender", "Aprender pasa a ser el activo (" + (await activo(p)) + ")");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
@@ -87,8 +87,8 @@ ejecutar("aprender", async ({ b, base }) => {
       idea: (document.querySelector(".bloque-idea") || { textContent: "" }).textContent, pruebalo: (document.querySelector(".bloque-pruebalo") || { textContent: "" }).textContent,
       foco: document.activeElement && document.activeElement.tagName, scroll: window.scrollY
     }));
-    ok(l.h1 === "La rueda de modos", "el título es «La rueda de modos» (" + l.h1 + ")");
-    ok(l.meta === "3 min · Para cámara", "la línea de datos: «" + l.meta + "»");
+    ok(l.h1 === "Modos de disparo y manual", "el título es «Modos de disparo y manual» (" + l.h1 + ")");
+    ok(l.meta === "7 min · Para cámara", "la línea de datos: «" + l.meta + "»");
     ok(l.tipos.includes("bloque-idea") && l.tipos.includes("bloque-parrafo") && l.tipos.includes("bloque-lista") && l.tipos.includes("bloque-subtitulo") && l.tipos.includes("bloque-pruebalo"), "un elemento por tipo de bloque (" + l.tipos.join(",") + ")");
     ok(/Av/.test(l.idea) && /Tv/.test(l.idea), "el bloque idea nombra Av y Tv");
     ok(/Pruébalo hoy/.test(l.pruebalo), "el bloque de práctica lleva «Pruébalo hoy»");
@@ -175,7 +175,7 @@ ejecutar("aprender", async ({ b, base }) => {
     await p.reload(); await p.waitForSelector("figure.dibujo svg");
     const ancho = await p.evaluate(() => document.querySelector("figure.dibujo svg").getBoundingClientRect().width);
     ok(ancho > 0, "recargando la lección sin red, el dibujo se pinta (" + Math.round(ancho) + " px)");
-    ok(await p.locator("h1.apr-titulo").innerText() === "La rueda de modos", "y la lección también");
+    ok(await p.locator("h1.apr-titulo").innerText() === "Modos de disparo y manual", "y la lección también");
     await ctx.close();
   }
 
@@ -251,17 +251,17 @@ ejecutar("aprender", async ({ b, base }) => {
       const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
       await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
       const a = await enlaceDe(p, "atardecer");
-      ok(a && a.href === "#/aprender/la-rueda-de-modos" && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes("La rueda de modos · 3 min"), "Atardecer con cámara: el enlace a La rueda de modos (" + JSON.stringify(a) + ")");
+      ok(a && a.href === "#/aprender/la-rueda-de-modos" && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes("Modos de disparo y manual · 7 min"), "Atardecer con cámara: el enlace a Modos de disparo y manual (" + JSON.stringify(a) + ")");
       const orden = await p.evaluate(() => { const l = document.querySelector("#receta a.aprende-por-que"), ol = document.querySelector("#receta ol"); return !!(ol.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); });
       ok(orden, "va después de los pasos");
       const luna = await enlaceDe(p, "luna");
       ok(luna && luna.href === "#/aprender/la-rueda-de-modos", "Noche con trípode «a veces» (hoy sin él): también la rueda de modos (" + JSON.stringify(luna) + ")");
       await p.click("[data-tripode=si]");
       const manual = await p.evaluate(() => { const a = document.querySelector("#receta a.aprende-por-que"); return a ? a.getAttribute("href") : null; });
-      ok(manual === "#/aprender/el-manual-de-verdad", "al decir que hoy sí llevas trípode, la receta pasa a modo M y el enlace a El manual de verdad (" + manual + ")");
+      ok(manual === "#/aprender/la-rueda-de-modos", "al decir que hoy sí llevas trípode, la receta pasa a modo M y el enlace sigue en «Modos de disparo y manual» (" + manual + ")");
       await p.click("#receta a.aprende-por-que");
       await p.waitForSelector(".leccion-meta");
-      ok(await hash(p) === "#/aprender/el-manual-de-verdad" && await p.locator("h1").innerText() === "El manual de verdad", "al pulsarlo se abre esa lección (" + await hash(p) + ")");
+      ok(await hash(p) === "#/aprender/la-rueda-de-modos" && await p.locator("h1").innerText() === "Modos de disparo y manual", "al pulsarlo se abre esa lección (" + await hash(p) + ")");
       ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
       await ctx.close();
     }
@@ -270,7 +270,7 @@ ejecutar("aprender", async ({ b, base }) => {
       await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
       await enlaceDe(p, "amanecer");
       await p.click("#receta a.aprende-por-que"); await p.waitForSelector(".leccion-meta");
-      ok(await hash(p) === "#/aprender/la-rueda-de-modos" && await p.locator("h1").innerText() === "La rueda de modos", "el enlace de la receta abre la lección");
+      ok(await hash(p) === "#/aprender/la-rueda-de-modos" && await p.locator("h1").innerText() === "Modos de disparo y manual", "el enlace de la receta abre la lección");
       await ctx.close();
     }
     {
@@ -295,6 +295,43 @@ ejecutar("aprender", async ({ b, base }) => {
       ok(r.derecha <= r.borde + 0.5 && r.pagina <= 0 && r.alto >= 44, esquema + ", " + ancho + " px, letra ancha: el enlace cabe (" + Math.round(r.derecha) + " de " + r.borde + ", alto " + Math.round(r.alto) + ")");
       await ctx.close();
     }
+  }
+
+  titulo("K: el índice de apartados: sale con tres o más, lleva a cada subtítulo, es tocable y no cambia la dirección");
+  {
+    const { ctx, p } = await nuevaPagina(b, { viewport: { width: 360, height: 800 }, perfil: PERFIL, lugar: LUGAR });
+    await p.goto(base + "#/aprender/modos-de-medicion"); await p.waitForSelector(".leccion-meta");
+    const l = await p.evaluate(() => ({
+      navs: document.querySelectorAll("nav.indice-leccion").length,
+      etiqueta: (document.querySelector("nav.indice-leccion") || { getAttribute: () => "" }).getAttribute("aria-label"),
+      botones: [...document.querySelectorAll("nav.indice-leccion button")].map((x) => x.textContent.trim()),
+      subtitulos: [...document.querySelectorAll("h3.bloque-subtitulo")].map((h) => h.textContent.trim()),
+      trasLaMeta: !!document.querySelector(".apr-meta + nav.indice-leccion"),
+      bajo: Math.min(...[...document.querySelectorAll("nav.indice-leccion button")].map((x) => x.getBoundingClientRect().height))
+    }));
+    ok(l.navs === 1 && l.etiqueta === "En esta lección", "hay un índice, con su nombre accesible (" + l.navs + ", «" + l.etiqueta + "»)");
+    ok(l.botones.length >= 5 && l.botones.join("|") === l.subtitulos.join("|"), "un botón por cada subtítulo, en su orden: " + l.botones.join(" | "));
+    ok(l.trasLaMeta, "va justo después de los minutos, antes del primer bloque");
+    ok(l.bajo >= 44, "cada botón se toca bien (" + Math.round(l.bajo) + " px de alto)");
+    const ultimo = l.botones.length - 1;
+    await p.locator("nav.indice-leccion button").nth(ultimo).click();
+    await p.waitForFunction((t) => { const h = document.activeElement; return !!h && h.tagName === "H3" && h.textContent.trim() === t; }, l.subtitulos[ultimo]);
+    await p.waitForFunction(() => { const y = window.scrollY; if (window.__y === y) return true; window.__y = y; return false; }, null, { polling: 120 });
+    const pos = await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { top: r.top, alto: window.innerHeight, y: window.scrollY, hash: location.hash }; });
+    ok(pos.y > 0 && pos.top >= -1 && pos.top < pos.alto, "al pulsar el último, su subtítulo queda a la vista y con el foco (a " + Math.round(pos.top) + " px del borde, " + Math.round(pos.y) + " px de scroll)");
+    ok(pos.hash === "#/aprender/modos-de-medicion", "la dirección no cambia (" + pos.hash + ")");
+    ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+    await ctx.close();
+  }
+  {
+    // Sin tres apartados no hay índice: se comprueba con los datos, con la primera lección que tenga menos
+    const corta = IDS.find((id) => LECCIONES[id].bloques.filter((x) => x.tipo === "subtitulo").length < 3);
+    if (corta) {
+      const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
+      await p.goto(base + "#/aprender/" + corta); await p.waitForSelector(".leccion-meta");
+      ok(await p.locator("nav.indice-leccion").count() === 0, corta + ": con menos de tres apartados, sin índice");
+      await ctx.close();
+    } else console.log("   (todas las lecciones tienen tres apartados o más: no hay una corta que probar)");
   }
 
   titulo("F: medidas: 320, 360 y 390 px, claro y oscuro, letra normal y ancha");
