@@ -1,9 +1,10 @@
 {
   "id": "fotografia-de-mascotas",
-  "titulo": "Pet photography",
-  "resumen": "At their level, in soft light and with patience: photos of your dog or your cat.",
-  "minutos": 2,
+  "titulo": "Pets, wildlife and sports",
+  "resumen": "Getting to their level, soft light, a fast shutter speed, continuous focus and burst to photograph pets, wild animals and sports.",
+  "minutos": 6,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,11 +14,11 @@
     },
     {
       "tipo": "idea",
-      "texto": "Get to your pet's level, look for soft light and shoot fast. The rest is patience."
+      "texto": "With animals and sports, the camera has to be faster than the subject: a short shutter speed, focus that follows it and several photos in a row. With animals, get to their level and, if they are wild, keep your distance."
     },
     {
       "tipo": "subtitulo",
-      "texto": "At their level"
+      "texto": "With your pet: at their level"
     },
     {
       "tipo": "parrafo",
@@ -25,7 +26,7 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Soft light"
+      "texto": "With your pet: soft light"
     },
     {
       "tipo": "parrafo",
@@ -33,12 +34,11 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Fast and patient"
+      "texto": "With your pet: patience"
     },
     {
       "tipo": "lista",
       "items": [
-        "A shutter speed of 1/500 s or faster if it moves, and [[rafaga|burst]]: out of many photos, some will come out well.",
         "To make it look at the camera, use a toy, a small treat or a noise.",
         "Patience: let it get used to the camera and move slowly.",
         "A simple background. If you blur it with a wide-open [[apertura|aperture]], the clutter disappears."
@@ -46,19 +46,84 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "With your phone"
+      "texto": "Fast shutter speed"
     },
     {
       "tipo": "parrafo",
-      "texto": "Crouch down and tap the screen on its eyes to focus, as in “The phone: tap, low light and zoom”. On many phones burst is done by holding down the shutter button: use it if it moves."
+      "texto": "Everything that moves lasts an instant, and with a slow shutter speed it comes out blurred. These are starting shutter speeds:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "A pet that moves: a [[velocidad|shutter speed]] of 1/500 s or faster.",
+        "An animal that flies or runs: 1/1000 s or faster.",
+        "Sports: 1/500 s or faster, and 1/1000 s or faster if the subject is very fast, like a ball or a motorbike."
+      ]
+    },
+    {
+      "tipo": "dibujo",
+      "id": "deporte",
+      "alt": "Two ways of photographing movement, and a burst. With a slow shutter speed, 1/60 s, the ball comes out blurred, with a trail. With a fast shutter speed, 1/1000 s, it comes out frozen. Below, five photos in a row from a burst, with one of them marked as the best.",
+      "pie": "1/60 s: it comes out blurred. 1/1000 s: it freezes. Burst: several photos in a row and you keep the best one."
     },
     {
       "tipo": "parrafo",
-      "texto": "Related: “Wildlife and birds”."
+      "texto": "Set the camera to [[modo-tv|Tv or S]]: you choose the shutter speed and the camera adjusts the rest. A short shutter speed lets little light in: open the [[apertura|aperture]] all the way (the background will also come out blurrier) and, if it still comes out dark, raise the [[iso|ISO]]: a photo with some grain is better than a blurred one."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Focus, burst and anticipation"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "[[enfoque-continuo|Continuous focus]] (AF-C or Servo, depending on the brand): the camera keeps focusing on the subject while it moves, if you hold the shutter button halfway.",
+        "[[rafaga|Burst]]: hold down the shutter button and the camera takes many photos in a row. Do it in bursts of one or two seconds, because the memory fills up.",
+        "Anticipate: notice where the play is going to happen (the goal, the finish line) and wait there with your focus ready.",
+        "If you can't get closer, use a zoom or a telephoto lens."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Wildlife: keep your distance"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A frightened animal leaves or changes its behavior, and getting too close can disturb it, especially if there is a nest. Use a telephoto lens or a long zoom (more in “Lenses, hood and UV filter”), move slowly and without sudden gestures, and if the animal gets restless, back off. Stay still and wait for it to calm down."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "With wild animals, get to the level of their eyes too, even if you have to crouch or lie down, and focus on the eye. Look at the background: a clean one makes the animal stand out. Many are more active at sunrise and sunset, in the soft, warm light of the [[hora-dorada|golden hour]]."
+    },
+    {
+      "tipo": "dibujo",
+      "id": "fauna",
+      "alt": "A bird perched on a branch, seen from the side. On the left, a camera at the same height as the bird's eye, with a dotted line between them. A focus square marks the eye: 1, eye in focus. The camera is at the animal's level: 2, at its level. Behind, the background is blurry and clean: 3, clean background.",
+      "pie": "1 Focus on the eye. 2 Get to the animal's level. 3 A clean, blurry background."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With a phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Crouch down and tap the screen on the animal's eyes to focus, as in “The phone: tap, low light and zoom”. On many phones burst is done by holding down the shutter button; on the iPhone, by sliding it to the left. It works better with good light: with little, movement comes out blurry. A phone's zoom doesn't reach nearly as far as a telephoto lens: with wildlife, wait for the animal to come closer; in sports, use the zoom buttons (2x, 3x) instead of pinching, or move closer yourself."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Portrait and family”."
     },
     {
       "tipo": "pruebalo",
       "texto": "Photograph your dog or cat from their level, in soft light, and once more from above. Compare which one gets you closer to them."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Find a place with birds, like the edge of a pond or a tree with birds, and sit still for a while. When they move, take a burst with a fast shutter speed and count how many come out sharp."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Photograph someone running or a moving ball, in daylight. Take a burst (on a camera, in Tv at 1/500 s or faster) and pick the best photo. Count how many come out sharp out of ten."
     }
   ]
 }

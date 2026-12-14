@@ -1,9 +1,10 @@
 {
   "id": "fotografia-de-mascotas",
-  "titulo": "Fotografía de mascotas",
-  "resumen": "A su altura, con luz suave y paciencia: fotos de tu perro o de tu gato.",
-  "minutos": 2,
+  "titulo": "Mascotas, fauna y deporte",
+  "resumen": "Ponerte a su altura, luz suave, tiempo rápido, enfoque continuo y ráfaga para fotografiar mascotas, animales salvajes y deporte.",
+  "minutos": 6,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,11 +14,11 @@
     },
     {
       "tipo": "idea",
-      "texto": "Ponte a la altura de tu mascota, busca luz suave y dispara rápido. Lo demás es paciencia."
+      "texto": "Con animales y deporte, la cámara tiene que ser más rápida que el sujeto: tiempo corto, enfoque que lo siga y varias fotos seguidas. Con los animales, ponte a su altura y, si son salvajes, mantén la distancia."
     },
     {
       "tipo": "subtitulo",
-      "texto": "A su altura"
+      "texto": "Con tu mascota: a su altura"
     },
     {
       "tipo": "parrafo",
@@ -25,7 +26,7 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Luz suave"
+      "texto": "Con tu mascota: luz suave"
     },
     {
       "tipo": "parrafo",
@@ -33,12 +34,11 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Rápido y con paciencia"
+      "texto": "Con tu mascota: paciencia"
     },
     {
       "tipo": "lista",
       "items": [
-        "Tiempo de 1/500 s o más rápido si se mueve, y [[rafaga|ráfaga]]: de muchas fotos, alguna saldrá bien.",
         "Para que mire a la cámara, usa un juguete, un premio pequeño o un ruido.",
         "Paciencia: deja que se acostumbre a la cámara y muévete despacio.",
         "Un fondo sencillo. Si lo desenfocas con la [[apertura|apertura]] abierta, el desorden desaparece."
@@ -46,19 +46,84 @@
     },
     {
       "tipo": "subtitulo",
+      "texto": "Tiempo rápido"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Todo lo que se mueve dura un instante, y con un tiempo lento sale movido. Estos son tiempos de partida:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Una mascota que se mueve: [[velocidad|tiempo]] de 1/500 s o más rápido.",
+        "Un animal que vuela o corre: 1/1000 s o más.",
+        "Deporte: 1/500 s o más rápido, y 1/1000 s o más si el sujeto es muy rápido, como un balón o una moto."
+      ]
+    },
+    {
+      "tipo": "dibujo",
+      "id": "deporte",
+      "alt": "Dos formas de fotografiar un movimiento y una ráfaga. Con un tiempo lento, 1/60 s, la pelota sale movida, con estela. Con un tiempo rápido, 1/1000 s, sale congelada. Debajo, cinco fotos seguidas de una ráfaga y una de ellas marcada como la mejor.",
+      "pie": "1/60 s: sale movido. 1/1000 s: se congela. Ráfaga: varias fotos seguidas y te quedas con la mejor."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Pon la cámara en [[modo-tv|Tv o S]]: eliges el tiempo y la cámara ajusta el resto. Un tiempo corto deja entrar poca luz: abre la [[apertura|apertura]] al máximo (el fondo, además, saldrá más borroso) y, si aun así sale oscura, sube el [[iso|ISO]]: es mejor una foto con algo de grano que una movida."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Enfoque, ráfaga y anticipación"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "[[enfoque-continuo|Enfoque continuo]] (AF-C o Servo, según la marca): la cámara sigue enfocando al sujeto mientras se mueve, si mantienes el disparador a medias.",
+        "[[rafaga|Ráfaga]]: mantén pulsado el disparador y la cámara hace muchas fotos seguidas. Hazla en tandas de uno o dos segundos, porque la memoria se llena.",
+        "Anticípate: fíjate dónde va a pasar la jugada (la portería, la meta) y espera allí con el enfoque preparado.",
+        "Si no puedes acercarte, usa un zoom o un teleobjetivo."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Fauna: mantén la distancia"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Un animal asustado se va o cambia de comportamiento, y acercarte demasiado puede molestarlo, sobre todo si hay un nido. Usa un teleobjetivo o un zoom largo (más en «Objetivos, parasol y filtro UV»), muévete despacio y sin gestos bruscos, y si el animal se inquieta, retrocede. Quédate quieto y espera a que se tranquilice."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Con los animales salvajes, ponte también a la altura de sus ojos, aunque tengas que agacharte o tumbarte, y enfoca el ojo. Mira el fondo: uno limpio hace destacar al animal. Muchos están más activos al amanecer y al atardecer, con la luz suave y cálida de la [[hora-dorada|hora dorada]]."
+    },
+    {
+      "tipo": "dibujo",
+      "id": "fauna",
+      "alt": "Un pájaro posado en una rama, visto de lado. A la izquierda, una cámara a la misma altura que el ojo del pájaro, con una línea de puntos entre los dos. Un cuadrado de enfoque marca el ojo: 1, ojo enfocado. La cámara está a la altura del animal: 2, a su altura. Detrás, el fondo sale borroso y limpio: 3, fondo limpio.",
+      "pie": "1 Enfoca el ojo. 2 Ponte a la altura del animal. 3 Un fondo limpio y borroso."
+    },
+    {
+      "tipo": "subtitulo",
       "texto": "Con el móvil"
     },
     {
       "tipo": "parrafo",
-      "texto": "Agáchate y toca la pantalla sobre sus ojos para enfocar, como en «El móvil: tocar, luz baja y zoom». En muchos móviles la ráfaga se hace manteniendo pulsado el botón de disparo: úsala si se mueve."
+      "texto": "Agáchate y toca la pantalla sobre los ojos del animal para enfocar, como en «El móvil: tocar, luz baja y zoom». En muchos móviles la ráfaga se hace manteniendo pulsado el botón de disparo; en el iPhone, deslizándolo hacia la izquierda. Funciona mejor con buena luz: con poca, el movimiento sale borroso. El zoom del móvil llega mucho menos lejos que un teleobjetivo: con la fauna, espera a que se acerque el animal; en el deporte, usa los botones de zoom (2x, 3x) en vez de pellizcar, o acércate tú."
     },
     {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Fauna y aves»."
+      "texto": "Para seguir: «Retrato y familia»."
     },
     {
       "tipo": "pruebalo",
       "texto": "Fotografía a tu perro o a tu gato desde su altura, con luz suave, y otra vez desde arriba. Compara cuál te acerca más a él."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Busca un sitio con aves, como el borde de un estanque o un árbol con pájaros, y siéntate quieto un rato. Cuando se muevan, haz una ráfaga con un tiempo rápido y cuenta cuántas salen nítidas."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Fotografía a alguien que corre o a un balón en movimiento, con luz de día. Haz una ráfaga (en cámara, en Tv a 1/500 s o más) y elige la mejor foto. Cuenta cuántas salen nítidas de diez."
     }
   ]
 }

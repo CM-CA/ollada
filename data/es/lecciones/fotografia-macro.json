@@ -1,9 +1,10 @@
 {
   "id": "fotografia-macro",
-  "titulo": "Fotografía macro",
-  "resumen": "Acercarte a lo pequeño: poca zona nítida, luz suave y una cámara que no se mueva.",
-  "minutos": 3,
+  "titulo": "De cerca: macro y comida",
+  "resumen": "Macro: poca zona nítida, luz suave y una cámara que no se mueva. Comida: luz natural de lado, el ángulo según el plato y rapidez.",
+  "minutos": 5,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,11 +14,11 @@
     },
     {
       "tipo": "idea",
-      "texto": "Cuanto más cerca estás, menos cabe nítido. En macro, lo que decide la foto es dónde enfocas y que nada se mueva."
+      "texto": "Cuanto más cerca estás, menos cabe nítido: en macro, lo que decide la foto es dónde enfocas y que nada se mueva. En la comida, luz suave de lado y el ángulo según la altura del plato."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué es"
+      "texto": "Qué es la macro"
     },
     {
       "tipo": "parrafo",
@@ -58,19 +59,63 @@
     },
     {
       "tipo": "subtitulo",
+      "texto": "La comida: la luz"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La mejor luz es la natural y suave, la de una ventana grande, con la luz entrando de lado. El sol directo da sombras duras: busca un día nublado. Un cartón o un papel blanco junto al plato devuelve luz a las sombras."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "La comida: el ángulo"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "comida",
+      "alt": "Tres dibujos de un plato visto desde ángulos distintos. 1, desde arriba: una pizza redonda vista desde arriba, con sus ingredientes repartidos, para platos planos. 2, a 45 grados: un cuenco visto en perspectiva, un buen punto de partida. 3, de lado: una hamburguesa vista de perfil, con el pan de arriba, la carne y el pan de abajo, para platos altos.",
+      "pie": "1 Desde arriba: platos planos. 2 A 45°: un buen punto de partida. 3 De lado: platos altos."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Desde arriba, para los platos planos, como una pizza o una mesa con varios platos.",
+        "A unos 45°, un buen punto de partida: sirve para muchos platos.",
+        "De lado, a la altura del plato, para los altos, como una hamburguesa o una tarta."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "La comida: rápido y sencillo"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "La comida cambia enseguida (se derrite, se seca): haz la foto pronto.",
+        "Un fondo sencillo y pocos objetos alrededor: que nada compita con el plato.",
+        "Con poca luz, usa un trípode: te deja alargar el [[velocidad|tiempo]].",
+        "Apaga el flash, sobre todo con el móvil o en un restaurante.",
+        "Las bombillas de interior tiñen la comida de naranja: ajusta el [[balance-de-blancos|balance de blancos]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
       "texto": "Con el móvil"
     },
     {
       "tipo": "parrafo",
-      "texto": "En muchos móviles hay un modo macro integrado; si no, se puede añadir una lente de clip. Apoya el móvil o usa un trípode, busca buena luz, suave si puedes, y cuida que tu sombra no caiga sobre el sujeto."
+      "texto": "En muchos móviles hay un modo macro integrado; si no, se puede añadir una lente de clip. Apoya el móvil o usa un trípode, busca buena luz, suave si puedes, y cuida que tu sombra no caiga sobre el sujeto. Con la comida, tocar la pantalla sobre el plato enfoca y deja ajustar la exposición (más en «El móvil: tocar, luz baja y zoom»). En un restaurante, busca dentro del local el sitio con mejor luz."
     },
     {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Enfocar: automático y a mano»."
+      "texto": "Para seguir: «Enfocar: automático y a mano» y «RAW, color y edición»."
     },
     {
       "tipo": "pruebalo",
       "texto": "Busca una flor o una hoja con la luz de un día nublado y apoya la cámara. Haz una foto desde cerca y mira qué parte sale nítida; si tu cámara tiene apertura, prueba abierta y cerrada. Compara."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pon un plato junto a una ventana, con la luz entrando de lado, y fotografíalo desde arriba, a 45° y de lado. ¿Cuál le queda mejor? Prueba también con un cartón blanco junto al plato."
     }
   ]
 }

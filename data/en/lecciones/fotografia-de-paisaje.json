@@ -1,9 +1,10 @@
 {
   "id": "fotografia-de-paisaje",
-  "titulo": "Landscape photography",
-  "resumen": "Layers, horizon, aperture and light so a landscape has depth and comes out sharp.",
-  "minutos": 3,
+  "titulo": "Landscape and travel",
+  "resumen": "Layers, horizon, aperture and light for a good landscape; and getting up early, changing your point of view and respecting people when you travel.",
+  "minutos": 5,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Put something in the foreground, the horizon on a third and close the aperture so everything comes out sharp."
+      "texto": "In a landscape, look for depth: something in the foreground, the horizon on a third and the aperture closed. When you travel, get up early: the light is better and there are fewer people."
     },
     {
       "tipo": "parrafo",
@@ -45,27 +46,61 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "The light"
+      "texto": "Light: get up early"
     },
     {
       "tipo": "parrafo",
-      "texto": "Avoid the strong midday sun: it gives hard shadows and a lot of contrast. At the start and end of the day the light is softer and the sky has color. That is the [[hora-dorada|golden hour]], which Today already shows you under Sunrise and Sunset."
+      "texto": "Avoid the strong midday sun: it gives hard shadows and a lot of contrast. At the start and end of the day the light is softer and the sky has color. That is the [[hora-dorada|golden hour]], which Today already shows you under Sunrise and Sunset (more in “Light: hard, soft, golden and blue”)."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "On a trip, getting up early has another advantage: early in the day there are fewer people at famous places, and it's easier to get the monument with no one in front of it."
+    },
+    {
+      "tipo": "dibujo",
+      "id": "viajes",
+      "alt": "Two drawings of the same monument. On the left, early in the morning: the sun is low, the light is soft, the shadow is long and faint and there is just one person: 1, early. On the right, at midday: the sun is high, the light is hard, the shadow is short and dark and there are many people: 2, midday.",
+      "pie": "1 Early: soft light and few people. 2 Midday: hard light and more people."
     },
     {
       "tipo": "subtitulo",
-      "texto": "With your phone"
+      "texto": "Another point of view"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Change your point of view: go up to a high spot, or try another angle and other light, instead of repeating the usual photo.",
+        "Alternate a wide photo of the place with closer ones, of details.",
+        "A person in the photo gives an idea of the size of the place."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With people"
     },
     {
       "tipo": "parrafo",
-      "texto": "The same applies: three layers, the horizon on a third with the grid turned on and the phone braced on something firm. If your phone has the 0.5x lens, fit more landscape into the photo. And tap the sky so it doesn't come out blown out, as in “The phone: tap, low light and zoom”."
+      "texto": "Ask before photographing someone up close: learn how to say hello and ask permission in their language. If they don't want to, respect that. Respect local customs too."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With a phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "Related: “Night and long exposure”."
+      "texto": "The same applies: three layers, the horizon on a third with the grid turned on and the phone braced on something firm. If your phone has the 0.5x lens, fit more landscape into the photo. For a detail, move closer yourself or use the zoom buttons (2x, 3x) instead of pinching the screen, and tap on what interests you to focus. In a landscape, tap the sky so it doesn't come out blown out, as in “The phone: tap, low light and zoom”."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Sun and moon”, “Night and long exposure” and “City and architecture” (for streets and cities)."
     },
     {
       "tipo": "pruebalo",
       "texto": "Choose a landscape with something close by. Take one photo with the horizon in the middle and another with the horizon on a third and that something in the foreground. Compare which has more depth."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pick a monument or a square and photograph it twice: first thing in the morning and at midday. Compare the light and how many people there are. Then find another point of view and a detail."
     }
   ]
 }

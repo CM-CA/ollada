@@ -56,7 +56,7 @@ ejecutar("ingles", async ({ b, base }) => {
   const pantallas = await recorrer({ b, base, locale: "en-US", conDibujos: true });
   const nombres = Object.keys(pantallas);
   ok(nombres.length >= 40, nombres.length + " pantallas recorridas (Hoy con 3 pestañas y 2 perfiles, el asistente, el selector, sin conexión, Aprender y cada lección)");
-  for (const n of ["hoy/movil/amanecer", "hoy/camara/atardecer/termino", "asistente/bienvenida", "selector/resultados", "sin-conexion", "aprender", "leccion/la-rueda-de-modos", "leccion/fotografia-deportiva/termino"]) {
+  for (const n of ["hoy/movil/amanecer", "hoy/camara/atardecer/termino", "asistente/bienvenida", "selector/resultados", "sin-conexion", "aprender", "leccion/la-rueda-de-modos", "leccion/fotografia-de-mascotas/termino"]) {
     ok(nombres.includes(n), "el recorrido incluye «" + n + "»");
   }
   for (const [n, texto] of Object.entries(pantallas)) {
@@ -66,7 +66,7 @@ ejecutar("ingles", async ({ b, base }) => {
   }
   const dibujos = Object.entries(pantallas).filter(([n]) => n.startsWith("leccion/") && !n.endsWith("/termino")).map(([, t]) => t).join("\n");
   ok(/Aperture/.test(dibujos) && /Foreground/.test(dibujos) && /Night mode/.test(dibujos), "el texto de los dibujos (SVG) está en el recorrido y en inglés");
-  ok(/Short lessons, 2 or 3 minutes\./.test(pantallas.aprender), "Aprender: «Short lessons, 2 or 3 minutes.»");
+  ok(/Lessons to learn at your own pace\./.test(pantallas.aprender), "Aprender: «Lessons to learn at your own pace.»");
 
   titulo("las horas siguen el formato del teléfono: AM/PM con en-US, 24 h con fr-FR (que también sale en inglés), 24 h con es-ES");
   for (const [locale, esperado, conAmPm] of [["en-US", "en", true], ["fr-FR", "en", false], ["es-ES", "es", false]]) {

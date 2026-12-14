@@ -51,7 +51,7 @@ Para añadir una pregunta o una variante basta con editar estos archivos; para a
 
 ## Las lecciones
 
-La pantalla Aprender sale de `data/es/lecciones.json` (el título, las etiquetas, `empieza` y los `grupos` —hoy `ajustes` («Ajustes y equipo»), `movil` («Para el móvil»), `composicion`, `luz`, `cielo` («Sol y luna»), `despues` («Después de disparar»), `lugares`, `personas` y `cerca-noche`—, cada uno con su `id`, `titulo`, `subtitulo` y la lista de ids de sus `lecciones`, en el orden en que se ven; una lección está en **un solo** grupo) y de un archivo por lección, `data/es/lecciones/<id>.json`, que repite ese `id`:
+La pantalla Aprender sale de `data/es/lecciones.json` (el título, las etiquetas, `empieza` y los `grupos` —hoy `ajustes` («Ajustes y equipo»), `movil` («Para el móvil»), `composicion-y-luz` («Composición, luz y edición»), `cielo` («Sol, luna y noche») y `tipos` («Tipos de fotografía»)—, cada uno con su `id`, `titulo`, `subtitulo` y la lista de ids de sus `lecciones`, en el orden en que se ven; una lección está en **un solo** grupo) y de un archivo por lección, `data/es/lecciones/<id>.json`, que repite ese `id`:
 
 ```json
 { "id": "la-rueda-de-modos", "titulo": "La rueda de modos", "resumen": "Qué modo usar y cuándo, sin liarte.",

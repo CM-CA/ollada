@@ -37,11 +37,12 @@ prueba("lecciones: todasLasLecciones da id y revisión de cada una, en el orden 
   const c = cargarDatos();
   const lista = todasLasLecciones(c);
   assert.deepEqual(lista.map((l) => l.id), listaDeLecciones(c).flatMap((g) => g.lecciones.map((l) => l.id)));
-  assert.ok(lista.length > 20);
+  assert.ok(lista.length > 15);
   lista.forEach((l) => assert.deepEqual(Object.keys(l).sort(), ["id", "revision"]));
   c.lecciones.porId["la-rueda-de-modos"].revision = "2026-12-01";
   assert.equal(todasLasLecciones(c).find((l) => l.id === "la-rueda-de-modos").revision, "2026-12-01");
   assert.equal(listaDeLecciones(c)[0].lecciones[0].revision, "2026-12-01");
+  delete c.lecciones.porId["fotografia-macro"].revision;
   assert.equal(todasLasLecciones(c).find((l) => l.id === "fotografia-macro").revision, "");
 });
 
