@@ -2,7 +2,7 @@
   "id": "fotografia-urbana",
   "titulo": "Urban photography",
   "resumen": "Lines, frames and patience for the street, and how to look after the lights at night.",
-  "minutos": 3,
+  "minutos": 4,
   "para": "todos",
   "bloques": [
     {
@@ -88,7 +88,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "It goes more unnoticed than a camera. To get closer, move closer yourself instead of pinching the screen, as in “Zoom and lenses”. At night, with night mode, stay still: anything that moves can come out blurry."
+      "texto": "It goes more unnoticed than a camera. To get closer, move closer yourself instead of pinching the screen, as in “The phone: tap, low light and zoom”. At night, with night mode, stay still: anything that moves can come out blurry."
     },
     {
       "tipo": "pruebalo",

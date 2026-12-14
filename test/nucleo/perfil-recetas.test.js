@@ -338,5 +338,5 @@ prueba("recetas: la de cámara enlaza a su lección (la luna en manual, a «Modo
   assert.equal(receta("luna", camara({ objetivos: ["tele"], tripode: "si" })).leccion, "la-rueda-de-modos", "luna con tele y trípode (modo M)");
   // Con móvil: la receta enlaza a la lección que más explica sus pasos (tocar y brillo; con la luna, además, la poca luz y el modo noche)
   ["amanecer", "atardecer"].forEach((g) => assert.equal(receta(g, Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", g + " con móvil"));
-  assert.equal(receta("luna", Perfil.nuevo(def)).leccion, "luz-baja-y-modo-noche", "luna con móvil");
+  assert.equal(receta("luna", Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", "luna con móvil");
 });

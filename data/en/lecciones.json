@@ -34,7 +34,6 @@
     "lecciones": [
       "la-rueda-de-modos",
       "toca-para-enfocar-y-exponer",
-      "luz-baja-y-modo-noche",
       "lo-basico-de-la-composicion"
     ]
   },
@@ -49,8 +48,7 @@
         "modos-de-enfoque",
         "raw-y-jpeg",
         "distancias-focales",
-        "larga-exposicion-y-filtros",
-        "flash"
+        "larga-exposicion-y-filtros"
       ]
     },
     {
@@ -58,9 +56,7 @@
       "titulo": "For your phone",
       "subtitulo": "For those who shoot with a phone.",
       "lecciones": [
-        "toca-para-enfocar-y-exponer",
-        "luz-baja-y-modo-noche",
-        "zoom-y-lentes"
+        "toca-para-enfocar-y-exponer"
       ]
     },
     {
@@ -68,9 +64,7 @@
       "titulo": "Composition",
       "subtitulo": "How to arrange what you see inside the photo.",
       "lecciones": [
-        "lo-basico-de-la-composicion",
-        "el-encuadre",
-        "lineas-y-puntos-de-fuga"
+        "lo-basico-de-la-composicion"
       ]
     },
     {
@@ -79,9 +73,7 @@
       "subtitulo": "How your photo changes with the light you have.",
       "lecciones": [
         "luz-dura-y-luz-suave",
-        "hora-dorada-y-hora-azul",
-        "contraluz-y-siluetas",
-        "balance-de-blancos"
+        "contraluz-y-siluetas"
       ]
     },
     {
@@ -91,14 +83,6 @@
       "lecciones": [
         "atardecer-y-amanecer",
         "fotografiar-la-luna"
-      ]
-    },
-    {
-      "id": "despues",
-      "titulo": "After shooting",
-      "subtitulo": "Editing without spoiling the photo.",
-      "lecciones": [
-        "edicion-basica"
       ]
     },
     {

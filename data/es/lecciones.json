@@ -34,7 +34,6 @@
     "lecciones": [
       "la-rueda-de-modos",
       "toca-para-enfocar-y-exponer",
-      "luz-baja-y-modo-noche",
       "lo-basico-de-la-composicion"
     ]
   },
@@ -49,8 +48,7 @@
         "modos-de-enfoque",
         "raw-y-jpeg",
         "distancias-focales",
-        "larga-exposicion-y-filtros",
-        "flash"
+        "larga-exposicion-y-filtros"
       ]
     },
     {
@@ -58,9 +56,7 @@
       "titulo": "Para el móvil",
       "subtitulo": "Para quien dispara con el móvil.",
       "lecciones": [
-        "toca-para-enfocar-y-exponer",
-        "luz-baja-y-modo-noche",
-        "zoom-y-lentes"
+        "toca-para-enfocar-y-exponer"
       ]
     },
     {
@@ -68,9 +64,7 @@
       "titulo": "Composición",
       "subtitulo": "Cómo ordenar lo que ves dentro de la foto.",
       "lecciones": [
-        "lo-basico-de-la-composicion",
-        "el-encuadre",
-        "lineas-y-puntos-de-fuga"
+        "lo-basico-de-la-composicion"
       ]
     },
     {
@@ -79,9 +73,7 @@
       "subtitulo": "Cómo cambia la foto con la luz que tienes.",
       "lecciones": [
         "luz-dura-y-luz-suave",
-        "hora-dorada-y-hora-azul",
-        "contraluz-y-siluetas",
-        "balance-de-blancos"
+        "contraluz-y-siluetas"
       ]
     },
     {
@@ -91,14 +83,6 @@
       "lecciones": [
         "atardecer-y-amanecer",
         "fotografiar-la-luna"
-      ]
-    },
-    {
-      "id": "despues",
-      "titulo": "Después de disparar",
-      "subtitulo": "Retocar sin estropear la foto.",
-      "lecciones": [
-        "edicion-basica"
       ]
     },
     {

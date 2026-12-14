@@ -42,10 +42,10 @@ prueba("lecciones: todasLasLecciones da id y revisión de cada una, en el orden 
   c.lecciones.porId["la-rueda-de-modos"].revision = "2026-12-01";
   assert.equal(todasLasLecciones(c).find((l) => l.id === "la-rueda-de-modos").revision, "2026-12-01");
   assert.equal(listaDeLecciones(c)[0].lecciones[0].revision, "2026-12-01");
-  assert.equal(todasLasLecciones(c).find((l) => l.id === "flash").revision, "");
+  assert.equal(todasLasLecciones(c).find((l) => l.id === "fotografia-macro").revision, "");
 });
 
-const IDS_EMPIEZA = ["la-rueda-de-modos", "toca-para-enfocar-y-exponer", "luz-baja-y-modo-noche", "lo-basico-de-la-composicion"];
+const IDS_EMPIEZA = ["la-rueda-de-modos", "toca-para-enfocar-y-exponer", "lo-basico-de-la-composicion"];
 const idsDe = (g) => g.lecciones.map((l) => l.id);
 
 prueba("lecciones: «Empieza aquí» sin perfil trae todas las básicas, con lo que se ve en cada fila", () => {
@@ -58,7 +58,7 @@ prueba("lecciones: «Empieza aquí» sin perfil trae todas las básicas, con lo 
 
 prueba("lecciones: «Empieza aquí» se adapta al equipo: con móvil sin las de cámara, con cámara sin las de móvil", () => {
   const c = cargarDatos();
-  assert.deepEqual(idsDe(empiezaAqui(c, "movil")), ["toca-para-enfocar-y-exponer", "luz-baja-y-modo-noche", "lo-basico-de-la-composicion"]);
+  assert.deepEqual(idsDe(empiezaAqui(c, "movil")), ["toca-para-enfocar-y-exponer", "lo-basico-de-la-composicion"]);
   assert.deepEqual(idsDe(empiezaAqui(c, "camara")), ["la-rueda-de-modos", "lo-basico-de-la-composicion"]);
 });
 

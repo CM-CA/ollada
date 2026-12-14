@@ -1,9 +1,10 @@
 {
   "id": "toca-para-enfocar-y-exponer",
-  "titulo": "Tap to focus and expose",
-  "resumen": "Where to tap and how much brightness, so the sky doesn't come out blown out.",
-  "minutos": 3,
+  "titulo": "The phone: tap, low light and zoom",
+  "resumen": "Where to tap and how much brightness, what to do in low light and which zoom to use.",
+  "minutos": 7,
   "para": "movil",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -49,6 +50,95 @@
     {
       "tipo": "pruebalo",
       "texto": "Point at a window from inside your home. Take one photo tapping the bright part (outside) and another tapping the dark part (inside). Compare how much the whole photo changes."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Low light: night mode"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "noche",
+      "alt": "Two time bars. With light, the photo lasts an instant. With night mode, the phone takes several photos in a row over a few seconds and combines them into one; you have to hold it still.",
+      "pie": "With light, an instant. With night mode, several photos in a row over a few seconds: the phone must be still."
+    },
+    {
+      "tipo": "idea",
+      "texto": "In low light, the phone needs time to see. Your part is not to move it: brace it."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "When there is little light, the phone usually turns on night mode by itself (depending on your phone, you'll see an icon or a notice on screen; on others you have to choose it in the camera's modes menu). It doesn't take one photo: it takes several in a row over a few seconds and combines them into a brighter one."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What to do in low light"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Stay still until the capture finishes. If you move during those seconds, the photo comes out blurred.",
+        "Rest the phone against a wall, a ledge or a post, or put it on a tripod: it helps a lot.",
+        "Use the timer of a few seconds, so you don't move the phone when you press the button.",
+        "Don't use the flash: on iPhone and on Pixel, with the flash on, night mode doesn't work."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The moon is different"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The moon is very bright in a very dark sky. If the phone measures the light of the whole sky, the moon comes out as a white blob. Tap on the moon and lower the brightness until its markings show, as at the start of this lesson. If it still comes out too bright, try turning night mode off."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "With a phone the moon comes out small: it works better inside a landscape, with buildings or trees."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "When night falls, take two photos of a street with lamp posts: one with the phone in your hand and another braced on a wall, with the timer. Compare the sharpness."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Zoom: buttons or fingers"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "zoom",
+      "alt": "Two ways of zooming on a phone. The 0.5x, 1x and 3x buttons usually switch lenses. With your fingers, the phone crops part of the photo and enlarges it.",
+      "pie": "Buttons: they usually switch lenses. With your fingers: it crops part of it and enlarges it."
+    },
+    {
+      "tipo": "idea",
+      "texto": "To get closer, tap the zoom buttons and don't pinch: pinching crops the photo and loses quality."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The numbers 0.5x, 1x, 2x or 3x on the camera are zoom buttons. On many phones each one switches lens: 0.5x is a wide-angle, which fits more into the photo; 1x is the main lens; 2x or 3x get closer with another lens. Which ones you have and which numbers appear depends on your phone."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Digital zoom"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If you pinch the screen, or go past the last button, the phone uses [[zoom-digital|digital zoom]]: it crops part of the photo and enlarges it. It adds no detail: the photo loses quality and looks pixelated. The software on some phones hides it, but the quality drops."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What to do with zoom"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "To get closer, tap the buttons (2x, 3x…) instead of pinching. On many phones they use another lens.",
+        "If you're already on the last button and can't reach, walk closer or take the photo without zoom and crop it afterwards: it's the same as digital zoom, but with more control.",
+        "To fit more into the photo (a landscape, a street), try 0.5x if your phone has it."
+      ]
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Take the same photo three times: with the 1x button, with a zoom button (2x or 3x) and pinching to the same framing. Enlarge all three on the screen and compare the detail."
     }
   ]
 }
