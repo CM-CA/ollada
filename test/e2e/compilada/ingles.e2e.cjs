@@ -106,8 +106,8 @@ ejecutar("ingles", async ({ b, base }) => {
   titulo("en inglés los números llevan punto decimal y el español, coma");
   for (const [locale, decimal] of [["en-US", /f\/2\.8/], ["es-ES", /f\/2,8/]]) {
     ({ ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale }));
-    await p.goto(base + "#/aprender/el-manual-de-verdad"); await p.waitForSelector(".bloque-parrafo");
-    ok(decimal.test(await p.locator("main").innerText()), locale + ": «f/2" + (locale === "en-US" ? "." : ",") + "8» en la lección del manual");
+    await p.goto(base + "#/aprender/la-rueda-de-modos"); await p.waitForSelector(".bloque-parrafo");
+    ok(decimal.test(await p.locator("main").innerText()), locale + ": «f/2" + (locale === "en-US" ? "." : ",") + "8» en la lección de los modos y el manual");
     await ctx.close();
   }
 }, { carpeta: dist, prefijo: "/ollada/" });

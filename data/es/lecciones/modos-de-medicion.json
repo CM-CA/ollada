@@ -1,9 +1,10 @@
 {
   "id": "modos-de-medicion",
-  "titulo": "Modos de medición",
-  "resumen": "Qué parte de la foto mide la cámara y cuándo cambiar de modo.",
-  "minutos": 3,
+  "titulo": "Medir la luz y comprobarla",
+  "resumen": "Qué parte de la foto mide la cámara y cómo comprobar con el histograma que la luz es la que quieres.",
+  "minutos": 6,
   "para": "camara",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -17,15 +18,11 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué es"
+      "texto": "Qué parte de la foto mide"
     },
     {
       "tipo": "parrafo",
       "texto": "La cámara mide la luz y busca que la escena salga en un gris medio. El modo de [[medicion|medición]] dice qué parte del encuadre mide y cuánto pesa cada una. Cada marca los llama a su manera."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Los modos"
     },
     {
       "tipo": "lista",
@@ -54,15 +51,57 @@
     },
     {
       "tipo": "subtitulo",
+      "texto": "Comprobarlo con el histograma"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "histograma",
+      "alt": "Tres histogramas, uno al lado del otro. 1, oscura: las barras se amontonan pegadas a la izquierda y la primera se corta contra el borde. 2, repartida: las barras forman una montaña en el centro, sin tocar los bordes. 3, clara: las barras se amontonan pegadas a la derecha y la última se corta contra el borde. Debajo de cada gráfico, sombras a la izquierda y luces a la derecha.",
+      "pie": "1 Pegado a la izquierda: foto oscura. 2 Repartido, sin cortes. 3 Pegado a la derecha: foto clara. A la izquierda, las sombras; a la derecha, las luces."
+    },
+    {
+      "tipo": "idea",
+      "texto": "El [[histograma|histograma]] te dice si a la foto le falta o le sobra luz, y a él no lo engañan ni el brillo de la pantalla ni la luz de la calle."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Pulsa varias veces el botón de información (Info, Display o DISP, según la cámara) hasta que aparezca. Lo verás al revisar la foto y, en muchas cámaras, también en la vista en directo, antes de disparar; si no lo encuentras, mira el manual de tu cámara. Es un gráfico de montañas: de izquierda a derecha va de lo más oscuro (las sombras) a lo más claro (las luces), con los tonos medios en el centro. Donde la montaña es más alta, hay más foto con ese tono."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pegado a la izquierda: la foto está oscura y le falta luz. Pegado a la derecha: está clara y le sobra.",
+        "Cortado contra un borde: se ha perdido detalle. En la derecha son luces quemadas, zonas blancas sin detalle; en la izquierda, sombras que se quedan en negro.",
+        "No hay una forma correcta: una escena de noche tira a la izquierda y una playa con sol, a la derecha, y puede estar bien. Lo que importa es que no se pierda detalle donde lo quieres."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo corregirlo"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si se corta por la derecha, sobra luz: usa una [[compensacion|compensación]] negativa, un tiempo más corto, una apertura más cerrada o un ISO más bajo. Si se corta por la izquierda, haz lo contrario: compensación positiva, tiempo más largo, apertura más abierta o ISO más alto. Cada uno tiene su precio, como en «Modos de disparo y manual». Cambia un ajuste, haz otra foto y mira cómo se mueve el gráfico."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "La pantalla engaña"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La pantalla cambia con su brillo y con la luz de alrededor: con sol, una foto bien expuesta parece oscura y, de noche, clara. El histograma no cambia con eso, así que fíate de él para decidir si falta o sobra luz. La pantalla sirve para componer y enfocar."
+    },
+    {
+      "tipo": "subtitulo",
       "texto": "En el móvil"
     },
     {
       "tipo": "parrafo",
-      "texto": "Tocar la pantalla mide en ese punto: mira «Toca para enfocar y exponer»."
+      "texto": "Tocar la pantalla mide en ese punto: mira «Toca para enfocar y exponer». En algunos móviles el histograma sale en la propia cámara, y hay apps de cámara manual que lo traen."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pon a alguien a contraluz. Haz una foto con la evaluativa y otra con la puntual sobre su cara. Compara."
+      "texto": "Pon a alguien a contraluz y activa el histograma. Haz una foto con la evaluativa y otra con la puntual sobre su cara, y compara la foto y hacia dónde va el gráfico en cada una. Después, con la misma escena, prueba la compensación en 0 y en −1 y fíjate en cómo se desplaza."
     }
   ]
 }

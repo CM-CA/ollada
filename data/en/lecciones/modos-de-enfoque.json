@@ -1,9 +1,10 @@
 {
   "id": "modos-de-enfoque",
-  "titulo": "Focus modes",
-  "resumen": "When focus moves and where the camera looks.",
-  "minutos": 3,
+  "titulo": "Focusing: auto and manual",
+  "resumen": "When focus moves, where the camera looks and what to do when autofocus fails.",
+  "minutos": 5,
   "para": "camara",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "To focus well, decide two things: when the camera focuses (the mode) and where it looks (the area)."
+      "texto": "To focus well, decide two things: when the camera focuses (the mode) and where it looks (the area). And when autofocus doesn't know where to look, focus yourself."
     },
     {
       "tipo": "subtitulo",
@@ -42,19 +43,59 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Eyes and subjects"
+      "texto": "Eyes, subjects and a separate button"
     },
     {
       "tipo": "parrafo",
       "texto": "Many cameras recognize faces and eyes, and some also animals, birds and vehicles. Turning it on helps most in portraits and with wildlife."
     },
     {
+      "tipo": "parrafo",
+      "texto": "Some cameras have a back button (AF-ON) that focuses without using the shutter button. That way you focus with your thumb and the shutter button only takes the photo."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Set single focus and take a photo of someone standing still. Then set continuous and photograph someone walking toward you. Check which one comes out sharp."
+    },
+    {
       "tipo": "subtitulo",
-      "texto": "A separate button"
+      "texto": "When autofocus fails"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "At night: stars, the moon and distant lights. There is little light and little contrast, and autofocus gets lost.",
+        "Very close up, in [[macro|macro]]: a few centimetres away the camera hesitates and it is better to move the focus yourself.",
+        "Behind glass or a fence: autofocus tends to pick whatever is in front.",
+        "When the camera keeps hunting back and forth without settling."
+      ]
+    },
+    {
+      "tipo": "dibujo",
+      "id": "manual",
+      "alt": "Two drawings of the same distant light on a dark background. In the first (1), out of focus, the light is a big, soft circle. In the second (2), in focus, it is a small, sharp point.",
+      "pie": "1 Out of focus: a big circle. 2 In focus: the smallest point."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Focusing by hand"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Switch to [[enfoque-manual|manual focus]]: usually an AF/MF switch on the lens or a setting on the camera.",
+        "Turn on the screen magnifier (on many cameras, a button with a magnifying glass) and zoom in on what you want sharp. It is only to see better: the photo does not come out enlarged, even though it looks like [[zoom-digital|digital zoom]].",
+        "Turn the ring slowly. Go past it and come back: you have arrived when what is in focus looks smallest and sharpest.",
+        "Take the magnifier off, frame the shot and don't touch the ring again."
+      ]
+    },
+    {
+      "tipo": "idea",
+      "texto": "When autofocus doesn't know where to focus, focus yourself: something is in focus when it looks as small and sharp as it can look."
     },
     {
       "tipo": "parrafo",
-      "texto": "Some cameras have a back button (AF-ON) that focuses without using the shutter button. That way you focus with your thumb and the shutter button only takes the photo."
+      "texto": "Some cameras help: they paint the sharp edges in colour (“focus peaking”), and when what matters turns colour, it is in focus. Others confirm with a green dot in the viewfinder."
     },
     {
       "tipo": "subtitulo",
@@ -66,7 +107,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Set single focus and take a photo of someone standing still. Then set continuous and photograph someone walking toward you. Check which one comes out sharp."
+      "texto": "Tonight, put the camera in manual, point at the farthest light you can see, zoom in with the magnifier and turn the ring slowly until it is a small point. Take a photo and zoom in on it to check."
     }
   ]
 }

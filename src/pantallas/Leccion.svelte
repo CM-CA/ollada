@@ -1,7 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import { config } from "../estado/datos.js";
-  import { leccionPorId, etiquetaMinutos, etiquetaPara } from "../nucleo/lecciones.js";
+  import { leccionPorId, etiquetaMinutos, etiquetaPara, indiceDeLeccion } from "../nucleo/lecciones.js";
   import ConTerminos from "../componentes/ConTerminos.svelte";
   import Dibujo from "../componentes/Dibujo.svelte";
   import Foto from "../componentes/Foto.svelte";
@@ -13,7 +13,17 @@
 
   const etiquetas = config.lecciones.indice.etiquetas;
   const leccion = $derived(leccionPorId(config, id));
+  const indice = $derived(indiceDeLeccion(leccion));
   let titulo = $state();
+
+  // Salta a un apartado: lo deja arriba y le da el foco, para quien navega con lector de pantalla o teclado. Con «reducir movimiento», sin deslizar.
+  function irA(bloque) {
+    const h = document.getElementById("apartado-" + bloque);
+    if (!h) return;
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    h.scrollIntoView({ block: "start", behavior: quieto ? "auto" : "smooth" });
+    h.focus({ preventScroll: true });
+  }
 
   onMount(() => { window.scrollTo(0, 0); titulo.focus(); if (leccion) abrirLeccion(id); });
 </script>
@@ -27,9 +37,20 @@
     <h1 class="apr-titulo" tabindex="-1" bind:this={titulo}>{leccion.titulo}</h1>
     <p class="leccion-meta apr-meta">{etiquetaMinutos(config, leccion.minutos)} · {etiquetaPara(config, leccion.para)}</p>
 
-    {#each leccion.bloques as b}
+    {#if indice.length}
+      <nav class="indice-leccion" aria-label={etiquetas.indice}>
+        <span class="rotulo" aria-hidden="true">{etiquetas.indice}</span>
+        <ol>
+          {#each indice as a}
+            <li><button type="button" data-apartado={a.bloque} onclick={() => irA(a.bloque)}>{a.texto}</button></li>
+          {/each}
+        </ol>
+      </nav>
+    {/if}
+
+    {#each leccion.bloques as b, i}
       {#if b.tipo === "subtitulo"}
-        <h3 class="bloque-subtitulo"><ConTerminos texto={b.texto} /></h3>
+        <h3 class="bloque-subtitulo" id={"apartado-" + i} tabindex="-1"><ConTerminos texto={b.texto} /></h3>
       {:else if b.tipo === "parrafo"}
         <p class="bloque-parrafo"><ConTerminos texto={b.texto} /></p>
       {:else if b.tipo === "lista"}

@@ -25,15 +25,14 @@
     "glosario": "Glosario",
     "resultados": "Lecciones: {n}",
     "sinResultados": "No hay nada sobre «{q}». Prueba con otra palabra, por ejemplo ISO, enfoque o contraluz.",
-    "progreso": "{n} de {total} vistas"
+    "progreso": "{n} de {total} vistas",
+    "indice": "En esta lección"
   },
   "empieza": {
     "titulo": "Empieza aquí",
     "subtitulo": "Lo básico, para quien empieza.",
     "lecciones": [
       "la-rueda-de-modos",
-      "el-manual-de-verdad",
-      "simulador-de-exposicion",
       "toca-para-enfocar-y-exponer",
       "luz-baja-y-modo-noche",
       "lo-basico-de-la-composicion"
@@ -46,16 +45,11 @@
       "subtitulo": "Para recordar qué hace cada ajuste y cuándo usarlo.",
       "lecciones": [
         "la-rueda-de-modos",
-        "el-manual-de-verdad",
-        "simulador-de-exposicion",
         "modos-de-medicion",
-        "como-usar-el-histograma",
         "modos-de-enfoque",
-        "enfocar-a-mano",
         "raw-y-jpeg",
         "distancias-focales",
         "larga-exposicion-y-filtros",
-        "parasol-y-filtro-uv",
         "flash"
       ]
     },

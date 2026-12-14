@@ -57,7 +57,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "In the dark the screen looks brighter than the photo really is. Lower its brightness and look at the [[histograma|histogram]]: if everything is pushed against the left, there isn't enough light. More in “How to use the histogram”."
+      "texto": "In the dark the screen looks brighter than the photo really is. Lower its brightness and look at the [[histograma|histogram]]: if everything is pushed against the left, there isn't enough light. More in “Metering and checking the light”."
     },
     {
       "tipo": "subtitulo",
@@ -69,7 +69,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Related: “Astrophotography”, “Long exposure and filters” and “Focusing by hand”."
+      "texto": "Related: “Astrophotography”, “Long exposure and filters” and “Focusing: auto and manual”."
     },
     {
       "tipo": "pruebalo",

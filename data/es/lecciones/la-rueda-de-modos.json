@@ -1,10 +1,10 @@
 {
   "id": "la-rueda-de-modos",
-  "titulo": "La rueda de modos",
-  "resumen": "Qué modo usar y cuándo, sin liarte.",
-  "minutos": 3,
+  "titulo": "Modos de disparo y manual",
+  "resumen": "Qué modo usar y qué da (y cuesta) cada ajuste, con un simulador para probarlo.",
+  "minutos": 7,
   "para": "camara",
-  "revision": "2026-12-13",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -40,7 +40,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Empieza por Av. Es el modo más cómodo para aprender: con un solo ajuste controlas el fondo y la cámara se ocupa de que la foto no salga ni oscura ni quemada. Si lo que quieres es congelar un movimiento, como un pájaro o una ola, cambia a Tv y sube la velocidad."
+      "texto": "Empieza por Av. Es el modo más cómodo para aprender: con un solo ajuste controlas el fondo y la cámara se ocupa de que la foto no salga ni oscura ni quemada. Haz tres fotos del mismo sitio con el número de apertura más bajo, uno intermedio y el más alto, y compara cuánto cambia el fondo. Si lo que quieres es congelar un movimiento, como un pájaro o una ola, cambia a Tv y sube la velocidad."
     },
     {
       "tipo": "parrafo",
@@ -51,8 +51,121 @@
       "texto": "El automático también vale. Si no hay tiempo para pensar o la luz cambia en segundos, una foto hecha es mejor que una foto perdida."
     },
     {
+      "tipo": "subtitulo",
+      "texto": "Qué da cada ajuste y qué cuesta"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Los tres ajustes controlan lo mismo: cuánta luz llega al sensor. Pero cada uno cambia además otra cosa de la foto, y ese es su precio."
+    },
+    {
+      "tipo": "dibujo",
+      "id": "exposicion",
+      "alt": "Tres columnas: apertura, tiempo e ISO. Con f/2,8 el fondo sale borroso y con f/11 todo sale nítido. Con 1/500 s el movimiento se congela y con 1 s todo se mueve, así que hace falta trípode. Con ISO 100 la foto sale limpia y con ISO 3200 sale con grano.",
+      "pie": "Apertura: f/2,8, fondo borroso; f/11, todo nítido. Tiempo: 1/500 s, congela; 1 s, todo se mueve (con trípode). ISO: 100, limpia; 3200, con grano."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "[[apertura|Apertura]] (f/): cuánto se abre el objetivo. Abierta (f/2,8), entra mucha luz y el fondo sale borroso; cerrada (f/11), entra poca y todo sale nítido. Precio: el fondo y la nitidez.",
+        "[[velocidad|Tiempo]] (velocidad de obturación): cuánto rato recibe luz el sensor. Rápido (1/500 s) congela el movimiento; lento (1 s) lo mueve todo y, a pulso, también la cámara. Precio: el movimiento y la trepidación.",
+        "[[iso|ISO]]: la sensibilidad del sensor. Bajo (100), la foto sale limpia; alto (3200), ve más en la oscuridad, pero suele salir con grano. Precio: el grano."
+      ]
+    },
+    {
+      "tipo": "idea",
+      "texto": "La luz que necesitas siempre se paga: con fondo, con movimiento o con grano. Manual es elegir tú qué pagas."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué es un paso de luz"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Un [[paso-de-luz|paso]] de luz es el doble o la mitad de luz. Cada ajuste tiene su escala: de f/4 a f/2,8, de 1/60 s a 1/30 s o de ISO 200 a ISO 400 hay un paso más. Por eso se pueden cambiar entre sí: si abres la apertura un paso y acortas el tiempo a la mitad, la foto queda igual de clara."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Juega con los tres ajustes"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Mueve la apertura, el tiempo y el ISO y mira qué cambia: la luz que entra, el fondo desenfocado, el movimiento y el grano. Cada casilla de un deslizador es un [[paso-de-luz|paso]] de luz."
+    },
+    {
+      "tipo": "simulador",
+      "id": "exposicion",
+      "alt": "Una escena con una pelota que se mueve hacia la derecha delante de casas y árboles. Tres deslizadores (apertura, tiempo e ISO) y tres botones de luz (sol, nublado e interior) cambian lo clara que sale la escena, lo desenfocado que queda el fondo, la estela de la pelota y el grano. Debajo, un texto dice si la foto sale bien expuesta, oscura o clara, y cuántos pasos de luz le faltan o le sobran.",
+      "pie": "Es un esquema, no una foto de verdad: cuánto grano o desenfoque ves depende de tu cámara y de tu objetivo.",
+      "textos": {
+        "luz": "Luz de la escena",
+        "luces": {
+          "sol": "Sol",
+          "nublado": "Nublado",
+          "interior": "Interior"
+        },
+        "apertura": "Apertura",
+        "tiempo": "Tiempo",
+        "iso": "ISO",
+        "reiniciar": "Volver al inicio",
+        "resultado": {
+          "muyOscura": "Sale muy oscura: te faltan {n} pasos de luz.",
+          "oscura": "Sale oscura: te falta 1 paso de luz.",
+          "bien": "Bien expuesta.",
+          "clara": "Sale clara: te sobra 1 paso de luz.",
+          "muyClara": "Sale quemada: te sobran {n} pasos de luz."
+        },
+        "fondo": [
+          "Fondo muy desenfocado.",
+          "Fondo algo desenfocado.",
+          "Todo nítido, fondo incluido."
+        ],
+        "movimiento": [
+          "Movimiento congelado.",
+          "Algo de estela en lo que se mueve.",
+          "Mucha estela: lo que se mueve sale movido."
+        ],
+        "grano": [
+          "Foto limpia.",
+          "Algo de grano.",
+          "Mucho grano."
+        ]
+      }
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Prueba esto: pon la luz en «Interior» y busca una foto bien expuesta con el movimiento congelado, sin pasar de ISO 1600. Solo hay una combinación: ¿qué pagas, fondo, movimiento o grano? Después repítelo con tu cámara en una habitación con luz."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un ejemplo: la luna con Venus"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Imagina una luna creciente muy fina con Venus cerca, al anochecer, y la cámara sobre un trípode. Estos ajustes son un ejemplo, no una receta: según tu objetivo y la luz que quede en el cielo, los tuyos serán otros. En [[modo-m|modo M]], se leen así:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "f/5,6: una apertura intermedia, ni muy abierta ni muy cerrada.",
+        "ISO 400: bajo para ser de noche, así que el grano suele ser poco.",
+        "1 s: un tiempo largo. Solo sale nítido con la cámara quieta; por eso el trípode."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si sale oscura o clara"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Sale oscura: dale un paso más de luz con el ajuste que menos te cueste. Con trípode, alarga el tiempo a 2 s; o sube el ISO a 800 (más grano), o abre a f/4 si tu objetivo llega (menos fondo nítido).",
+        "Sale clara o quemada: quítale un paso. Acorta el tiempo a 1/2 s, baja el ISO a 200 o cierra a f/8."
+      ]
+    },
+    {
       "tipo": "pruebalo",
-      "texto": "Pon la rueda en Av y haz tres fotos del mismo sitio: con el número de apertura más bajo, uno intermedio y el más alto. Compara cuánto cambia el fondo."
+      "texto": "Pon la cámara en M sobre algo firme. Haz una foto, otra con el tiempo doble y otra con la mitad. Compara cuánto cambia la claridad: eso es un paso de luz."
     }
   ]
 }

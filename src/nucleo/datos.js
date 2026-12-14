@@ -13,7 +13,7 @@ import { esObjeto } from "./validacion/base.js";
 import { validarGeneros, MOTORES, EVENTOS, CAMPOS, NIVELES_LLUVIA, FASES } from "./validacion/generos.js";
 import { validarPerfil } from "./validacion/perfil.js";
 import { validarRecetas } from "./validacion/recetas.js";
-import { validarLecciones, PALABRAS_MAX_LECCION } from "./validacion/lecciones.js";
+import { validarLecciones, avisosDeLecciones, PALABRAS_MAX_LECCION } from "./validacion/lecciones.js";
 import { validarDibujos } from "./validacion/dibujos.js";
 
 // Devuelve una lista de errores en español (vacía si todo está bien)
@@ -28,4 +28,4 @@ function validar(config) {
   return errores;
 }
 
-export { validar, MOTORES, EVENTOS, CAMPOS, NIVELES_LLUVIA, FASES, PALABRAS_MAX_LECCION };
+export { validar, avisosDeLecciones as avisos, MOTORES, EVENTOS, CAMPOS, NIVELES_LLUVIA, FASES, PALABRAS_MAX_LECCION };
