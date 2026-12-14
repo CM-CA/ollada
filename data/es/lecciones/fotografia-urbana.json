@@ -1,9 +1,10 @@
 {
   "id": "fotografia-urbana",
-  "titulo": "Fotografía urbana",
-  "resumen": "Líneas, marcos y paciencia para la calle, y cómo cuidar las luces de noche.",
-  "minutos": 4,
+  "titulo": "Ciudad y arquitectura",
+  "resumen": "Líneas, marcos y verticales rectas para la calle y los edificios, y cómo cuidar las luces de noche.",
+  "minutos": 6,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "En la calle no puedes colocar nada: elige el escenario, espera a que pase la vida por él y dispara rápido. De noche, protege las luces."
+      "texto": "En la calle no puedes colocar nada: elige el escenario y espera a que pase la vida por él. En un edificio, lo que más se nota es una vertical torcida. De noche, protege las luces."
     },
     {
       "tipo": "subtitulo",
@@ -21,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Busca [[lineas-guia|líneas guía]]: una calle, una barandilla o la sombra de un edificio que lleven la mirada hasta tu sujeto. Busca también un marco natural, como una puerta o una ventana. Los charcos y las superficies brillantes dan reflejos."
+      "texto": "Busca [[lineas-guia|líneas guía]]: una calle, una barandilla o la sombra de un edificio que lleven la mirada hasta tu sujeto. Busca también un marco natural, como una puerta o una ventana."
     },
     {
       "tipo": "parrafo",
@@ -29,11 +30,46 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "De día"
+      "texto": "Verticales rectas"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si inclinas la cámara hacia arriba para meter un edificio alto, las [[verticales-convergentes|verticales convergentes]] hacen que parezca caerse hacia atrás. Mantén la cámara a nivel, con la cuadrícula o el nivel de la pantalla, y aléjate hasta que quepa. Si no puedes, deja margen alrededor: luego podrás recortar o enderezar las líneas al editar, y eso pide espacio."
+    },
+    {
+      "tipo": "dibujo",
+      "id": "arquitectura",
+      "alt": "Dos dibujos del mismo edificio. A la izquierda, con la cámara inclinada hacia arriba: las líneas verticales se juntan arriba y el edificio parece caerse hacia atrás: 1, cámara inclinada. A la derecha, con la cámara a nivel: las verticales son rectas y paralelas: 2, cámara a nivel.",
+      "pie": "1 Cámara inclinada hacia arriba: las verticales se juntan. 2 Cámara a nivel: verticales rectas."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Un gran angular (el que abarca más escena) mete el edificio entero o una sala pequeña, pero acentúa las verticales inclinadas: inclina aún menos la cámara."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué buscar en un edificio"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Simetría, [[lineas-guia|líneas]], patrones y detalles: un balcón, un adorno, el material de la fachada.",
+        "Reflejos en cristales, charcos o fuentes.",
+        "Una persona o un coche en la foto dan idea del tamaño.",
+        "Otro punto de vista: agáchate, súbete a algo o mira de lado, no solo de frente y a la altura de los ojos."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "De día: luz y ajustes"
     },
     {
       "tipo": "parrafo",
       "texto": "No hace falta huir del sol duro: sus sombras marcadas pueden ser el tema de la foto. Un charco de luz entre edificios recorta a quien pase por él, y en la [[hora-dorada|hora dorada]] la luz es más suave y cálida. Usa un [[velocidad|tiempo]] de 1/200 s o más rápido para que quien camina salga nítido, y una [[apertura|apertura]] intermedia, por ejemplo f/5,6 o f/8. En [[modo-av|Av o A]], vigila que el tiempo no se alargue."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para los edificios, la [[hora-azul|hora azul]] da buen color a las fachadas, y un cielo nublado, un aire más serio. Como el edificio no se mueve, cierra la [[apertura|apertura]] (f/8 o más) y usa un trípode: te deja alargar el tiempo."
     },
     {
       "tipo": "subtitulo",
@@ -88,11 +124,19 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pasa más desapercibido que una cámara. Para acercarte, hazlo tú en vez de pellizcar la pantalla, como en «El móvil: tocar, luz baja y zoom». De noche, con el modo noche, quédate quieto: lo que se mueva puede salir borroso."
+      "texto": "Pasa más desapercibido que una cámara. Para acercarte, hazlo tú en vez de pellizcar la pantalla, como en «El móvil: tocar, luz baja y zoom». Activa la cuadrícula en los ajustes de la cámara para comprobar que las líneas están rectas. En muchos móviles, el 0,5x es un gran angular y acentúa las verticales inclinadas: para un edificio usa el 1x y aléjate. De noche, con el modo noche, quédate quieto: lo que se mueva puede salir borroso."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Composición», «Paisaje y viajes» y «Noche y larga exposición» (para las estelas de los coches)."
     },
     {
       "tipo": "pruebalo",
       "texto": "Elige un rincón con farolas. Haz una foto y otra con el brillo más bajo, tocando la luz más fuerte, y compara. Si sale alguien reconocible, pregúntale antes de publicarla."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Elige un edificio alto. Haz una foto inclinando la cámara hacia arriba y otra desde más lejos, con la cámara a nivel. Compara las verticales."
     }
   ]
 }

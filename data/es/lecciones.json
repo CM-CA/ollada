@@ -1,6 +1,6 @@
 {
   "titulo": "Aprender",
-  "subtitulo": "Lecciones cortas, de 2 o 3 minutos.",
+  "subtitulo": "Lecciones para aprender a tu ritmo.",
   "etiquetas": {
     "minutos": "{n} min",
     "para": {
@@ -46,7 +46,6 @@
         "la-rueda-de-modos",
         "modos-de-medicion",
         "modos-de-enfoque",
-        "raw-y-jpeg",
         "distancias-focales"
       ]
     },
@@ -59,61 +58,35 @@
       ]
     },
     {
-      "id": "composicion",
-      "titulo": "Composición",
-      "subtitulo": "Cómo ordenar lo que ves dentro de la foto.",
+      "id": "composicion-y-luz",
+      "titulo": "Composición, luz y edición",
+      "subtitulo": "Cómo ordenar la foto, aprovechar la luz y editarla.",
       "lecciones": [
-        "lo-basico-de-la-composicion"
-      ]
-    },
-    {
-      "id": "luz",
-      "titulo": "La luz",
-      "subtitulo": "Cómo cambia la foto con la luz que tienes.",
-      "lecciones": [
+        "lo-basico-de-la-composicion",
         "luz-dura-y-luz-suave",
-        "contraluz-y-siluetas"
+        "contraluz-y-siluetas",
+        "raw-y-jpeg"
       ]
     },
     {
       "id": "cielo",
-      "titulo": "Sol y luna",
-      "subtitulo": "Atardeceres, amaneceres y luna: lo que ves en la pantalla Hoy.",
+      "titulo": "Sol, luna y noche",
+      "subtitulo": "Atardeceres, amaneceres, luna, noche y estrellas.",
       "lecciones": [
-        "atardecer-y-amanecer"
+        "atardecer-y-amanecer",
+        "fotografia-nocturna"
       ]
     },
     {
-      "id": "lugares",
-      "titulo": "Lugares",
-      "subtitulo": "Paisaje, ciudad, arquitectura y viajes.",
+      "id": "tipos",
+      "titulo": "Tipos de fotografía",
+      "subtitulo": "Paisaje y viajes, ciudad, retrato, animales y deporte, macro y comida.",
       "lecciones": [
         "fotografia-de-paisaje",
         "fotografia-urbana",
-        "fotografia-de-arquitectura",
-        "fotografia-de-viajes"
-      ]
-    },
-    {
-      "id": "personas",
-      "titulo": "Personas y animales",
-      "subtitulo": "Retrato, familia, mascotas, fauna y deporte.",
-      "lecciones": [
         "fotografia-de-retrato",
-        "familia-y-ninos",
         "fotografia-de-mascotas",
-        "fauna-y-aves",
-        "fotografia-deportiva"
-      ]
-    },
-    {
-      "id": "cerca-noche",
-      "titulo": "De cerca y de noche",
-      "subtitulo": "Macro, comida, noche y estrellas.",
-      "lecciones": [
-        "fotografia-macro",
-        "fotografia-de-comida",
-        "fotografia-nocturna"
+        "fotografia-macro"
       ]
     }
   ]

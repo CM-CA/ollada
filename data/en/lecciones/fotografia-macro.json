@@ -1,9 +1,10 @@
 {
   "id": "fotografia-macro",
-  "titulo": "Macro photography",
-  "resumen": "Getting close to small things: very little in focus, soft light and a camera that doesn't move.",
-  "minutos": 3,
+  "titulo": "Close up: macro and food",
+  "resumen": "Macro: very little in focus, soft light and a camera that doesn't move. Food: natural side light, an angle that fits the dish and speed.",
+  "minutos": 5,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,11 +14,11 @@
     },
     {
       "tipo": "idea",
-      "texto": "The closer you are, the less fits in focus. In macro, what makes the photo is where you focus and that nothing moves."
+      "texto": "The closer you are, the less fits in focus: in macro, what makes the photo is where you focus and that nothing moves. With food, soft light from the side and an angle that fits the height of the dish."
     },
     {
       "tipo": "subtitulo",
-      "texto": "What it is"
+      "texto": "What macro is"
     },
     {
       "tipo": "parrafo",
@@ -58,19 +59,63 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "With your phone"
+      "texto": "Food: the light"
     },
     {
       "tipo": "parrafo",
-      "texto": "Many phones have a built-in macro mode; if not, you can add a clip-on lens. Rest the phone or use a tripod, look for good light, soft if you can, and make sure your shadow doesn't fall on the subject."
+      "texto": "The best light is soft, natural light, like from a big window, coming in from the side. Direct sun casts hard shadows: look for an overcast day. A white card or a sheet of paper next to the plate bounces light back into the shadows."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Food: the angle"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "comida",
+      "alt": "Three drawings of a dish seen from different angles. 1, overhead: a round pizza seen from above, with its toppings spread out, for flat dishes. 2, at 45 degrees: a bowl seen in perspective, a good place to start. 3, side-on: a burger seen from the side, with the top bun, the patty and the bottom bun, for tall dishes.",
+      "pie": "1 Overhead: flat dishes. 2 At 45°: a good place to start. 3 Side-on: tall dishes."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Overhead, for flat dishes, like a pizza or a table with several plates.",
+        "At about 45°, a good place to start: it works for many dishes.",
+        "Side-on, at the height of the plate, for tall ones, like a burger or a cake."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Food: quick and simple"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Food changes quickly (it melts, it dries out): take the photo soon.",
+        "A simple background and few objects around: let nothing compete with the plate.",
+        "In low light, use a tripod: it lets you lengthen the [[velocidad|shutter speed]].",
+        "Turn off the flash, especially on a phone or in a restaurant.",
+        "Indoor bulbs tint food orange: adjust the [[balance-de-blancos|white balance]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With a phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "Related: “Focusing: auto and manual”."
+      "texto": "Many phones have a built-in macro mode; if not, you can add a clip-on lens. Rest the phone or use a tripod, look for good light, soft if you can, and make sure your shadow doesn't fall on the subject. With food, tapping the screen on the plate focuses and lets you adjust the exposure (more in “The phone: tap, low light and zoom”). In a restaurant, look inside for the spot with the best light."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Focusing: auto and manual” and “RAW, color and editing”."
     },
     {
       "tipo": "pruebalo",
       "texto": "Find a flower or a leaf in the light of an overcast day and support the camera. Take a photo from close up and see which part comes out sharp; if your camera has an aperture, try it open and closed. Compare."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Put a plate next to a window, with the light coming in from the side, and photograph it from above, at 45° and side-on. Which one suits it best? Also try a white card next to the plate."
     }
   ]
 }

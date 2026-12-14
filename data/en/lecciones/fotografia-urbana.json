@@ -1,9 +1,10 @@
 {
   "id": "fotografia-urbana",
-  "titulo": "Urban photography",
-  "resumen": "Lines, frames and patience for the street, and how to look after the lights at night.",
-  "minutos": 4,
+  "titulo": "City and architecture",
+  "resumen": "Lines, frames and straight verticals for the street and for buildings, and how to look after the lights at night.",
+  "minutos": 6,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -13,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "In the street you can't arrange anything: pick the setting, wait for life to pass through it and shoot fast. At night, protect the lights."
+      "texto": "In the street you can't arrange anything: pick the setting and wait for life to pass through it. In a building, the most noticeable thing is a crooked vertical. At night, protect the lights."
     },
     {
       "tipo": "subtitulo",
@@ -21,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Look for [[lineas-guia|leading lines]]: a street, a railing or the shadow of a building that lead the eye to your subject. Also look for a natural frame, like a door or a window. Puddles and shiny surfaces give reflections."
+      "texto": "Look for [[lineas-guia|leading lines]]: a street, a railing or the shadow of a building that lead the eye to your subject. Also look for a natural frame, like a door or a window."
     },
     {
       "tipo": "parrafo",
@@ -29,11 +30,46 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "By day"
+      "texto": "Straight verticals"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If you tilt the camera up to fit in a tall building, [[verticales-convergentes|converging verticals]] make it look like it's falling backward. Keep the camera level, using the grid or the level on the screen, and step back until it fits. If you can't, leave room around it: later you can crop or straighten the lines when editing, and that takes space."
+    },
+    {
+      "tipo": "dibujo",
+      "id": "arquitectura",
+      "alt": "Two drawings of the same building. On the left, with the camera tilted up: the vertical lines come together at the top and the building seems to fall backward: 1, tilted camera. On the right, with the camera level: the verticals are straight and parallel: 2, level camera.",
+      "pie": "1 Camera tilted up: the verticals come together. 2 Level camera: straight verticals."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A wide angle (the one that takes in more of the scene) fits the whole building or a small room, but it exaggerates tilted verticals: tilt the camera even less."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What to look for in a building"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Symmetry, [[lineas-guia|lines]], patterns and details: a balcony, an ornament, the material of the facade.",
+        "Reflections in glass, puddles or fountains.",
+        "A person or a car in the photo gives an idea of the size.",
+        "Another point of view: crouch down, climb onto something or look from the side, not just straight on and at eye level."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "By day: light and settings"
     },
     {
       "tipo": "parrafo",
       "texto": "You don't have to avoid harsh sun: its strong shadows can be the subject of the photo. A pool of light between buildings sets off whoever walks through it, and in the [[hora-dorada|golden hour]] the light is softer and warmer. Use a [[velocidad|shutter speed]] of 1/200 s or faster so that someone walking comes out sharp, and a middle [[apertura|aperture]], for example f/5.6 or f/8. In [[modo-av|Av or A]], watch that the shutter speed doesn't get longer."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "For buildings, the [[hora-azul|blue hour]] gives facades good color, and an overcast sky gives a more serious feel. Since the building doesn't move, close the [[apertura|aperture]] (f/8 or more) and use a tripod: it lets you lengthen the shutter speed."
     },
     {
       "tipo": "subtitulo",
@@ -84,15 +120,23 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "With your phone"
+      "texto": "With a phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "It goes more unnoticed than a camera. To get closer, move closer yourself instead of pinching the screen, as in “The phone: tap, low light and zoom”. At night, with night mode, stay still: anything that moves can come out blurry."
+      "texto": "It goes more unnoticed than a camera. To get closer, move closer yourself instead of pinching the screen, as in “The phone: tap, low light and zoom”. Turn on the grid in the camera settings to check that the lines are straight. On many phones, 0.5x is a wide angle and exaggerates tilted verticals: for a building, use 1x and step back. At night, with night mode, stay still: anything that moves can come out blurry."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Composition”, “Landscape and travel” and “Night and long exposure” (for car trails)."
     },
     {
       "tipo": "pruebalo",
       "texto": "Pick a spot with street lamps. Take a photo, then another with the brightness lowered (tap the strongest light), and compare. If someone recognizable appears, ask them before publishing."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pick a tall building. Take one photo tilting the camera up and another from farther away, with the camera level. Compare the verticals."
     }
   ]
 }

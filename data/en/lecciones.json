@@ -1,6 +1,6 @@
 {
   "titulo": "Learn",
-  "subtitulo": "Short lessons, 2 or 3 minutes.",
+  "subtitulo": "Lessons to learn at your own pace.",
   "etiquetas": {
     "minutos": "{n} min",
     "para": {
@@ -46,7 +46,6 @@
         "la-rueda-de-modos",
         "modos-de-medicion",
         "modos-de-enfoque",
-        "raw-y-jpeg",
         "distancias-focales"
       ]
     },
@@ -59,61 +58,35 @@
       ]
     },
     {
-      "id": "composicion",
-      "titulo": "Composition",
-      "subtitulo": "How to arrange what you see inside the photo.",
+      "id": "composicion-y-luz",
+      "titulo": "Composition, light and editing",
+      "subtitulo": "How to arrange the photo, make the most of the light and edit it.",
       "lecciones": [
-        "lo-basico-de-la-composicion"
-      ]
-    },
-    {
-      "id": "luz",
-      "titulo": "Light",
-      "subtitulo": "How your photo changes with the light you have.",
-      "lecciones": [
+        "lo-basico-de-la-composicion",
         "luz-dura-y-luz-suave",
-        "contraluz-y-siluetas"
+        "contraluz-y-siluetas",
+        "raw-y-jpeg"
       ]
     },
     {
       "id": "cielo",
-      "titulo": "Sun and moon",
-      "subtitulo": "Sunsets, sunrises and the moon: what you see on the Today screen.",
+      "titulo": "Sun, moon and night",
+      "subtitulo": "Sunsets, sunrises, the moon, the night and the stars.",
       "lecciones": [
-        "atardecer-y-amanecer"
+        "atardecer-y-amanecer",
+        "fotografia-nocturna"
       ]
     },
     {
-      "id": "lugares",
-      "titulo": "Places",
-      "subtitulo": "Landscape, city, architecture and travel.",
+      "id": "tipos",
+      "titulo": "Types of photography",
+      "subtitulo": "Landscape and travel, city, portrait, animals and sports, macro and food.",
       "lecciones": [
         "fotografia-de-paisaje",
         "fotografia-urbana",
-        "fotografia-de-arquitectura",
-        "fotografia-de-viajes"
-      ]
-    },
-    {
-      "id": "personas",
-      "titulo": "People and animals",
-      "subtitulo": "Portrait, family, pets, wildlife and sports.",
-      "lecciones": [
         "fotografia-de-retrato",
-        "familia-y-ninos",
         "fotografia-de-mascotas",
-        "fauna-y-aves",
-        "fotografia-deportiva"
-      ]
-    },
-    {
-      "id": "cerca-noche",
-      "titulo": "Close-up and night",
-      "subtitulo": "Macro, food, night and stars.",
-      "lecciones": [
-        "fotografia-macro",
-        "fotografia-de-comida",
-        "fotografia-nocturna"
+        "fotografia-macro"
       ]
     }
   ]

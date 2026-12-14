@@ -97,9 +97,9 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     await buscar(p, "histograma");
     ok((await ids(p, RESULTADOS))[0] === "modos-de-medicion", "«histograma»: primero la que lo lleva en el resumen");
     await buscar(p, "NIÑOS");
-    ok((await ids(p, RESULTADOS))[0] === "familia-y-ninos", "«NIÑOS» (mayúsculas y eñe): primero «Familia y niños»");
+    ok((await ids(p, RESULTADOS))[0] === "fotografia-de-retrato", "«NIÑOS» (mayúsculas y eñe): primero «Retrato y familia»");
     await buscar(p, "ninos");
-    ok((await ids(p, RESULTADOS))[0] === "familia-y-ninos", "«ninos» (sin eñe): la misma");
+    ok((await ids(p, RESULTADOS))[0] === "fotografia-de-retrato", "«ninos» (sin eñe): la misma");
     await buscar(p, "modo av");
     ok(/Modo Av/.test(await p.locator("[data-testid=resultados-glosario]").innerText()), "«modo av» encuentra el término «Modo Av / A»");
     await buscar(p, "luz dura");

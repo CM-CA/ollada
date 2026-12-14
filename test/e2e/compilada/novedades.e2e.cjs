@@ -67,7 +67,7 @@ ejecutar("novedades", async ({ b, base }) => {
     const textos = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".lec-etq")].map((e) => [e.dataset.etiqueta, e.textContent.replace(/\s+/g, " ").trim()])));
     ok(textos.nueva === "Nueva" && textos.actualizada === "Actualizada" && textos.vista === "✓Vista", "con sus textos: " + JSON.stringify(textos));
     const fila = await p.locator("a[href='#/aprender/" + NUEVA + "'] .lec-t").innerText();
-    ok(fila === "Fotografía macro", "el título de la fila no lleva la etiqueta dentro: «" + fila + "»");
+    ok(fila === "De cerca: macro y comida", "el título de la fila no lleva la etiqueta dentro: «" + fila + "»");
 
     titulo("B2: abrir una lección nueva o actualizada quita su etiqueta; con la última, desaparece el punto");
     await p.click("a[href='#/aprender/" + ACTUALIZADA + "']"); await p.waitForSelector("[data-accion=marcar-vista]");
@@ -99,7 +99,7 @@ ejecutar("novedades", async ({ b, base }) => {
     ok(despues, "va después del último bloque de la lección");
     await boton.click();
     ok((await boton.innerText()).trim() === "Quitar de vistas" && /Vista/.test(await p.locator("[data-testid=leccion-vista]").innerText()), "marcada: aparece «✓ Vista» y el botón pasa a «Quitar de vistas»");
-    ok((await guardado(p)).vistas[OTRA] === "", "queda guardada");
+    ok((await guardado(p)).vistas[OTRA] === REVISION(OTRA), "queda guardada, con su revisión");
     await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
     ok((await marcas(p))[OTRA] === "vista", "la lista la enseña como vista");
     await p.reload(); await p.waitForSelector("ol.lecciones");
