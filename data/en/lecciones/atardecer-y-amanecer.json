@@ -1,9 +1,10 @@
 {
   "id": "atardecer-y-amanecer",
-  "titulo": "Photographing a sunset or a sunrise",
-  "resumen": "When to arrive, what to meter and how to compose when the sky is in charge.",
-  "minutos": 3,
+  "titulo": "Sun and moon",
+  "resumen": "What to meter, what shutter speed to use and what to look for with your lens at sunset, sunrise or with the moon.",
+  "minutos": 8,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -28,12 +29,60 @@
       "texto": "What to meter"
     },
     {
+      "tipo": "parrafo",
+      "texto": "There are two ways to keep the sky from blowing out. Pick one, not both at once:"
+    },
+    {
       "tipo": "lista",
       "items": [
-        "Meter the sky, not the sun: with [[medicion|spot metering]], aim at a part of the sky next to the sun. The sun itself will always come out blown out.",
-        "Darken a little with [[compensacion|exposure compensation]] (-1 or -2) so the colours don't wash out.",
-        "Check the [[histograma|histogram]]: if the highlights pile up against the right edge, darken more."
+        "Spot metering: aim at a part of the sky next to the sun, not at the sun. The sun itself will always come out blown out.",
+        "Evaluative metering with negative [[compensacion|exposure compensation]]: start at -1 and go down to -2 if the sun's disc comes out big and white."
       ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Always check the [[histograma|histogram]]: if the highlights pile up against the right edge, darken more (only the sun may touch it)."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The sun and your lens"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The sun always measures the same in the sky, half a degree, but how much of the photo it fills depends on your lens. On an APS-C camera:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Wide angle (18 mm): the sun takes up less than 1% of the width of the photo, a mere dot. Look for a foreground (rocks, a railing, a person) and leave the horizon in the lower third (more in “Composition”). A phone without zoom behaves the same.",
+        "Telephoto (200 mm): the sun takes up about 8% of the width and moves quickly across the frame. Look for details (silhouettes, a boat, a bird, layers of hills or islands) and reframe every few minutes.",
+        "With a telephoto the disc turns white more easily: shoot one stop faster and go down to -2 EV if needed."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Always put something in front: an empty sky is boring. Today tells you where to look with the compass. And never look at the sun through the viewfinder, least of all with a telephoto."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What shutter speed to use"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If you shoot in manual, on a tripod and at [[iso|ISO]] 100, this ladder gives you starting values (the histogram is in charge):"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "With f/11 (wide angle): sun still high and strong, 1/250 s; near the horizon, 1/125 s; touching it, 1/60 s. After that, one [[paso-de-luz|stop]] slower every few minutes.",
+        "With f/8 (telephoto): twice as fast, that is, 1/500, 1/250 and 1/125 s.",
+        "At sunrise the ladder runs the other way: it starts slow and speeds up.",
+        "After sunset the light drops all at once and times move into seconds; the examples you find vary so much that there is no reliable number, so go by the histogram."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Without a tripod, don't go below 1/(focal length × 1.5 or 1.6, depending on the brand) on an APS-C camera: at 200 mm, about 1/300 s. If you can't reach it, raise the ISO or open the aperture."
     },
     {
       "tipo": "subtitulo",
@@ -44,20 +93,74 @@
       "texto": "When you meter the sky, whatever is on the ground (a tree, a boat, a person) comes out as a silhouette. That usually looks good: let it be the foreground. If you also want to see the ground, wait for the blue hour."
     },
     {
+      "tipo": "pruebalo",
+      "texto": "Tomorrow, go out 20 minutes before sunset. Take one photo metering the sky and another metering the ground, with the same framing, and compare them at home."
+    },
+    {
       "tipo": "subtitulo",
-      "texto": "An empty sky is boring"
+      "texto": "The moon"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "luna",
+      "alt": "Two drawings of the same moon. In the first (1), too bright: a plain disc with no craters. In the second (2), well exposed: the grey disc with its craters in view.",
+      "pie": "1 Too bright: a plain disc. 2 Well exposed: the craters show."
+    },
+    {
+      "tipo": "idea",
+      "texto": "The moon is very bright against a very dark sky: if the camera meters the sky, it blows the moon out. You have to meter the moon."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The moon: starting settings"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Manual mode ([[modo-m|M]]), with the camera resting on something.",
+        "[[iso|ISO]] 100, [[apertura|aperture]] f/11 and [[velocidad|shutter speed]] of 1/125 s: this suits a full moon (the same as f/8 and 1/250 s). With less moon, lengthen the shutter speed a little.",
+        "Adjust by looking at the [[histograma|histogram]]: the moon should be bright but not pressed against the right."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Meter only the moon"
     },
     {
       "tipo": "parrafo",
-      "texto": "Put something in front, and if the sky is the star, leave the horizon in the lower third (more in “Composition”). Today tells you where to look with the compass."
+      "texto": "With [[medicion|spot metering]] on the moon, the camera ignores the black sky. In manual you don't need it: the settings above already work."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The longer the lens, the better"
     },
     {
       "tipo": "parrafo",
-      "texto": "Related: “Light: hard, soft, golden and blue”, “Metering and checking the light” and “Landscape photography”."
+      "texto": "The moon is the same size as the sun, half a degree: at 200 mm it comes out small (about 8% of the width of the photo on APS-C) and at 400 mm or more you see detail. If you can't reach that, crop afterwards: the moon holds up well. Focus by hand, with the screen magnifier (more in “Focusing: auto and manual”)."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "A thin moon"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A thin crescent moon, at dusk, looks good inside a landscape: there you meter the sky, not the moon. Sometimes the rest of the disc shows very faintly: that is light from the Earth."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With a phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Tap the sky next to the sun, or on the moon, which tends to blow out, and lower the brightness with the little slider that appears: with the sun, until the colours stop washing out; with the moon, until the craters show. Don't zoom with your fingers (more in “The phone: tap, low light and zoom”)."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Light: hard, soft, golden and blue”, “Metering and checking the light”, “Landscape photography” and “Night and long exposure” (for when the sun is gone)."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Tomorrow, go out 20 minutes before sunset. Take one photo metering the sky and another metering the ground, with the same framing, and compare them at home."
+      "texto": "When Today says the moon is high, take three photos: one with the camera's own exposure, one with spot metering and one in manual with 1/125 s, f/11 and ISO 100. Compare them."
     }
   ]
 }

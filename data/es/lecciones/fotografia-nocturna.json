@@ -1,10 +1,59 @@
 {
   "id": "fotografia-nocturna",
-  "titulo": "Fotografía nocturna",
-  "resumen": "Apoyo firme, tiempo largo y enfoque a mano para hacer fotos limpias de noche.",
-  "minutos": 3,
+  "titulo": "Noche y larga exposición",
+  "resumen": "Trípode, tiempos largos, enfoque a mano y filtros ND para que lo que se mueve salga como un velo y se vean las estrellas.",
+  "minutos": 9,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "largaexp",
+      "alt": "Dos dibujos de una cascada. A la izquierda, con un tiempo corto, el agua se congela y se ve cada gota: 1, tiempo corto. A la derecha, con un tiempo largo y la cámara en un trípode, el agua sale como un velo sedoso y las rocas siguen nítidas: 2, tiempo largo.",
+      "pie": "1 Tiempo corto: el agua se congela. 2 Tiempo largo, con trípode: el agua sale sedosa."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Con un tiempo largo, lo que se mueve se difumina y lo quieto sigue nítido. De día hay que frenar la luz y de noche darle tiempo a la cámara para ver; en los dos casos, tu trabajo es que no se mueva."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué se consigue"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Con un tiempo de [[velocidad|obturación]] largo, de varios segundos, por ejemplo, el agua sale como un velo sedoso, las nubes se estiran y las luces de los coches dejan estelas. Lo que no se mueve sigue nítido. De noche pasa igual: lo que se mueva sale como una estela o un velo, y quien pase por delante puede desaparecer."
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-agua-congelada",
+      "alt": "Una fuente iluminada de morado, de noche. Con 1/125 s, los chorros se ven como gotas sueltas, congeladas en el aire; al fondo hay farolas y edificios.",
+      "pie": "1/125 s (f/5,6, ISO 6400): el agua se congela en gotas sueltas."
+    },
+    {
+      "tipo": "foto",
+      "id": "fuente-agua-en-velo",
+      "alt": "La misma fuente con un tiempo de 1 s. Los chorros se funden en arcos suaves, como un velo; los edificios del fondo siguen nítidos y las farolas tienen forma de estrella.",
+      "pie": "1 s (f/32, ISO 1600), con la cámara apoyada: el agua se funde en un velo y lo quieto sigue nítido. Con la apertura tan cerrada, las farolas salen con estrellas."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Lo imprescindible"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Un trípode, o un apoyo muy firme (un muro, una piedra): con varios segundos, cualquier temblor mueve toda la foto.",
+        "Un disparador remoto o el [[disparador|temporizador]], para no tocar la cámara al disparar.",
+        "[[iso|ISO]] lo más bajo posible, por ejemplo 100: la foto sale limpia, y con la cámara apoyada puedes pagarlo con tiempo (con las estrellas, que no admiten tiempos largos, el ISO sube: más abajo).",
+        "[[apertura|Apertura]] intermedia o cerrada, por ejemplo f/8 o f/11: entra menos luz y el tiempo puede ser más largo sin quemar la foto. Si la cierras mucho, las luces fuertes se convierten en estrellas.",
+        "Modo manual: eliges tú el tiempo, de varios segundos según la luz. Más allá de unos 30 segundos, muchas cámaras piden el modo Bulb."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "De noche: prueba rápida y foto final"
+    },
     {
       "tipo": "dibujo",
       "id": "nocturna",
@@ -12,28 +61,12 @@
       "pie": "1 Prueba: ISO alto y tiempo corto. 2 Final: ISO bajo y tiempo largo, con la cámara apoyada."
     },
     {
-      "tipo": "idea",
-      "texto": "De noche la cámara necesita tiempo para ver. Tu trabajo es que no se mueva mientras mira."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Apoya la cámara"
-    },
-    {
       "tipo": "parrafo",
-      "texto": "Con un tiempo de varios segundos, cualquier temblor lo emborrona todo. Usa un trípode o apoya la cámara en algo firme, y dispara con el [[disparador|temporizador]] o con un disparador remoto, para no tocarla."
+      "texto": "Una foto larga tarda en salir y, si falla, has perdido otro rato. Haz primero una prueba con el ISO alto y un tiempo corto: sale con grano, pero te enseña el encuadre, la luz y si enfocó bien. Después baja el ISO, alarga el tiempo (si bajas el ISO a la mitad, el tiempo debe duplicarse) y haz la foto final. No olvides bajar el ISO: con el ISO alto y el tiempo largo saldría quemada."
     },
     {
-      "tipo": "subtitulo",
-      "texto": "Ajustes de partida"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "[[iso|ISO]] bajo, por ejemplo 100: la foto sale limpia, y con la cámara apoyada puedes pagarlo con tiempo.",
-        "[[apertura|Apertura]] intermedia, por ejemplo f/8 o f/11. Si la cierras mucho, las luces fuertes se convierten en estrellas.",
-        "[[velocidad|Tiempo]] de varios segundos, según la luz. Lo que se mueve (coches, nubes, agua) sale como una estela o un velo, y quien pase por delante puede desaparecer."
-      ]
+      "tipo": "pruebalo",
+      "texto": "Apoya la cámara en un muro o en un trípode, frente a una calle de noche, y usa el temporizador. Haz una prueba con el ISO alto y un tiempo corto, y la foto final con el ISO bajo y varios segundos. Compáralas."
     },
     {
       "tipo": "subtitulo",
@@ -41,15 +74,67 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "De noche el autoenfoque suele fallar. Pasa a [[enfoque-manual|enfoque manual]], amplía la imagen en la pantalla y gira hasta ver nítida una luz lejana. Otra forma: enfoca con el autoenfoque una luz brillante que esté a la distancia de tu escena y cambia a manual para dejarlo fijo."
+      "texto": "De noche el [[enfoque-manual|enfoque manual]] suele ir mejor, porque el autoenfoque falla. Con luces en la escena, amplía la imagen en la pantalla y gira hasta ver nítida una luz lejana; o enfoca con el autoenfoque una luz brillante que esté a la distancia de tu escena y cambia a manual para dejarlo fijo. Para el cielo estrellado, usa una estrella como guía:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pasa a [[enfoque-manual|enfoque manual]] y apunta a la estrella más brillante que veas (también vale un planeta o la luna).",
+        "Con la imagen en directo en la pantalla, haz zoom digital: amplía la imagen sobre la estrella hasta verla bien grande. Es solo para ver mejor; la foto no sale ampliada.",
+        "Gira el aro de enfoque despacio hasta que la estrella sea el punto de luz más pequeño y nítido posible. Si te pasas, vuelve atrás.",
+        "Quita el zoom y encuadra el cielo que quieres. No vuelvas a tocar el aro de enfoque: así la foto sale enfocada."
+      ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Prueba rápida, foto final"
+      "texto": "Filtros ND: tiempos largos de día"
     },
     {
       "tipo": "parrafo",
-      "texto": "Una foto larga tarda en salir y, si falla, has perdido otro rato. Haz primero una prueba con el ISO alto y un tiempo corto: sale con grano, pero te enseña el encuadre, la luz y si enfocó bien. Después baja el ISO, alarga el tiempo (si bajas el ISO a la mitad, el tiempo debe duplicarse) y haz la foto final. No olvides bajar el ISO: con el ISO alto y el tiempo largo saldría quemada."
+      "texto": "De día hay tanta luz que, incluso con ISO bajo y la apertura cerrada, un tiempo largo quema la foto. Un [[filtro-nd|filtro ND]] es un cristal oscuro y neutro que se pone delante del objetivo y deja pasar menos luz."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Su fuerza se mide en [[paso-de-luz|pasos]]: cada paso reduce la luz a la mitad, así que duplica el tiempo. Con un filtro de 6 pasos, 1/8 s se convierte en 8 s. Cuanta más luz, más fuerte el filtro: por ejemplo, de 3 a 6 pasos con la luz suave del amanecer o del atardecer y 10 o más a pleno sol."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Pon la cámara en el trípode, con ISO bajo, la apertura cerrada y el modo manual. Prueba un tiempo de unos segundos y mira el resultado: si sale muy clara, cierra más la apertura o usa un filtro más fuerte."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Busca una fuente, una cascada o una calle con coches, mejor con el día nublado o al atardecer. Con trípode, haz una foto con 1/250 s y otra con un tiempo de varios segundos. Compara."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Las estrellas"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "astro",
+      "alt": "Dos dibujos del mismo cielo estrellado sobre una colina. A la izquierda, con un tiempo corto, las estrellas salen como puntos: 1, tiempo corto. A la derecha, con un tiempo largo, las estrellas salen como rayitas: 2, tiempo largo.",
+      "pie": "1 Tiempo corto: las estrellas son puntos. 2 Tiempo largo: salen como rayitas."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Para fotografiar las estrellas hacen falta tres cosas: un cielo oscuro, una cámara que no se mueva y un tiempo que no las convierta en rayitas."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Busca un sitio lejos de las luces de la ciudad y una noche despejada: mira el pronóstico antes de salir. Lo mejor es cerca de la luna nueva, cuando no hay luz de luna. Con un cielo muy oscuro puedes captar incluso la Vía Láctea. Lleva una linterna con luz roja, que molesta menos a la vista."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Un gran angular y la [[apertura|apertura]] lo más abierta posible, por ejemplo f/2,8 o más: entra más luz y cabe más cielo.",
+        "[[iso|ISO]] alto: empieza hacia 1600 y sube hasta unos 3200 o 6400 si hace falta.",
+        "[[velocidad|Tiempo]] de unos 10 a 20 segundos. Más largo, las estrellas salen como rayitas, y antes aún con un objetivo menos ancho.",
+        "[[raw|RAW]], para ajustar después el [[balance-de-blancos|balance de blancos]] (más en «RAW, color y edición»)."
+      ]
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Una noche despejada, lejos de las luces, pon la cámara en un trípode con gran angular e ISO 3200, enfoca a mano la estrella más brillante con el zoom y haz una foto de unos 15 segundos. Amplíala: ¿las estrellas son puntos o rayitas? Si son rayitas, acorta el tiempo. Con el móvil, usa el modo noche apoyado."
     },
     {
       "tipo": "subtitulo",
@@ -65,15 +150,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En muchos móviles, el modo noche hace de tiempo largo: apoya el móvil o usa un trípode y no lo toques mientras captura, como en «El móvil: tocar, luz baja y zoom»."
+      "texto": "En muchos móviles, el modo noche (y en algunos un modo astro, para el cielo estrellado) funciona como un tiempo largo: apoya el móvil o usa un trípode, busca un sitio oscuro y no lo toques mientras captura, como en «El móvil: tocar, luz baja y zoom»."
     },
     {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Astrofotografía», «Larga exposición y filtros» y «Enfocar: automático y a mano»."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Apoya la cámara en un muro o en un trípode, frente a una calle de noche, y usa el temporizador. Haz una prueba con el ISO alto y un tiempo corto, y la foto final con el ISO bajo y varios segundos. Compáralas."
+      "texto": "Para seguir: «Sol y luna», «Enfocar: automático y a mano» y «Objetivos, parasol y filtro UV»."
     }
   ]
 }
