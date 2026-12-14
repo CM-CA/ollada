@@ -1,9 +1,10 @@
 {
   "id": "contraluz-y-siluetas",
-  "titulo": "Contraluz y siluetas",
-  "resumen": "Qué hacer cuando la luz viene de detrás: ver al sujeto o convertirlo en silueta.",
-  "minutos": 3,
+  "titulo": "Luz difícil: contraluz, siluetas y flash",
+  "resumen": "Qué hacer cuando la luz viene de detrás y cuándo (y cómo) usar el flash.",
+  "minutos": 4,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -51,19 +52,76 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Cuándo"
+      "texto": "Cuándo se nota más"
     },
     {
       "tipo": "parrafo",
       "texto": "Con el sol bajo, al amanecer o al atardecer, el contraluz es más fuerte y más dramático. Con el sol alto se nota menos."
     },
     {
+      "tipo": "pruebalo",
+      "texto": "Al atardecer, pon a alguien (o un objeto) con el sol detrás. Haz una foto midiendo en su cara y otra midiendo en el cielo. Compara."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "El flash: cuándo sí"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "flash",
+      "alt": "Dos dibujos de una persona con flash. En el primero (1), flash directo: la luz va recta a la persona, queda plana y la sombra cae dura detrás. En el segundo (2), flash rebotado: la luz va al techo y vuelve suave, con la sombra difusa.",
+      "pie": "1 Directo: luz plana y sombra dura. 2 Rebotado: luz suave."
+    },
+    {
+      "tipo": "idea",
+      "texto": "El flash no es solo para cuando no se ve nada: sirve para rellenar sombras, y casi siempre queda mejor si no apunta directo a la cara."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Contraluz: con alguien delante de una ventana, un flash suave aclara la cara sin cambiar el fondo.",
+        "De noche y de cerca, con una persona: sale mejor con un tiempo no demasiado corto, para que se vea también algo del fondo.",
+        "En interior oscuro, si no tienes otra luz."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo no"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "De lejos: el flash integrado o el del móvil solo llega a unos pocos metros.",
+        "En museos, conciertos y donde lo prohíban.",
+        "Contra un cristal o un espejo: el reflejo lo estropea."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Rebótalo y suavízalo"
+    },
+    {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Medir la luz y comprobarla» y «Cuándo usar el flash»."
+      "texto": "Si el flash se inclina, apúntalo al techo o a una pared blanca: la luz se reparte y suaviza. Si no, un pañuelo de papel delante lo suaviza un poco."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Dos ajustes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Con flash hay un tiempo máximo (suele rondar 1/200 s): más rápido y sale una banda negra.",
+        "En el móvil, mejor «automático» que «siempre»; a menudo el modo noche da un resultado más natural (mira «El móvil: tocar, luz baja y zoom»)."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Medir la luz y comprobarla»."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Al atardecer, pon a alguien (o un objeto) con el sol detrás. Haz una foto midiendo en su cara y otra midiendo en el cielo. Compara."
+      "texto": "En una habitación con una ventana, haz una foto de alguien a contraluz sin flash y otra con flash de relleno a baja potencia o rebotado. Compara las caras."
     }
   ]
 }

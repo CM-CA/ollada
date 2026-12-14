@@ -25,7 +25,7 @@ const LECCIONES = Object.fromEntries(IDS.map((id) => [id, JSON.parse(fs.readFile
 const TITULOS = Object.fromEntries(IDS.map((id) => [id, LECCIONES[id].titulo]));
 const PARA = Object.fromEntries(IDS.map((id) => [id, INDICE.etiquetas.para[LECCIONES[id].para]]));
 // Que los datos de ejemplo no se hayan vaciado: estas lecciones tienen que estar, con su título y su etiqueta
-const ESPERADAS = { "la-rueda-de-modos": ["Modos de disparo y manual", "Para cámara"], "toca-para-enfocar-y-exponer": ["Toca para enfocar y exponer", "Para móvil"], "luz-baja-y-modo-noche": ["Luz baja y modo noche", "Para móvil"], "zoom-y-lentes": ["Zoom y lentes: cuál usar", "Para móvil"], "lo-basico-de-la-composicion": ["Lo básico de la composición", "Para todos"], "el-encuadre": ["El encuadre", "Para todos"], "lineas-y-puntos-de-fuga": ["Líneas y puntos de fuga", "Para todos"], "luz-dura-y-luz-suave": ["Luz dura y luz suave", "Para todos"], "contraluz-y-siluetas": ["Contraluz y siluetas", "Para todos"], "balance-de-blancos": ["Balance de blancos", "Para todos"], "raw-y-jpeg": ["RAW y JPEG", "Para todos"], "modos-de-medicion": ["Medir la luz y comprobarla", "Para cámara"], "modos-de-enfoque": ["Enfocar: automático y a mano", "Para cámara"], "larga-exposicion-y-filtros": ["Larga exposición y filtros", "Para cámara"], "distancias-focales": ["Objetivos, parasol y filtro UV", "Para todos"], "fotografia-de-paisaje": ["Fotografía de paisaje", "Para todos"], "fotografia-deportiva": ["Fotografía deportiva", "Para todos"], "fotografia-urbana": ["Fotografía urbana", "Para todos"], "fotografia-nocturna": ["Fotografía nocturna", "Para todos"], "fotografia-de-retrato": ["Fotografía de retrato", "Para todos"], "fotografia-de-arquitectura": ["Fotografía de arquitectura", "Para todos"], "fotografia-macro": ["Fotografía macro", "Para todos"], "astrofotografia": ["Astrofotografía", "Para todos"], "fauna-y-aves": ["Fauna y aves", "Para todos"], "fotografia-de-mascotas": ["Fotografía de mascotas", "Para todos"], "fotografia-de-viajes": ["Fotografía de viajes", "Para todos"], "fotografia-de-comida": ["Fotografía de comida", "Para todos"], "familia-y-ninos": ["Familia y niños", "Para todos"] };
+const ESPERADAS = { "la-rueda-de-modos": ["Modos de disparo y manual", "Para cámara"], "toca-para-enfocar-y-exponer": ["El móvil: tocar, luz baja y zoom", "Para móvil"], "lo-basico-de-la-composicion": ["Composición", "Para todos"], "luz-dura-y-luz-suave": ["La luz: dura, suave, dorada y azul", "Para todos"], "contraluz-y-siluetas": ["Luz difícil: contraluz, siluetas y flash", "Para todos"], "raw-y-jpeg": ["RAW, color y edición", "Para todos"], "modos-de-medicion": ["Medir la luz y comprobarla", "Para cámara"], "modos-de-enfoque": ["Enfocar: automático y a mano", "Para cámara"], "larga-exposicion-y-filtros": ["Larga exposición y filtros", "Para cámara"], "distancias-focales": ["Objetivos, parasol y filtro UV", "Para todos"], "fotografia-de-paisaje": ["Fotografía de paisaje", "Para todos"], "fotografia-deportiva": ["Fotografía deportiva", "Para todos"], "fotografia-urbana": ["Fotografía urbana", "Para todos"], "fotografia-nocturna": ["Fotografía nocturna", "Para todos"], "fotografia-de-retrato": ["Fotografía de retrato", "Para todos"], "fotografia-de-arquitectura": ["Fotografía de arquitectura", "Para todos"], "fotografia-macro": ["Fotografía macro", "Para todos"], "astrofotografia": ["Astrofotografía", "Para todos"], "fauna-y-aves": ["Fauna y aves", "Para todos"], "fotografia-de-mascotas": ["Fotografía de mascotas", "Para todos"], "fotografia-de-viajes": ["Fotografía de viajes", "Para todos"], "fotografia-de-comida": ["Fotografía de comida", "Para todos"], "familia-y-ninos": ["Familia y niños", "Para todos"] };
 
 const activo = (p) => p.evaluate(() => [...document.querySelectorAll("nav.nav-inferior a")].filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.textContent.trim()));
 const hash = (p) => p.evaluate(() => location.hash);
@@ -186,7 +186,7 @@ ejecutar("aprender", async ({ b, base }) => {
     await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
     await ctx.setOffline(true);
     await p.route("**/api.open-meteo.com/**", (r) => r.abort("internetdisconnected"));
-    for (const [pestana, id] of [["atardecer", "toca-para-enfocar-y-exponer"], ["luna", "luz-baja-y-modo-noche"]]) {
+    for (const [pestana, id] of [["atardecer", "toca-para-enfocar-y-exponer"], ["luna", "toca-para-enfocar-y-exponer"]]) {
       await p.goto(base + "#/hoy"); await p.reload(); await p.waitForSelector("[data-tab=" + pestana + "]");
       await p.click("[data-tab=" + pestana + "]");
       if (pestana === "luna") await p.click("#dias button[data-i='0']");
@@ -276,14 +276,14 @@ ejecutar("aprender", async ({ b, base }) => {
     {
       const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL_MOVIL, lugar: LUGAR });
       await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
-      const DESTINO = { amanecer: ["toca-para-enfocar-y-exponer", "Toca para enfocar y exponer", 3], atardecer: ["toca-para-enfocar-y-exponer", "Toca para enfocar y exponer", 3], luna: ["luz-baja-y-modo-noche", "Luz baja y modo noche", 2] };
+      const DESTINO = { amanecer: ["toca-para-enfocar-y-exponer", "El móvil: tocar, luz baja y zoom", 7], atardecer: ["toca-para-enfocar-y-exponer", "El móvil: tocar, luz baja y zoom", 7], luna: ["toca-para-enfocar-y-exponer", "El móvil: tocar, luz baja y zoom", 7] };
       for (const pestana of ["amanecer", "atardecer", "luna"]) {
         const a = await enlaceDe(p, pestana);
         const [id, titulo, minutos] = DESTINO[pestana];
         ok(a && a.href === "#/aprender/" + id && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes(titulo + " · " + minutos + " min"), "con móvil, en " + pestana + ": el enlace a «" + titulo + "» (" + JSON.stringify(a) + ")");
       }
       await p.click("#receta a.aprende-por-que"); await p.waitForSelector(".leccion-meta");
-      ok(await hash(p) === "#/aprender/luz-baja-y-modo-noche" && (await p.locator(".leccion-meta").innerText()).endsWith("Para móvil"), "el enlace de la receta de móvil abre su lección (" + await hash(p) + ")");
+      ok(await hash(p) === "#/aprender/toca-para-enfocar-y-exponer" && (await p.locator(".leccion-meta").innerText()).endsWith("Para móvil"), "el enlace de la receta de móvil abre su lección (" + await hash(p) + ")");
       await ctx.close();
     }
     for (const [esquema, ancho] of [["dark", 320], ["light", 320], ["dark", 390]]) {

@@ -16,7 +16,7 @@ if (!fs.existsSync(path.join(RAIZ, "dist", "index.html"))) {
 const CLAVE = "luz-y-foto:lecciones";
 const INDICE = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones.json"), "utf8"));
 const IDS = INDICE.grupos.flatMap((g) => g.lecciones);
-const NUEVA = "zoom-y-lentes", ACTUALIZADA = "la-rueda-de-modos", VISTA = "raw-y-jpeg", OTRA = "fotografia-urbana";
+const NUEVA = "fotografia-macro", ACTUALIZADA = "la-rueda-de-modos", VISTA = "raw-y-jpeg", OTRA = "fotografia-urbana";
 // La revisión de cada lección tal como está en los datos («» si no tiene): así la prueba no depende de qué lecciones se hayan revisado
 const REVISION = (id) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones", id + ".json"), "utf8")).revision || "";
 // Todas conocidas (con la revisión de ahora), salvo la nueva; la actualizada se conoció con otra revisión; una ya vista
@@ -67,7 +67,7 @@ ejecutar("novedades", async ({ b, base }) => {
     const textos = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".lec-etq")].map((e) => [e.dataset.etiqueta, e.textContent.replace(/\s+/g, " ").trim()])));
     ok(textos.nueva === "Nueva" && textos.actualizada === "Actualizada" && textos.vista === "✓Vista", "con sus textos: " + JSON.stringify(textos));
     const fila = await p.locator("a[href='#/aprender/" + NUEVA + "'] .lec-t").innerText();
-    ok(fila === "Zoom y lentes: cuál usar", "el título de la fila no lleva la etiqueta dentro: «" + fila + "»");
+    ok(fila === "Fotografía macro", "el título de la fila no lleva la etiqueta dentro: «" + fila + "»");
 
     titulo("B2: abrir una lección nueva o actualizada quita su etiqueta; con la última, desaparece el punto");
     await p.click("a[href='#/aprender/" + ACTUALIZADA + "']"); await p.waitForSelector("[data-accion=marcar-vista]");

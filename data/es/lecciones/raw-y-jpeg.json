@@ -1,9 +1,10 @@
 {
   "id": "raw-y-jpeg",
-  "titulo": "RAW y JPEG",
-  "resumen": "Qué guarda cada formato y cuál elegir según vayas a editar o a compartir.",
-  "minutos": 3,
+  "titulo": "RAW, color y edición",
+  "resumen": "Qué formato elegir, cómo arreglar el color y cómo editar sin pasarte, también en el móvil con Snapseed.",
+  "minutos": 9,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,20 +57,144 @@
       "texto": "Si vas a editar, o la luz es difícil, dispara en RAW. Si quieres compartir ya, o tienes poco espacio, en JPEG. Con RAW+JPEG la cámara guarda las dos versiones de cada foto, un JPEG para compartir y un RAW para editar más tarde, a costa de llenar antes la tarjeta. Si dudas, empieza así."
     },
     {
-      "tipo": "subtitulo",
-      "texto": "Con el móvil"
-    },
-    {
       "tipo": "parrafo",
       "texto": "En muchos móviles puedes disparar en RAW: en unos se activa en los ajustes de la cámara o en el modo Pro, y en otros hace falta una app aparte. Los archivos pesan mucho más. Y el JPEG del móvil ya viene tan trabajado que, sin editar, suele quedar bien."
     },
     {
+      "tipo": "pruebalo",
+      "texto": "Si tu cámara lo permite, pon RAW+JPEG y haz una foto con mucho contraste. Abre las dos en un editor y sube las sombras de cada una. Compara."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "El color: balance de blancos"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "blancos",
+      "alt": "Tres dibujos de la misma taza blanca. A la izquierda, con luz de bombilla sin corregir, toda la escena tira a naranja: 1, naranja. En el centro, con el balance de blancos bien puesto, la taza es blanca: 2, neutra. A la derecha, con luz de sombra sin corregir, toda la escena tira a azul: 3, azulada.",
+      "pie": "1 Bombilla sin corregir: naranja. 2 Balance de blancos bien puesto: los blancos salen blancos. 3 Sombra sin corregir: azulada."
+    },
+    {
+      "tipo": "idea",
+      "texto": "La luz tiene color, y el balance de blancos le dice a la cámara de qué color es para que lo blanco salga blanco."
+    },
+    {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Edición básica»."
+      "texto": "La luz de una bombilla es anaranjada y la de la sombra, azulada. Si la cámara no lo corrige, todo lo blanco sale con ese tinte. El [[balance-de-blancos|balance de blancos]] lo corrige."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Automático: suele funcionar bien.",
+        "Preajustes: luz de día, nublado, sombra, bombilla, fluorescente y flash. Elige el de la luz que tengas.",
+        "A mano: en muchas cámaras puedes poner la temperatura de color, en grados Kelvin."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo cambiarlo"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Cuando el automático se confunde: con luces mezcladas (una ventana y una bombilla).",
+        "Cuando quieres un color a propósito: un atardecer más cálido o un aire frío y azulado.",
+        "Si lo cambias a mano, acuérdate de volver a automático o de ajustarlo cuando cambie la luz, por ejemplo al pasar del sol a las nubes."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "En muchos móviles se cambia en el modo Pro o manual de la cámara, y en algunas apps de cámara más sencillas también."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Si tu cámara lo permite, pon RAW+JPEG y haz una foto con mucho contraste. Abre las dos en un editor y sube las sombras de cada una. Compara."
+      "texto": "En casa, con una bombilla encendida, haz una foto de un papel blanco en automático y otra con el preajuste de bombilla. Si tu móvil no deja cambiarlo, compara el papel bajo la bombilla y junto a una ventana."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Editar sin pasarte"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "edicion",
+      "alt": "Dos dibujos de la misma foto. En el primero (1), antes: el horizonte torcido y mucho aire alrededor. En el segundo (2), después: el horizonte recto y el encuadre cerrado, con las marcas del recorte en las esquinas.",
+      "pie": "1 Antes: horizonte torcido y mucho aire. 2 Después: horizonte recto y encuadre cerrado."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Editar es acabar el trabajo que empezó la cámara, no arreglar una foto mala: pocos ajustes, de uno en uno y con poca fuerza."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Edita una copia, para no perder la original. Si disparaste en [[raw|RAW]], tienes mucho más margen para recuperar luces y sombras."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un orden que funciona"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Recorta y endereza el horizonte (más en «Composición»).",
+        "Ajusta la exposición general mirando el [[histograma|histograma]].",
+        "Baja las luces si hay zonas quemadas y sube las sombras si hay zonas muy oscuras.",
+        "Contraste y color: un poco de contraste, y el [[balance-de-blancos|balance de blancos]] si la foto sale azul o naranja. Con la saturación, poco.",
+        "La nitidez, al final y solo un poco."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo parar"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si ves halos alrededor de los bordes, colores que no existen o la piel naranja, retrocede. Compara con la original y quédate con lo que se vea natural; mírala también en otra pantalla."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Cuando una foto te quede como quieres, guarda esos ajustes como preajuste («preset») y úsalo en las demás: tus fotos tendrán un aspecto coherente."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Editar en el móvil: Snapseed"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Snapseed es una app de edición de Google, gratuita, sin anuncios ni cuenta, para Android y iPhone. Abre JPG y RAW y su edición no es destructiva: guarda los pasos y puedes volver a cambiarlos. Los nombres de las herramientas y de los menús cambian según el móvil, la tienda y la versión (la 4.0 llegó a Android en mayo de 2026): si no encuentras una, busca por lo que hace."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Dentro de una herramienta, desliza el dedo hacia arriba o hacia abajo para elegir el ajuste y hacia los lados para cambiar su valor."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un ejemplo: una foto de hora dorada"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Es un orden de trabajo, no una receta: cuánto tocar depende de tu foto. Abre la foto en Snapseed y ve a las herramientas:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Recortar y girar: endereza el horizonte. Si las líneas de un edificio se caen, usa antes Perspectiva.",
+        "Ajustar (en otras versiones, «Ajustar imagen» o «Mejorar foto»): baja un poco las luces si el cielo se quema y sube las sombras para ver el suelo. La calidez, poco o nada: la luz ya es cálida y lo típico es pasarse.",
+        "Selectivo: toca un punto del suelo oscuro y aclara solo ahí; pon otro en el cielo y dale algo de contraste o saturación. Si la zona es irregular, usa el Pincel.",
+        "Curvas (opcional): una «S» muy suave da contraste. La parte izquierda de la curva son las sombras y la derecha, las luces.",
+        "Compara con la original antes de guardar, y guarda una copia en vez de sobrescribirla."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si abres un RAW, empieza por «Revelado RAW»: ahí están los ajustes básicos (exposición, contraste, luces, sombras, temperatura de color…). Y cuando la foto empiece a notarse editada, retrocede."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «La luz: dura, suave, dorada y azul»."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Coge una foto tuya de hora dorada, ábrela en Snapseed y sigue los cinco pasos. Antes de guardar, compárala con la original y quédate con lo que se vea natural."
     }
   ]
 }

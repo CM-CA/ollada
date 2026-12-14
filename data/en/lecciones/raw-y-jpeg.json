@@ -1,9 +1,10 @@
 {
   "id": "raw-y-jpeg",
-  "titulo": "RAW and JPEG",
-  "resumen": "What each format keeps and which one to pick depending on whether you will edit or share.",
-  "minutos": 3,
+  "titulo": "RAW, color and editing",
+  "resumen": "Which format to pick, how to fix the color and how to edit without overdoing it, also on a phone with Snapseed.",
+  "minutos": 9,
   "para": "todos",
+  "revision": "2026-12-14",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,20 +57,144 @@
       "texto": "If you are going to edit, or the light is difficult, shoot RAW. If you want to share right away, or you are short on space, shoot JPEG. With RAW+JPEG the camera saves both versions of each photo, a JPEG to share and a RAW to edit later, at the cost of filling the card sooner. If in doubt, start with that."
     },
     {
-      "tipo": "subtitulo",
-      "texto": "On a phone"
-    },
-    {
       "tipo": "parrafo",
       "texto": "On many phones you can shoot RAW: on some it is turned on in the camera settings or in Pro mode, and on others you need a separate app. The files weigh much more. And a phone's JPEG is already so worked on that, unedited, it often looks good."
     },
     {
+      "tipo": "pruebalo",
+      "texto": "If your camera allows it, set RAW+JPEG and take a photo with lots of contrast. Open both in an editor and lift the shadows on each. Compare."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Color: white balance"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "blancos",
+      "alt": "Three drawings of the same white cup. On the left, under bulb light left uncorrected, the whole scene leans orange: 1, orange. In the middle, with white balance set right, the cup is white: 2, neutral. On the right, under shade light left uncorrected, the whole scene leans blue: 3, bluish.",
+      "pie": "1 Bulb light, uncorrected: orange. 2 White balance set right: whites come out white. 3 Shade, uncorrected: bluish."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Light has color, and white balance tells the camera what color it is so whites come out white."
+    },
+    {
       "tipo": "parrafo",
-      "texto": "Related: “Basic editing”."
+      "texto": "The light of a bulb is orange and the light of the shade is bluish. If the camera doesn't correct it, everything white comes out with that tint. [[balance-de-blancos|White balance]] corrects it."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Auto: it usually works well.",
+        "Presets: daylight, cloudy, shade, bulb, fluorescent and flash. Pick the one for the light you have.",
+        "Manual: on many cameras you can set the color temperature, in Kelvin."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When to change it"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "When auto gets confused: with mixed lights (a window and a bulb).",
+        "When you want a color on purpose: a warmer sunset or a cool, bluish feel.",
+        "If you set it by hand, remember to go back to auto or to adjust it when the light changes, for example from sun to clouds."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "On many phones you change it in the camera's Pro or manual mode, and in some simpler camera apps too."
     },
     {
       "tipo": "pruebalo",
-      "texto": "If your camera allows it, set RAW+JPEG and take a photo with lots of contrast. Open both in an editor and lift the shadows on each. Compare."
+      "texto": "At home, with a bulb on, take a photo of a white sheet of paper in auto and another with the bulb preset. If your phone doesn't let you change it, compare the paper under the bulb and next to a window."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Editing without overdoing it"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "edicion",
+      "alt": "Two drawings of the same photo. In the first (1), before: a tilted horizon and lots of air around. In the second (2), after: a straight horizon and a tighter frame, with the crop marks in the corners.",
+      "pie": "1 Before: tilted horizon and lots of air. 2 After: straight horizon and a tighter frame."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Editing is finishing the work the camera started, not fixing a bad photo: few adjustments, one at a time and with a light hand."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Edit a copy, so you don't lose the original. If you shot in [[raw|RAW]], you have much more room to recover highlights and shadows."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "An order that works"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Crop and straighten the horizon (more in “Composition”).",
+        "Adjust the overall exposure by looking at the [[histograma|histogram]].",
+        "Lower the highlights if there are blown-out areas and raise the shadows if there are very dark ones.",
+        "Contrast and colour: a little contrast, and the [[balance-de-blancos|white balance]] if the photo comes out blue or orange. With saturation, go easy.",
+        "Sharpening last, and only a little."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When to stop"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If you see halos around the edges, colours that don't exist or orange skin, go back. Compare with the original and keep what looks natural; look at it on another screen too."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "When a photo turns out how you want, save those settings as a preset and use it on the others: your photos will have a consistent look."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Editing on your phone: Snapseed"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Snapseed is a photo editor from Google, free, with no ads and no account, for Android and iPhone. It opens JPG and RAW files and its editing is non-destructive: it saves the steps and you can change them again. The names of the tools and menus change depending on your phone, the store and the version (4.0 reached Android in May 2026): if you can't find one, look for what it does."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Inside a tool, swipe up or down to choose the setting and swipe sideways to change its value."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "An example: a golden-hour photo"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "This is a working order, not a recipe: how much to touch depends on your photo. Open the photo in Snapseed and go to the tools:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Crop and rotate: straighten the horizon. If a building's lines lean, use Perspective first.",
+        "Tune Image: lower the highlights a little if the sky is blowing out and raise the shadows to see the ground. Warmth, a little or none: the light is already warm and the usual mistake is overdoing it.",
+        "Selective: tap a point on the dark ground and brighten only there; put another on the sky and give it some contrast or saturation. If the area is irregular, use the Brush.",
+        "Curves (optional): a very gentle “S” adds contrast. The left side of the curve is the shadows and the right side, the highlights.",
+        "Compare with the original before saving, and save a copy instead of overwriting it."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If you open a RAW, start with “RAW Develop”: that's where the basic settings are (exposure, contrast, highlights, shadows, color temperature…). And when the photo starts to look edited, go back."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Light: hard, soft, golden and blue”."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Take one of your golden-hour photos, open it in Snapseed and follow the five steps. Before saving, compare it with the original and keep what looks natural."
     }
   ]
 }
