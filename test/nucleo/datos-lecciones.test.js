@@ -26,11 +26,11 @@ const FOTOS_DE_LECCION = {
 /* ---------- El simulador de exposición: un tipo de bloque con su propio texto ---------- */
 const bloqueSimulador = (c) => c.lecciones.porId["la-rueda-de-modos"].bloques.find((b) => b.tipo === "simulador");
 
-prueba("lecciones: los datos reales son válidos y están en la carga", () => {
+prueba("lecciones: los datos reales son válidos y están en la carga", async () => {
   const c = cargarDatos();
   assert.deepEqual(Datos.validar(c), []);
   assert.ok(c.lecciones.indice.grupos[0].lecciones.includes(LECCION));
-  assert.deepEqual(datosIncluidos().lecciones, c.lecciones);
+  assert.deepEqual((await datosIncluidos()).lecciones, c.lecciones);
 });
 
 prueba("lecciones: falta el índice", () => {

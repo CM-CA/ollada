@@ -69,6 +69,7 @@ ejecutar("cabecera", async ({ b, base }) => {
     await p.route(A, (r) => r.abort("internetdisconnected"));
     await p.goto(base + "#/hoy");
     await p.waitForFunction(() => /No se han podido cargar/.test(document.querySelector("#estado").textContent));
+    await p.waitForFunction(() => { const i = document.querySelector("header.cabecera img.cielo"); return i && i.complete; });
     const c = await p.evaluate(() => {
       const h = document.querySelector("header.cabecera"), img = h && h.querySelector("img.cielo");
       return { hay: !!h, cielo: h && h.dataset.cielo, ancho: img ? img.naturalWidth : 0, h1: document.querySelector("h1").textContent.trim(), lugar: document.querySelector("#nombreLugar").textContent.trim() };

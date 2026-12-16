@@ -1,15 +1,17 @@
-// Los archivos de data/ se incluyen en la compilación (no se piden al abrir la página): una carpeta por idioma, data/es/ y data/en/.
-// `datosIncluidos(idioma)` devuelve {comun, indice, generos, perfil, glosario, dibujos, recetas, lecciones} del idioma; lecciones es {indice, porId}.
-const archivos = import.meta.glob("../data/*/**/*.json", { eager: true, import: "default" });
+// Los archivos de data/ se incluyen en la compilación (no se piden al abrir la página), un módulo por idioma: src/datos/es.js, src/datos/en.js…
+// La app pide solo el del idioma que se ve (cada módulo sale como un archivo aparte en dist/); el service worker los guarda todos para el uso sin conexión.
+// `datosIncluidos(idioma)` devuelve, en una promesa, {comun, indice, generos, perfil, glosario, dibujos, recetas, lecciones} del idioma; lecciones es {indice, porId}.
+const modulos = import.meta.glob("./datos/*.js");
 
 // Los idiomas que hay en data/ ("es", "en"…), en orden alfabético
-export const IDIOMAS_DE_DATOS = [...new Set(Object.keys(archivos).map((k) => k.split("/")[2]))].sort();
+export const IDIOMAS_DE_DATOS = Object.keys(modulos).map((ruta) => ruta.slice("./datos/".length, -".js".length)).sort();
 
 // Si no hay datos del idioma pedido se usan los del español (el de referencia): la app se ve entera, aunque en el idioma de siempre
-export function datosIncluidos(idioma = "es") {
+export async function datosIncluidos(idioma = "es") {
   const carpeta = IDIOMAS_DE_DATOS.includes(idioma) ? idioma : "es";
+  const archivos = (await modulos["./datos/" + carpeta + ".js"]()).default;
   const leer = (ruta) => {
-    const clave = "../data/" + carpeta + "/" + ruta;
+    const clave = "../../data/" + carpeta + "/" + ruta;
     if (!(clave in archivos)) throw new Error("Falta el archivo data/" + carpeta + "/" + ruta);
     return archivos[clave];
   };
