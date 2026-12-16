@@ -19,7 +19,7 @@ const medidasPng = (bytes) => ({ ancho: bytes.readUInt32BE(16), alto: bytes.read
 
 ejecutar("pwa", async ({ b, base }) => {
   const { ctx, p } = await nuevaPagina(b, { permisos: false });
-  await p.goto(base); await p.waitForSelector("[data-tab]");
+  await p.goto(base); await p.waitForSelector("header.cabecera"); // sin lugar no hay pestañas: basta con que la app esté montada
 
   titulo("el manifiesto está enlazado y es válido");
   const enlace = await p.locator("link[rel=manifest]").getAttribute("href");

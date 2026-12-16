@@ -6,7 +6,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
 const dist = path.join(RAIZ, "dist");
 if (!fs.existsSync(path.join(dist, "index.html"))) {
@@ -16,7 +16,8 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
 
 ejecutar("compilada", async ({ b, base }) => {
   titulo("carga bajo /ollada/ sin errores ni archivos que falten");
-  const { ctx, p } = await nuevaPagina(b, { permisos: false });
+  // Con un lugar guardado, para que llegue la previsión (simulada) y salgan las pestañas, que se leen de los datos
+  const { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR });
   const respuestas = [];
   p.on("response", (r) => { if (r.url().startsWith(base)) respuestas.push([r.status(), r.url().slice(base.length)]); });
   await p.goto(base); await p.waitForSelector("[data-tab]");
@@ -39,7 +40,7 @@ ejecutar("compilada", async ({ b, base }) => {
     titulo("sin desbordamiento horizontal a " + ancho + " px (claro y oscuro)");
     for (const esquema of ["light", "dark"]) {
       const { ctx: c, p: q } = await nuevaPagina(b, { permisos: false, viewport: { width: ancho, height: 800 }, colorScheme: esquema });
-      await q.goto(base); await q.waitForSelector("[data-tab]");
+      await q.goto(base); await q.waitForSelector("#selector:not([hidden])"); // la primera visita, sin lugar: el selector abierto
       const desborda = await q.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
       ok(!desborda, ancho + " px, " + esquema);
       await c.close();

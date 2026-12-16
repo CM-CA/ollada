@@ -32,7 +32,7 @@ ejecutar("refresco", async ({ b, base }) => {
 
   titulo("recién abierta: una sola petición");
   ok(p.llamadas.forecast === 1, "peticiones: " + p.llamadas.forecast);
-  ok(/^Previsión de las 15:0\d · /.test(await estado(p)), "estado: " + await estado(p));
+  ok(/^Previsión de las 15:0\d$/.test(await estado(p)), "estado: " + await estado(p));
 
   titulo("vuelve a los 20 minutos: la previsión aún vale y no se pide otra");
   await en(p, "2026-11-19T15:20:00+01:00"); await cambiarVisibilidad(p, "visible"); await esperar(p);
@@ -43,7 +43,7 @@ ejecutar("refresco", async ({ b, base }) => {
   await en(p, "2026-11-19T16:05:00+01:00"); await cambiarVisibilidad(p, "visible");
   await p.waitForFunction(() => /Previsión de las 16:0\d/.test(document.querySelector("#estado").textContent), null, { timeout: 5000 }).catch(() => {});
   ok(p.llamadas.forecast === 2, "peticiones: " + p.llamadas.forecast);
-  ok(/^Previsión de las 16:0\d · /.test(await estado(p)), "estado: " + await estado(p));
+  ok(/^Previsión de las 16:0\d$/.test(await estado(p)), "estado: " + await estado(p));
   ok(await p.locator(".veredicto").isVisible(), "el panel sigue a la vista");
 
   titulo("al dejar la app (pasa a segundo plano) no se pide nada");
@@ -55,7 +55,7 @@ ejecutar("refresco", async ({ b, base }) => {
   await en(p, "2026-11-21T12:00:00+01:00"); await cambiarVisibilidad(p, "visible", 3);
   await p.waitForFunction(() => /Previsión de las 12:0\d/.test(document.querySelector("#estado").textContent), null, { timeout: 5000 }).catch(() => {});
   ok(p.llamadas.forecast === 3, "peticiones: " + p.llamadas.forecast + " (tres avisos seguidos, una petición)");
-  ok(/^Previsión de las 12:0\d · /.test(await estado(p)), "estado: " + await estado(p));
+  ok(/^Previsión de las 12:0\d$/.test(await estado(p)), "estado: " + await estado(p));
   const despues = await p.locator(".dias button").first().innerText();
   ok(/21/.test(despues) && !/21/.test(antes), "el primer día pasa de «" + antes.replace(/\s+/g, " ") + "» a «" + despues.replace(/\s+/g, " ") + "»");
 
