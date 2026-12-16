@@ -95,7 +95,7 @@ ejecutar("ingles", async ({ b, base }) => {
   await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
   ok((await lang(p)) === "en" && (await p.locator("[data-tab]").allInnerTexts()).join() === "Sunrise,Sunset,Night", "teléfono en español con «en» guardado: la app sale en inglés");
   ok((await pulsado(p)).join() === "en", "English marcado en el selector");
-  ok(/^Idioma \/ Language$/.test(await p.locator(".selector-idioma h3").innerText()), "el rótulo del selector sigue siendo «Idioma / Language»");
+  ok(/^Idioma \/ Language$/.test(await p.locator(".selector-idioma h2").innerText()), "el rótulo del selector sigue siendo «Idioma / Language»");
   ok((await p.locator(".selector-idioma button").allInnerTexts()).map((t) => t.replace(/^✓\s*/, "").trim()).join("|") === "Español|English", "los botones son «Español» y «English», cada uno en su idioma y sin «Automático»");
   await Promise.all([p.waitForNavigation(), p.click(".selector-idioma button[data-idioma=es]")]);
   await p.waitForSelector(".veredicto");

@@ -31,7 +31,7 @@ ejecutar("instalacion", async ({ b, base }) => {
   await p.click("#instalar summary");
   ok(/Si tu navegador no te ofrece instalarla/.test(await panel(p)), "con instrucciones para instalar a mano");
   ok(await p.locator("[data-testid=informe-instalacion]").count() === 0, "no hay informe de instalación");
-  ok(await p.locator("#instalar h4").count() === 0 && await p.locator("#instalar ul").count() === 0, "ni título «Estado de esta instalación» ni lista de comprobaciones");
+  ok(await p.locator("#instalar h3, #instalar h4").count() === 0 && await p.locator("#instalar ul").count() === 0, "ni título «Estado de esta instalación» ni lista de comprobaciones");
   ok(await sinTecnicismos(p), "ni archivos, ni versiones, ni cachés, ni manifiesto: «" + (await panel(p)).replace(/\n+/g, " | ") + "»");
   ok(!/Ya estás usando la app instalada|Estás en el navegador/.test(await panel(p)), "no dice que se use como app (se está en el navegador)");
   ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));

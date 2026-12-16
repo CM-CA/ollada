@@ -24,7 +24,7 @@ const leerSeccion = (p) => p.evaluate(() => {
   if (!s) return null;
   const bloques = [...s.querySelectorAll(".franja span")];
   return {
-    titulo: s.querySelector("h3").textContent.trim(),
+    titulo: s.querySelector("h2").textContent.trim(),
     bloques: bloques.length,
     textos: [...new Set(bloques.map((x) => x.textContent))],
     colores: bloques.map((x) => getComputedStyle(x).color),
