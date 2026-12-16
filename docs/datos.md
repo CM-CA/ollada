@@ -62,7 +62,7 @@ La pantalla Aprender sale de `data/es/lecciones.json` (el título, las etiquetas
     { "tipo": "parrafo", "texto": "La [[apertura|apertura]] …" } ] }
 ```
 
-- `minutos` va de 1 a 14 y `para` es `camara`, `movil` o `todos`. **Criterio de los minutos**: se sacan de las palabras de la lección a 125 por minuto (hasta 250 palabras, 2 minutos; hasta 450, 3; a partir de ahí, las palabras entre 125 redondeado hacia arriba). Una prueba lo vigila (`test/nucleo/lecciones-largas.test.js` y `test/nucleo/datos.test.js`).
+- `minutos` va de 1 a 14 y `para` es `camara`, `movil` o `todos`. **Criterio de los minutos**: se sacan de las palabras de la lección a 125 por minuto (hasta 250 palabras, 2 minutos; hasta 450, 3; a partir de ahí, las palabras entre 125 redondeado hacia arriba). Una prueba lo vigila (`test/nucleo/lecciones-largas.test.js` y `test/nucleo/datos-lecciones.test.js`).
 - **Índice de apartados**: una lección con **tres o más `subtitulo`** muestra arriba «En esta lección» (la etiqueta `indice` de `lecciones.json`) con un botón por subtítulo que lleva a ese apartado. No hay que escribir nada: se saca de los subtítulos (sin las marcas `[[id|texto]]`). Con menos de tres, no sale. Como la dirección es `#/aprender/<id>`, los botones se desplazan con `scrollIntoView`, no con enlaces `#ancla`.
 - **«Para seguir»**: al final de una lección (antes de «Pruébalo hoy») un párrafo corto con los títulos de otras lecciones entre «», para que ninguna quede suelta. Los títulos tienen que ser exactamente los de las lecciones (en inglés, «Related:» y los títulos entre “”).
 - `revision` (opcional, igual en todos los idiomas): la fecha del último cambio que merece avisar, `AAAA-MM-DD` (con `-N` detrás si hay dos el mismo día, `2026-12-01-2`). **Ponla cuando cambies una lección de verdad** (contenido nuevo, una foto, una corrección que cambia lo que se aprende); una errata no la cambia. Aprender enseña «Actualizada» en esa lección a quien ya la había abierto y le quita la marca ✓ Vista si la tenía. Una lección **nueva** no necesita nada: se detecta porque no estaba entre las que la persona ya conocía. Ver «Novedades de lecciones» en [`diseno.md`](diseno.md).
@@ -165,7 +165,7 @@ Al compilar se **validan** los datos (`src/nucleo/validacion/index.js`, que junt
 Algunas comprobaciones: los máximos de puntos de un género deben sumar 100, el último tramo debe ser «el resto», los umbrales de lluvia deben ir de menor a mayor, y todos los textos obligatorios deben existir. Para comprobarlo sin abrir la página:
 
 ```
-node test/datos.test.cjs
+npx vitest run test/nucleo/datos-*.test.js
 ```
 
 ## Un detalle técnico
