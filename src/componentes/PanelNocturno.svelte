@@ -5,7 +5,7 @@
   import { evaluarDia, lunaDe } from "../nucleo/dias.js";
   import { indiceFaseLuna } from "../nucleo/cielo.js";
   import { LUNAS } from "../imagenes/cielos.js";
-  import { hm, pct, unida } from "../nucleo/formato.js";
+  import { hm, pct, decimal, unida } from "../nucleo/formato.js";
   import { puntoCardinal } from "../nucleo/astro.js";
   import { t, locale } from "../idioma/index.js";
   import { momentoDeLaLuna, punos } from "../nucleo/rumbo.js";
@@ -77,7 +77,7 @@
   <table>
     <tbody>
       <tr><td>{t("nocturno.nubesMejorHora", { nubes: pct(r.nubes) })}</td><td>{r.fraseNubes}</td></tr>
-      <tr><td>{t("nocturno.lluvia", { mm: r.lluvia.toFixed(1) })}</td><td>{r.fraseLluvia}</td></tr>
+      <tr><td>{t("nocturno.lluvia", { mm: decimal(r.lluvia, 1) })}</td><td>{r.fraseLluvia}</td></tr>
       <tr><td>{t("nocturno.lunaAlta")}</td><td>{t("nocturno.entreLas", { desde: hm(r.primera), hasta: hm(r.ultima) })}</td></tr>
     </tbody>
   </table>
@@ -89,9 +89,9 @@
         <tr class:mejor={x.t === r.mejorHora}>
           <td>{hm(x.t)}</td>
           <td class="num" data-label={t("tabla.nubes")}>{pct(x.total)}</td>
-          <td class="num" data-label={t("tabla.mmh")}>{x.lluvia.toFixed(1)}</td>
+          <td class="num" data-label={t("tabla.mmh")}>{decimal(x.lluvia, 1)}</td>
           <td class="num" data-label={t("tabla.prob")}>{pct(x.prob)}</td>
-          <td class="num" data-label={t("tabla.visib")}>{x.vis.toFixed(0)}</td>
+          <td class="num" data-label={t("tabla.visib")}>{decimal(x.vis, 0)}</td>
         </tr>
       {/each}
     </tbody>

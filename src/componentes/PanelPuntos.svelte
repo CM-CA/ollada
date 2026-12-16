@@ -3,7 +3,7 @@
   import { hoy } from "../estado/hoy.svelte.js";
   import * as Astro from "../nucleo/astro.js";
   import { evaluarDia, fechaLugar } from "../nucleo/dias.js";
-  import { hm, pct, unida } from "../nucleo/formato.js";
+  import { hm, pct, decimal, unida } from "../nucleo/formato.js";
   import { franja } from "../nucleo/franja.js";
   import { t } from "../idioma/index.js";
   import Veredicto from "./Veredicto.svelte";
@@ -48,7 +48,7 @@
     <thead><tr><th>{t("puntos.factor")}</th><th>{t("puntos.queSignifica")}</th><th class="num">{t("puntos.puntos")}</th></tr></thead>
     <tbody>
       {#each r.factores as f}
-        <tr><td>{f.etiqueta} ({f.nivel ? f.valor.toFixed(1) + " " + t("tabla.mmh") : pct(f.valor)})</td><td>{f.frase}</td><td class="num">{f.puntos} / {f.max}</td></tr>
+        <tr><td>{f.etiqueta} ({f.nivel ? decimal(f.valor, 1) + " " + t("tabla.mmh") : pct(f.valor)})</td><td>{f.frase}</td><td class="num">{f.puntos} / {f.max}</td></tr>
       {/each}
       <tr class="total"><td colspan="2">{t("puntos.total")}</td><td class="num">{r.total} / 100</td></tr>
     </tbody>
@@ -71,9 +71,9 @@
           <td class="num" data-label={t("tabla.bajas")}>{pct(x.bajas)}</td>
           <td class="num" data-label={t("tabla.medias")}>{pct(x.medias)}</td>
           <td class="num" data-label={t("tabla.altas")}>{pct(x.altas)}</td>
-          <td class="num" data-label={t("tabla.mmh")}>{x.lluvia.toFixed(1)}</td>
+          <td class="num" data-label={t("tabla.mmh")}>{decimal(x.lluvia, 1)}</td>
           <td class="num" data-label={t("tabla.prob")}>{pct(x.prob)}</td>
-          <td class="num" data-label={t("tabla.visib")}>{x.vis.toFixed(0)}</td>
+          <td class="num" data-label={t("tabla.visib")}>{decimal(x.vis, 0)}</td>
         </tr>
       {/each}
     </tbody>

@@ -8,7 +8,8 @@ import { it } from "vitest";
 import { cargarDeDisco } from "../../scripts/datos-de-disco.mjs";
 import * as Astro from "../../src/nucleo/astro.js";
 import * as Semaforo from "../../src/nucleo/semaforo.js";
-import { hm, pct, unida, mayus, plantilla, trozosDePlantilla } from "../../src/nucleo/formato.js";
+import { hm, pct, decimal, unida, mayus, plantilla, trozosDePlantilla } from "../../src/nucleo/formato.js";
+import { fijarIdioma } from "../../src/idioma/index.js";
 import { nochesDe, listaDe, evaluarDia, etiquetaDia, numeroDia, lunaDe, pestanaPorDefecto, prepararVista } from "../../src/nucleo/dias.js";
 import { pedirPrevision, urlPrevision } from "../../src/proveedores/open-meteo.js";
 
@@ -28,6 +29,15 @@ it("formato: horas, porcentajes, guiones y mayúsculas", () => {
   assert.equal(unida("nor-noreste"), "nor‑noreste");
   assert.equal(unida(null), "");
   assert.equal(mayus("sábado"), "Sábado");
+});
+
+it("formato: los decimales se escriben a la manera del idioma («0,0» en español, «0.0» en inglés)", () => {
+  assert.equal(decimal(0, 1), "0,0");
+  assert.equal(decimal(3.46, 1), "3,5");
+  assert.equal(decimal(26.4, 0), "26");
+  assert.equal(decimal(null, 1), "—");
+  fijarIdioma("en", ["en-US"]);
+  try { assert.equal(decimal(0, 1), "0.0"); assert.equal(decimal(3.46, 1), "3.5"); } finally { fijarIdioma("es", ["es-ES"]); }
 });
 
 it("trozosDePlantilla: da lo mismo que plantilla() y marca la negrita", () => {

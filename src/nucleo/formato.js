@@ -6,6 +6,8 @@ import { locale, t } from "../idioma/index.js";
 
 const hm = (ms) => ms == null ? "—" : new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 const pct = (v) => t("formato.pct", { n: Math.round(v) });
+// Un número con `cifras` decimales, con la coma o el punto del idioma («0,0» en español, «0.0» en inglés)
+const decimal = (v, cifras) => v == null ? "—" : Number(v).toLocaleString(locale, { minimumFractionDigits: cifras, maximumFractionDigits: cifras });
 // Guion que no se parte al final de línea («nor-noreste» no queda cortado)
 const unida = (p) => (p || "").replace(/-/g, "‑");
 const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -29,4 +31,4 @@ function trozosDePlantilla(texto, valores, negrita = []) {
   return trozos;
 }
 
-export { hm, pct, unida, mayus, plantilla, trozosDePlantilla };
+export { hm, pct, decimal, unida, mayus, plantilla, trozosDePlantilla };
