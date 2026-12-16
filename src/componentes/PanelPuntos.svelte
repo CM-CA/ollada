@@ -1,8 +1,7 @@
 <script>
   import { S } from "../estado/datos.js";
   import { hoy } from "../estado/hoy.svelte.js";
-  import * as Astro from "../nucleo/astro.js";
-  import { evaluarDia, fechaLugar } from "../nucleo/dias.js";
+  import { diaDe, evaluarDia, fechaLugar } from "../nucleo/dias.js";
   import { hm, pct, decimal, unida } from "../nucleo/formato.js";
   import { franja } from "../nucleo/franja.js";
   import { t } from "../idioma/index.js";
@@ -18,11 +17,11 @@
   let { g, item } = $props();
 
   const r = $derived(evaluarDia({ S, g, prev: hoy.prev, item, lat: hoy.lat, lon: hoy.lon, ahora: hoy.ahora }));
-  const sol = $derived(Astro.calcularDia(new Date(item.fecha + "T12:00:00"), hoy.lat, hoy.lon).sol);
+  const sol = $derived(diaDe(item.fecha, hoy.lat, hoy.lon, hoy.prev).sol);
   const alAmanecer = $derived(g.evento === "amanecer");
   const az = $derived(alAmanecer ? sol.azAmanecer : sol.azPuesta);
   const palabra = $derived(alAmanecer ? sol.palabraAmanecer : sol.palabraPuesta);
-  const horaSol = (d) => hm(d && d.getTime());
+  const horaSol = (d) => hm(d && d.getTime(), hoy.prev?.zona);
   // «La luz de hoy» (la franja de la hora dorada a la hora azul) solo tiene sentido en un género con puesta de sol y cuando
   // se conocen las tres horas; en cualquier otro caso queda la línea de texto de siempre.
   const ms = (d) => d ? d.getTime() : null;
@@ -34,7 +33,7 @@
 {#if !r}
   <p>{t("puntos.sinPrevision")}</p>
 {:else}
-  {#if !luz}<p class="subtitulo"><Plantilla texto={g.textoEvento} valores={{ hora: hm(item.evento), dorada: horaSol(sol.horaDorada), finAzul: horaSol(sol.finHoraAzul) }} negrita={["hora"]} /></p>{/if}
+  {#if !luz}<p class="subtitulo"><Plantilla texto={g.textoEvento} valores={{ hora: hm(item.evento, hoy.prev?.zona), dorada: horaSol(sol.horaDorada), finAzul: horaSol(sol.finHoraAzul) }} negrita={["hora"]} /></p>{/if}
   <Veredicto nivel={r.nivel} titulo={r.titulo} nota={t("puntos.nota", { total: r.total })} puntos={r.total} texto={r.resumen} />
   <Avisos lista={r.avisos} />
   {#if luz}<LuzDeHoy {item} {sol} {luz} />{/if}
@@ -67,7 +66,7 @@
     <tbody>
       {#each r.horas as x}
         <tr>
-          <td>{hm(x.t)}</td>
+          <td>{hm(x.t, hoy.prev?.zona)}</td>
           <td class="num" data-label={t("tabla.bajas")}>{pct(x.bajas)}</td>
           <td class="num" data-label={t("tabla.medias")}>{pct(x.medias)}</td>
           <td class="num" data-label={t("tabla.altas")}>{pct(x.altas)}</td>

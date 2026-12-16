@@ -47,7 +47,7 @@ export async function consultar(lat, lon, { conservarVista = false } = {}) {
     mostrada = v.ahora;
     Guardada.guardar(ultima);
     hoy.sinConexion = null; hoy.sinPrevision = null;
-    hoy.estado = t("estado.prevision", { hora: hm(v.ahora), zona: datos.timezone });
+    hoy.estado = t("estado.prevision", { hora: hm(v.ahora, datos.timezone), zona: datos.timezone });
     hoy.consultando = false;
     repintar();
   } catch (e) {
@@ -66,7 +66,7 @@ function sinPrevisionNueva(lat, lon, fallo) {
     if (!guardada) throw new Error("sin previsión guardada");
     const yaSeVe = mostrada === guardada.guardadaEn && hoy.lat === lat && hoy.lon === lon && hoy.listas;
     if (!yaSeVe) { mostrar(guardada.datos, lat, lon); mostrada = guardada.guardadaEn; }
-    hoy.sinConexion = Guardada.cuando(guardada.guardadaEn, ahora);
+    hoy.sinConexion = Guardada.cuando(guardada.guardadaEn, ahora, guardada.datos.timezone);
     hoy.sinPrevision = null;
     hoy.estado = t("estado.guardada", { cuando: hoy.sinConexion.cuando, zona: guardada.datos.timezone });
     if (!yaSeVe) repintar(); else hoy.vistaLista = true;

@@ -38,11 +38,13 @@ function azimutDe(fecha, lat, lon, tipo) {
 }
 
 /*
- * Datos de un día. `fecha` debe ser un instante dentro del día civil que se quiere
- * (por ejemplo, las 12:00 locales). El desfase horario se toma del propio dispositivo.
+ * Datos de un día. `fecha` debe ser un instante dentro del día civil que se quiere (por ejemplo, las 12:00 del lugar).
+ * `desfaseMin` es el desfase horario del lugar en minutos (positivo al este de UTC): el día empieza y acaba a la medianoche de allí.
+ * Sin él se toma el del propio dispositivo (cuando aún no se sabe la zona del lugar, sin previsión).
  */
-function calcularDia(fecha, lat, lon) {
-  const desfase = -fecha.getTimezoneOffset(); // minutos, positivo al este de UTC
+function calcularDia(fecha, lat, lon, desfaseMin) {
+  const delLugar = Number.isFinite(desfaseMin);
+  const desfase = delLugar ? desfaseMin : -fecha.getTimezoneOffset(); // minutos, positivo al este de UTC
   const t = SunCalc.getTimes(fecha, lat, lon, 0, desfase);
 
   const sol = {
@@ -62,7 +64,7 @@ function calcularDia(fecha, lat, lon) {
 
   const hoy = SunCalc.getMoonTimes(fecha, lat, lon, desfase);
   const sigDia = new Date(fecha.getTime() + 86400000);
-  const manana = SunCalc.getMoonTimes(sigDia, lat, lon, -sigDia.getTimezoneOffset());
+  const manana = SunCalc.getMoonTimes(sigDia, lat, lon, delLugar ? desfase : -sigDia.getTimezoneOffset());
 
   // La puesta que interesa es la primera posterior a la salida de hoy. Si la luna ya estaba
   // en el cielo al empezar el día, es la primera puesta del día. Ojo: la puesta de madrugada
@@ -70,7 +72,8 @@ function calcularDia(fecha, lat, lon) {
   const candidatas = [hoy.set, manana.set].filter(Boolean).sort((a, b) => a - b);
   const despuesDe = hoy.rise || null;
   const seSitua = candidatas.find((d) => !despuesDe || d > despuesDe) || null;
-  const seSituaAlDiaSiguiente = !!seSitua && seSitua.toDateString() !== fecha.toDateString();
+  const diaCivil = (d) => Math.floor((d.getTime() + desfase * 60000) / 86400000);
+  const seSituaAlDiaSiguiente = !!seSitua && (delLugar ? diaCivil(seSitua) !== diaCivil(fecha) : seSitua.toDateString() !== fecha.toDateString());
 
   const luna = {
     fraccion: ilum.fraction,

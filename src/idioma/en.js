@@ -147,7 +147,7 @@ export default {
   // Rules and footer
   "reglas.titulo": "How it's calculated",
   "reglas.pie": "With a thunderstorm the traffic light is never green and carries a safety warning. The thresholds and texts are in the project's {carpeta} folder and are a starting point: they need calibrating with real outings.",
-  "hoy.pie": "Forecast from {enlace} (CC BY 4.0); sun and moon calculated on the device with SunCalc. The forecast can't see the horizon: it is never a guarantee. Times are those of your device. Your location is saved only on your device; to give it a name, OpenStreetMap is queried with approximate coordinates.",
+  "hoy.pie": "Forecast from {enlace} (CC BY 4.0); sun and moon calculated on the device with SunCalc. The forecast can't see the horizon: it is never a guarantee. Times are local to the chosen place. Your location is saved only on your device; to give it a name, OpenStreetMap is queried with approximate coordinates.",
 
   // Legal notice (the "Legal notice" screen and its pill)
   "aviso.enlace": "Legal notice",

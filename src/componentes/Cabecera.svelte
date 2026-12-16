@@ -3,21 +3,22 @@
   import { hoy, generoActual, itemActual, resultadoActual } from "../estado/hoy.svelte.js";
   import { sinMovimiento } from "../estado/movimiento.js";
   import { elegirCielo, indiceFaseLuna } from "../nucleo/cielo.js";
-  import { lunaDe } from "../nucleo/dias.js";
+  import { horaLugar, lunaDe } from "../nucleo/dias.js";
   import { CIELOS, LUNAS } from "../imagenes/cielos.js";
   import { t } from "../idioma/index.js";
   import Lugar from "./Lugar.svelte";
 
-  // El cielo depende de la pestaña y del semáforo del día elegido. Mientras no hay previsión se decide por la hora del dispositivo.
+  // El cielo depende de la pestaña y del semáforo del día elegido. Mientras no hay previsión se decide por la hora (la del lugar, o la del
+  // dispositivo si aún no se sabe).
   // Los cielos de noche llevan la luna de la noche elegida, con su fase real (si esa noche no tiene datos, no hay luna).
   const cielo = $derived(elegirCielo({
     motor: generoActual()?.motor ?? null,
     evento: generoActual()?.evento ?? null,
     nivel: resultadoActual()?.nivel ?? null,
-    hora: new Date(hoy.ahora || Date.now()).getHours()
+    hora: horaLugar(hoy.ahora || Date.now(), hoy.prev) // la hora del lugar; sin previsión, la del dispositivo
   }));
   const item = $derived(itemActual());
-  const luna = $derived(cielo.startsWith("noche") && item && generoActual()?.motor === "mejor-hora-nocturna" ? LUNAS[indiceFaseLuna(lunaDe(item, hoy.lat, hoy.lon).fase)] : null);
+  const luna = $derived(cielo.startsWith("noche") && item && generoActual()?.motor === "mejor-hora-nocturna" ? LUNAS[indiceFaseLuna(lunaDe(item, hoy.lat, hoy.lon, hoy.prev).fase)] : null);
   const sur = $derived(hoy.lat < 0);
 
   // Cuando cambia el momento del día (la pestaña) o el semáforo del día elegido, el cielo no salta: el nuevo ya está debajo y

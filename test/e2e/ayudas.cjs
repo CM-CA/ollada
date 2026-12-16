@@ -81,7 +81,7 @@ const previsionConCambios = (cambios, dia = "2026-11-20") => {
  */
 async function nuevaPagina(b, o = {}) {
   const ctx = await b.newContext({
-    timezoneId: "Europe/Madrid", locale: o.locale || "es-ES",
+    timezoneId: o.zona || "Europe/Madrid", locale: o.locale || "es-ES",
     viewport: o.viewport || { width: 390, height: 900 },
     colorScheme: o.colorScheme || "light", reducedMotion: o.reducedMotion || "no-preference",
     permissions: o.permisos === false ? [] : ["geolocation"],

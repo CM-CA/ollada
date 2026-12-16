@@ -148,7 +148,7 @@ export default {
   // Reglas y pie de página
   "reglas.titulo": "Cómo se calcula",
   "reglas.pie": "Con tormenta eléctrica el semáforo nunca es verde y lleva un aviso de seguridad. Los umbrales y los textos están en la carpeta {carpeta} del proyecto y son un punto de partida: hay que calibrarlos con salidas reales.",
-  "hoy.pie": "Previsión de {enlace} (CC BY 4.0); sol y luna calculados en el dispositivo con SunCalc. La previsión no ve el horizonte: nunca es una garantía. Las horas son las de tu dispositivo. Tu lugar se guarda solo en tu dispositivo; para ponerle nombre se consulta OpenStreetMap con unas coordenadas aproximadas.",
+  "hoy.pie": "Previsión de {enlace} (CC BY 4.0); sol y luna calculados en el dispositivo con SunCalc. La previsión no ve el horizonte: nunca es una garantía. Las horas son las del lugar elegido. Tu lugar se guarda solo en tu dispositivo; para ponerle nombre se consulta OpenStreetMap con unas coordenadas aproximadas.",
 
   // Aviso legal (pantalla «Aviso legal» y su píldora)
   "aviso.enlace": "Aviso legal",

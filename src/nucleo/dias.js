@@ -27,9 +27,19 @@ function listaDe(g, prev, ahora) {
   return nochesDe(prev, ahora).slice(0, 3);
 }
 
+/*
+ * El sol y la luna de un día («2026-11-19») en un lugar, con el día del calendario de allí: `prev` (la previsión preparada) da el
+ * desfase horario del lugar. Sin `prev` (aún no hay previsión), con el del dispositivo.
+ */
+function diaDe(fecha, lat, lon, prev) {
+  if (!prev || !Number.isFinite(prev.desfaseMs)) return Astro.calcularDia(new Date(fecha + "T12:00:00"), lat, lon);
+  const mediodia = new Date(Date.parse(fecha + "T12:00:00Z") - prev.desfaseMs);
+  return Astro.calcularDia(mediodia, lat, lon, prev.desfaseMs / 60000);
+}
+
 // La luna de un día (o de una noche, que lleva la fecha de la tarde en que empieza) en un lugar: fase, fracción iluminada, salida y puesta
-function lunaDe(item, lat, lon) {
-  return Astro.calcularDia(new Date(item.fecha + "T12:00:00"), lat, lon).luna;
+function lunaDe(item, lat, lon, prev) {
+  return diaDe(item.fecha, lat, lon, prev).luna;
 }
 
 /*
@@ -40,12 +50,14 @@ function lunaDe(item, lat, lon) {
  */
 function evaluarDia({ S, g, prev, item, lat, lon, ahora }) {
   if (g.motor === "puntos-ventana") return S.evaluar(g.id, prev, { dia: item.dia });
-  const fraccion = lunaDe(item, lat, lon).fraccion;
+  const fraccion = lunaDe(item, lat, lon, prev).fraccion;
   const enCurso = item.inicio <= ahora; // una noche en curso se evalúa solo desde ahora
   return S.evaluar(g.id, prev, { inicio: item.inicio, fin: item.fin, lat, lon, fraccion, desde: enCurso ? ahora : undefined });
 }
 
 function fechaLugar(ms, prev) { return new Date(ms + prev.desfaseMs).toISOString().slice(0, 10); }
+// La hora (0 a 23) en el lugar; sin previsión, la del dispositivo
+function horaLugar(ms, prev) { return prev && Number.isFinite(prev.desfaseMs) ? new Date(ms + prev.desfaseMs).getUTCHours() : new Date(ms).getHours(); }
 
 function etiquetaDia(g, x, prev, ahora) {
   const e = g.etiquetasDia, hoy = fechaLugar(ahora, prev), manana = fechaLugar(ahora + 24 * HORA, prev);
@@ -94,4 +106,4 @@ function prepararVista({ config, S, datos, lat, lon, ahora, pestanaElegida, pest
   return { prev, listas, pestana: pestanaFinal, indice, ahora };
 }
 
-export { nochesDe, listaDe, evaluarDia, fechaLugar, etiquetaDia, numeroDia, lunaDe, pestanaPorDefecto, prepararVista };
+export { nochesDe, listaDe, evaluarDia, fechaLugar, horaLugar, etiquetaDia, numeroDia, diaDe, lunaDe, pestanaPorDefecto, prepararVista };

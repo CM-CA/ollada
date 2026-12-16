@@ -1,10 +1,17 @@
 /*
- * Formato de números, horas y textos para la pantalla. Las horas son las del dispositivo y se escriben a la manera del idioma
- * (`locale`: «es-ES», o la variante inglesa del teléfono).
+ * Formato de números, horas y textos para la pantalla, a la manera del idioma (`locale`: «es-ES», o la variante inglesa del teléfono).
+ * Las horas se escriben en la zona horaria que se indique (la del lugar elegido, `prev.zona`); sin zona, en la del dispositivo.
  */
 import { locale, t } from "../idioma/index.js";
 
-const hm = (ms) => ms == null ? "—" : new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+// Una zona que el navegador no conoce no rompe nada: se usa la del dispositivo
+function conZona(zona, formatear) {
+  if (zona) { try { return formatear({ timeZone: zona }); } catch (e) { /* zona desconocida */ } }
+  return formatear({});
+}
+const hm = (ms, zona) => ms == null ? "—" : conZona(zona, (z) => new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", ...z }));
+// El día del calendario («2026-11-19») de un instante en una zona horaria (sin zona, la del dispositivo)
+const fechaEnZona = (ms, zona) => conZona(zona, (z) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", ...z }).format(ms));
 const pct = (v) => t("formato.pct", { n: Math.round(v) });
 // Un número con `cifras` decimales, con la coma o el punto del idioma («0,0» en español, «0.0» en inglés)
 const decimal = (v, cifras) => v == null ? "—" : Number(v).toLocaleString(locale, { minimumFractionDigits: cifras, maximumFractionDigits: cifras });
@@ -31,4 +38,4 @@ function trozosDePlantilla(texto, valores, negrita = []) {
   return trozos;
 }
 
-export { hm, pct, decimal, unida, mayus, plantilla, trozosDePlantilla };
+export { hm, fechaEnZona, pct, decimal, unida, mayus, plantilla, trozosDePlantilla };
