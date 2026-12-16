@@ -14,7 +14,7 @@ function urlPrevision(lat, lon) {
   return "https://api.open-meteo.com/v1/forecast?" + p;
 }
 
-// Pide la previsión. Sin límite de tiempo y con el mismo mensaje de error que la versión actual («HTTP 500»).
+// Pide la previsión. Sin límite de tiempo; si la respuesta no es buena, el error lleva el estado HTTP («HTTP 500»).
 async function pedirPrevision(lat, lon) {
   const resp = await fetch(urlPrevision(lat, lon));
   if (!resp.ok) throw new Error("HTTP " + resp.status);

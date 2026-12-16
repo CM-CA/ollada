@@ -7,8 +7,8 @@ import * as Nominatim from "../../src/proveedores/nominatim.js";
 import * as Geocodificacion from "../../src/proveedores/geocodificacion.js";
 import * as Gps from "../../src/proveedores/gps.js";
 
-// En la versión actual todo es un solo objeto «Lugar»; ahora está repartido: núcleo (coordenadas, distancia,
-// último lugar), proveedores (Nominatim, geocodificación) y GPS.
+// El lugar está repartido: núcleo (coordenadas, distancia, último lugar), proveedores (Nominatim, geocodificación) y GPS.
+// Aquí se prueban juntos, como un solo objeto.
 const L = { ...NucleoLugar, ...Nominatim, ...Geocodificacion, ...Gps };
 
 const prueba = it;

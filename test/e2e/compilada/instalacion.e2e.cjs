@@ -57,6 +57,26 @@ ejecutar("instalacion", async ({ b, base }) => {
   ok(await sinTecnicismos(p), "sigue sin enseñar nada técnico");
   await ctx.close();
 
+  titulo("si el navegador ofrece instalar muy pronto (antes de que la app tenga sus datos y se monte), el aviso no se pierde");
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  // El módulo de datos del idioma tarda más de un segundo en llegar, así que la app tarda en montarse; el aviso llega mientras tanto
+  await p.route(/\/assets\/es-[\w-]+\.js$/, async (r) => { await new Promise((fin) => setTimeout(fin, 1200)); r.continue(); });
+  await p.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const e = new Event("beforeinstallprompt", { cancelable: true });
+      e.prompt = () => Promise.resolve();
+      e.userChoice = Promise.resolve({ outcome: "dismissed" });
+      window.__avisoTemprano = { montada: !!document.querySelector(".veredicto"), guardado: !window.dispatchEvent(e) };
+    });
+  });
+  await p.goto(base); await p.waitForSelector(".veredicto");
+  const temprano = await p.evaluate(() => window.__avisoTemprano);
+  ok(temprano && temprano.montada === false, "el aviso llegó antes de que la app estuviera montada");
+  ok(temprano && temprano.guardado === true, "aun así alguien lo guardó (se evitó el aviso del navegador) para usarlo con el botón");
+  await p.click("#instalar summary");
+  ok(await p.locator("[data-accion=instalar]").count() === 1, "y el botón de instalar está");
+  await ctx.close();
+
   titulo("si el navegador instala la app por su cuenta («appinstalled»)");
   ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
   await p.goto(base); await p.waitForSelector(".veredicto");

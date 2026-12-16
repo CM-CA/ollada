@@ -89,6 +89,13 @@ async function nuevaPagina(b, o = {}) {
     serviceWorkers: o.serviceWorkers || "block"
   });
   const p = await ctx.newPage();
+  // La app se monta cuando ya tiene los datos de su idioma, que se piden aparte: un instante después del evento «load», no antes.
+  // Por eso las navegaciones esperan a que esté montada (en una página sin #app, como las de transicion/, no hay nada que esperar).
+  const montada = () => p.waitForFunction(() => { const a = document.getElementById("app"); return !a || a.childElementCount > 0; }, null, { timeout: 15000 });
+  for (const metodo of ["goto", "reload", "waitForNavigation"]) {
+    const original = p[metodo].bind(p);
+    p[metodo] = async (...argumentos) => { const resultado = await original(...argumentos); await montada(); return resultado; };
+  }
   p.errores = [];
   p.llamadas = { nominatim: 0, geocoding: 0, forecast: 0 };
   p.on("pageerror", (e) => p.errores.push(e.message));

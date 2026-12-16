@@ -1,0 +1,225 @@
+// Pruebas de la validación de las lecciones (estructura, bloques, grupos, minutos, fotos y dibujos). Se ejecutan con: npm test (o npx vitest run). Las ayudas comunes están en ayudas-datos.js.
+import assert from "node:assert/strict";
+import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from "../../scripts/datos-de-disco.mjs";
+import * as Datos from "../../src/nucleo/validacion/index.js";
+import { minutosDeLectura, palabrasDeLeccion } from "../../src/nucleo/validacion/lecciones.js";
+import { datosIncluidos } from "../../src/datos-incluidos.js";
+import { DIBUJOS } from "../../src/dibujos/index.js";
+import { FOTOS } from "../../src/fotos/index.js";
+import { prueba, errores, contiene } from "./ayudas-datos.js";
+
+/* ---------- Las lecciones (Aprender) ---------- */
+const LECCION = "la-rueda-de-modos";
+
+const palabrasDe = (n) => Array.from({ length: n }, (_, i) => "palabra" + i).join(" ");
+
+const bloquesDe = (c) => c.lecciones.porId[LECCION].bloques;
+
+const FOTO = Object.keys(FOTOS)[0];
+
+// Las fotos de las lecciones son de una misma fuente de Vigo, de noche, y van por pares con el mismo encuadre (se comparan a simple vista)
+const FOTOS_DE_LECCION = {
+  "fotografia-urbana": ["fuente-quemada", "fuente-protegida"], // «Si te sale así»: +1 y -1, mismo tiempo e ISO
+  "fotografia-nocturna": ["fuente-agua-congelada", "fuente-agua-en-velo"] // 1/125 s y 1 s
+};
+
+/* ---------- El simulador de exposición: un tipo de bloque con su propio texto ---------- */
+const bloqueSimulador = (c) => c.lecciones.porId["la-rueda-de-modos"].bloques.find((b) => b.tipo === "simulador");
+
+prueba("lecciones: los datos reales son válidos y están en la carga", async () => {
+  const c = cargarDatos();
+  assert.deepEqual(Datos.validar(c), []);
+  assert.ok(c.lecciones.indice.grupos[0].lecciones.includes(LECCION));
+  assert.deepEqual((await datosIncluidos()).lecciones, c.lecciones);
+});
+
+prueba("lecciones: falta el índice", () => {
+  assert.ok(contiene(errores((c) => { delete c.lecciones; }), "lecciones.json"));
+});
+
+prueba("lecciones: una del índice sin archivo", () => {
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.grupos[0].lecciones.push("fantasma"); }), "fantasma"));
+});
+
+prueba("lecciones: bloque desconocido, sin texto o dibujo sin alt", () => {
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "video" }); }), "«video»"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo" }); }), ".texto"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "dibujo", id: "modos", pie: "Un pie" }); }), ".alt"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "lista", items: [] }); }), ".items"));
+});
+
+prueba("lecciones: una foto debe existir en src/fotos/ y llevar su texto alternativo y su pie", () => {
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: "inventada", alt: "a", pie: "p" }); }), "la foto «inventada» no existe"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", pie: "p", alt: "a" }); }), ".id"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, pie: "p" }); }), ".alt"));
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a" }); }), ".pie"));
+  assert.deepEqual(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a", pie: "p" }); }), []);
+  // El alt y el pie de una foto no cuentan para el límite de palabras
+  assert.ok(!contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
+});
+
+prueba("lecciones: Ciudad y arquitectura y Noche y larga exposición enseñan con dos fotos de la fuente, en español y en inglés", () => {
+  for (const idioma of idiomasDeDatos()) {
+    for (const [id, esperadas] of Object.entries(FOTOS_DE_LECCION)) {
+      const fotos = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId[id].bloques.filter((b) => b.tipo === "foto");
+      assert.deepEqual(fotos.map((b) => b.id), esperadas, idioma + " " + id);
+      fotos.forEach((b) => { assert.ok(FOTOS[b.id], idioma + ": " + b.id); assert.ok(b.alt.length > 60 && b.pie.length > 40, idioma + ": " + b.id + " lleva alt y pie de verdad"); });
+    }
+  }
+});
+
+prueba("lecciones: «Si te sale así» de Ciudad y arquitectura va antes de las dos fotos y las explica con las cifras de cada una", () => {
+  for (const idioma of idiomasDeDatos()) {
+    const b = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId["fotografia-urbana"].bloques;
+    const i = b.findIndex((x) => x.tipo === "foto");
+    assert.equal(b[i - 1].tipo, "subtitulo", idioma + ": un subtítulo justo antes de la primera foto");
+    assert.equal(b[i + 1].tipo, "foto", idioma + ": las dos fotos van seguidas");
+    assert.ok(/\+1/.test(b[i].pie) && /-1/.test(b[i + 1].pie), idioma + ": el pie de cada foto dice su compensación");
+    assert.ok(/1[,.]6 s/.test(b[i].pie) && /ISO 400/.test(b[i + 1].pie), idioma + ": y el tiempo y el ISO, que son los mismos");
+  }
+});
+
+prueba("lecciones: términos del glosario", () => {
+  const poner = (texto) => (c) => { bloquesDe(c).push({ tipo: "parrafo", texto }); };
+  assert.ok(contiene(errores(poner("Mira [[no-existe|algo]]")), "«no-existe»"));
+  assert.ok(contiene(errores(poner("Mira [[apertura]]")), "mal escrito"));
+  assert.deepEqual(errores(poner("Mira la [[apertura|apertura]]")), []);
+});
+
+prueba("lecciones: límites de palabras, minutos y público", () => {
+  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo", texto: palabrasDe(1751) }); }), "palabras"));
+  // El alt y el pie de un dibujo no cuentan para el límite
+  assert.ok(!contiene(errores((c) => { bloquesDe(c).push({ tipo: "dibujo", id: "x", alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
+  assert.ok(contiene(errores((c) => { c.lecciones.porId[LECCION].minutos = 0; }), "minutos"));
+  assert.ok(contiene(errores((c) => { c.lecciones.porId[LECCION].minutos = 30; }), "minutos"));
+  assert.ok(contiene(errores((c) => { c.lecciones.porId[LECCION].para = "tablet"; }), ".para"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.noExiste = ""; }), "etiquetas.noExiste"));
+});
+
+prueba("lecciones: la revisión es opcional y, si está, una fecha (con -N si hay dos el mismo día); las etiquetas de novedades son obligatorias", () => {
+  const poner = (r) => (c) => { c.lecciones.porId[LECCION].revision = r; };
+  ["2026-12-01", "2026-12-01-2"].forEach((r) => assert.deepEqual(errores(poner(r)), [], r));
+  assert.deepEqual(errores((c) => { delete c.lecciones.porId[LECCION].revision; }), []);
+  ["ayer", "", "2026-12-1", 5, null, ["2026-12-01"]].forEach((r) => assert.ok(contiene(errores(poner(r)), ".revision"), JSON.stringify(r)));
+  ["nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades"].forEach((k) => {
+    assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas[k] = ""; }), "etiquetas." + k), k);
+  });
+});
+
+prueba("lecciones: la primera lección enseña la regla corta y los nombres según la marca", () => {
+  const l = cargarDatos().lecciones.porId[LECCION];
+  const idea = l.bloques.find((b) => b.tipo === "idea");
+  assert.ok(idea && /\bAv\b/.test(idea.texto) && /\bTv\b/.test(idea.texto) && /\bM\b/.test(idea.texto), "la idea clave nombra Av, Tv y M");
+  assert.ok(l.bloques.some((b) => b.tipo === "pruebalo"), "tiene un «Pruébalo hoy»");
+  assert.ok(JSON.stringify(l.bloques).includes("Nikon"), "dice cómo se llaman los modos en Nikon y Sony");
+});
+
+prueba("lecciones: cada dibujo citado existe en src/dibujos/ y tiene sus textos", () => {
+  const c = cargarDatos();
+  const citados = Object.values(c.lecciones.porId).flatMap((l) => l.bloques.filter((b) => b.tipo === "dibujo").map((b) => b.id));
+  assert.ok(citados.length > 0, "alguna lección cita un dibujo");
+  citados.forEach((id) => {
+    assert.ok(DIBUJOS[id], "falta el dibujo «" + id + "» en src/dibujos/");
+    assert.ok(c.dibujos[id], "faltan sus textos en data/es/dibujos.json");
+  });
+  const primero = c.lecciones.porId["la-rueda-de-modos"].bloques[0];
+  assert.equal(primero.tipo, "dibujo");
+  assert.equal(primero.id, "modos");
+  assert.equal(primero.alt, "Lo que eliges tú en cada modo: en Auto, nada; en P, el ISO; en Tv, el tiempo y el ISO; en Av, la apertura y el ISO; en M, los tres.");
+  assert.equal(primero.pie, "Cuadro lleno: lo eliges tú. Vacío: lo elige la cámara.");
+});
+
+prueba("dibujos: se validan los textos de cada dibujo y que la lección cite un dibujo que existe", () => {
+  assert.ok(contiene(errores((c) => { delete c.dibujos; }), "dibujos.json: falta"));
+  assert.ok(contiene(errores((c) => { delete c.dibujos.zoom; }), "dibujos.json.zoom: faltan los textos"));
+  assert.ok(contiene(errores((c) => { delete c.dibujos.modos.filas; }), "dibujos.json.modos.filas: debe ser una lista de 3"));
+  assert.ok(contiene(errores((c) => { c.dibujos.modos.modos.pop(); }), "dibujos.json.modos.modos: debe ser una lista de 5"));
+  assert.ok(contiene(errores((c) => { c.dibujos.modos.extra = "x"; }), "dibujos.json.modos.extra: este dibujo no usa esa clave"));
+  assert.ok(contiene(errores((c) => { c.dibujos.parasol.sin = "  "; }), "dibujos.json.parasol.sin: falta el texto"));
+  assert.ok(contiene(errores((c) => { c.dibujos.paisaje.lineas[1] = ""; }), "dibujos.json.paisaje.lineas[1]: falta el texto"));
+  assert.ok(contiene(errores((c) => { c.dibujos.inventado = {}; }), "«inventado» no es un dibujo que exista"));
+  assert.ok(contiene(errores((c) => { c.lecciones.porId["la-rueda-de-modos"].bloques[0].id = "inventado"; }), "el dibujo «inventado» no existe"));
+});
+
+prueba("lecciones: «Ajustes y equipo» trae los ajustes en orden, con las lecciones unidas (modos y manual, medir la luz, enfocar, objetivos)", () => {
+  const g = cargarDatos().lecciones.indice.grupos.find((x) => x.id === "ajustes");
+  assert.equal(g.titulo, "Ajustes y equipo");
+  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "modos-de-medicion", "modos-de-enfoque", "distancias-focales"]);
+});
+
+prueba("simulador: la lección lleva un bloque «simulador» con todos sus textos, en los dos idiomas", () => {
+  for (const idioma of idiomasDeDatos()) {
+    const b = bloqueSimulador(cargarDatos(carpetaDeIdioma(idioma)));
+    assert.ok(b, idioma + ": falta el bloque simulador");
+    assert.equal(b.id, "exposicion");
+    ["alt", "pie"].forEach((k) => assert.ok(typeof b[k] === "string" && b[k].trim(), idioma + ": falta " + k));
+    const t = b.textos;
+    ["luz", "apertura", "tiempo", "iso", "reiniciar"].forEach((k) => assert.ok(typeof t[k] === "string" && t[k].trim(), idioma + ": falta textos." + k));
+    assert.deepEqual(Object.keys(t.luces), ["sol", "nublado", "interior"]);
+    assert.deepEqual(Object.keys(t.resultado), ["muyOscura", "oscura", "bien", "clara", "muyClara"]);
+    assert.ok(t.resultado.muyOscura.includes("{n}") && t.resultado.muyClara.includes("{n}"), idioma + ": los niveles extremos dicen cuántos pasos");
+    ["fondo", "movimiento", "grano"].forEach((k) => assert.ok(Array.isArray(t[k]) && t[k].length === 3 && t[k].every((x) => x.trim()), idioma + ": " + k + " son tres textos"));
+  }
+});
+
+prueba("simulador: se valida el bloque (id, textos, niveles y alternativa)", () => {
+  const cambiar = (f) => errores((c) => f(bloqueSimulador(c)));
+  assert.deepEqual(errores(() => {}), []);
+  assert.ok(contiene(cambiar((b) => { b.id = "inventado"; }), "el simulador «inventado» no existe"));
+  assert.ok(contiene(cambiar((b) => { delete b.alt; }), ".alt: falta el texto"));
+  assert.ok(contiene(cambiar((b) => { delete b.textos.reiniciar; }), "textos.reiniciar: falta el texto"));
+  assert.ok(contiene(cambiar((b) => { b.textos.luces.sol = ""; }), "textos.luces.sol: falta el texto"));
+  assert.ok(contiene(cambiar((b) => { delete b.textos.resultado.bien; }), "textos.resultado.bien: falta el texto"));
+  assert.ok(contiene(cambiar((b) => { b.textos.resultado.muyClara = "Sale quemada"; }), "textos.resultado.muyClara: debe llevar el hueco {n}"));
+  assert.ok(contiene(cambiar((b) => { b.textos.fondo.pop(); }), "textos.fondo: deben ser 3 textos"));
+  assert.ok(contiene(cambiar((b) => { b.textos.grano[1] = " "; }), "textos.grano[1]: falta el texto"));
+});
+
+prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, después de «Ajustes y equipo»", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const grupos = indice.grupos;
+  assert.deepEqual(grupos.map((g) => g.id), ["ajustes", "movil", "composicion-y-luz", "cielo", "tipos"]);
+  assert.equal(grupos[1].titulo, "Para el móvil");
+  assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
+  // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
+  grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son las 16
+  const ids = grupos.flatMap((g) => g.lecciones);
+  assert.equal(ids.length, 16);
+  assert.equal(new Set(ids).size, 16);
+});
+
+// El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto
+prueba("lecciones: los minutos de cada una siguen sus palabras (hasta 250, 2 min; hasta 450, 3; más, 125 por minuto) y son los mismos en todos los idiomas", () => {
+  const es = cargarDatos().lecciones.porId;
+  Object.values(es).forEach((l) => {
+    assert.equal(l.minutos, minutosDeLectura(palabrasDeLeccion(l)), l.id + ": " + palabrasDeLeccion(l) + " palabras y dice " + l.minutos + " min");
+  });
+  idiomasDeDatos().forEach((idioma) => {
+    const otro = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId;
+    Object.keys(es).forEach((id) => assert.equal(otro[id].minutos, es[id].minutos, idioma + "/" + id));
+  });
+});
+
+prueba("lecciones: «Empieza aquí» es una lista aparte con lo básico, y todas sus lecciones están también en un grupo", () => {
+  const { indice } = cargarDatos().lecciones;
+  assert.equal(indice.empieza.titulo, "Empieza aquí");
+  assert.deepEqual(indice.empieza.lecciones, ["la-rueda-de-modos", "toca-para-enfocar-y-exponer", "lo-basico-de-la-composicion"]);
+  const enGrupos = new Set(indice.grupos.flatMap((g) => g.lecciones));
+  indice.empieza.lecciones.forEach((id) => assert.ok(enGrupos.has(id), id));
+});
+
+prueba("lecciones: «Empieza aquí» y las etiquetas del buscador, validadas", () => {
+  assert.ok(contiene(errores((c) => { delete c.lecciones.indice.empieza; }), "empieza"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.titulo = ""; }), "empieza.titulo"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.subtitulo = ""; }), "empieza.subtitulo"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones = []; }), "empieza.lecciones"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones.push("fantasma"); }), "fantasma"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones.push("la-rueda-de-modos"); }), "repetida"));
+  ["buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso"].forEach((k) => {
+    assert.ok(contiene(errores((c) => { delete c.lecciones.indice.etiquetas[k]; }), "etiquetas." + k), k);
+  });
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.resultados = "Lecciones"; }), "etiquetas.resultados"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.sinResultados = "Nada"; }), "etiquetas.sinResultados"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.progreso = "{n} vistas"; }), "etiquetas.progreso"));
+});

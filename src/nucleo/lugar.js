@@ -1,7 +1,8 @@
 /*
  * Lugar para Ollada: coordenadas, distancia y el último lugar usado.
  *
- * - El último lugar se guarda en el propio dispositivo (localStorage), con la misma clave que la versión actual.
+ * - El último lugar se guarda en el propio dispositivo (localStorage), con la clave de siempre (la que ya tienen guardada quienes
+ *   usaron la web de antes): si se cambiara, esas personas perderían su lugar.
  * - La ubicación del dispositivo y los nombres de ciudad vienen de src/proveedores/ (gps, Nominatim, geocodificación).
  */
 

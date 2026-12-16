@@ -1,5 +1,7 @@
 <script>
+  import { untrack } from "svelte";
   import { hoy, generoActual, itemActual, resultadoActual } from "../estado/hoy.svelte.js";
+  import { sinMovimiento } from "../estado/movimiento.js";
   import { elegirCielo, indiceFaseLuna } from "../nucleo/cielo.js";
   import { lunaDe } from "../nucleo/dias.js";
   import { CIELOS, LUNAS } from "../imagenes/cielos.js";
@@ -22,8 +24,8 @@
   // el anterior, con su luna, se queda encima como una «escena anterior» que se funde (la CSS lo anima) y se retira al acabar.
   // Así la luna nueva aparece al descubrirse la noche y la vieja se va con su cielo. Con «menos movimiento» no hay nada de esto.
   const DURACION_MS = 900;
-  const sinMovimiento = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let ultima = { cielo, luna, sur };
+  // `ultima` parte del primer cielo (solo el valor del primer pintado, por eso va en untrack) y el efecto la va poniendo al día.
+  let ultima = untrack(() => ({ cielo, luna, sur }));
   let anterior = $state(null);
   let reloj;
   $effect(() => {
