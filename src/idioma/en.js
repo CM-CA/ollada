@@ -81,6 +81,7 @@ export default {
   "dias.sinPrevision": "no forecast yet",
   "pestanas.etiqueta": "What to photograph",
   "panel.sinPrevision": "No forecast available for these days.",
+  "panel.verDatos": "See the forecast data",
   "panel.quePesa": "What counts toward the score",
 
   // Today's light

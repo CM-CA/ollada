@@ -14,7 +14,9 @@ export const hoy = $state({
   // sinPrevision: no se pudo pedir y no hay ninguna guardada que sirva ({ motivo, codigo? }, ver src/nucleo/falloPrevision.js)
   consultando: false, sinConexion: null, sinPrevision: null,
   // perfil y receta
-  perfil: null, asistente: null, tripodeHoy: "no", objetivoHoy: "angular", recetaAbierta: false
+  perfil: null, asistente: null, tripodeHoy: "no", objetivoHoy: "angular", recetaAbierta: false,
+  // los datos de la previsión del panel («Ver los datos de la previsión»): plegados de entrada; abiertos, siguen así al cambiar de día o pestaña
+  datosAbiertos: false
 });
 
 export const generoActual = () => (hoy.pestana ? config.generos[hoy.pestana] : null);

@@ -82,6 +82,7 @@ export default {
   "dias.sinPrevision": "sin previsión todavía",
   "pestanas.etiqueta": "Qué fotografiar",
   "panel.sinPrevision": "No hay previsión disponible para estos días.",
+  "panel.verDatos": "Ver los datos de la previsión",
   "panel.quePesa": "Qué pesa en la nota",
 
   // La luz de hoy

@@ -46,3 +46,8 @@ tr.mejor td { font-weight: 700; background: var(--verde-fondo); }
 .barra { height: 14px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 7px; overflow: hidden; }
 .barra span { display: block; height: 100%; overflow: hidden; white-space: nowrap; font-size: 14px; line-height: 12px; letter-spacing: -1px; user-select: none; }
 .capa .valor { text-align: right; }
+
+/* Los datos de la previsión (qué pesa en la nota, capas de nubes, horas), plegados: la decisión y la receta van primero */
+details.datos { margin-top: 22px; border-top: 1px solid var(--borde); padding-top: 6px; }
+details.datos summary { cursor: pointer; font-weight: 600; padding: 11px 0; } /* con su triángulo, como «Cómo se calcula» */
+details.datos[open] summary { margin-bottom: 4px; }
