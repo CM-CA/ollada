@@ -10,8 +10,9 @@ export const hoy = $state({
   lugar: null, nombreLugar: "", selectorAbierto: false, mensajeLugar: "", resultados: [],
   // previsión
   estado: "", vistaLista: false, pintado: 0, prev: null, lat: 0, lon: 0, ahora: 0, listas: null, pestana: null, indice: 0, pestanaElegida: false,
-  // consultando: hay una petición en curso. sinConexion: no se pudo actualizar y se enseña la previsión guardada ({ cuando, hace })
-  consultando: false, sinConexion: null,
+  // consultando: hay una petición en curso. sinConexion: no se pudo actualizar y se enseña la previsión guardada ({ cuando, hace }).
+  // sinPrevision: no se pudo pedir y no hay ninguna guardada que sirva ({ motivo, codigo? }, ver src/nucleo/falloPrevision.js)
+  consultando: false, sinConexion: null, sinPrevision: null,
   // perfil y receta
   perfil: null, asistente: null, tripodeHoy: "no", objetivoHoy: "angular", recetaAbierta: false
 });

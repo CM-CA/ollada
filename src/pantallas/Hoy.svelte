@@ -14,6 +14,7 @@
   import { crudo } from "../idioma/index.js";
   import { trozosDePlantilla } from "../nucleo/formato.js";
   import AvisoSinConexion from "../componentes/AvisoSinConexion.svelte";
+  import SinPrevision from "../componentes/SinPrevision.svelte";
 
   onMount(() => { arrancar(); });
 </script>
@@ -27,6 +28,7 @@
   <Pestanas />
   <Dias />
   <AvisoSinConexion />
+  <SinPrevision />
   <Panel />
 
   <Reglas />

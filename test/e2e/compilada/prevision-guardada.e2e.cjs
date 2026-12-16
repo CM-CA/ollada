@@ -101,8 +101,8 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   titulo("sin nada guardado: se explica el fallo y no se enseña nada inventado");
   ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
   await p.route(A, caido);
-  await p.goto(base); await p.waitForFunction(() => /No se han podido cargar/.test(document.getElementById("estado").innerText));
-  ok(/HTTP 500/.test(await texto(p, "#estado")) && /Comprueba la conexión/.test(await texto(p, "#estado")), "estado: " + await texto(p, "#estado"));
+  await p.goto(base); await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.getElementById("estado").innerText));
+  ok(/HTTP 500/.test(await texto(p, "#estado")) && /ha fallado/.test(await texto(p, "#estado")), "estado: " + await texto(p, "#estado"));
   ok(await p.locator(aviso).count() === 0 && await p.locator(".veredicto").count() === 0, "ni aviso ni veredicto");
   await ctx.close();
 
@@ -116,7 +116,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
     ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
     await conGuardada(p, caso);
     await p.route(A, sinRed);
-    await p.goto(base); await p.waitForFunction(() => /No se han podido cargar/.test(document.getElementById("estado").innerText));
+    await p.goto(base); await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.getElementById("estado").innerText));
     ok(await p.locator(aviso).count() === 0 && await p.locator(".veredicto").count() === 0, nombre + ": no se enseña");
     ok(p.errores.every((e) => /net::ERR_INTERNET_DISCONNECTED/.test(e)), nombre + ": sin errores propios: " + p.errores.join(";"));
     await ctx.close();

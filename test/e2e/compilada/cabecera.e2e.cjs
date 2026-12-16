@@ -68,7 +68,7 @@ ejecutar("cabecera", async ({ b, base }) => {
     const { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR });
     await p.route(A, (r) => r.abort("internetdisconnected"));
     await p.goto(base + "#/hoy");
-    await p.waitForFunction(() => /No se han podido cargar/.test(document.querySelector("#estado").textContent));
+    await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.querySelector("#estado").textContent));
     await p.waitForFunction(() => { const i = document.querySelector("header.cabecera img.cielo"); return i && i.complete; });
     const c = await p.evaluate(() => {
       const h = document.querySelector("header.cabecera"), img = h && h.querySelector("img.cielo");
@@ -167,7 +167,7 @@ ejecutar("cabecera", async ({ b, base }) => {
     const { ctx, p } = await nuevaPagina(b, { viewport: { width: ancho, height: 900 }, permisos: false, lugar: LUGAR, colorScheme: "light" });
     await p.route(A, (r) => r.abort("internetdisconnected"));
     await p.goto(base + "#/hoy");
-    await p.waitForFunction(() => /No se han podido cargar/.test(document.querySelector("#estado").textContent));
+    await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.querySelector("#estado").textContent));
     await p.waitForTimeout(400);
     const e = await contrasteDe(p);
     ok(e["#estado"].letras > 300, "aviso de error, " + ancho + " px: se han encontrado las letras (" + e["#estado"].letras + ")");
