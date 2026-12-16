@@ -1,6 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import { config } from "../estado/datos.js";
+  import { sinMovimiento } from "../estado/movimiento.js";
   import { leccionPorId, etiquetaMinutos, etiquetaPara, indiceDeLeccion } from "../nucleo/lecciones.js";
   import ConTerminos from "../componentes/ConTerminos.svelte";
   import Dibujo from "../componentes/Dibujo.svelte";
@@ -20,8 +21,7 @@
   function irA(bloque) {
     const h = document.getElementById("apartado-" + bloque);
     if (!h) return;
-    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    h.scrollIntoView({ block: "start", behavior: quieto ? "auto" : "smooth" });
+    h.scrollIntoView({ block: "start", behavior: sinMovimiento() ? "auto" : "smooth" });
     h.focus({ preventScroll: true });
   }
 
