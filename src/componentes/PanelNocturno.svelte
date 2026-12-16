@@ -5,7 +5,7 @@
   import { evaluarDia, lunaDe } from "../nucleo/dias.js";
   import { indiceFaseLuna } from "../nucleo/cielo.js";
   import { LUNAS } from "../imagenes/cielos.js";
-  import { hm, pct, unida } from "../nucleo/formato.js";
+  import { hm, pct, decimal, unida } from "../nucleo/formato.js";
   import { puntoCardinal } from "../nucleo/astro.js";
   import { t, locale } from "../idioma/index.js";
   import { momentoDeLaLuna, punos } from "../nucleo/rumbo.js";
@@ -18,7 +18,7 @@
   // Género de «mejor hora de la noche» (luna): fase, salida y puesta, y las horas con la luna alta
   let { g, item } = $props();
 
-  const lunaDia = $derived(lunaDe(item, hoy.lat, hoy.lon));
+  const lunaDia = $derived(lunaDe(item, hoy.lat, hoy.lon, hoy.prev));
   const fase = $derived(g.fases[lunaDia.faseId]);
   const enCurso = $derived(item.inicio <= hoy.ahora);
   const r = $derived(evaluarDia({ S, g, prev: hoy.prev, item, lat: hoy.lat, lon: hoy.lon, ahora: hoy.ahora }));
@@ -26,7 +26,7 @@
   // Con la luna casi nueva no se enseña la brújula, la receta ni el consejo de la fase (no hay nada que apuntar): se manda a la lección de las estrellas
   const casiNueva = $derived(!!r.casiNueva);
   const leccionSinLuna = $derived(casiNueva && g.casiNueva ? leccionPorId(config, g.casiNueva.leccion) : null);
-  const nota = $derived(conHoras ? t("nocturno.nota", { hora: hm(r.mejorHora), nubes: pct(r.nubes) }) : fase.nombre);
+  const nota = $derived(conHoras ? t("nocturno.nota", { hora: hm(r.mejorHora, hoy.prev?.zona), nubes: pct(r.nubes) }) : fase.nombre);
   const fecha = $derived(new Date(item.fecha + "T12:00:00").toLocaleDateString(locale, { day: "numeric", month: "long" }));
 
   // La brújula: a qué momento de la noche apunta la flecha (ahora, la mejor hora, el anochecer o la salida de la luna). «Ahora» es el
@@ -57,7 +57,7 @@
   <Brujula az={momento.az}>
     <p><Plantilla texto={g.brujula.texto} valores={{ direccion: unida(puntoCardinal(momento.az)), grados: Math.round(momento.az) }} negrita={["direccion"]} /></p>
     <p><Plantilla texto={textoAltura} valores={{ altura: Math.round(momento.alt), punos: nPunos }} /></p>
-    <p><Plantilla texto={g.brujula.momentos[momento.tipo]} valores={{ hora: hm(momento.t) }} negrita={["hora"]} /></p>
+    <p><Plantilla texto={g.brujula.momentos[momento.tipo]} valores={{ hora: hm(momento.t, hoy.prev?.zona) }} negrita={["hora"]} /></p>
   </Brujula>
 {/if}
 {#if !casiNueva}<Receta {g} nivel={r.nivel} />{/if}
@@ -67,9 +67,9 @@
 </div>
 <dl class="sale">
   <dt>{t("nocturno.sale")}</dt>
-  <dd>{#if lunaDia.sale}{hm(lunaDia.sale.getTime())}<small>{t("nocturno.haciaEl", { direccion: unida(lunaDia.palabraSale) })}</small>{:else}—<small>{t("nocturno.noSale")}</small>{/if}</dd>
+  <dd>{#if lunaDia.sale}{hm(lunaDia.sale.getTime(), hoy.prev?.zona)}<small>{t("nocturno.haciaEl", { direccion: unida(lunaDia.palabraSale) })}</small>{:else}—<small>{t("nocturno.noSale")}</small>{/if}</dd>
   <dt>{t("nocturno.sePone")}</dt>
-  <dd>{#if lunaDia.seSitua}{hm(lunaDia.seSitua.getTime())}<small>{t(lunaDia.seSituaAlDiaSiguiente ? "nocturno.madrugadaHaciaEl" : "nocturno.haciaEl", { direccion: unida(lunaDia.palabraSeSitua) })}</small>{:else}—{/if}</dd>
+  <dd>{#if lunaDia.seSitua}{hm(lunaDia.seSitua.getTime(), hoy.prev?.zona)}<small>{t(lunaDia.seSituaAlDiaSiguiente ? "nocturno.madrugadaHaciaEl" : "nocturno.haciaEl", { direccion: unida(lunaDia.palabraSeSitua) })}</small>{:else}—{/if}</dd>
 </dl>
 {#if !casiNueva}<p class="consejo">{fase.consejo}</p>{/if}
 {#if conHoras}
@@ -77,8 +77,8 @@
   <table>
     <tbody>
       <tr><td>{t("nocturno.nubesMejorHora", { nubes: pct(r.nubes) })}</td><td>{r.fraseNubes}</td></tr>
-      <tr><td>{t("nocturno.lluvia", { mm: r.lluvia.toFixed(1) })}</td><td>{r.fraseLluvia}</td></tr>
-      <tr><td>{t("nocturno.lunaAlta")}</td><td>{t("nocturno.entreLas", { desde: hm(r.primera), hasta: hm(r.ultima) })}</td></tr>
+      <tr><td>{t("nocturno.lluvia", { mm: decimal(r.lluvia, 1) })}</td><td>{r.fraseLluvia}</td></tr>
+      <tr><td>{t("nocturno.lunaAlta")}</td><td>{t("nocturno.entreLas", { desde: hm(r.primera, hoy.prev?.zona), hasta: hm(r.ultima, hoy.prev?.zona) })}</td></tr>
     </tbody>
   </table>
   <h3>{t("nocturno.horasLunaAlta")}</h3>
@@ -87,11 +87,11 @@
     <tbody>
       {#each r.horas as x}
         <tr class:mejor={x.t === r.mejorHora}>
-          <td>{hm(x.t)}</td>
+          <td>{hm(x.t, hoy.prev?.zona)}</td>
           <td class="num" data-label={t("tabla.nubes")}>{pct(x.total)}</td>
-          <td class="num" data-label={t("tabla.mmh")}>{x.lluvia.toFixed(1)}</td>
+          <td class="num" data-label={t("tabla.mmh")}>{decimal(x.lluvia, 1)}</td>
           <td class="num" data-label={t("tabla.prob")}>{pct(x.prob)}</td>
-          <td class="num" data-label={t("tabla.visib")}>{x.vis.toFixed(0)}</td>
+          <td class="num" data-label={t("tabla.visib")}>{decimal(x.vis, 0)}</td>
         </tr>
       {/each}
     </tbody>

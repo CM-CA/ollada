@@ -14,7 +14,7 @@
   let { item, sol, luz } = $props();
 
   const titulo = $derived(tituloDeLaLuz(item.fecha, fechaLugar(hoy.ahora, hoy.prev), fechaLugar(hoy.ahora + 24 * 3600000, hoy.prev)));
-  const horaSol = (d) => hm(d && d.getTime());
+  const horaSol = (d) => hm(d && d.getTime(), hoy.prev?.zona);
   const color = (b) => b.tramo === "dia"
     ? `color-mix(in srgb, var(--sol) ${Math.round(b.mezcla)}%, var(--oro))`
     : `color-mix(in srgb, var(--azul-hora) ${Math.round(b.mezcla)}%, var(--violeta))`;
@@ -28,7 +28,7 @@
   </div>
   <div class="horas">
     <div><b>{horaSol(sol.horaDorada)}</b>{t("luz.horaDorada")}</div>
-    <div><b>{hm(item.evento)}</b>{t("luz.puesta")}</div>
+    <div><b>{hm(item.evento, hoy.prev?.zona)}</b>{t("luz.puesta")}</div>
     <div><b>{horaSol(sol.finHoraAzul)}</b>{t("luz.horaAzul")}</div>
   </div>
 </section>

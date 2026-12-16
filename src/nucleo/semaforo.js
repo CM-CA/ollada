@@ -45,7 +45,7 @@ function prepararPrevision(datos) {
     puesta: instante(datos.daily.sunset[i])
   }));
 
-  return { horas, dias, desfaseMs: desfase };
+  return { horas, dias, desfaseMs: desfase, zona: datos.timezone || null };
 }
 
 /* ---------- Utilidades ---------- */

@@ -6,8 +6,12 @@ import * as Guardada from "../../nucleo/previsionGuardada.js";
 import { hm } from "../../nucleo/formato.js";
 import { prepararVista } from "../../nucleo/dias.js";
 import { pedirPrevision } from "../../proveedores/open-meteo.js";
+import { motivoDelFallo } from "../../nucleo/falloPrevision.js";
 import { t } from "../../idioma/index.js";
 import { hoy, repintar } from "./estado.svelte.js";
+
+// Qué se le dice a quien no pudo tener la previsión, según el motivo (src/nucleo/falloPrevision.js; los textos están en los diccionarios)
+const CLAVES_FALLO = { sinRed: "estado.error.sinRed", tiempo: "estado.error.tiempo", servicio: "estado.error.servicio", datos: "estado.error.datos" };
 
 let consulta = 0;      // para descartar la respuesta de una consulta si mientras tanto se pidió otra (otro lugar, reintento)
 let ultima = null;     // última previsión recibida en esta sesión: { lat, lon, datos, guardadaEn }
@@ -26,40 +30,50 @@ export async function consultar(lat, lon, { conservarVista = false } = {}) {
   const mia = ++consulta;
   hoy.consultando = true;
   hoy.estado = t("estado.consultando");
-  if (!conservarVista) hoy.vistaLista = false;
+  if (!conservarVista) { hoy.vistaLista = false; hoy.sinPrevision = null; }
+  let datos;
   try {
-    const datos = await pedirPrevision(lat, lon);
-    if (mia !== consulta) return; // mientras tanto se pidió otra
+    datos = await pedirPrevision(lat, lon);
+  } catch (e) {
+    if (mia !== consulta) return;
+    hoy.consultando = false;
+    sinPrevisionNueva(lat, lon, motivoDelFallo(e, typeof navigator === "undefined" ? true : navigator.onLine));
+    return;
+  }
+  if (mia !== consulta) return; // mientras tanto se pidió otra
+  try {
     const v = mostrar(datos, lat, lon);
     ultima = { lat, lon, datos, guardadaEn: v.ahora };
     mostrada = v.ahora;
     Guardada.guardar(ultima);
-    hoy.sinConexion = null;
-    hoy.estado = t("estado.prevision", { hora: hm(v.ahora), zona: datos.timezone });
+    hoy.sinConexion = null; hoy.sinPrevision = null;
+    hoy.estado = t("estado.prevision", { hora: hm(v.ahora, datos.timezone), zona: datos.timezone });
     hoy.consultando = false;
     repintar();
   } catch (e) {
-    if (mia !== consulta) return;
     hoy.consultando = false;
-    sinPrevisionNueva(lat, lon, e);
+    sinPrevisionNueva(lat, lon, { motivo: "datos" }); // ha llegado algo que no se puede leer
   }
 }
 
-// No se pudo pedir la previsión (sin red, servicio caído, respuesta rara): si hay una guardada de este lugar y
-// no es muy vieja, se enseña con un aviso; si no, se explica el fallo como siempre.
-function sinPrevisionNueva(lat, lon, error) {
+// No se pudo tener la previsión (sin red, servicio caído o colgado, respuesta rara): si hay una guardada de este lugar y
+// no es muy vieja, se enseña con un aviso; si no, se explica el motivo (`fallo`, de motivoDelFallo) y se enseña lo que no
+// necesita red, el sol y la luna (src/componentes/SinPrevision.svelte).
+function sinPrevisionNueva(lat, lon, fallo) {
   const ahora = Date.now();
   const guardada = ultima && Guardada.sirve(ultima, lat, lon, ahora) ? ultima : Guardada.cargar(lat, lon, ahora);
   try {
-    if (!guardada) throw error;
+    if (!guardada) throw new Error("sin previsión guardada");
     const yaSeVe = mostrada === guardada.guardadaEn && hoy.lat === lat && hoy.lon === lon && hoy.listas;
     if (!yaSeVe) { mostrar(guardada.datos, lat, lon); mostrada = guardada.guardadaEn; }
-    hoy.sinConexion = Guardada.cuando(guardada.guardadaEn, ahora);
+    hoy.sinConexion = Guardada.cuando(guardada.guardadaEn, ahora, guardada.datos.timezone);
+    hoy.sinPrevision = null;
     hoy.estado = t("estado.guardada", { cuando: hoy.sinConexion.cuando, zona: guardada.datos.timezone });
     if (!yaSeVe) repintar(); else hoy.vistaLista = true;
   } catch (e) {
     hoy.sinConexion = null;
-    hoy.estado = t("estado.error", { motivo: error.message });
+    hoy.sinPrevision = fallo;
+    hoy.estado = t(CLAVES_FALLO[fallo.motivo] || CLAVES_FALLO.sinRed, { codigo: fallo.codigo });
   }
 }
 
@@ -68,7 +82,7 @@ export function reintentar() { if (hoy.lugar && !hoy.consultando) consultar(hoy.
 // Al volver la conexión, o al volver a la app, se pide otra previsión si se estaba enseñando la guardada o si la que se ve ya es vieja
 // (una app instalada se queda en segundo plano horas o días; sin esto enseñaría la luna y el atardecer del día en que se abrió)
 let escuchando = false;
-function reintentarSiHaceFalta() { if (hoy.sinConexion || Guardada.haceFaltaRefrescar(mostrada, Date.now())) reintentar(); }
+function reintentarSiHaceFalta() { if (hoy.sinConexion || hoy.sinPrevision || Guardada.haceFaltaRefrescar(mostrada, Date.now())) reintentar(); }
 export function escucharConexion() {
   if (escuchando) return;
   escuchando = true;

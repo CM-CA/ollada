@@ -7,7 +7,7 @@
  * El almacén es opcional (por defecto, el localStorage del navegador); sirve para las pruebas.
  */
 import { distanciaKm } from "./lugar.js";
-import { hm } from "./formato.js";
+import { hm, fechaEnZona } from "./formato.js";
 import { locale, t } from "../idioma/index.js";
 
 const CLAVE = "luz-y-foto:prevision";
@@ -52,14 +52,16 @@ function haceFaltaRefrescar(mostradaEn, ahora) {
   return edad < 0 || edad >= REFRESCO_MS || medianoche(mostradaEn) !== medianoche(ahora);
 }
 
-// Cuándo se guardó y hace cuánto, en palabras: { cuando: "hoy a las 14:32", hace: "hace 3 h" } (o «today at 14:32», «3 h ago»)
-function cuando(guardadaEn, ahora) {
-  const d = new Date(guardadaEn);
-  const dias = Math.round((medianoche(ahora) - medianoche(guardadaEn)) / 86400000);
-  const dia = dias <= 0 ? t("guardada.hoy") : dias === 1 ? t("guardada.ayer") : t("guardada.el", { fecha: d.toLocaleDateString(locale, { day: "numeric", month: "long" }) });
+// Cuándo se guardó y hace cuánto, en palabras: { cuando: "hoy a las 14:32", hace: "hace 3 h" } (o «today at 14:32», «3 h ago»).
+// `zona`: la zona horaria del lugar de la previsión (la hora y el «hoy» o «ayer» son los de allí); sin ella, los del dispositivo.
+function cuando(guardadaEn, ahora, zona) {
+  const diaDelCalendario = (ms) => Date.parse(fechaEnZona(ms, zona) + "T00:00:00Z");
+  const dias = Math.round((diaDelCalendario(ahora) - diaDelCalendario(guardadaEn)) / 86400000);
+  const fecha = () => { try { return new Date(guardadaEn).toLocaleDateString(locale, { day: "numeric", month: "long", ...(zona ? { timeZone: zona } : {}) }); } catch (e) { return new Date(guardadaEn).toLocaleDateString(locale, { day: "numeric", month: "long" }); } };
+  const dia = dias <= 0 ? t("guardada.hoy") : dias === 1 ? t("guardada.ayer") : t("guardada.el", { fecha: fecha() });
   const ms = Math.max(0, ahora - guardadaEn), min = Math.floor(ms / 60000), h = Math.floor(ms / 3600000), dd = Math.floor(ms / 86400000);
   const hace = min < 1 ? t("guardada.momento") : min < 60 ? t("guardada.min", { n: min }) : h < 24 ? t("guardada.horas", { n: h }) : dd === 1 ? t("guardada.dia") : t("guardada.dias", { n: dd });
-  return { cuando: t("guardada.cuando", { dia, hora: hm(guardadaEn) }), hace };
+  return { cuando: t("guardada.cuando", { dia, hora: hm(guardadaEn, zona) }), hace };
 }
 
 export { CLAVE, EDAD_MAXIMA_MS, RADIO_KM, REFRESCO_MS, sirve, guardar, cargar, cuando, haceFaltaRefrescar };

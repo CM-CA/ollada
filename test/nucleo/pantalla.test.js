@@ -4,13 +4,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { it } from "vitest";
+import { it, vi } from "vitest";
 import { cargarDeDisco } from "../../scripts/datos-de-disco.mjs";
 import * as Astro from "../../src/nucleo/astro.js";
 import * as Semaforo from "../../src/nucleo/semaforo.js";
-import { hm, pct, unida, mayus, plantilla, trozosDePlantilla } from "../../src/nucleo/formato.js";
+import { hm, pct, decimal, unida, mayus, plantilla, trozosDePlantilla } from "../../src/nucleo/formato.js";
+import { fijarIdioma } from "../../src/idioma/index.js";
 import { nochesDe, listaDe, evaluarDia, etiquetaDia, numeroDia, lunaDe, pestanaPorDefecto, prepararVista } from "../../src/nucleo/dias.js";
-import { pedirPrevision, urlPrevision } from "../../src/proveedores/open-meteo.js";
+import { pedirPrevision, urlPrevision, LIMITE_PREVISION_MS } from "../../src/proveedores/open-meteo.js";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const config = cargarDeDisco();
@@ -28,6 +29,15 @@ it("formato: horas, porcentajes, guiones y mayúsculas", () => {
   assert.equal(unida("nor-noreste"), "nor‑noreste");
   assert.equal(unida(null), "");
   assert.equal(mayus("sábado"), "Sábado");
+});
+
+it("formato: los decimales se escriben a la manera del idioma («0,0» en español, «0.0» en inglés)", () => {
+  assert.equal(decimal(0, 1), "0,0");
+  assert.equal(decimal(3.46, 1), "3,5");
+  assert.equal(decimal(26.4, 0), "26");
+  assert.equal(decimal(null, 1), "—");
+  fijarIdioma("en", ["en-US"]);
+  try { assert.equal(decimal(0, 1), "0.0"); assert.equal(decimal(3.46, 1), "3.5"); } finally { fijarIdioma("es", ["es-ES"]); }
 });
 
 it("trozosDePlantilla: da lo mismo que plantilla() y marca la negrita", () => {
@@ -168,6 +178,24 @@ it("petición de previsión: usa la URL de Open-Meteo y devuelve el JSON", async
     assert.deepEqual(await pedirPrevision(LAT, LON), datos);
     assert.deepEqual(pedidas, [urlPrevision(LAT, LON)]);
   } finally { globalThis.fetch = antes; }
+});
+
+it("petición de previsión: si el servicio no contesta, se abandona pasado el límite de tiempo (no se queda «consultando» para siempre)", async () => {
+  const antes = globalThis.fetch;
+  // Un servicio colgado: la respuesta no llega nunca; solo se entera si le cancelan la petición
+  globalThis.fetch = (url, opciones) => new Promise((_, rechazar) => {
+    if (opciones && opciones.signal) opciones.signal.addEventListener("abort", () => rechazar(new DOMException("cancelada", "AbortError")));
+  });
+  vi.useFakeTimers();
+  try {
+    let estado = "pendiente";
+    pedirPrevision(LAT, LON).then(() => { estado = "respondió"; }, (e) => { estado = e.name; });
+    assert.ok(LIMITE_PREVISION_MS >= 10000 && LIMITE_PREVISION_MS <= 30000, "un límite razonable: " + LIMITE_PREVISION_MS);
+    await vi.advanceTimersByTimeAsync(LIMITE_PREVISION_MS - 100);
+    assert.equal(estado, "pendiente", "antes del límite se sigue esperando");
+    await vi.advanceTimersByTimeAsync(200);
+    assert.equal(estado, "AbortError", "pasado el límite se abandona");
+  } finally { vi.useRealTimers(); globalThis.fetch = antes; }
 });
 
 it("petición de previsión: un error del servidor se explica con su código", async () => {

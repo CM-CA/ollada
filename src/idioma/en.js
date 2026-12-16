@@ -22,6 +22,13 @@ export default {
   "sinConexion.resto": "Showing the one I saved {cuando} ({hace}); it may have changed.",
   "sinConexion.reintentando": "Retrying…",
   "sinConexion.reintentar": "Retry",
+  // No forecast and nothing saved: what doesn't need the internet (src/componentes/SinPrevision.svelte)
+  "sinPrevision.titulo": "Without a forecast there's no traffic light.",
+  "sinPrevision.resto": "The sun and the moon are worked out on your phone, so this I can tell you:",
+  "sinPrevision.sol": "The sun today",
+  "sinPrevision.luna": "The moon today",
+  "sinPrevision.amanecer": "Sunrise",
+  "sinPrevision.finHoraAzul": "End of blue hour",
   "version.hay": "There is a new version of Ollada.",
   "version.actualizando": "Updating…",
   "version.actualizar": "Update",
@@ -65,7 +72,11 @@ export default {
   "estado.consultando": "Fetching the forecast…",
   "estado.prevision": "Forecast from {hora} · {zona}",
   "estado.guardada": "Forecast saved {cuando} · {zona}",
-  "estado.error": "The data couldn't be loaded ({motivo}). Check your connection and try again.",
+  // Why the forecast couldn't be loaded (src/nucleo/falloPrevision.js)
+  "estado.error.sinRed": "The forecast couldn't be loaded: no connection.",
+  "estado.error.tiempo": "The forecast couldn't be loaded: the weather service isn't answering.",
+  "estado.error.servicio": "The forecast couldn't be loaded: the weather service failed ({codigo}).",
+  "estado.error.datos": "The forecast couldn't be loaded: it arrived incomplete.",
   "dias.etiqueta": "Day",
   "dias.sinPrevision": "no forecast yet",
   "pestanas.etiqueta": "What to photograph",
@@ -136,7 +147,7 @@ export default {
   // Rules and footer
   "reglas.titulo": "How it's calculated",
   "reglas.pie": "With a thunderstorm the traffic light is never green and carries a safety warning. The thresholds and texts are in the project's {carpeta} folder and are a starting point: they need calibrating with real outings.",
-  "hoy.pie": "Forecast from {enlace} (CC BY 4.0); sun and moon calculated on the device with SunCalc. The forecast can't see the horizon: it is never a guarantee. Times are those of your device. Your location is saved only on your device; to give it a name, OpenStreetMap is queried with approximate coordinates.",
+  "hoy.pie": "Forecast from {enlace} (CC BY 4.0); sun and moon calculated on the device with SunCalc. The forecast can't see the horizon: it is never a guarantee. Times are local to the chosen place. Your location is saved only on your device; to give it a name, OpenStreetMap is queried with approximate coordinates.",
 
   // Legal notice (the "Legal notice" screen and its pill)
   "aviso.enlace": "Legal notice",

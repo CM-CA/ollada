@@ -20,3 +20,12 @@ main:has(.aviso-version) { padding-bottom: 150px; } /* con el aviso fijo a la vi
 .aviso-sin-conexion button { font-weight: 700; }
 .aviso-sin-conexion button:disabled { opacity: .7; cursor: default; }
 
+
+/* Sin previsión ni nada guardado: el sol y la luna de hoy, que no necesitan red (SinPrevision.svelte) */
+.sin-prevision { margin: 0 0 14px; background: var(--tarjeta); border: 1px solid var(--borde); border-left: 6px solid var(--ambar); border-radius: 16px; padding: 16px 20px; }
+.sin-prevision > p { margin: 0 0 6px; }
+.sin-prevision h3 { margin: 18px 0 0; }
+.sin-prevision dl.sale { margin-top: 8px; }
+.sin-prevision p.fase { margin: 8px 0 0; }
+.sin-prevision button { margin-top: 16px; font-weight: 700; }
+.sin-prevision button:disabled { opacity: .7; cursor: default; }

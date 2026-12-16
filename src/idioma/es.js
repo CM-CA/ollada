@@ -23,6 +23,13 @@ export default {
   "sinConexion.resto": "Te enseño la que guardé {cuando} ({hace}); puede haber cambiado.",
   "sinConexion.reintentando": "Reintentando…",
   "sinConexion.reintentar": "Reintentar",
+  // Sin previsión ni nada guardado: lo que no necesita red (src/componentes/SinPrevision.svelte)
+  "sinPrevision.titulo": "Sin previsión no hay semáforo.",
+  "sinPrevision.resto": "El sol y la luna se calculan en tu móvil, así que esto sí te lo puedo decir:",
+  "sinPrevision.sol": "El sol hoy",
+  "sinPrevision.luna": "La luna hoy",
+  "sinPrevision.amanecer": "Amanecer",
+  "sinPrevision.finHoraAzul": "Fin de la hora azul",
   "version.hay": "Hay una versión nueva de Ollada.",
   "version.actualizando": "Actualizando…",
   "version.actualizar": "Actualizar",
@@ -66,7 +73,11 @@ export default {
   "estado.consultando": "Consultando la previsión…",
   "estado.prevision": "Previsión de las {hora} · {zona}",
   "estado.guardada": "Previsión guardada {cuando} · {zona}",
-  "estado.error": "No se han podido cargar los datos ({motivo}). Comprueba la conexión y vuelve a intentarlo.",
+  // Por qué no se pudo cargar la previsión (src/nucleo/falloPrevision.js)
+  "estado.error.sinRed": "No se ha podido cargar la previsión: no hay conexión.",
+  "estado.error.tiempo": "No se ha podido cargar la previsión: el servicio del tiempo no contesta.",
+  "estado.error.servicio": "No se ha podido cargar la previsión: el servicio del tiempo ha fallado ({codigo}).",
+  "estado.error.datos": "No se ha podido cargar la previsión: ha llegado incompleta.",
   "dias.etiqueta": "Día",
   "dias.sinPrevision": "sin previsión todavía",
   "pestanas.etiqueta": "Qué fotografiar",
@@ -137,7 +148,7 @@ export default {
   // Reglas y pie de página
   "reglas.titulo": "Cómo se calcula",
   "reglas.pie": "Con tormenta eléctrica el semáforo nunca es verde y lleva un aviso de seguridad. Los umbrales y los textos están en la carpeta {carpeta} del proyecto y son un punto de partida: hay que calibrarlos con salidas reales.",
-  "hoy.pie": "Previsión de {enlace} (CC BY 4.0); sol y luna calculados en el dispositivo con SunCalc. La previsión no ve el horizonte: nunca es una garantía. Las horas son las de tu dispositivo. Tu lugar se guarda solo en tu dispositivo; para ponerle nombre se consulta OpenStreetMap con unas coordenadas aproximadas.",
+  "hoy.pie": "Previsión de {enlace} (CC BY 4.0); sol y luna calculados en el dispositivo con SunCalc. La previsión no ve el horizonte: nunca es una garantía. Las horas son las del lugar elegido. Tu lugar se guarda solo en tu dispositivo; para ponerle nombre se consulta OpenStreetMap con unas coordenadas aproximadas.",
 
   // Aviso legal (pantalla «Aviso legal» y su píldora)
   "aviso.enlace": "Aviso legal",
