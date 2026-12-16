@@ -26,11 +26,11 @@ ejecutar("zona-horaria", async ({ b, base }) => {
   const nuevaYork = await verHoy(b, base, "America/New_York");
 
   titulo("con el teléfono en Madrid (la referencia)");
-  ok(/Previsión de las 15:00 · Europe\/Madrid/.test(madrid.estado), "estado: " + madrid.estado);
+  ok(madrid.estado === "Previsión de las 15:00", "estado: " + madrid.estado);
   ok(/17:27 .*18:10 .*18:40/.test(madrid.luz), "luz de hoy: " + madrid.luz);
 
   titulo("con el teléfono en Nueva York, el mismo lugar se ve igual");
-  ok(nuevaYork.estado === madrid.estado, "estado: «" + nuevaYork.estado + "» (en Madrid: «" + madrid.estado + "»)");
+  ok(nuevaYork.estado === "Previsión de las 15:00, hora de Vigo", "estado, la misma hora y dice de dónde: «" + nuevaYork.estado + "»");
   ok(nuevaYork.luz === madrid.luz, "luz de hoy: «" + nuevaYork.luz + "» (en Madrid: «" + madrid.luz + "»)");
   ok(nuevaYork.dias === madrid.dias, "días: «" + nuevaYork.dias + "»");
   ok(nuevaYork.luna === madrid.luna, "luna: «" + nuevaYork.luna + "» (en Madrid: «" + madrid.luna + "»)");

@@ -30,7 +30,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await p.goto(base); await p.waitForSelector(".veredicto");
   const veredictoOnline = await texto(p, ".veredicto");
   ok(await p.locator(aviso).count() === 0, "sin aviso");
-  ok(/^Previsión de las \d\d:\d\d · Europe\/Madrid$/.test(await texto(p, "#estado")), "estado: " + await texto(p, "#estado"));
+  ok(/^Previsión de las \d\d:\d\d$/.test(await texto(p, "#estado")), "estado: " + await texto(p, "#estado"));
   const g = await guardadaEnAlmacen(p);
   ok(g && Math.abs(g.lat - VIGO.latitude) < 1e-6 && typeof g.guardadaEn === "number" && g.datos.timezone === "Europe/Madrid" && Array.isArray(g.datos.hourly.time), "queda guardada: lugar " + (g && g.lat) + ", " + (g && g.datos && g.datos.hourly.time.length) + " horas");
 
@@ -43,7 +43,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   ok(await p.locator("[data-tab]").count() === 3 && await p.locator(".dias button").count() >= 2, "con sus pestañas y días");
   const a = await texto(p, aviso);
   ok(/No he podido actualizar la previsión/.test(a) && /hoy a las 1[45]:\d\d/.test(a) && /hace (un momento|\d+ min)/.test(a) && /puede haber cambiado/.test(a), "aviso: " + a.replace(/\n/g, " "));
-  ok(/^Previsión guardada hoy a las \d\d:\d\d · Europe\/Madrid$/.test(await texto(p, "#estado")), "estado: " + await texto(p, "#estado"));
+  ok(/^Previsión guardada hoy a las \d\d:\d\d$/.test(await texto(p, "#estado")), "estado: " + await texto(p, "#estado"));
   ok(await p.locator(aviso + " button").innerText() === "Reintentar", "con botón Reintentar");
   ok(p.llamadas.forecast === llamadas, "no se llegó a servidor");
 
@@ -128,8 +128,8 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   let n = 0;
   await p.route(A, async (r) => {
     if (++n > 1) return r.fallback();
-    await liberada; // la primera (Vigo) tarda; cuando llegue, trae una zona horaria distinta para reconocerla
-    const d = simulada(); d.timezone = "Atlantic/Azores";
+    await liberada; // la primera (Vigo) tarda; cuando llegue, trae otra zona y otra hora para reconocerla («…, hora de …» en el estado)
+    const d = simulada(); d.timezone = "Atlantic/Azores"; d.utc_offset_seconds = -3600;
     r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(d) });
   });
   await p.goto(base); await p.waitForSelector("#cambiar");
@@ -137,8 +137,8 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await p.waitForSelector("#resultados li");
   await p.click("#resultados li >> nth=1"); // el otro Vigo: otro lugar, otra consulta
   await p.waitForSelector(".veredicto");
-  ok(/Europe\/Madrid/.test(await texto(p, "#estado")), "se ve la previsión del lugar nuevo: " + await texto(p, "#estado"));
+  ok(/^Previsión de las \d\d:\d\d$/.test(await texto(p, "#estado")), "se ve la previsión del lugar nuevo: " + await texto(p, "#estado"));
   soltar(); await p.waitForTimeout(400);
-  ok(/Europe\/Madrid/.test(await texto(p, "#estado")) && !/Azores/.test(await texto(p, "#estado")), "la respuesta lenta del lugar anterior se descarta: " + await texto(p, "#estado"));
+  ok(/^Previsión de las \d\d:\d\d$/.test(await texto(p, "#estado")), "la respuesta lenta del lugar anterior se descarta: " + await texto(p, "#estado"));
   await ctx.close();
 }, { carpeta: dist, prefijo: "/ollada/" });

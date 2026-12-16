@@ -70,8 +70,10 @@ export default {
 
   // The header and the forecast
   "estado.consultando": "Fetching the forecast…",
-  "estado.prevision": "Forecast from {hora} · {zona}",
-  "estado.guardada": "Forecast saved {cuando} · {zona}",
+  "estado.prevision": "Forecast from {hora}",
+  "estado.previsionOtraZona": "Forecast from {hora}, {lugar} time",
+  "estado.guardada": "Forecast saved {cuando}",
+  "estado.guardadaOtraZona": "Forecast saved {cuando}, {lugar} time",
   // Why the forecast couldn't be loaded (src/nucleo/falloPrevision.js)
   "estado.error.sinRed": "The forecast couldn't be loaded: no connection.",
   "estado.error.tiempo": "The forecast couldn't be loaded: the weather service isn't answering.",

@@ -71,8 +71,10 @@ export default {
 
   // La cabecera y la previsión
   "estado.consultando": "Consultando la previsión…",
-  "estado.prevision": "Previsión de las {hora} · {zona}",
-  "estado.guardada": "Previsión guardada {cuando} · {zona}",
+  "estado.prevision": "Previsión de las {hora}",
+  "estado.previsionOtraZona": "Previsión de las {hora}, hora de {lugar}",
+  "estado.guardada": "Previsión guardada {cuando}",
+  "estado.guardadaOtraZona": "Previsión guardada {cuando}, hora de {lugar}",
   // Por qué no se pudo cargar la previsión (src/nucleo/falloPrevision.js)
   "estado.error.sinRed": "No se ha podido cargar la previsión: no hay conexión.",
   "estado.error.tiempo": "No se ha podido cargar la previsión: el servicio del tiempo no contesta.",
