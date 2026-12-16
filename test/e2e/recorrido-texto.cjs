@@ -40,13 +40,13 @@ async function recorrer({ b, base, locale = "es-ES", viewport, conDibujos = fals
     return { ctx, p };
   };
 
-  // Hoy: cada pestaña con cada perfil, con receta, «Cómo se calcula» e instalador abiertos, y un segundo día
+  // Hoy: cada pestaña con cada perfil, con receta, datos de la previsión, «Cómo se calcula» e instalador abiertos, y un segundo día
   for (const [nombrePerfil, perfil] of [["movil", MOVIL], ["camara", CAMARA]]) {
     const { ctx, p } = await ab({ perfil, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     for (const g of ["amanecer", "atardecer", "luna"]) {
       await p.click("[data-tab=" + g + "]");
-      for (const s of ["#receta summary", "#reglas summary", "#instalar summary"]) if (await p.locator(s).count()) { const d = p.locator(s.replace(" summary", "")); if (!(await d.getAttribute("open") !== null)) await p.click(s); }
+      for (const s of ["#receta summary", "#datos summary", "#reglas summary", "#instalar summary"]) if (await p.locator(s).count()) { const d = p.locator(s.replace(" summary", "")); if (!(await d.getAttribute("open") !== null)) await p.click(s); }
       await p.waitForTimeout(400);
       salida["hoy/" + nombrePerfil + "/" + g] = await texto(p, conDibujos);
       if (await p.locator("#dias button[data-i='1']").count()) { await p.click("#dias button[data-i='1']"); salida["hoy/" + nombrePerfil + "/" + g + "/dia2"] = await texto(p, conDibujos); }

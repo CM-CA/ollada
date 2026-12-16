@@ -42,6 +42,8 @@
   </Brujula>
   <Receta {g} nivel={r.nivel} />
 
+  <details class="datos" id="datos" bind:open={hoy.datosAbiertos}>
+  <summary>{t("panel.verDatos")}</summary>
   <h3>{t("panel.quePesa")}</h3>
   <table>
     <thead><tr><th>{t("puntos.factor")}</th><th>{t("puntos.queSignifica")}</th><th class="num">{t("puntos.puntos")}</th></tr></thead>
@@ -77,4 +79,5 @@
       {/each}
     </tbody>
   </table>
+  </details>
 {/if}

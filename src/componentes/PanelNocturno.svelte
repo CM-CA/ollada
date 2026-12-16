@@ -73,6 +73,8 @@
 </dl>
 {#if !casiNueva}<p class="consejo">{fase.consejo}</p>{/if}
 {#if conHoras}
+  <details class="datos" id="datos" bind:open={hoy.datosAbiertos}>
+  <summary>{t("panel.verDatos")}</summary>
   <h3>{t("panel.quePesa")}</h3>
   <table>
     <tbody>
@@ -96,4 +98,5 @@
       {/each}
     </tbody>
   </table>
+  </details>
 {/if}

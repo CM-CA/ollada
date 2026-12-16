@@ -45,6 +45,8 @@ ejecutar("maquetacion", async ({ b, base }) => {
     if (letra) await p.addStyleTag({ content: "* { font-family: " + letra + " !important; }" });
     await p.click("[data-tab=" + genero + "]");
     await p.click("#receta summary");
+    // Los datos de la previsión van plegados: se abren para medir también sus tablas (cerradas no ocupan sitio y no se mediría nada)
+    if (await p.locator("#datos summary").count()) await p.click("#datos summary");
     await p.click("#reglas summary");
     const r = await p.evaluate(() => {
       const panel = document.querySelector("#panel").getBoundingClientRect();

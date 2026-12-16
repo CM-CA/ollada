@@ -121,6 +121,7 @@ ejecutar("amanecer", async ({ b, base }) => {
     await p.click("[data-tab=amanecer]");
     ok(await p.locator(".veredicto.rojo").count() === 0, "con niebla y el cielo bajo cerrado el semáforo no es rojo");
     ok(/Poca visibilidad \(niebla\)/.test(await p.locator(".avisos").innerText()), "con su aviso: " + (await p.locator(".avisos").innerText()).replace(/\n/g, " "));
+    await p.click("#datos summary"); // la tabla de puntos va plegada en «Ver los datos de la previsión»
     ok(/40 \/ 40/.test(await p.locator("table").first().innerText()), "«Nubes bajas» da sus 40 puntos");
     await ctx.close();
   }

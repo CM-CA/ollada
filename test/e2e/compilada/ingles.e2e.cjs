@@ -73,6 +73,7 @@ ejecutar("ingles", async ({ b, base }) => {
     ({ ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale }));
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     await p.click("[data-tab=atardecer]");
+    await p.click("#datos summary"); // las horas analizadas van plegadas en «Ver los datos de la previsión»
     const horas = (await p.evaluate(() => document.body.innerText)).match(/\b\d{2}:\d{2}(?: [AP]M)?(?!\d)/g) || [];
     ok((await lang(p)) === esperado, locale + ": <html lang> = " + esperado);
     ok(horas.length >= 5 && horas.every((h) => /[AP]M$/.test(h) === conAmPm), locale + ": " + horas.length + " horas, todas " + (conAmPm ? "con AM/PM" : "de 24 h") + " (" + horas.slice(0, 4).join(", ") + "…)");
