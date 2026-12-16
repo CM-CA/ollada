@@ -1,5 +1,5 @@
 /*
- * Valida las carpetas de datos (data/es/, data/en/…) con las reglas de src/nucleo/datos.js: cada idioma por separado.
+ * Valida las carpetas de datos (data/es/, data/en/…) con las reglas de src/nucleo/validacion/index.js: cada idioma por separado.
  *
  *   npm run validar                  valida todos los idiomas de data/
  *   DATOS_DIR=ruta npm run validar   valida otra raíz de datos, con una carpeta por idioma (lo usan las pruebas)
@@ -9,7 +9,7 @@
  */
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { validar, avisos as avisosDeLecciones } from "../src/nucleo/datos.js";
+import { validar, avisos as avisosDeLecciones } from "../src/nucleo/validacion/index.js";
 import { IDIOMAS } from "../src/nucleo/idioma.js";
 import { cargarDeDisco, carpetaDeIdioma, idiomasDeDatos, RAIZ_DATOS as RAIZ_POR_DEFECTO } from "./datos-de-disco.mjs";
 

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { it } from "vitest";
 import { cargarDeDisco as cargarDatos } from "../../scripts/datos-de-disco.mjs";
-import * as Datos from "../../src/nucleo/datos.js";
+import * as Datos from "../../src/nucleo/validacion/index.js";
 import {
   PALABRAS_MAX_LECCION, PALABRAS_RECOMENDADAS_LECCION, PALABRAS_POR_MINUTO, MINUTOS_MAX_LECCION,
   palabrasDeLeccion, minutosDeLectura, avisosDeLecciones

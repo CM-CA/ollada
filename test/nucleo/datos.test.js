@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { it } from "vitest";
 import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from "../../scripts/datos-de-disco.mjs";
-import * as Datos from "../../src/nucleo/datos.js";
+import * as Datos from "../../src/nucleo/validacion/index.js";
 import { contarPalabras } from "../../src/nucleo/validacion/terminos.js";
 import { minutosDeLectura, palabrasDeLeccion, PALABRAS_RECOMENDADAS_LECCION } from "../../src/nucleo/validacion/lecciones.js";
 import { indiceDeLeccion } from "../../src/nucleo/lecciones.js";

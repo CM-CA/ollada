@@ -6,7 +6,7 @@ import { cargarDeDisco as cargarDatos } from "../../scripts/datos-de-disco.mjs";
 import * as Astro from "../../src/nucleo/astro.js";
 import * as Semaforo from "../../src/nucleo/semaforo.js";
 import { describirTramo } from "../../src/nucleo/explicacion.js";
-import * as Datos from "../../src/nucleo/datos.js";
+import * as Datos from "../../src/nucleo/validacion/index.js";
 
 // El semáforo se prueba con los datos reales de data/, así que si se cambia un umbral aquí se nota
 const S = Semaforo.crear(cargarDatos());
