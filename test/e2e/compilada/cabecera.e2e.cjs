@@ -163,14 +163,16 @@ ejecutar("cabecera", async ({ b, base }) => {
       ok(c["#estado"].contraste >= 4.5, nombre + ", " + ancho + " px, hora de la previsión: " + c["#estado"].contraste.toFixed(2) + " : 1");
       await ctx.close();
     }
-    // El aviso de error es el texto más largo y baja hacia el horizonte, que es lo más claro del cielo: el caso más difícil
+    // El aviso de error es el texto más largo y baja hacia el horizonte, que es lo más claro del cielo: el caso más difícil.
+    // Se usa el más largo de los avisos, el del servicio caído («…ha fallado (HTTP 500).»). El número de píxeles de letra solo
+    // comprueba que se han encontrado (depende de cómo pinte las letras cada sistema: en GitHub salen bastantes menos que en local).
     const { ctx, p } = await nuevaPagina(b, { viewport: { width: ancho, height: 900 }, permisos: false, lugar: LUGAR, colorScheme: "light" });
-    await p.route(A, (r) => r.abort("internetdisconnected"));
+    await p.route(A, (r) => r.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, body: "fallo" }));
     await p.goto(base + "#/hoy");
-    await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.querySelector("#estado").textContent));
+    await p.waitForFunction(() => /ha fallado \(HTTP 500\)/.test(document.querySelector("#estado").textContent));
     await p.waitForTimeout(400);
     const e = await contrasteDe(p);
-    ok(e["#estado"].letras > 300, "aviso de error, " + ancho + " px: se han encontrado las letras (" + e["#estado"].letras + ")");
+    ok(e["#estado"].letras > 150, "aviso de error, " + ancho + " px: se han encontrado las letras (" + e["#estado"].letras + ")");
     ok(e["#estado"].contraste >= 4.5, "aviso de error, " + ancho + " px: " + e["#estado"].contraste.toFixed(2) + " : 1");
     await ctx.close();
   }
