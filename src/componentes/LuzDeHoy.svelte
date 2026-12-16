@@ -21,7 +21,7 @@
 </script>
 
 <section class="luz-de-hoy">
-  <h3>{titulo}</h3>
+  <h2>{titulo}</h2>
   <div class="franja" aria-hidden="true">
     <div class="bloques">{#each luz.bloques as b}<span style:color={color(b)}>█</span>{/each}</div>
     {#if luz.ahora !== null}<i class="ahora" style:left="{luz.ahora * 100}%">●</i>{/if}

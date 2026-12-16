@@ -59,7 +59,7 @@
   {/if}
   <div class="fila">
     <div class="rotulo">
-      <h1>{t("app.nombre")}</h1>
+      <h1 tabindex="-1">{t("app.nombre")}</h1>
       <p id="estado" role="status" aria-live="polite">{hoy.estado}</p>
     </div>
     <Lugar />

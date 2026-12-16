@@ -24,7 +24,7 @@
   <section class="sin-prevision" data-testid="sin-prevision">
     <p><strong>{t("sinPrevision.titulo")}</strong> {t("sinPrevision.resto")}</p>
 
-    <h3>{t("sinPrevision.sol")}</h3>
+    <h2>{t("sinPrevision.sol")}</h2>
     <dl class="sale">
       <dt>{t("sinPrevision.amanecer")}</dt>
       <dd>{hora(dia.sol.amanecer)}{#if dia.sol.palabraAmanecer}<small>{hacia(dia.sol.palabraAmanecer)}</small>{/if}</dd>
@@ -36,7 +36,7 @@
       <dd>{hora(dia.sol.finHoraAzul)}</dd>
     </dl>
 
-    <h3>{t("sinPrevision.luna")}</h3>
+    <h2>{t("sinPrevision.luna")}</h2>
     <p class="fase"><b>{fases[dia.luna.faseId]?.nombre || ""}</b> · {t(dia.luna.creciente ? "nocturno.iluminadaCreciente" : "nocturno.iluminadaMenguante", { pct: pct(dia.luna.fraccion * 100) })}</p>
     <dl class="sale">
       <dt>{t("nocturno.sale")}</dt>

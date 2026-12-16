@@ -19,7 +19,7 @@
   #arranque .ojo { stroke-width: 2.8; }
   #arranque .marco { transform-box: view-box; transform-origin: 50% 50%; animation: enfoque .45s cubic-bezier(.4, 0, .2, 1) .7s; }
   #arranque .parpadeo { transform-box: view-box; transform-origin: 50% 50%; animation: parpadeo .4s ease-in-out .25s; }
-  #arranque .nombre { position: absolute; left: 0; right: 0; top: calc(50% + var(--s) / 2 - var(--sube) + 14px); text-align: center; font: 400 clamp(32px, 11vmin, 44px) / 1 var(--display); color: #f3eff4; letter-spacing: .02em; opacity: 0; transform: translateY(10px); animation: sube .6s cubic-bezier(.2, .7, .2, 1) 1.15s forwards; }
+  #arranque .nombre { position: absolute; left: 0; right: 0; top: calc(50% + var(--s) / 2 - var(--sube) + 14px); text-align: center; font: 400 clamp(2rem, 11vmin, 2.75rem) / 1 var(--display); color: #f3eff4; letter-spacing: .02em; opacity: 0; transform: translateY(10px); animation: sube .6s cubic-bezier(.2, .7, .2, 1) 1.15s forwards; }
 }
 @media (prefers-reduced-motion: reduce) { #arranque { display: none; } }
 @keyframes arranque-fuera { to { opacity: 0; visibility: hidden; } }

@@ -75,15 +75,15 @@
 {#if conHoras}
   <details class="datos" id="datos" bind:open={hoy.datosAbiertos}>
   <summary>{t("panel.verDatos")}</summary>
-  <h3>{t("panel.quePesa")}</h3>
-  <table>
+  <h2>{t("panel.quePesa")}</h2>
+  <div class="tabla-desplazable"><table>
     <tbody>
       <tr><td>{t("nocturno.nubesMejorHora", { nubes: pct(r.nubes) })}</td><td>{r.fraseNubes}</td></tr>
       <tr><td>{t("nocturno.lluvia", { mm: decimal(r.lluvia, 1) })}</td><td>{r.fraseLluvia}</td></tr>
       <tr><td>{t("nocturno.lunaAlta")}</td><td>{t("nocturno.entreLas", { desde: hm(r.primera, hoy.prev?.zona), hasta: hm(r.ultima, hoy.prev?.zona) })}</td></tr>
     </tbody>
-  </table>
-  <h3>{t("nocturno.horasLunaAlta")}</h3>
+  </table></div>
+  <h2>{t("nocturno.horasLunaAlta")}</h2>
   <table class="horas" style="--columnas: 2">
     <thead><tr><th>{t("tabla.hora")}</th><th class="num">{t("tabla.nubes")}</th><th class="num">{t("tabla.mmh")}</th><th class="num">{t("tabla.prob")}</th><th class="num">{t("tabla.visib")}</th></tr></thead>
     <tbody>

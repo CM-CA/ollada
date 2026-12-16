@@ -8,7 +8,7 @@
 <details class="reglas" id="reglas">
   <summary>{t("reglas.titulo")}</summary>
   {#each config.indice.orden as id}
-    <h4>{config.generos[id].nombre}</h4>
+    <h3>{config.generos[id].nombre}</h3>
     <ul>
       {#each S.explicar(id) as linea}
         <li>{linea}</li>

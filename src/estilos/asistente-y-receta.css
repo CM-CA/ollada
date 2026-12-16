@@ -17,12 +17,12 @@ button.enlace { border: none; background: none; text-decoration: underline; colo
    equipo (el equipo ya no tiene tarjeta propia). Sin el equipo configurado no hay receta: en su lugar, una invitación con borde discontinuo.
    El borde y la flecha son adorno; el texto lo dice todo. */
 details.receta { margin-top: 22px; border: 2px solid var(--texto); border-radius: 20px; padding: 14px 16px; }
-details.receta summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; font: 800 17.5px/1.3 var(--cuerpo); }
+details.receta summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; font: 800 1.09375rem/1.3 var(--cuerpo); }
 details.receta summary::-webkit-details-marker { display: none; }
-details.receta summary::after { content: "▾" / ""; flex: none; font-size: 18px; }
+details.receta summary::after { content: "▾" / ""; flex: none; font-size: 1.125rem; }
 details.receta[open] summary::after { transform: rotate(180deg); }
 .receta-texto { min-width: 0; overflow-wrap: anywhere; }
-details.receta summary small { display: block; margin-top: 2px; font: 500 14.5px/1.3 var(--cuerpo); color: var(--suave); }
+details.receta summary small { display: block; margin-top: 2px; font: 500 0.90625rem/1.3 var(--cuerpo); color: var(--suave); }
 details.receta #editarEquipo { min-height: 44px; margin: 6px 0 0 -6px; }
 .invitacion { margin: 22px 0 0; padding: 14px 16px; border: 2px dashed var(--suave); border-radius: 20px; }
 .invitacion p { margin: 0; color: var(--suave); }
@@ -34,8 +34,8 @@ details.receta li { margin-bottom: 10px; }
 .tripode { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
 .tripode button[aria-pressed="true"], .idiomas button[aria-pressed="true"] { background: var(--texto); color: var(--fondo); border: 2px solid var(--texto); font-weight: 700; }
 .selector-idioma { margin-top: 24px; }
-.selector-idioma h3 { margin: 0 0 8px; }
-.idiomas { display: flex; justify-content: space-between; gap: 8px; }   /* Español pegado a la izquierda, English a la derecha y el centro vacío */
+.selector-idioma h2 { margin: 0 0 8px; }
+.idiomas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }   /* Español pegado a la izquierda, English a la derecha y el centro vacío */
 .idiomas button { flex: none; white-space: nowrap; }
 button.termino { padding: 0 2px; border: none; border-bottom: 2px dotted var(--suave); border-radius: 0; background: none; font: inherit; color: inherit; }
 .def { display: block; margin: 6px 0 2px; padding: 8px 12px; border-radius: 8px; background: var(--gris-fondo); font-size: .95rem; font-weight: 400; }

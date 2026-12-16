@@ -8,7 +8,7 @@
 </script>
 
 <div class="veredicto {nivel}">
-  <div class="titulo"><i>{SIMBOLO[nivel]}</i> {titulo}</div>
+  <h2 class="titulo"><i aria-hidden="true">{SIMBOLO[nivel]}</i> {titulo}</h2>
   <div class="nota">{nota}</div>
   {#if Number.isFinite(puntos)}<Medidor valor={puntos} color="currentColor" />{/if}
   <p>{texto}</p>
