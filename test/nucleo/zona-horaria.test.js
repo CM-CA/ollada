@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { it } from "vitest";
 import { cargarDeDisco } from "../../scripts/datos-de-disco.mjs";
 import * as Semaforo from "../../src/nucleo/semaforo.js";
-import { hm, fechaEnZona } from "../../src/nucleo/formato.js";
+import { hm, fechaEnZona, otraHora } from "../../src/nucleo/formato.js";
 import { diaDe, lunaDe, horaLugar } from "../../src/nucleo/dias.js";
 import { cuando } from "../../src/nucleo/previsionGuardada.js";
 
@@ -68,4 +68,15 @@ it("la previsión guardada dice cuándo con la hora y el día del lugar", () => 
   const guardada = Date.parse("2026-11-19T23:30:00+01:00"), luego = Date.parse("2026-11-20T00:30:00+01:00");
   assert.equal(cuando(guardada, luego, "America/New_York").cuando, "hoy a las 17:30");
   assert.equal(cuando(guardada, luego).cuando, "ayer a las 23:30", "sin zona, como siempre: la del teléfono");
+});
+
+it("otraHora: si el lugar tiene la misma hora que el teléfono no hay que decir nada; si no, su nombre corto (o la zona)", () => {
+  const nov = TRES_DE_LA_TARDE_EN_MADRID, julio = Date.parse("2026-07-15T15:00:00+02:00");
+  assert.equal(otraHora({ desfaseS: 3600, instante: nov, nombre: "Vigo, Galicia", zona: "Europe/Madrid" }), null, "Vigo en noviembre");
+  assert.equal(otraHora({ desfaseS: 7200, instante: julio, nombre: "Vigo, Galicia", zona: "Europe/Madrid" }), null, "Vigo en verano (hora de verano en los dos)");
+  assert.equal(otraHora({ desfaseS: 3600, instante: nov, nombre: "París, Francia", zona: "Europe/Paris" }), null, "otra zona con la misma hora: tampoco");
+  assert.equal(otraHora({ desfaseS: 0, instante: nov, nombre: "Santa Cruz de Tenerife, Canarias", zona: "Atlantic/Canary" }), "Santa Cruz de Tenerife");
+  assert.equal(otraHora({ desfaseS: -18000, instante: nov, nombre: "Nueva York, Estados Unidos", zona: "America/New_York" }), "Nueva York");
+  assert.equal(otraHora({ desfaseS: -18000, instante: nov, nombre: null, zona: "America/New_York" }), "America/New_York", "sin nombre todavía, la zona");
+  assert.equal(otraHora({ desfaseS: -18000, instante: nov, nombre: "  ", zona: "America/New_York" }), "America/New_York");
 });

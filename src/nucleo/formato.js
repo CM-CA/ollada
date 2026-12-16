@@ -10,6 +10,17 @@ function conZona(zona, formatear) {
   return formatear({});
 }
 const hm = (ms, zona) => ms == null ? "—" : conZona(zona, (z) => new Date(ms).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", ...z }));
+/*
+ * ¿Hay que decir de qué lugar es la hora? Si el lugar tiene la misma hora que el teléfono en ese instante (se compara el desfase, no el
+ * nombre de la zona: París y Madrid tienen la misma), no: devuelve null. Si no, el nombre corto del lugar («Vigo» de «Vigo, Galicia»)
+ * para escribir «hora de Vigo»; si aún no tiene nombre, la zona («America/New_York»).
+ *   desfaseS: el desfase del lugar en segundos (utc_offset_seconds de la previsión); instante: ms; nombre y zona: del lugar.
+ */
+function otraHora({ desfaseS, instante, nombre, zona }) {
+  if ((desfaseS || 0) === -new Date(instante).getTimezoneOffset() * 60) return null;
+  return (nombre ? String(nombre).split(",")[0].trim() : "") || zona || null;
+}
+
 // El día del calendario («2026-11-19») de un instante en una zona horaria (sin zona, la del dispositivo)
 const fechaEnZona = (ms, zona) => conZona(zona, (z) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", ...z }).format(ms));
 const pct = (v) => t("formato.pct", { n: Math.round(v) });
@@ -38,4 +49,4 @@ function trozosDePlantilla(texto, valores, negrita = []) {
   return trozos;
 }
 
-export { hm, fechaEnZona, pct, decimal, unida, mayus, plantilla, trozosDePlantilla };
+export { hm, fechaEnZona, otraHora, pct, decimal, unida, mayus, plantilla, trozosDePlantilla };

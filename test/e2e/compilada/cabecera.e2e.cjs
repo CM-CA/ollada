@@ -158,7 +158,9 @@ ejecutar("cabecera", async ({ b, base }) => {
       await p.goto(base + "#/hoy"); await preparar(p); await p.waitForTimeout(400);
       if (cielo) ok(await p.locator("header.cabecera").getAttribute("data-cielo") === cielo, nombre + ", " + ancho + " px: el cielo es «" + cielo + "»");
       const c = await contrasteDe(p);
-      ok(c.h1.letras > 100 && c["#estado"].letras > 100, nombre + ", " + ancho + " px: se han encontrado las letras (" + c.h1.letras + " y " + c["#estado"].letras + ")");
+      // Los píxeles de letra solo comprueban que se han encontrado: el estado es ya corto («Previsión de las 15:00») y en GitHub las
+      // letras dan bastantes menos píxeles que en local (70 frente a 189), así que para él basta con más de 30
+      ok(c.h1.letras > 100 && c["#estado"].letras > 30, nombre + ", " + ancho + " px: se han encontrado las letras (" + c.h1.letras + " y " + c["#estado"].letras + ")");
       ok(c.h1.contraste >= 4.5, nombre + ", " + ancho + " px, título: " + c.h1.contraste.toFixed(2) + " : 1");
       ok(c["#estado"].contraste >= 4.5, nombre + ", " + ancho + " px, hora de la previsión: " + c["#estado"].contraste.toFixed(2) + " : 1");
       await ctx.close();
