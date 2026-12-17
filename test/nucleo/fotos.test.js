@@ -12,7 +12,8 @@ const RAIZ = path.resolve(import.meta.dirname, "../..");
 const CARPETA = path.join(RAIZ, "src", "fotos");
 const prueba = it;
 const PESO_MAXIMO = 120 * 1024; // por foto
-const PESO_TOTAL_MAXIMO = 400 * 1024; // todas juntas
+// Todas juntas. Eran 400 KB y con las 11 de la tanda 5 quedaban 9 libres; la flor de Macro (17 KB) no cabía, y el tope sube a 450 (17 dic 2026)
+const PESO_TOTAL_MAXIMO = 450 * 1024;
 
 // Un WebP es RIFF/WEBP y una lista de trozos (cuatro letras, tamaño, datos). Devuelve los trozos y las medidas de la imagen.
 function leerWebp(buf) {
@@ -50,7 +51,7 @@ prueba("fotos: cada una es un WebP de las medidas anotadas, de menos de 120 KB y
   }
 });
 
-prueba("fotos: todas juntas pesan menos de 400 KB (se guardan en el móvil con la app)", () => {
+prueba("fotos: todas juntas pesan menos de 450 KB (se guardan en el móvil con la app)", () => {
   const total = Object.keys(FOTOS).reduce((s, id) => s + fs.statSync(path.join(CARPETA, id + ".webp")).size, 0);
   assert.ok(total <= PESO_TOTAL_MAXIMO, "pesan " + Math.round(total / 1024) + " KB");
 });

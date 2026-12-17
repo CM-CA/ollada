@@ -5,12 +5,12 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-17-2",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "macro",
-      "alt": "Dos dibujos de tres flores en fila, vistas de lado, con la cámara a la izquierda. A la izquierda, con la apertura abierta, solo la flor del medio cae dentro de la franja nítida, que es muy fina, y las otras dos salen borrosas: 1, abierta. A la derecha, con la apertura cerrada, la franja es más ancha y las tres flores salen nítidas, pero hace falta más luz: 2, cerrada."
+      "alt": "Dos dibujos de tres margaritas en fila, vistas de lado, con la cámara a la izquierda. A la izquierda, con la apertura abierta, solo la flor del medio cae dentro de la franja nítida, que es muy fina, y las otras dos salen borrosas: 1, abierta. A la derecha, con la apertura cerrada, la franja es más ancha y las tres flores salen nítidas, pero hace falta más luz: 2, cerrada."
     },
     {
       "tipo": "idea",
@@ -31,6 +31,12 @@
     {
       "tipo": "parrafo",
       "texto": "De cerca, lo nítido es una franja finísima: si enfocas la cabeza de un insecto, el cuerpo ya sale borroso. Cerrar la [[apertura|apertura]] ensancha la franja, pero entra menos luz y hace falta un tiempo más lento."
+    },
+    {
+      "tipo": "foto",
+      "id": "flor-franja-nitida",
+      "alt": "Una flor amarilla de muchos pétalos, vista de frente y muy de cerca, nítida de un borde a otro, con el tallo hacia abajo y a la derecha. El fondo, de hierba seca y algo de verde, es solo una mancha suave.",
+      "pie": "Sin objetivo macro, con un zoom corriente a 55 mm (f/5,6): la flor está de frente, así que cabe entera en la franja nítida, y el fondo se deshace en una mancha suave."
     },
     {
       "tipo": "parrafo",
