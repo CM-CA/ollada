@@ -59,7 +59,7 @@ it("la comparación detecta un umbral, un id, una lista o una clave distintos, y
 
     assert.deepEqual(compararIdiomas(ES, cargarOtro()), [], "una copia exacta no difiere en nada");
     // La prosa sí puede cambiar
-    assert.deepEqual(dif((o) => { o.comun.avisos.tormenta = "Thunderstorm."; o.generos.luna.nombre = "Night"; o.recetas.atardecer.variantes[0].pasos[0].titulo = "Step"; o.lecciones.porId["la-rueda-de-modos"].bloques[1].texto = "x"; o.lecciones.porId["la-rueda-de-modos"].bloques[0].pie = "x"; }), []);
+    assert.deepEqual(dif((o) => { o.comun.avisos.tormenta = "Thunderstorm."; o.generos.luna.nombre = "Night"; o.recetas.atardecer.variantes[0].pasos[0].titulo = "Step"; o.lecciones.porId["la-rueda-de-modos"].bloques[1].texto = "x"; o.lecciones.porId["la-rueda-de-modos"].bloques.find((b) => b.id === "modos").pie = "x"; }), []);
     // Un umbral, un id, un punto, una condición, un enlace a una lección, el nombre de un modo
     assert.match(dif((o) => { o.comun.niveles.verdeDesde = 71; }).join("\n"), /comun\.niveles\.verdeDesde/);
     assert.match(dif((o) => { o.generos.atardecer.factores[0].max = 45; }).join("\n"), /factores\[\]\.max/);

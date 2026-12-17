@@ -1,0 +1,101 @@
+{
+  "id": "el-manual-de-verdad",
+  "titulo": "Manual mode",
+  "resumen": "When it pays to choose all three settings yourself, how to do it step by step with the meter, and how to fix a photo that comes out dark or bright.",
+  "minutos": 5,
+  "para": "camara",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "medidor",
+      "alt": "The exposure indicator in manual mode: a scale from −2 to +2, like the one in the viewfinder, with the mark at −1, because the photo is one stop of light short. Below, three ways to add that stop, each with its cost: shutter speed, from 1 s to 2 s, with more motion; aperture, from f/5.6 to f/4, with less in focus; and ISO, from 400 to 800, with more grain."
+    },
+    {
+      "tipo": "idea",
+      "texto": "In manual you choose all three settings, and the exposure doesn't change when you reframe: it's best when the light doesn't change and you have time."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When it pays off"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "In [[modo-m|M]] the camera decides nothing: you set the [[apertura|aperture]], the [[velocidad|shutter speed]] and the [[iso|ISO]]. It's slower, but the photo comes out just as bright when you change the framing, and a very bright or very dark background doesn't fool the camera."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Yes: when the light doesn't change and the camera is on a tripod, like with the moon, a street at night or an indoor scene with steady light.",
+        "Yes: when you take several photos to join them into a panorama, so they all come out the same.",
+        "Carefully: when the light changes fast, like at sunset, you'll have to adjust the settings every few minutes; the Today recipe gives you the shutter speed for each moment. If you don't have time, go back to Av with [[compensacion|exposure compensation]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Step by step"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Set the lowest ISO the light allows: 100, with the camera on a tripod.",
+        "Choose first the setting that matters most to you: the aperture, if the background is in charge, or the shutter speed, if the movement is.",
+        "Move the other one until the exposure indicator in the viewfinder or on the screen reads 0.",
+        "Take the photo and check the [[histograma|histogram]]: the indicator meters like the camera, and it also gets fooled by things that are very bright or very dark.",
+        "Correct one stop at a time, with the setting that costs you least."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "An example: the moon with Venus"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Imagine a very thin crescent moon with Venus nearby, at dusk, and the camera on a tripod. These settings are an example, not a recipe: depending on your lens and the light left in the sky, yours will be different. They read like this:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "f/5.6: a middle aperture, neither very wide nor very closed.",
+        "ISO 400: low for a night shot, so there is usually little grain.",
+        "1 s: a slow shutter speed. It only comes out sharp with the camera still; that's why the tripod."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it comes out dark or bright"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Comes out dark: give it one more stop of light with the setting that costs you least. Lengthen the time to 2 s, or raise the ISO to 800 (more grain), or open to f/4 if your lens goes that far (less in focus).",
+        "Comes out bright or blown out: take away one stop. Shorten the time to 1/2 s, lower the ISO to 200 or close down to f/8."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Manual with auto ISO"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Many cameras let you use M with auto ISO: you fix the aperture and the shutter speed, and the camera raises or lowers the ISO so the photo comes out well exposed. That way you control the background and the movement at the same time, and exposure compensation works again. Set a limit on the ISO so the grain doesn't shoot up."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Many phones have a Pro or manual mode. There you choose the shutter speed and the ISO; the aperture is usually fixed. It's useful above all with the phone resting on something, for example for car light trails at night."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Put the camera in M on something firm and adjust until the indicator reads 0. Take one photo, another with twice the shutter time and another with half. Compare how much the brightness changes: that is a stop of light."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “RAW and color”."
+    }
+  ]
+}

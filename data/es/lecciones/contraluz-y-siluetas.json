@@ -1,28 +1,28 @@
 {
   "id": "contraluz-y-siluetas",
   "titulo": "Luz difícil: contraluz, siluetas y flash",
-  "resumen": "Qué hacer cuando la luz viene de detrás y cuándo (y cómo) usar el flash.",
+  "resumen": "Qué hacer cuando la luz viene de detrás, ver al sujeto o hacer una silueta, y cuándo (y cómo) usar el flash de relleno.",
   "minutos": 4,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "contraluz",
-      "alt": "Dos fotos de una persona con el sol detrás. A la izquierda, se mide la luz para el sujeto: la persona se ve bien, pero el cielo se queda blanco, quemado: 1, para el sujeto. A la derecha, se mide para el cielo: el cielo conserva sus colores y la persona queda como una silueta oscura: 2, para el cielo.",
-      "pie": "1 Medido para el sujeto: se ve, pero el cielo se quema. 2 Medido para el cielo: silueta oscura y cielo con color."
+      "alt": "Dos fotos de una persona con el sol detrás. A la izquierda, se mide la luz para el sujeto: la persona se ve bien, pero el cielo se queda blanco, quemado: 1, para el sujeto. A la derecha, se mide para el cielo: el cielo conserva sus colores y la persona queda como una silueta oscura: 2, para el cielo."
     },
     {
       "tipo": "idea",
-      "texto": "Con la luz detrás del sujeto, la cámara se confunde: decide tú si quieres ver al sujeto o al cielo."
+      "texto": "Con la luz detrás del sujeto, la cámara no puede salvar a la vez al sujeto y al cielo: decide tú cuál quieres ver, o dale luz al sujeto."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué pasa"
+      "texto": "Qué pasa a contraluz"
     },
     {
       "tipo": "parrafo",
-      "texto": "Cuando la luz viene de detrás, la cámara mide el fondo brillante y el sujeto sale mucho más oscuro. Tienes dos caminos: exponer para el sujeto (el cielo se queda blanco, quemado) o exponer para el cielo (el sujeto se queda en silueta)."
+      "texto": "Cuando la luz viene de detrás, el fondo es mucho más brillante que el sujeto, y la cámara, que mide el conjunto, deja al sujeto mucho más oscuro. Con el sol bajo, al amanecer o al atardecer, el contraluz es más fuerte y más dramático. Tienes dos caminos: exponer para el sujeto, y el cielo se queda blanco, o exponer para el cielo, y el sujeto se queda en silueta."
     },
     {
       "tipo": "subtitulo",
@@ -31,10 +31,9 @@
     {
       "tipo": "lista",
       "items": [
-        "Mide en su cara con [[medicion|medición]] puntual; en muchos móviles, toca su cara en la pantalla.",
-        "O sube la [[compensacion|compensación]] de exposición, por ejemplo +1 o +2: el sujeto se aclara, pero el fondo también.",
-        "Rebota luz sobre el sujeto con un reflector (o algo blanco que haga de reflector) o añade un flash suave: rellena sus sombras.",
-        "Pon el [[parasol|parasol]] para que el sol no meta velos ni manchas de luz en la foto."
+        "Mide en su cara con la [[medicion|medición]] puntual.",
+        "O sube la [[compensacion|compensación]], por ejemplo +1 o +2: el sujeto se aclara, pero el fondo también.",
+        "O devuélvele luz con un reflector, con algo blanco que haga de reflector o con un flash de relleno: así no hace falta quemar el cielo."
       ]
     },
     {
@@ -45,55 +44,31 @@
       "tipo": "lista",
       "items": [
         "Pon al sujeto delante de algo muy brillante, como el cielo de un atardecer.",
-        "Mide en el cielo; en muchos móviles, toca el cielo y baja el brillo.",
+        "Mide en el cielo, o baja la compensación hasta que el cielo tenga color.",
         "Elige una forma clara y separa las figuras para que no se junten. Un fondo sencillo, como un cielo despejado, deja la forma sola.",
-        "Si no queda lo bastante negra, baja un poco más la exposición."
+        "Si no queda lo bastante negra, oscurece un poco más."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Cuándo se nota más"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Con el sol bajo, al amanecer o al atardecer, el contraluz es más fuerte y más dramático. Con el sol alto se nota menos."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Al atardecer, pon a alguien (o un objeto) con el sol detrás. Haz una foto midiendo en su cara y otra midiendo en el cielo. Compara."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "El flash: cuándo sí"
+      "texto": "El flash de relleno"
     },
     {
       "tipo": "dibujo",
       "id": "flash",
-      "alt": "Dos dibujos de una persona con flash. En el primero (1), flash directo: la luz va recta a la persona, queda plana y la sombra cae dura detrás. En el segundo (2), flash rebotado: la luz va al techo y vuelve suave, con la sombra difusa.",
-      "pie": "1 Directo: luz plana y sombra dura. 2 Rebotado: luz suave."
+      "alt": "Dos dibujos de una persona con flash. En el primero (1), flash directo: la luz va recta a la persona, queda plana y la sombra cae dura detrás. En el segundo (2), flash rebotado: la luz va al techo y vuelve suave, con la sombra difusa."
     },
     {
-      "tipo": "idea",
+      "tipo": "parrafo",
       "texto": "El flash no es solo para cuando no se ve nada: sirve para rellenar sombras, y casi siempre queda mejor si no apunta directo a la cara."
     },
     {
       "tipo": "lista",
       "items": [
-        "Contraluz: con alguien delante de una ventana, un flash suave aclara la cara sin cambiar el fondo.",
-        "De noche y de cerca, con una persona: sale mejor con un tiempo no demasiado corto, para que se vea también algo del fondo.",
-        "En interior oscuro, si no tienes otra luz."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Cuándo no"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "De lejos: el flash integrado o el del móvil solo llega a unos pocos metros.",
-        "En museos, conciertos y donde lo prohíban.",
-        "Contra un cristal o un espejo: el reflejo lo estropea."
+        "Sí: con alguien a contraluz, delante de una ventana o del sol. Un flash suave le aclara la cara sin cambiar el fondo.",
+        "Sí: de noche y de cerca con una persona, mejor con un tiempo no demasiado corto, para que se vea también algo del fondo.",
+        "No: de lejos, porque el flash de la cámara o del móvil solo llega a unos pocos metros.",
+        "No: en museos, conciertos y donde lo prohíban, ni contra un cristal o un espejo, porque el reflejo lo estropea."
       ]
     },
     {
@@ -102,26 +77,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Si el flash se inclina, apúntalo al techo o a una pared blanca: la luz se reparte y suaviza. Si no, un pañuelo de papel delante lo suaviza un poco."
+      "texto": "Si el flash se puede inclinar, apúntalo al techo o a una pared blanca: la luz se reparte y se suaviza. Si no, un pañuelo de papel delante lo suaviza un poco. Y con flash hay un tiempo máximo, que suele rondar 1/200 s: más rápido, sale una banda negra."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Dos ajustes"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Con flash hay un tiempo máximo (suele rondar 1/200 s): más rápido y sale una banda negra.",
-        "En el móvil, mejor «automático» que «siempre»; a menudo el modo noche da un resultado más natural (mira «El móvil: tocar, luz baja y zoom»)."
-      ]
+      "texto": "Con el móvil"
     },
     {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Medir la luz y comprobarla»."
+      "texto": "Toca la cara para verla, o toca el cielo y baja el brillo para la silueta. Con el flash, mejor «automático» que «siempre»; con poca luz, a menudo el modo noche da un resultado más natural."
     },
     {
       "tipo": "pruebalo",
-      "texto": "En una habitación con una ventana, haz una foto de alguien a contraluz sin flash y otra con flash de relleno a baja potencia o rebotado. Compara las caras."
+      "texto": "Al atardecer, pon a alguien con el sol detrás. Haz una foto midiendo en su cara y otra midiendo en el cielo; si tienes flash, repite la primera con flash de relleno. Compara."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Editar tus fotos»."
     }
   ]
 }

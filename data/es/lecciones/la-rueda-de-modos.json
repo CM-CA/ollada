@@ -1,80 +1,36 @@
 {
   "id": "la-rueda-de-modos",
-  "titulo": "Modos de disparo y manual",
-  "resumen": "Qué modo usar y qué da (y cuesta) cada ajuste, con un simulador para probarlo.",
-  "minutos": 7,
+  "titulo": "Modos: apertura, tiempo e ISO",
+  "resumen": "Qué da y qué cuesta cada ajuste, y cómo elegir tú el fondo con Av y el movimiento con Tv, con un simulador para probarlo.",
+  "minutos": 6,
   "para": "camara",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
-      "id": "modos",
-      "alt": "Lo que eliges tú en cada modo: en Auto, nada; en P, el ISO; en Tv, el tiempo y el ISO; en Av, la apertura y el ISO; en M, los tres.",
-      "pie": "Cuadro lleno: lo eliges tú. Vacío: lo elige la cámara."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Av si te importa el fondo. Tv si te importa el movimiento. M cuando la luz no cambia y tienes tiempo."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "La rueda de tu cámara decide cuánto trabajo haces tú y cuánto la cámara. Siempre hay tres ajustes que cambian la foto: la [[apertura|apertura]], la [[velocidad|velocidad]] y el [[iso|ISO]]. Lo único que cambia de un modo a otro es cuáles eliges tú y cuáles elige la cámara."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Qué elige cada modo"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Auto: la cámara decide todo. No tienes que pensar, pero tampoco controlas nada.",
-        "P: la cámara elige la apertura y la velocidad; tú, el ISO.",
-        "[[modo-av|Av]] (A en Nikon y Sony): tú eliges la apertura, o sea, lo borroso que sale el fondo; la cámara elige la velocidad.",
-        "[[modo-tv|Tv]] (S en Nikon y Sony): tú eliges la velocidad, o sea, si el movimiento sale congelado o arrastrado; la cámara elige la apertura.",
-        "[[modo-m|M]]: los tres los eliges tú. Es el modo más lento de usar."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Por dónde empezar"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Empieza por Av. Es el modo más cómodo para aprender: con un solo ajuste controlas el fondo y la cámara se ocupa de que la foto no salga ni oscura ni quemada. Haz tres fotos del mismo sitio con el número de apertura más bajo, uno intermedio y el más alto, y compara cuánto cambia el fondo. Si lo que quieres es congelar un movimiento, como un pájaro o una ola, cambia a Tv y sube la velocidad."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Pasa a M cuando la luz no cambia y tienes tiempo: la luna de noche con la cámara sobre un trípode, por ejemplo. En un atardecer la luz cambia rápido y M te obliga a retocar los ajustes a menudo; aun así, quien lo domina lo prefiere, porque la exposición no se mueve cada vez que reencuadras. Si no te da tiempo, vuelve a Av con -1 de compensación."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "El automático también vale. Si no hay tiempo para pensar o la luz cambia en segundos, una foto hecha es mejor que una foto perdida."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Qué da cada ajuste y qué cuesta"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Los tres ajustes controlan lo mismo: cuánta luz llega al sensor. Pero cada uno cambia además otra cosa de la foto, y ese es su precio."
-    },
-    {
-      "tipo": "dibujo",
       "id": "exposicion",
-      "alt": "Tres columnas: apertura, tiempo e ISO. Con f/2,8 el fondo sale borroso y con f/11 todo sale nítido. Con 1/500 s el movimiento se congela y con 1 s todo se mueve, así que hace falta trípode. Con ISO 100 la foto sale limpia y con ISO 3200 sale con grano.",
-      "pie": "Apertura: f/2,8, fondo borroso; f/11, todo nítido. Tiempo: 1/500 s, congela; 1 s, todo se mueve (con trípode). ISO: 100, limpia; 3200, con grano."
+      "alt": "Tres columnas: apertura, tiempo e ISO. Con f/2,8 el fondo sale borroso y con f/11 todo sale nítido. Con 1/500 s el movimiento se congela y con 1 s todo se mueve, así que hace falta trípode. Con ISO 100 la foto sale limpia y con ISO 3200 sale con grano."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Cada ajuste que deja pasar luz cambia algo más de la foto: la apertura, el fondo; el tiempo, el movimiento; y el ISO, el grano. Elige qué quieres controlar tú y deja lo demás a la cámara."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Tres ajustes y lo que cuestan"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La rueda de tu cámara decide quién elige tres ajustes: la [[apertura|apertura]], el [[velocidad|tiempo]] y el [[iso|ISO]]. Los tres controlan cuánta luz llega al sensor, pero cada uno cambia además otra cosa de la foto, y ese es su precio:"
     },
     {
       "tipo": "lista",
       "items": [
-        "[[apertura|Apertura]] (f/): cuánto se abre el objetivo. Abierta (f/2,8), entra mucha luz y el fondo sale borroso; cerrada (f/11), entra poca y todo sale nítido. Precio: el fondo y la nitidez.",
-        "[[velocidad|Tiempo]] (velocidad de obturación): cuánto rato recibe luz el sensor. Rápido (1/500 s) congela el movimiento; lento (1 s) lo mueve todo y, a pulso, también la cámara. Precio: el movimiento y la trepidación.",
-        "[[iso|ISO]]: la sensibilidad del sensor. Bajo (100), la foto sale limpia; alto (3200), ve más en la oscuridad, pero suele salir con grano. Precio: el grano."
+        "Apertura (f/): cuánto se abre el objetivo. Abierta, como f/2,8, entra mucha luz y el fondo sale borroso; cerrada, como f/11, entra poca y todo sale nítido. Precio: el fondo.",
+        "Tiempo: cuánto rato recibe luz el sensor. Corto, como 1/500 s, congela el movimiento; largo, como 1 s, lo arrastra todo y, a pulso, mueve también la cámara. Precio: el movimiento.",
+        "ISO: la sensibilidad del sensor. Bajo, como 100, la foto sale limpia; alto, como 3200, ve más en la oscuridad, pero sale con grano. Precio: el grano."
       ]
-    },
-    {
-      "tipo": "idea",
-      "texto": "La luz que necesitas siempre se paga: con fondo, con movimiento o con grano. Manual es elegir tú qué pagas."
     },
     {
       "tipo": "subtitulo",
@@ -86,11 +42,56 @@
     },
     {
       "tipo": "subtitulo",
+      "texto": "Qué elige cada modo"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "modos",
+      "alt": "Lo que eliges tú en cada modo: en Auto, nada; en P, el ISO; en Tv, el tiempo y el ISO; en Av, la apertura y el ISO; en M, los tres.",
+      "pie": "Cuadro lleno: lo eliges tú. Vacío: lo elige la cámara."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Auto: la cámara decide todo.",
+        "P: la cámara elige la apertura y el tiempo; tú, el ISO.",
+        "[[modo-av|Av]] (A en algunas cámaras): tú eliges la apertura, y con ella el fondo; la cámara elige el tiempo.",
+        "[[modo-tv|Tv]] (S en algunas cámaras): tú eliges el tiempo, y con él el movimiento; la cámara elige la apertura.",
+        "[[modo-m|M]]: los tres los eliges tú. Tiene su propia lección, «El modo manual»."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Av para el fondo, Tv para el movimiento"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Empieza por Av: con un solo ajuste controlas el fondo, y la cámara se ocupa de que la foto no salga ni oscura ni quemada. Para un retrato, abre la apertura todo lo que deje tu objetivo, por ejemplo f/2,8 o f/4, y el fondo saldrá borroso. Para un paisaje, ciérrala a f/8 o f/11 y saldrá nítido de cerca a lejos."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Cambia a Tv cuando lo que importa es el movimiento. Con 1/500 s o más rápido congelas a una persona que corre o una ola; con un tiempo largo, como 1/15 s con la cámara apoyada, el agua o los coches salen arrastrados."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Fallos típicos y el ISO automático"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "En Av con poca luz, la cámara alarga el tiempo y la foto sale movida. A pulso, no bajes de 1/(distancia focal × 1,5 o 1,6, según la marca) en una cámara APS-C, o de 1/distancia focal en formato completo: con 50 mm en APS-C, unos 1/80 s. Si no llegas, sube el ISO o apoya la cámara.",
+        "En Tv con poca luz, si pides un tiempo muy corto, la cámara ya no puede abrir más y la foto sale oscura. Alarga el tiempo o sube el ISO.",
+        "El ISO automático, con un tope (por ejemplo, 3200), lo resuelve casi siempre: la cámara lo sube solo cuando falta luz y nunca pasa de ahí.",
+        "Si la foto sale clara u oscura aunque los ajustes parezcan bien, la cámara se ha equivocado al medir: corrígelo con la [[compensacion|compensación]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
       "texto": "Juega con los tres ajustes"
     },
     {
       "tipo": "parrafo",
-      "texto": "Mueve la apertura, el tiempo y el ISO y mira qué cambia: la luz que entra, el fondo desenfocado, el movimiento y el grano. Cada casilla de un deslizador es un [[paso-de-luz|paso]] de luz."
+      "texto": "Mueve la apertura, el tiempo y el ISO y mira qué cambia: la luz que entra, el fondo, el movimiento y el grano. Cada casilla de un deslizador es un paso de luz."
     },
     {
       "tipo": "simulador",
@@ -134,38 +135,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Prueba esto: pon la luz en «Interior» y busca una foto bien expuesta con el movimiento congelado, sin pasar de ISO 1600. Solo hay una combinación: ¿qué pagas, fondo, movimiento o grano? Después repítelo con tu cámara en una habitación con luz."
+      "texto": "Un reto: pon la luz en «Interior» y busca una foto bien expuesta con el movimiento congelado, sin pasar de ISO 1600. ¿Qué tienes que pagar: fondo, movimiento o grano?"
     },
     {
       "tipo": "subtitulo",
-      "texto": "Un ejemplo: la luna con Venus"
+      "texto": "Con el móvil"
     },
     {
       "tipo": "parrafo",
-      "texto": "Imagina una luna creciente muy fina con Venus cerca, al anochecer, y la cámara sobre un trípode. Estos ajustes son un ejemplo, no una receta: según tu objetivo y la luz que quede en el cielo, los tuyos serán otros. En [[modo-m|modo M]], se leen así:"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "f/5,6: una apertura intermedia, ni muy abierta ni muy cerrada.",
-        "ISO 400: bajo para ser de noche, así que el grano suele ser poco.",
-        "1 s: un tiempo largo. Solo sale nítido con la cámara quieta; por eso el trípode."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Si sale oscura o clara"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Sale oscura: dale un paso más de luz con el ajuste que menos te cueste. Con trípode, alarga el tiempo a 2 s; o sube el ISO a 800 (más grano), o abre a f/4 si tu objetivo llega (menos fondo nítido).",
-        "Sale clara o quemada: quítale un paso. Acorta el tiempo a 1/2 s, baja el ISO a 200 o cierra a f/8."
-      ]
+      "texto": "En el móvil, la apertura suele ser fija y la cámara decide el resto. En el modo Pro o manual de muchos móviles puedes elegir tú el tiempo y el ISO. Y el modo retrato imita una apertura abierta: desenfoca el fondo con el programa, no con la lente."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pon la cámara en M sobre algo firme. Haz una foto, otra con el tiempo doble y otra con la mitad. Compara cuánto cambia la claridad: eso es un paso de luz."
+      "texto": "Pon la cámara en Av y haz tres fotos de algo cercano con el fondo lejos: con la apertura más abierta, con una intermedia y con la más cerrada. Compara el fondo y mira qué tiempo eligió la cámara en cada una."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Medir la luz y comprobarla»."
     }
   ]
 }

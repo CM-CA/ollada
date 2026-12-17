@@ -31,7 +31,7 @@ ejecutar("accesibilidad", async ({ b, base }) => {
   await p.goto(base + "#/aprender"); await p.waitForTimeout(300);
   ok(await p.title() === "Aprender · Ollada", "Aprender: «" + await p.title() + "»");
   await p.goto(base + "#/aprender/" + LECCION); await p.waitForTimeout(300);
-  ok(await p.title() === "Modos de disparo y manual · Ollada", "lección: «" + await p.title() + "»");
+  ok(await p.title() === "Modos: apertura, tiempo e ISO · Ollada", "lección: «" + await p.title() + "»");
   await p.goto(base + "#/aviso-legal"); await p.waitForTimeout(300);
   ok(await p.title() === "Aviso legal · Ollada", "aviso legal: «" + await p.title() + "»");
   await p.goto(base + "#/nada"); await p.waitForTimeout(300);

@@ -14,13 +14,14 @@ const prueba = it;
 const copia = (x) => JSON.parse(JSON.stringify(x));
 const ID = "la-rueda-de-modos";
 const palabrasDe = (n) => Array.from({ length: n }, (_, i) => "palabra" + i).join(" ");
-// Datos reales con la lección ID llevada justo a `n` palabras (se le añade un párrafo con las que faltan)
+// Datos reales con la lección ID llevada justo a `n` palabras (se le añade un párrafo con las que faltan, antes de su «Pruébalo hoy», para que
+// siga la plantilla)
 const conPalabras = (n) => {
   const c = copia(cargarDatos());
   const l = c.lecciones.porId[ID];
   const faltan = n - palabrasDeLeccion(l);
   assert.ok(faltan > 0, "la lección real ya pasa de " + n + " palabras");
-  l.bloques.push({ tipo: "parrafo", texto: palabrasDe(faltan) });
+  l.bloques.splice(l.bloques.findIndex((b) => b.tipo === "pruebalo"), 0, { tipo: "parrafo", texto: palabrasDe(faltan) });
   assert.equal(palabrasDeLeccion(l), n);
   return c;
 };

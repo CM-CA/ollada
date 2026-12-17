@@ -482,5 +482,28 @@
       "Horizonte recto",
       "y encuadre cerrado"
     ]
+  },
+  "medidor": {
+    "rotulo": "El indicador marca −1: falta un paso",
+    "columnas": [
+      "Tiempo",
+      "Apertura",
+      "ISO"
+    ],
+    "antes": [
+      "1 s",
+      "f/5,6",
+      "400"
+    ],
+    "despues": [
+      "2 s",
+      "f/4",
+      "800"
+    ],
+    "precios": [
+      "más movimiento",
+      "menos zona nítida",
+      "más grano"
+    ]
   }
 }

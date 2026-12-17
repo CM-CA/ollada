@@ -331,7 +331,7 @@ prueba("todas las combinaciones de perfil dan receta sin llaves {} ni corchetes 
   assert.ok(n > 1000);
 });
 
-prueba("recetas: la de cámara enlaza a su lección (la luna en manual, a «Modos de disparo y manual») y la de móvil a las suyas", () => {
+prueba("recetas: la de cámara enlaza a su lección (la luna en manual, a «Modos: apertura, tiempo e ISO») y la de móvil a las suyas", () => {
   ["amanecer", "atardecer"].forEach((g) => ["si", "no"].forEach((t) => assert.equal(receta(g, camara({ tripode: t })).leccion, "la-rueda-de-modos", g + " con trípode " + t)));
   assert.equal(receta("luna", camara({ objetivos: ["tele"], tripode: "no" })).leccion, "la-rueda-de-modos", "luna con tele sin trípode");
   assert.equal(receta("luna", camara({ objetivos: ["kit"], tripode: "si" })).leccion, "la-rueda-de-modos", "luna sin tele");

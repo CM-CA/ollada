@@ -14,6 +14,8 @@ const LECCION = "la-rueda-de-modos";
 const palabrasDe = (n) => Array.from({ length: n }, (_, i) => "palabra" + i).join(" ");
 
 const bloquesDe = (c) => c.lecciones.porId[LECCION].bloques;
+// Mete un bloque en la lección de prueba antes de su «Pruébalo hoy», para que siga la plantilla (detrás solo va «Para seguir»)
+const meter = (c, b) => { const bl = bloquesDe(c); bl.splice(bl.findIndex((x) => x.tipo === "pruebalo"), 0, b); };
 
 const FOTO = Object.keys(FOTOS)[0];
 
@@ -42,20 +44,20 @@ prueba("lecciones: una del índice sin archivo", () => {
 });
 
 prueba("lecciones: bloque desconocido, sin texto o dibujo sin alt", () => {
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "video" }); }), "«video»"));
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo" }); }), ".texto"));
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "dibujo", id: "modos", pie: "Un pie" }); }), ".alt"));
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "lista", items: [] }); }), ".items"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "video" }); }), "«video»"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "parrafo" }); }), ".texto"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "dibujo", id: "modos", pie: "Un pie" }); }), ".alt"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "lista", items: [] }); }), ".items"));
 });
 
 prueba("lecciones: una foto debe existir en src/fotos/ y llevar su texto alternativo y su pie", () => {
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: "inventada", alt: "a", pie: "p" }); }), "la foto «inventada» no existe"));
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", pie: "p", alt: "a" }); }), ".id"));
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, pie: "p" }); }), ".alt"));
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a" }); }), ".pie"));
-  assert.deepEqual(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: "a", pie: "p" }); }), []);
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "foto", id: "inventada", alt: "a", pie: "p" }); }), "la foto «inventada» no existe"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "foto", pie: "p", alt: "a" }); }), ".id"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "foto", id: FOTO, pie: "p" }); }), ".alt"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "foto", id: FOTO, alt: "a" }); }), ".pie"));
+  assert.deepEqual(errores((c) => { meter(c, { tipo: "foto", id: FOTO, alt: "a", pie: "p" }); }), []);
   // El alt y el pie de una foto no cuentan para el límite de palabras
-  assert.ok(!contiene(errores((c) => { bloquesDe(c).push({ tipo: "foto", id: FOTO, alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
+  assert.ok(!contiene(errores((c) => { meter(c, { tipo: "foto", id: FOTO, alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
 });
 
 prueba("lecciones: Ciudad y arquitectura y Noche y larga exposición enseñan con dos fotos de la fuente, en español y en inglés", () => {
@@ -80,16 +82,16 @@ prueba("lecciones: «Si te sale así» de Ciudad y arquitectura va antes de las 
 });
 
 prueba("lecciones: términos del glosario", () => {
-  const poner = (texto) => (c) => { bloquesDe(c).push({ tipo: "parrafo", texto }); };
+  const poner = (texto) => (c) => { meter(c, { tipo: "parrafo", texto }); };
   assert.ok(contiene(errores(poner("Mira [[no-existe|algo]]")), "«no-existe»"));
   assert.ok(contiene(errores(poner("Mira [[apertura]]")), "mal escrito"));
   assert.deepEqual(errores(poner("Mira la [[apertura|apertura]]")), []);
 });
 
 prueba("lecciones: límites de palabras, minutos y público", () => {
-  assert.ok(contiene(errores((c) => { bloquesDe(c).push({ tipo: "parrafo", texto: palabrasDe(1751) }); }), "palabras"));
+  assert.ok(contiene(errores((c) => { meter(c, { tipo: "parrafo", texto: palabrasDe(1751) }); }), "palabras"));
   // El alt y el pie de un dibujo no cuentan para el límite
-  assert.ok(!contiene(errores((c) => { bloquesDe(c).push({ tipo: "dibujo", id: "x", alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
+  assert.ok(!contiene(errores((c) => { meter(c, { tipo: "dibujo", id: "x", alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
   assert.ok(contiene(errores((c) => { c.lecciones.porId[LECCION].minutos = 0; }), "minutos"));
   assert.ok(contiene(errores((c) => { c.lecciones.porId[LECCION].minutos = 30; }), "minutos"));
   assert.ok(contiene(errores((c) => { c.lecciones.porId[LECCION].para = "tablet"; }), ".para"));
@@ -158,12 +160,15 @@ prueba("lecciones: la revisión es opcional y, si está, una fecha (con -N si ha
   });
 });
 
-prueba("lecciones: la primera lección enseña la regla corta y los nombres según la marca", () => {
+prueba("lecciones: la primera lección enseña lo que cuesta cada ajuste y cómo se llaman Av y Tv en otras cámaras, sin nombrar marcas", () => {
   const l = cargarDatos().lecciones.porId[LECCION];
   const idea = l.bloques.find((b) => b.tipo === "idea");
-  assert.ok(idea && /\bAv\b/.test(idea.texto) && /\bTv\b/.test(idea.texto) && /\bM\b/.test(idea.texto), "la idea clave nombra Av, Tv y M");
+  assert.ok(idea && /apertura/.test(idea.texto) && /fondo/.test(idea.texto) && /tiempo/.test(idea.texto) && /movimiento/.test(idea.texto) && /ISO/.test(idea.texto) && /grano/.test(idea.texto),
+    "la idea clave dice qué cambia cada ajuste");
   assert.ok(l.bloques.some((b) => b.tipo === "pruebalo"), "tiene un «Pruébalo hoy»");
-  assert.ok(JSON.stringify(l.bloques).includes("Nikon"), "dice cómo se llaman los modos en Nikon y Sony");
+  const texto = JSON.stringify(l.bloques);
+  assert.ok(texto.includes("A en algunas cámaras") && texto.includes("S en algunas cámaras"), "dice que en algunas cámaras Av y Tv se llaman A y S");
+  assert.ok(!/Nikon|Sony|Canon/.test(texto), "sin nombrar marcas: el nombre de cada marca lo pone la receta");
 });
 
 prueba("lecciones: cada dibujo citado existe en src/dibujos/ y tiene sus textos", () => {
@@ -174,9 +179,9 @@ prueba("lecciones: cada dibujo citado existe en src/dibujos/ y tiene sus textos"
     assert.ok(DIBUJOS[id], "falta el dibujo «" + id + "» en src/dibujos/");
     assert.ok(c.dibujos[id], "faltan sus textos en data/es/dibujos.json");
   });
-  const primero = c.lecciones.porId["la-rueda-de-modos"].bloques[0];
+  // El dibujo de los modos lleva su pie: es la leyenda de los cuadros, que el dibujo no dice
+  const primero = c.lecciones.porId["la-rueda-de-modos"].bloques.find((b) => b.id === "modos");
   assert.equal(primero.tipo, "dibujo");
-  assert.equal(primero.id, "modos");
   assert.equal(primero.alt, "Lo que eliges tú en cada modo: en Auto, nada; en P, el ISO; en Tv, el tiempo y el ISO; en Av, la apertura y el ISO; en M, los tres.");
   assert.equal(primero.pie, "Cuadro lleno: lo eliges tú. Vacío: lo elige la cámara.");
 });
@@ -193,10 +198,10 @@ prueba("dibujos: se validan los textos de cada dibujo y que la lección cite un 
   assert.ok(contiene(errores((c) => { c.lecciones.porId["la-rueda-de-modos"].bloques[0].id = "inventado"; }), "el dibujo «inventado» no existe"));
 });
 
-prueba("lecciones: «Ajustes y equipo» trae los ajustes en orden, con las lecciones unidas (modos y manual, medir la luz, enfocar, objetivos)", () => {
+prueba("lecciones: «Ajustes y equipo» trae los ajustes en orden (modos, el modo manual, medir la luz, enfocar y objetivos)", () => {
   const g = cargarDatos().lecciones.indice.grupos.find((x) => x.id === "ajustes");
   assert.equal(g.titulo, "Ajustes y equipo");
-  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "modos-de-medicion", "modos-de-enfoque", "distancias-focales"]);
+  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "modos-de-medicion", "modos-de-enfoque", "distancias-focales"]);
 });
 
 prueba("simulador: la lección lleva un bloque «simulador» con todos sus textos, en los dos idiomas", () => {
@@ -235,11 +240,12 @@ prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, despu
   assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
   // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
   grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
-  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 17: las 16 de la unión del 14 dic y La luna, que se separó
-  // de «Sol y luna» el 17 dic (ruta de principiante a PRO; irán saliendo más al separar y escribir lecciones)
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 19: las 16 de la unión del 14 dic, La luna (que se separó de
+  // «Sol y luna») y El modo manual y Editar tus fotos (que se separaron de Modos y de «RAW, color y edición»), el 17 dic, en la ruta de
+  // principiante a PRO; irán saliendo más al separar y escribir lecciones
   const ids = grupos.flatMap((g) => g.lecciones);
-  assert.equal(ids.length, 17);
-  assert.equal(new Set(ids).size, 17);
+  assert.equal(ids.length, 19);
+  assert.equal(new Set(ids).size, 19);
 });
 
 // El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto

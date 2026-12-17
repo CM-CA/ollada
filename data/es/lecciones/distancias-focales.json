@@ -4,65 +4,53 @@
   "resumen": "Qué significan los milímetros del objetivo, cuál usar y cuándo merecen la pena el parasol y el filtro UV.",
   "minutos": 5,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "focales",
-      "alt": "Tres fotos de la misma escena, hechas desde el mismo sitio con distintas distancias focales. A la izquierda, 24 mm, gran angular: se ve mucha escena y la persona queda pequeña: 1, gran angular. En el centro, 50 mm, normal: se ve como lo ve el ojo: 2, normal. A la derecha, 200 mm, tele: se ve solo una parte de la escena, más grande: 3, tele.",
-      "pie": "1 24 mm, gran angular: mucha escena. 2 50 mm, normal: como el ojo. 3 200 mm, tele: lo lejano, más cerca."
+      "alt": "Tres fotos de la misma escena, hechas desde el mismo sitio con distintas distancias focales. A la izquierda, 24 mm, gran angular: se ve mucha escena y la persona queda pequeña: 1, gran angular. En el centro, 50 mm, normal: se ve como lo ve el ojo: 2, normal. A la derecha, 200 mm, tele: se ve solo una parte de la escena, más grande: 3, tele."
     },
     {
       "tipo": "idea",
-      "texto": "La [[distancia-focal|distancia focal]], en milímetros, decide cuánta escena entra: cuanto menor es el número, más ancha es la vista; cuanto mayor, más cerca parece todo."
+      "texto": "Los milímetros del objetivo deciden cuánta escena entra en la foto; la perspectiva la decide dónde te pones."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Los números"
+      "texto": "Qué significan los milímetros"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La [[distancia-focal|distancia focal]], en milímetros, dice cuánta escena abarca el objetivo: cuanto menor es el número, más ancha es la vista; cuanto mayor, más cerca parece todo."
     },
     {
       "tipo": "lista",
       "items": [
         "Gran angular (por ejemplo, 24 mm): abarca mucha escena. Va bien para paisajes, edificios, interiores y grupos.",
         "Normal (alrededor de 50 mm): se parece a lo que ve el ojo. Sirve para casi todo.",
-        "Tele (de unos 70 u 85 mm en adelante, por ejemplo 200 mm): acerca lo lejano. Va bien para retratos (85 mm), deporte y fauna."
+        "Tele (de unos 70 u 85 mm en adelante, por ejemplo 200 mm): acerca lo lejano. Va bien para retratos (85 mm), deporte y animales."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Lo que cambia y lo que no"
+      "texto": "La perspectiva la pones tú"
     },
     {
       "tipo": "parrafo",
-      "texto": "La perspectiva depende de dónde te pones, no de la lente. Con un gran angular te acercas al sujeto y la perspectiva se exagera: las caras de cerca se deforman. Con un tele te alejas, y el fondo parece más grande y más cerca del sujeto, y sale más borroso con la misma apertura."
+      "texto": "La perspectiva depende de dónde te pones, no del objetivo. Con un gran angular te acercas al sujeto y la perspectiva se exagera: lo cercano sale enorme y las caras de cerca se deforman. Con un tele te alejas, y el fondo parece más grande y más cerca del sujeto, y sale más borroso con la misma apertura."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Zoom o fijo"
+      "texto": "Zoom o fijo, y el tamaño del sensor"
     },
     {
       "tipo": "parrafo",
-      "texto": "Un zoom (por ejemplo, de 24 a 105 mm) cambia de distancia focal sin cambiar de objetivo. Uno fijo tiene una sola, suele ser más ligero y más luminoso, y te obliga a moverte para encuadrar."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Tu sensor cuenta"
+      "texto": "Un zoom, por ejemplo de 24 a 105 mm, cambia de distancia focal sin cambiar de objetivo. Uno fijo tiene una sola: suele ser más ligero y más luminoso, y te obliga a moverte para encuadrar."
     },
     {
       "tipo": "parrafo",
-      "texto": "Los números de arriba son de formato completo (el sensor grande). Con un sensor más pequeño, el mismo objetivo abarca menos: un 50 mm se ve como un 75 u 80 mm. Es el factor de recorte; fíjate en el «equivalente en formato completo»."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Con el móvil"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Los números 0,5x, 1x, 2x o 3x del móvil son lentes con distancias focales distintas. En muchos móviles cambian de un modelo a otro: míralo en «El móvil: tocar, luz baja y zoom»."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Elige un sitio y no te muevas. Haz una foto con la parte ancha del zoom y otra con la parte larga. Luego haz la ancha acercándote hasta que el sujeto tenga el mismo tamaño y compara el fondo."
+      "texto": "Los números de arriba son de formato completo, el sensor grande. Con un sensor más pequeño, el mismo objetivo abarca menos: un 50 mm se ve como un 75 u 80 mm. Es el factor de recorte; fíjate en el «equivalente en formato completo»."
     },
     {
       "tipo": "subtitulo",
@@ -71,20 +59,15 @@
     {
       "tipo": "dibujo",
       "id": "parasol",
-      "alt": "Dos objetivos vistos de lado, con una flecha de luz que llega desde arriba y de lado. Sin parasol, esa luz llega al cristal delantero y se cuela dentro del objetivo. Con parasol, la luz de lado se corta antes de llegar al cristal, y solo entra la luz que viene de frente.",
-      "pie": "Sin parasol, la luz de lado llega al cristal. Con parasol, se corta antes."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Un parasol suele ser buena idea. Un filtro UV solo compensa si el sitio es duro con tu objetivo, y de noche, con luces o la luna, conviene probar sin él."
+      "alt": "Dos objetivos vistos de lado, con una flecha de luz que llega desde arriba y de lado. Sin parasol, esa luz llega al cristal delantero y se cuela dentro del objetivo. Con parasol, la luz de lado se corta antes de llegar al cristal, y solo entra la luz que viene de frente."
     },
     {
       "tipo": "parrafo",
-      "texto": "El [[parasol|parasol]] corta la luz que llega de lado, desde fuera del encuadre, como la del sol cuando está bajo. Con menos luz perdida dentro del objetivo hay menos reflejos y la foto sale con más contraste, menos lavada. Además puede amortiguar un golpe y protege el cristal de gotas y dedos."
+      "texto": "El [[parasol|parasol]] corta la luz que llega de lado, desde fuera del encuadre, como la del sol cuando está bajo. Con menos luz perdida dentro del objetivo hay menos reflejos, y la foto sale con más contraste, menos lavada. Además amortigua un golpe y protege el cristal de gotas y dedos."
     },
     {
       "tipo": "parrafo",
-      "texto": "Lo que no hace: si el sol sale dentro de la foto, el parasol no puede cortarlo. Y si lo que quieres es el reflejo del sol como efecto, quítalo."
+      "texto": "Lo que no hace: si el sol sale dentro de la foto, no puede cortarlo. Y si quieres el reflejo del sol como efecto, quítalo."
     },
     {
       "tipo": "subtitulo",
@@ -96,23 +79,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Y tiene un precio: un cristal más delante del objetivo puede sumar reflejos «fantasma» cuando hay una luz muy brillante en el encuadre, como una farola o la luna sobre un cielo oscuro. Los filtros baratos lo hacen más."
+      "texto": "Y tiene un precio: un cristal más delante del objetivo puede sumar reflejos «fantasma» cuando hay una luz muy brillante en el encuadre, como una farola o la luna sobre un cielo oscuro. Por eso, ponlo en la playa, en el desierto o donde haya polvo o salpicaduras, y de noche, con luces o con la luna en el encuadre, prueba sin él."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Cuándo merecen la pena"
+      "texto": "Con el móvil"
     },
     {
-      "tipo": "lista",
-      "items": [
-        "Parasol: casi siempre, si es el de tu objetivo.",
-        "Filtro UV: en la playa, el desierto o donde haya arena, polvo o salpicaduras.",
-        "De noche, con la luna, un planeta o luces en el encuadre: prueba sin filtro."
-      ]
+      "tipo": "parrafo",
+      "texto": "En muchos móviles, los números 0,5x, 1x, 2x o 3x son lentes con distancias focales distintas: el 0,5x es un gran angular y el 2x o el 3x, un tele corto. Cuáles tienes cambia de un modelo a otro: más en «El móvil: tocar, luz baja y zoom»."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Si tienes un filtro UV y esta noche hay luna, haz dos fotos de ella: una con él y otra sin él. Mira si aparece algún reflejo extraño cerca de la luna."
+      "texto": "Elige un sitio y no te muevas. Haz una foto con la parte ancha del zoom y otra con la larga. Luego acércate con la ancha hasta que el sujeto tenga el mismo tamaño que con la larga, y compara el fondo."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Luz difícil: contraluz, siluetas y flash»."
     }
   ]
 }

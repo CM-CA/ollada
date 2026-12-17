@@ -12,13 +12,13 @@ prueba("lecciones: la lista agrupa y trae lo que se ve en cada fila", () => {
   assert.equal(lista[0].titulo, "Ajustes y equipo");
   assert.equal(lista[0].subtitulo, "Para recordar qué hace cada ajuste y cuándo usarlo.");
   assert.deepEqual(lista[0].lecciones[0], {
-    id: "la-rueda-de-modos", titulo: "Modos de disparo y manual", resumen: "Qué modo usar y qué da (y cuesta) cada ajuste, con un simulador para probarlo.", minutos: 7, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || ""
+    id: "la-rueda-de-modos", titulo: "Modos: apertura, tiempo e ISO", resumen: "Qué da y qué cuesta cada ajuste, y cómo elegir tú el fondo con Av y el movimiento con Tv, con un simulador para probarlo.", minutos: 6, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || ""
   });
 });
 
 prueba("lecciones: leccionPorId da la lección completa o null", () => {
   const c = cargarDatos();
-  assert.equal(leccionPorId(c, "la-rueda-de-modos").titulo, "Modos de disparo y manual");
+  assert.equal(leccionPorId(c, "la-rueda-de-modos").titulo, "Modos: apertura, tiempo e ISO");
   assert.ok(leccionPorId(c, "la-rueda-de-modos").bloques.length > 0);
   assert.equal(leccionPorId(c, "xyz"), null);
   assert.equal(leccionPorId(c, undefined), null);
@@ -54,7 +54,7 @@ prueba("lecciones: «Empieza aquí» sin perfil trae todas las básicas, con lo 
   assert.equal(e.id, "empieza");
   assert.equal(e.titulo, "Empieza aquí");
   assert.deepEqual(idsDe(e), IDS_EMPIEZA);
-  assert.deepEqual(e.lecciones[0], { id: "la-rueda-de-modos", titulo: "Modos de disparo y manual", resumen: "Qué modo usar y qué da (y cuesta) cada ajuste, con un simulador para probarlo.", minutos: 7, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || "" });
+  assert.deepEqual(e.lecciones[0], { id: "la-rueda-de-modos", titulo: "Modos: apertura, tiempo e ISO", resumen: "Qué da y qué cuesta cada ajuste, y cómo elegir tú el fondo con Av y el movimiento con Tv, con un simulador para probarlo.", minutos: 6, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || "" });
 });
 
 prueba("lecciones: «Empieza aquí» se adapta al equipo: con móvil sin las de cámara, con cámara sin las de móvil", () => {
