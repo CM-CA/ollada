@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.3",
-    "playwright": "1.63.0",
+    "playwright": "1.66.0",
     "svelte": "5.61.1",
     "vite": "8.4.4",
     "vitest": "5.1.2"
