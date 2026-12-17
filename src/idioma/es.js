@@ -86,6 +86,10 @@ export default {
   "panel.sinPrevision": "No hay previsión disponible para estos días.",
   "panel.verDatos": "Ver los datos de la previsión",
   "panel.quePesa": "Qué pesa en la nota",
+  // Lo que oye el lector de pantalla al cambiar de pestaña o de día (src/nucleo/avisoPanel.js)
+  "aviso.panel": "{genero}, {dia}: {veredicto}.",
+  "aviso.panelConDato": "{genero}, {dia}: {veredicto}. {dato}.",
+  "aviso.mejorHora": "Mejor hora, las {hora}, con nubes al {nubes}",
 
   // La luz de hoy
   "luz.deHoy": "La luz de hoy",

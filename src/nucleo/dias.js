@@ -4,7 +4,7 @@
  * El tipo de lista depende del motor del género, no del género: un género nuevo que use un motor existente funciona sin tocar esto.
  */
 import * as Astro from "./astro.js";
-import { mayus, plantilla } from "./formato.js";
+import { mayus, minus, plantilla } from "./formato.js";
 import { locale } from "../idioma/index.js";
 
 const HORA = 3600000;
@@ -59,11 +59,15 @@ function fechaLugar(ms, prev) { return new Date(ms + prev.desfaseMs).toISOString
 // La hora (0 a 23) en el lugar; sin previsión, la del dispositivo
 function horaLugar(ms, prev) { return prev && Number.isFinite(prev.desfaseMs) ? new Date(ms + prev.desfaseMs).getUTCHours() : new Date(ms).getHours(); }
 
-function etiquetaDia(g, x, prev, ahora) {
+// Con `enFrase` es para ir dentro de una frase (el aviso del lector de pantalla): «hoy», «mañana», «sábado»; en inglés
+// «today», «tomorrow», pero «Saturday», porque los días de la semana se escriben como los da el idioma.
+function etiquetaDia(g, x, prev, ahora, { enFrase = false } = {}) {
   const e = g.etiquetasDia, hoy = fechaLugar(ahora, prev), manana = fechaLugar(ahora + 24 * HORA, prev);
-  if (g.motor === "mejor-hora-nocturna" && x.inicio <= ahora && e.ahora) return e.ahora;
-  const dia = mayus(new Date(x.fecha + "T12:00:00").toLocaleDateString(locale, { weekday: "long" }));
-  return plantilla(x.fecha === hoy ? e.hoy : x.fecha === manana ? e.manana : e.otro, { dia });
+  const relativa = (texto) => (enFrase ? minus(texto) : texto);
+  if (g.motor === "mejor-hora-nocturna" && x.inicio <= ahora && e.ahora) return relativa(e.ahora);
+  const nombre = new Date(x.fecha + "T12:00:00").toLocaleDateString(locale, { weekday: "long" });
+  const dia = enFrase ? nombre : mayus(nombre);
+  return x.fecha === hoy ? relativa(plantilla(e.hoy, { dia })) : x.fecha === manana ? relativa(plantilla(e.manana, { dia })) : plantilla(e.otro, { dia });
 }
 
 // El día del mes de un botón de día («22»), sin cero a la izquierda. Una noche lleva el de la tarde en que empieza.
