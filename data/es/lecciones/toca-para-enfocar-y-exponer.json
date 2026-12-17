@@ -97,10 +97,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Apunta a una ventana desde dentro de casa. Haz una foto tocando la parte clara (fuera) y otra tocando la parte oscura (dentro). Después repite la primera bajando un poco más el brillo. Compara cuánto cambia toda la foto."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «Atardecer y amanecer»."
     }
   ]
 }

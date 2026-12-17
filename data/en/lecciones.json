@@ -26,79 +26,54 @@
     "resultados": "Lessons: {n}",
     "sinResultados": "Nothing about “{q}”. Try another word, for example ISO, focus or backlight.",
     "progreso": "{n} of {total} seen",
-    "indice": "In this lesson"
+    "indice": "In this lesson",
+    "nivel": "Level {n}",
+    "tuNivel": "Your level",
+    "siguiente": "Next",
+    "siguienteNivel": "Next level: {nivel}",
+    "finRuta": "You've reached the end of the path. Go back to any lesson whenever you like, or search for it in Learn."
   },
-  "empieza": {
-    "titulo": "Start here",
-    "subtitulo": "The basics, for anyone starting out.",
-    "lecciones": [
-      "la-rueda-de-modos",
-      "toca-para-enfocar-y-exponer",
-      "lo-basico-de-la-composicion"
-    ]
-  },
-  "grupos": [
+  "niveles": [
     {
-      "id": "ajustes",
-      "titulo": "Settings and gear",
-      "subtitulo": "To remember what each setting does and when to use it.",
-      "lecciones": [
-        "la-rueda-de-modos",
-        "el-manual-de-verdad",
-        "modos-de-medicion",
-        "modos-de-enfoque",
-        "distancias-focales"
-      ]
-    },
-    {
-      "id": "movil",
-      "titulo": "For your phone",
-      "subtitulo": "For those who shoot with a phone.",
-      "lecciones": [
-        "toca-para-enfocar-y-exponer"
-      ]
-    },
-    {
-      "id": "composicion-y-luz",
-      "titulo": "Composition, light and editing",
-      "subtitulo": "How to arrange the photo, make the most of the light and edit it.",
+      "id": "empiezo",
+      "titulo": "Beginner",
+      "subtitulo": "Better photos without touching the settings.",
       "lecciones": [
         "lo-basico-de-la-composicion",
         "luz-dura-y-luz-suave",
+        "toca-para-enfocar-y-exponer",
+        "atardecer-y-amanecer",
+        "fotografia-de-retrato",
+        "fotografia-de-paisaje"
+      ]
+    },
+    {
+      "id": "defiendo",
+      "titulo": "Intermediate",
+      "subtitulo": "Choose the background and the motion yourself.",
+      "lecciones": [
+        "la-rueda-de-modos",
+        "modos-de-medicion",
+        "modos-de-enfoque",
+        "distancias-focales",
         "contraluz-y-siluetas",
         "edicion-basica",
-        "raw-y-jpeg"
-      ]
-    },
-    {
-      "id": "cielo",
-      "titulo": "Sun, moon and night",
-      "subtitulo": "Sunsets, sunrises, the moon, the night and the stars.",
-      "lecciones": [
-        "atardecer-y-amanecer",
         "fotografiar-la-luna",
-        "fotografia-nocturna",
-        "astrofotografia"
-      ]
-    },
-    {
-      "id": "tipos",
-      "titulo": "Types of photography",
-      "subtitulo": "Landscape and travel, city, portrait, animals and sports, macro and food.",
-      "lecciones": [
-        "fotografia-de-paisaje",
         "fotografia-urbana",
-        "fotografia-de-retrato",
         "fotografia-de-mascotas",
         "fotografia-macro",
         "fotografia-de-comida"
       ]
     },
     {
-      "id": "mirada",
-      "titulo": "Master photography",
-      "subtitulo": "Framing, composition, light and your own eye.",
+      "id": "controlo",
+      "titulo": "Expert",
+      "subtitulo": "Master photography: manual mode, the night, framing and your own eye.",
       "lecciones": [
+        "el-manual-de-verdad",
+        "raw-y-jpeg",
+        "fotografia-nocturna",
+        "astrofotografia",
         "distancia-altura-y-formato",
         "composicion-avanzada",
         "la-luz-como-herramienta",

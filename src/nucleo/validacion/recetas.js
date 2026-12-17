@@ -18,8 +18,8 @@ export function validarRecetas(config, errores) {
   Object.keys(gl).forEach((k) => { if (!esTexto(gl[k].termino) || !esTexto(gl[k].texto)) errores.push("glosario." + k + ": faltan «termino» y «texto»"); });
   const revisar = (texto, donde) => revisarTerminos(texto, donde, gl, errores);
   // Las lecciones a las que puede enlazar una receta: las del índice (su estructura la comprueba validarLecciones)
-  const grupos = ((config.lecciones || {}).indice || {}).grupos;
-  const leccionesDelIndice = Array.isArray(grupos) ? grupos.flatMap((g) => (esObjeto(g) && Array.isArray(g.lecciones) ? g.lecciones : [])) : [];
+  const niveles = ((config.lecciones || {}).indice || {}).niveles;
+  const leccionesDelIndice = Array.isArray(niveles) ? niveles.flatMap((n) => (esObjeto(n) && Array.isArray(n.lecciones) ? n.lecciones : [])) : [];
   Object.keys(avisos).forEach((k) => { if (!esTexto(avisos[k])) errores.push("recetas/comun.avisos." + k + ": falta el texto"); else revisar(avisos[k], "recetas/comun.avisos." + k); });
   (c.soloCamara || []).forEach((k) => { if (!esTexto(avisos[k])) errores.push("recetas/comun.soloCamara: «" + k + "» no es un aviso de recetas/comun.json"); });
   ["pregunta", "si", "no"].forEach((k) => { if (!esTexto((c.tripodeHoy || {})[k])) errores.push("recetas/comun.tripodeHoy." + k + ": falta el texto"); });

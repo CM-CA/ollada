@@ -6,7 +6,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar, esperarAprender, tocarLeccion } = require("../ayudas.cjs");
 
 if (!fs.existsSync(path.join(RAIZ, "dist", "index.html"))) {
   console.log("FALLA: no hay dist/. Compila antes con: npm run build");
@@ -15,7 +15,7 @@ if (!fs.existsSync(path.join(RAIZ, "dist", "index.html"))) {
 
 const CLAVE = "luz-y-foto:lecciones";
 const INDICE = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones.json"), "utf8"));
-const IDS = INDICE.grupos.flatMap((g) => g.lecciones);
+const IDS = INDICE.niveles.flatMap((n) => n.lecciones);
 const NUEVA = "fotografia-macro", ACTUALIZADA = "la-rueda-de-modos", VISTA = "raw-y-jpeg", OTRA = "fotografia-urbana";
 // La revisión de cada lección tal como está en los datos («» si no tiene): así la prueba no depende de qué lecciones se hayan revisado
 const REVISION = (id) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones", id + ".json"), "utf8")).revision || "";
@@ -35,13 +35,15 @@ async function conEstado(b, valor, opciones = {}) {
 const guardado = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), CLAVE);
 const marcas = (p) => p.evaluate(() => Object.fromEntries([...document.querySelectorAll("ol.lecciones li a")].map((a) => [a.getAttribute("href").replace("#/aprender/", ""), (a.querySelector(".lec-etq") || {}).dataset ? a.querySelector(".lec-etq").dataset.etiqueta : null])));
 const punto = (p) => p.locator("[data-testid=punto-novedades]").count();
+// La marca de novedades de cada nivel de la ruta (en su cabecera, que se ve aunque esté plegado): «nueva», «actualizada» o null
+const marcasDeNiveles = (p) => p.evaluate(() => Object.fromEntries([...document.querySelectorAll("details.nivel")].map((d) => [d.dataset.nivel, (d.querySelector("summary .lec-etq") || { dataset: {} }).dataset.etiqueta || null])));
 const sinDesbordar = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
 ejecutar("novedades", async ({ b, base }) => {
   titulo("A: primer uso (nada guardado): todas las lecciones cuentan como conocidas, sin etiquetas ni punto, y queda guardado");
   {
     const { ctx, p } = await conEstado(b);
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
+    await p.goto(base + "#/aprender"); await esperarAprender(p);
     const m = await marcas(p);
     ok(Object.keys(m).length === IDS.length && Object.values(m).every((v) => v === null), "ninguna lección con etiqueta (" + IDS.length + ")");
     ok(await punto(p) === 0, "sin punto en la barra");
@@ -60,27 +62,35 @@ ejecutar("novedades", async ({ b, base }) => {
     const nombre = await p.locator("nav.nav-inferior a").nth(1).getAttribute("aria-label");
     ok(nombre === "Aprender, lecciones nuevas o actualizadas", "el enlace lo dice para quien no ve el punto: «" + nombre + "»");
     ok((await p.locator("nav.nav-inferior a").nth(1).innerText()).trim() === "Aprender", "y el texto visible sigue siendo «Aprender»");
-    await p.click("nav.nav-inferior a[href='#/aprender']"); await p.waitForSelector("ol.lecciones");
+    await p.click("nav.nav-inferior a[href='#/aprender']"); await esperarAprender(p);
     const m = await marcas(p);
     ok(m[NUEVA] === "nueva" && m[ACTUALIZADA] === "actualizada" && m[VISTA] === "vista", "nueva, actualizada y vista donde toca: " + JSON.stringify([m[NUEVA], m[ACTUALIZADA], m[VISTA]]));
     ok(Object.values(m).filter(Boolean).length === 3, "y solo esas tres");
     const textos = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".lec-etq")].map((e) => [e.dataset.etiqueta, e.textContent.replace(/\s+/g, " ").trim()])));
     ok(textos.nueva === "Nueva" && textos.actualizada === "Actualizada" && textos.vista === "✓Vista", "con sus textos: " + JSON.stringify(textos));
-    const fila = await p.locator("a[href='#/aprender/" + NUEVA + "'] .lec-t").innerText();
+    // (la fila está en un nivel plegado: su texto se lee aunque no se pinte)
+    const fila = (await p.locator("a[href='#/aprender/" + NUEVA + "'] .lec-t").textContent()).trim();
     ok(fila === "Macro", "el título de la fila no lleva la etiqueta dentro: «" + fila + "»");
+    // Las dos están en el nivel medio, que va plegado (sin perfil se empieza en principiante): su cabecera avisa
+    let mn = await marcasDeNiveles(p);
+    ok(mn.defiendo === "nueva" && mn.empiezo === null && mn.controlo === null, "la cabecera del nivel medio dice «Nueva» (y las otras nada): " + JSON.stringify(mn));
+    ok(await p.locator("details.nivel[data-nivel='defiendo'] > summary .lec-etq").isVisible(), "y se ve con el nivel plegado");
 
     titulo("B2: abrir una lección nueva o actualizada quita su etiqueta; con la última, desaparece el punto");
-    await p.click("a[href='#/aprender/" + ACTUALIZADA + "']"); await p.waitForSelector("[data-accion=marcar-vista]");
+    await tocarLeccion(p, ACTUALIZADA); await p.waitForSelector("[data-accion=marcar-vista]");
     ok(await punto(p) === 1, "en la lección sigue el punto (queda otra por abrir)");
-    await p.click(".volver"); await p.waitForSelector("ol.lecciones");
+    await p.click(".volver"); await esperarAprender(p);
     let m2 = await marcas(p);
     ok(m2[ACTUALIZADA] === null && m2[NUEVA] === "nueva" && m2[VISTA] === "vista", "la actualizada ya no lleva etiqueta; la nueva sí");
-    await p.click("a[href='#/aprender/" + NUEVA + "']"); await p.waitForSelector("[data-accion=marcar-vista]");
+    ok((await marcasDeNiveles(p)).defiendo === "nueva", "el nivel medio sigue diciendo «Nueva»");
+    await tocarLeccion(p, NUEVA); await p.waitForSelector("[data-accion=marcar-vista]");
     ok(await punto(p) === 0, "al abrir la última nueva, sin punto");
-    await p.click(".volver"); await p.waitForSelector("ol.lecciones");
+    await p.click(".volver"); await esperarAprender(p);
     m2 = await marcas(p);
     ok(Object.entries(m2).every(([id, v]) => (id === VISTA ? v === "vista" : v === null)), "solo queda «Vista» en la lista");
-    await p.reload(); await p.waitForSelector("ol.lecciones");
+    mn = await marcasDeNiveles(p);
+    ok(Object.values(mn).every((v) => v === null), "y ningún nivel avisa ya: " + JSON.stringify(mn));
+    await p.reload(); await esperarAprender(p);
     ok(Object.entries(await marcas(p)).every(([id, v]) => (id === VISTA ? v === "vista" : v === null)) && await punto(p) === 0, "recargando, todo igual");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
@@ -100,14 +110,14 @@ ejecutar("novedades", async ({ b, base }) => {
     await boton.click();
     ok((await boton.innerText()).trim() === "Quitar de vistas" && /Vista/.test(await p.locator("[data-testid=leccion-vista]").innerText()), "marcada: aparece «✓ Vista» y el botón pasa a «Quitar de vistas»");
     ok((await guardado(p)).vistas[OTRA] === REVISION(OTRA), "queda guardada, con su revisión");
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
+    await p.goto(base + "#/aprender"); await esperarAprender(p);
     ok((await marcas(p))[OTRA] === "vista", "la lista la enseña como vista");
-    await p.reload(); await p.waitForSelector("ol.lecciones");
+    await p.reload(); await esperarAprender(p);
     ok((await marcas(p))[OTRA] === "vista", "y recargando la app también");
     await p.goto(base + "#/aprender/" + OTRA); await p.waitForSelector("[data-accion=marcar-vista]");
     await p.locator("[data-accion=marcar-vista]").click();
     ok(await p.locator("[data-testid=leccion-vista]").count() === 0 && (await p.locator("[data-accion=marcar-vista]").innerText()).trim() === "Marcar como vista", "«Quitar de vistas» la quita");
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
+    await p.goto(base + "#/aprender"); await esperarAprender(p);
     ok((await marcas(p))[OTRA] === null, "y la lista ya no la enseña como vista");
     // Una lección que no existe no tiene botón
     await p.goto(base + "#/aprender/no-existe"); await p.waitForSelector("h1");
@@ -119,7 +129,7 @@ ejecutar("novedades", async ({ b, base }) => {
   titulo("D: lo guardado, roto o hostil, no estropea nada");
   for (const crudo of ["no es json", "null", "[]", "{\"abiertas\":5}", JSON.stringify({ abiertas: { "__proto__": "", constructor: "x", [NUEVA]: "<img src=x onerror=alert(1)>" }, vistas: { [VISTA]: ["a"], fantasma: "" } }), "{".repeat(5000)]) {
     const { ctx, p } = await conEstado(b, crudo);
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
+    await p.goto(base + "#/aprender"); await esperarAprender(p);
     const m = await marcas(p);
     const ET = Object.values(m).filter(Boolean);
     ok(Object.keys(m).length === IDS.length && p.errores.length === 0, "carga la lista sin errores con " + JSON.stringify(crudo).slice(0, 40));
@@ -140,7 +150,7 @@ ejecutar("novedades", async ({ b, base }) => {
   titulo("E: en inglés, con sus textos");
   {
     const { ctx, p } = await conEstado(b, partida(), { locale: "en-US" });
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
+    await p.goto(base + "#/aprender"); await esperarAprender(p);
     const textos = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".lec-etq")].map((e) => [e.dataset.etiqueta, e.textContent.replace(/\s+/g, " ").trim()])));
     ok(textos.nueva === "New" && textos.actualizada === "Updated" && textos.vista === "✓Seen", "etiquetas: " + JSON.stringify(textos));
     ok(await p.locator("nav.nav-inferior a").nth(1).getAttribute("aria-label") === "Learn, new or updated lessons", "el enlace: «" + await p.locator("nav.nav-inferior a").nth(1).getAttribute("aria-label") + "»");
@@ -154,7 +164,7 @@ ejecutar("novedades", async ({ b, base }) => {
   titulo("F: se ve bien en 320 px, en claro y oscuro, con letra ancha");
   for (const esquema of ["light", "dark"]) {
     const { ctx, p } = await conEstado(b, partida(), { viewport: { width: 320, height: 700 }, colorScheme: esquema });
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
+    await p.goto(base + "#/aprender"); await esperarAprender(p);
     await p.addStyleTag({ content: "* { font-family: 'DejaVu Sans', sans-serif !important; }" });
     ok(await sinDesbordar(p), esquema + ": la lista no se sale de la pantalla");
     // Una lección de «Empieza aquí» sale también en su grupo: pueden verse más de tres etiquetas, de tres clases

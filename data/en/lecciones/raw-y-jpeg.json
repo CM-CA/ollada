@@ -91,10 +91,6 @@
     {
       "tipo": "pruebalo",
       "texto": "If your camera allows it, set RAW+JPEG and take a high-contrast photo under a light bulb. Open both in an editor, raise the shadows and correct the color of each one. Compare."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Night and long exposure”."
     }
   ]
 }

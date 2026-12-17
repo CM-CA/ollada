@@ -1,6 +1,6 @@
 /*
- * Validación de las lecciones de Aprender: el índice (lecciones.json: grupos y etiquetas) y cada lección (bloques, términos, dibujos citados,
- * minutos y el tope de palabras).
+ * Validación de las lecciones de Aprender: el índice (lecciones.json: la ruta por niveles y las etiquetas) y cada lección (su nivel, la plantilla,
+ * bloques, términos, dibujos citados, minutos y el tope de palabras).
  */
 import { DIBUJOS } from "../../dibujos/index.js";
 import { FOTOS } from "../../fotos/index.js";
@@ -48,15 +48,15 @@ export const minutosDeLectura = (palabras) => (palabras <= 250 ? 2 : palabras <=
 // Las lecciones que pasan de lo recomendado (sin llegar al tope): avisos, no errores. Va sobre datos que pueden estar mal formados, así que no falla.
 export function avisosDeLecciones(config) {
   const L = config && config.lecciones;
-  if (!esObjeto(L) || !esObjeto(L.indice) || !Array.isArray(L.indice.grupos) || !esObjeto(L.porId)) return [];
-  return L.indice.grupos.flatMap((g) => (esObjeto(g) && Array.isArray(g.lecciones) ? g.lecciones : []))
+  if (!esObjeto(L) || !esObjeto(L.indice) || !Array.isArray(L.indice.niveles) || !esObjeto(L.porId)) return [];
+  return L.indice.niveles.flatMap((n) => (esObjeto(n) && Array.isArray(n.lecciones) ? n.lecciones : []))
     .filter((id) => esObjeto(L.porId[id]))
     .map((id) => [id, palabrasDeLeccion(L.porId[id])])
     .filter(([, p]) => p > PALABRAS_RECOMENDADAS_LECCION)
     .map(([id, p]) => "lecciones/" + id + ": tiene " + p + " palabras y lo recomendado es " + PALABRAS_RECOMENDADAS_LECCION + " como máximo (unos " + PALABRAS_RECOMENDADAS_LECCION / PALABRAS_POR_MINUTO + " minutos de lectura)");
 }
 
-function validarLeccion(l, id, glosario, niveles, errores) {
+function validarLeccion(l, id, glosario, nivel, errores) {
   const d = "lecciones/" + id;
   if (l.id !== id) errores.push(d + ".id: debe ser «" + id + "» (como el nombre del archivo)");
   ["titulo", "resumen"].forEach((k) => { if (!esTexto(l[k])) errores.push(d + "." + k + ": falta el texto"); });
@@ -64,9 +64,8 @@ function validarLeccion(l, id, glosario, niveles, errores) {
   if (!PARA_LECCION.includes(l.para)) errores.push(d + ".para: debe ser uno de " + PARA_LECCION.join(", "));
   // La revisión es opcional: la fecha del último cambio que merece avisar en Aprender («Actualizada»); igual en todos los idiomas
   if (Object.hasOwn(l, "revision") && !(typeof l.revision === "string" && REVISION.test(l.revision))) errores.push(d + ".revision: debe ser una fecha AAAA-MM-DD (con -N detrás si hay dos cambios el mismo día) o no estar");
-  // El nivel es opcional mientras haya lecciones sin reescribir con la plantilla; si está, la plantilla se vigila (más abajo)
-  const conNivel = Object.hasOwn(l, "nivel");
-  if (conNivel && !niveles.includes(l.nivel)) errores.push(d + ".nivel: debe ser uno de " + niveles.join(", ") + " (los niveles del perfil) o no estar");
+  // El nivel de la lección es el del nivel de la ruta en el que está (lecciones.json → niveles): así la ruta y la lección no se contradicen
+  if (l.nivel !== nivel) errores.push(d + ".nivel: debe ser «" + nivel + "», el del nivel de la ruta en el que está");
   if (!Array.isArray(l.bloques) || !l.bloques.length) { errores.push(d + ".bloques: debe haber al menos uno"); return; }
   const texto = (t, donde) => {
     if (!esTexto(t)) { errores.push(donde + ": falta el texto"); return; }
@@ -97,14 +96,14 @@ function validarLeccion(l, id, glosario, niveles, errores) {
       texto(b.texto, a + ".texto");
     }
   });
-  if (conNivel) validarPlantilla(l.bloques, d, errores);
+  validarPlantilla(l.bloques, d, errores);
   const palabras = palabrasDeLeccion(l);
   if (palabras > PALABRAS_MAX_LECCION) errores.push(d + ": tiene " + palabras + " palabras y el máximo es " + PALABRAS_MAX_LECCION + " (si pasa, se parte en dos lecciones)");
 }
 
-// La plantilla de las lecciones de la ruta (las que llevan nivel): una sola idea clave, antes del primer apartado; un solo «Pruébalo hoy», al final,
-// y detrás, como mucho, un párrafo (el de «Para seguir», o «Related:» en inglés). Así todas se leen igual: qué vas a aprender, los apartados
-// en orden, la práctica y adónde seguir.
+// La plantilla de las lecciones de la ruta: una sola idea clave, antes del primer apartado, y un solo «Pruébalo hoy», que es lo último (adónde seguir
+// lo dice el botón «Siguiente», que sustituye al párrafo «Para seguir» desde la tanda 6). Así todas se leen igual: qué vas a aprender, los apartados
+// en orden y la práctica.
 function validarPlantilla(bloques, d, errores) {
   const tipos = bloques.map((b) => (esObjeto(b) ? b.tipo : null));
   const ideas = tipos.filter((t) => t === "idea").length;
@@ -112,8 +111,7 @@ function validarPlantilla(bloques, d, errores) {
   else if (tipos.includes("subtitulo") && tipos.indexOf("idea") > tipos.indexOf("subtitulo")) errores.push(d + ": la idea clave va antes del primer apartado");
   const pruebalos = tipos.filter((t) => t === "pruebalo").length;
   if (pruebalos !== 1) { errores.push(d + ": debe llevar un solo «Pruébalo hoy» (lleva " + pruebalos + ")"); return; }
-  const detras = tipos.slice(tipos.indexOf("pruebalo") + 1);
-  if (detras.length > 1 || (detras.length === 1 && detras[0] !== "parrafo")) errores.push(d + ": el «Pruébalo hoy» va al final (detrás solo puede ir el párrafo de «Para seguir»)");
+  if (tipos.at(-1) !== "pruebalo") errores.push(d + ": el «Pruébalo hoy» va al final (detrás no va nada: adónde seguir lo dice «Siguiente»)");
 }
 
 // Un bloque «simulador»: el id del simulador, la alternativa y el pie, y todos los textos de sus controles y de su lectura
@@ -143,42 +141,37 @@ export function validarLecciones(config, errores) {
   const ix = L.indice;
   ["titulo", "subtitulo"].forEach((k) => { if (!esTexto(ix[k])) errores.push("lecciones.json." + k + ": falta el texto"); });
   const et = ix.etiquetas || {};
-  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue", "nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades", "buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso", "indice"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
+  ["ideaClave", "pruebalo", "volver", "noExiste", "aprendePorQue", "nueva", "actualizada", "vista", "marcarVista", "quitarVista", "hayNovedades", "buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso", "indice",
+    "nivel", "tuNivel", "siguiente", "siguienteNivel", "finRuta"].forEach((k) => { if (!esTexto(et[k])) errores.push("lecciones.json.etiquetas." + k + ": falta el texto"); });
   if (!esTexto(et.minutos) || !et.minutos.includes("{n}")) errores.push("lecciones.json.etiquetas.minutos: falta el texto (debe llevar el hueco {n})");
-  // Los textos del buscador y del contador llevan huecos que la pantalla rellena
-  [["resultados", ["{n}"]], ["sinResultados", ["{q}"]], ["progreso", ["{n}", "{total}"]]].forEach(([k, huecos]) => {
+  // Los textos del buscador, del contador y de la ruta llevan huecos que la pantalla rellena
+  [["resultados", ["{n}"]], ["sinResultados", ["{q}"]], ["progreso", ["{n}", "{total}"]], ["nivel", ["{n}"]], ["siguienteNivel", ["{nivel}"]]].forEach(([k, huecos]) => {
     if (esTexto(et[k])) huecos.forEach((h) => { if (!et[k].includes(h)) errores.push("lecciones.json.etiquetas." + k + ": debe llevar el hueco " + h); });
   });
   PARA_LECCION.forEach((k) => { if (!esTexto((et.para || {})[k])) errores.push("lecciones.json.etiquetas.para." + k + ": falta el texto"); });
-  if (!Array.isArray(ix.grupos) || !ix.grupos.length) { errores.push("lecciones.json.grupos: debe haber al menos un grupo"); return; }
-  const vistas = new Set();
-  const niveles = nivelesDe(config.perfil);
-  ix.grupos.forEach((g, i) => {
-    const a = "lecciones.json.grupos[" + i + "]";
-    if (!esObjeto(g)) { errores.push(a + ": debe ser un objeto"); return; }
-    ["id", "titulo", "subtitulo"].forEach((k) => { if (!esTexto(g[k])) errores.push(a + "." + k + ": falta el texto"); });
-    if (!Array.isArray(g.lecciones) || !g.lecciones.length) { errores.push(a + ".lecciones: debe haber al menos una"); return; }
-    g.lecciones.forEach((id) => {
-      if (vistas.has(id)) errores.push(a + ".lecciones: «" + id + "» está repetida");
-      vistas.add(id);
-      const l = (L.porId || {})[id];
-      if (!esObjeto(l)) { errores.push(a + ".lecciones: la lección «" + id + "» no tiene archivo en data/lecciones/"); return; }
-      validarLeccion(l, id, config.glosario || {}, niveles, errores);
-    });
-  });
-  validarEmpieza(ix.empieza, vistas, errores);
+  validarNiveles(ix.niveles, L.porId, config, errores);
 }
 
-// «Empieza aquí»: título, subtítulo y lecciones que ya están en algún grupo (y sin repetir)
-function validarEmpieza(e, enGrupos, errores) {
-  if (!esObjeto(e)) { errores.push("lecciones.json.empieza: falta (título, subtítulo y lecciones)"); return; }
-  ["titulo", "subtitulo"].forEach((k) => { if (!esTexto(e[k])) errores.push("lecciones.json.empieza." + k + ": falta el texto"); });
-  if (!Array.isArray(e.lecciones) || !e.lecciones.length) { errores.push("lecciones.json.empieza.lecciones: debe haber al menos una"); return; }
-  const propias = new Set();
-  e.lecciones.forEach((id) => {
-    if (propias.has(id)) errores.push("lecciones.json.empieza.lecciones: «" + id + "» está repetida");
-    propias.add(id);
-    if (!enGrupos.has(id)) errores.push("lecciones.json.empieza.lecciones: la lección «" + id + "» no está en ningún grupo");
+// La ruta: los niveles del perfil (la pregunta «nivel» de perfil.json), todos y en su orden, cada uno con título, subtítulo y sus lecciones en el
+// orden de la ruta. Cada lección está en un solo nivel y su `nivel` es ese.
+function validarNiveles(niveles, porId, config, errores) {
+  const ids = nivelesDe(config.perfil);
+  if (!Array.isArray(niveles)) { errores.push("lecciones.json.niveles: falta la ruta (los niveles del perfil, con sus lecciones)"); return; }
+  if (niveles.length !== ids.length) errores.push("lecciones.json.niveles: deben ser los " + ids.length + " niveles del perfil (" + ids.join(", ") + "), en ese orden");
+  const vistas = new Set();
+  niveles.forEach((n, i) => {
+    const a = "lecciones.json.niveles[" + i + "]";
+    if (!esObjeto(n)) { errores.push(a + ": debe ser un objeto"); return; }
+    if (n.id !== ids[i]) errores.push(a + ".id: debe ser «" + ids[i] + "» (los niveles del perfil, en su orden)");
+    ["titulo", "subtitulo"].forEach((k) => { if (!esTexto(n[k])) errores.push(a + "." + k + ": falta el texto"); });
+    if (!Array.isArray(n.lecciones) || !n.lecciones.length) { errores.push(a + ".lecciones: debe haber al menos una"); return; }
+    n.lecciones.forEach((id) => {
+      if (vistas.has(id)) errores.push(a + ".lecciones: «" + id + "» está repetida");
+      vistas.add(id);
+      const l = (porId || {})[id];
+      if (!esObjeto(l)) { errores.push(a + ".lecciones: la lección «" + id + "» no tiene archivo en data/lecciones/"); return; }
+      validarLeccion(l, id, config.glosario || {}, n.id, errores);
+    });
   });
 }
 

@@ -1,13 +1,13 @@
-// Aprender como buscador: «Empieza aquí» (según el equipo del perfil, con su contador de vistas) y el campo de búsqueda (lecciones con su idea clave
-// y términos del glosario). Se comprueba con la versión compilada: el contador, lo que sale con cada perfil, los resultados, el mensaje sin
-// resultados, que lo que se escribe nunca se pinta como HTML, que Enter no recarga, Borrar, que la consulta sigue al volver de una lección, que
+// Aprender como buscador: la ruta en tres niveles (según el equipo del perfil, con el contador de vistas de cada nivel) y el campo de búsqueda
+// (lecciones con su idea clave y términos del glosario). Se comprueba con la versión compilada: los contadores, lo que sale con cada perfil, los
+// resultados, el mensaje sin resultados, que lo que se escribe nunca se pinta como HTML, que Enter no recarga, Borrar, que la consulta sigue al volver de una lección, que
 // se ve bien a 320 px en claro y oscuro y que todo está en inglés con el teléfono en inglés.
 //
 // Ejecutar: node test/e2e/compilada/aprender-buscador.e2e.cjs   (antes: npm run build)
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos, esperarAprender, tocarLeccion } = require("../ayudas.cjs");
 
 if (!fs.existsSync(path.join(RAIZ, "dist", "index.html"))) {
   console.log("FALLA: no hay dist/. Compila antes con: npm run build");
@@ -23,54 +23,74 @@ const PERFIL_SIN_EQUIPO = { equipo: "movil", marca: "desconocida", objetivos: []
 const PERFIL_VACIO = { equipo: "movil", marca: "desconocida", objetivos: [], tripode: "no", nivel: "empiezo", respondidas: [] };
 
 const CAMPO = "#buscar-aprender";
-const EMPIEZA = "ol.lecciones[data-grupo='empieza']";
-const RESULTADOS = "ol.lecciones[data-grupo='resultados']";
+// La ruta: los tres niveles; al buscar se van y salen los resultados
+const RUTA = "details.nivel";
+const LISTA = (nivel) => "ol.lecciones[data-lista='" + nivel + "']";
+const RESULTADOS = "ol.lecciones[data-lista='resultados']";
 const filas = (p, sel) => p.$$eval(sel + " li a", (as) => as.map((a) => ({ id: a.getAttribute("href").replace("#/aprender/", ""), t: a.querySelector(".lec-t").textContent.trim(), r: a.querySelector(".lec-r").textContent.replace(/\s+/g, " ").trim(), etq: (a.querySelector(".lec-etq") || { textContent: "" }).textContent.trim() })));
 const ids = async (p, sel) => (await filas(p, sel)).map((f) => f.id);
-const progreso = (p) => p.locator("[data-testid=progreso-empieza]").innerText();
+const progreso = async (p, nivel) => (await p.locator("[data-testid=progreso-" + nivel + "]").textContent()).replace(/\s+/g, " ").trim();
+const conRuta = async (p) => (await p.locator(RUTA).count()) === 3;
 const estado = (p) => p.locator("[data-testid=resultados-estado]").innerText();
-const buscar = async (p, texto) => { await p.fill(CAMPO, texto); await p.waitForSelector(texto.trim().length >= 2 ? "[data-testid=resultados-estado]" : EMPIEZA); };
+const buscar = async (p, texto) => { await p.fill(CAMPO, texto); await p.waitForSelector(texto.trim().length >= 2 ? "[data-testid=resultados-estado]" : RUTA + " > summary"); };
 const sinDesborde = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const abrir = async (b, base, perfil, o = {}) => {
   const r = await nuevaPagina(b, { perfil, lugar: LUGAR, ...o });
-  await r.p.goto(base + "#/aprender"); await r.p.waitForSelector("ol.lecciones");
+  await r.p.goto(base + "#/aprender"); await esperarAprender(r.p);
   return r;
 };
 
 ejecutar("aprender-buscador", async ({ b, base }) => {
-  const basicas = INDICE.empieza.lecciones;
-  const paraEquipo = (equipo) => basicas.filter((id) => ["todos", equipo].includes(LECCION(id).para));
+  // Las lecciones de un nivel que salen con un equipo: con móvil o cámara, las que son para todos o para ese equipo; sin saberlo, todas
+  const paraEquipo = (equipo, nivel) => nivel.lecciones.filter((id) => !equipo || ["todos", equipo].includes(LECCION(id).para));
 
-  titulo("A: «Empieza aquí» según el equipo, y su contador");
+  titulo("A: la ruta según el equipo: cada nivel con sus lecciones, en orden, y su contador");
   {
-    const caso = async (nombre, perfil, esperadas) => {
+    const caso = async (nombre, perfil, equipo, cuantas) => {
       const { ctx, p } = await abrir(b, base, perfil);
-      const got = await ids(p, EMPIEZA);
-      ok(got.join() === esperadas.join(), nombre + ": " + got.join(", "));
-      ok((await progreso(p)) === "0 de " + esperadas.length + " vistas", nombre + ": contador «" + (await progreso(p)) + "»");
+      for (const n of INDICE.niveles) {
+        const esperadas = paraEquipo(equipo, n);
+        const got = await ids(p, LISTA(n.id));
+        ok(got.join() === esperadas.join(), nombre + ", " + n.titulo + ": " + got.join(", "));
+        ok((await progreso(p, n.id)) === "0 de " + esperadas.length + " vistas", nombre + ", " + n.titulo + ": contador «" + (await progreso(p, n.id)) + "»");
+      }
+      ok(INDICE.niveles.map((n) => paraEquipo(equipo, n).length).join() === cuantas, nombre + ": " + cuantas + " lecciones por nivel");
       ok(p.errores.length === 0, nombre + ": sin errores " + p.errores.join(";"));
       await ctx.close();
     };
-    await caso("cámara", PERFIL_CAMARA, paraEquipo("camara"));
-    await caso("móvil", PERFIL_MOVIL, paraEquipo("movil"));
-    await caso("sin responder el equipo", PERFIL_SIN_EQUIPO, basicas);
-    await caso("sin perfil", PERFIL_VACIO, basicas);
-    await caso("nunca abrió la app", undefined, basicas);
+    await caso("cámara", PERFIL_CAMARA, "camara", "5,11,8");
+    await caso("móvil", PERFIL_MOVIL, "movil", "6,8,7");
+    await caso("sin responder el equipo", PERFIL_SIN_EQUIPO, null, "6,11,8");
+    await caso("sin perfil", PERFIL_VACIO, null, "6,11,8");
+    await caso("nunca abrió la app", undefined, null, "6,11,8");
   }
 
-  titulo("B: marcar una lección como vista sube el contador, también tras recargar, y la fila se marca");
+  titulo("B: marcar una lección como vista sube el contador de su nivel, también tras recargar, y la fila se marca; con móvil, una de cámara no cuenta");
   {
     const { ctx, p } = await abrir(b, base, PERFIL_CAMARA);
-    ok((await progreso(p)) === "0 de " + paraEquipo("camara").length + " vistas", "al empezar: «" + (await progreso(p)) + "»");
-    await p.click(EMPIEZA + " a[href='#/aprender/la-rueda-de-modos']");
+    const medio = paraEquipo("camara", INDICE.niveles[1]).length;
+    ok((await progreso(p, "defiendo")) === "0 de " + medio + " vistas", "al empezar: «" + (await progreso(p, "defiendo")) + "»");
+    // Modos es del nivel medio, que para un principiante va plegado: se abre el nivel y se toca
+    await tocarLeccion(p, "la-rueda-de-modos");
     await p.waitForSelector("[data-accion=marcar-vista]");
     await p.click("[data-accion=marcar-vista]");
-    await p.click("a.volver"); await p.waitForSelector("ol.lecciones");
-    ok((await progreso(p)) === "1 de " + paraEquipo("camara").length + " vistas", "tras marcarla: «" + (await progreso(p)) + "»");
-    const fila = (await filas(p, EMPIEZA))[0];
+    await p.click("a.volver"); await esperarAprender(p);
+    ok((await progreso(p, "defiendo")) === "1 de " + medio + " vistas", "tras marcarla: «" + (await progreso(p, "defiendo")) + "»");
+    ok((await progreso(p, "empiezo")) === "0 de " + paraEquipo("camara", INDICE.niveles[0]).length + " vistas", "los otros niveles no cambian");
+    const fila = (await filas(p, LISTA("defiendo")))[0];
     ok(fila.id === "la-rueda-de-modos" && /Vista/.test(fila.etq), "la fila lleva «Vista»: " + JSON.stringify(fila));
-    await p.reload(); await p.waitForSelector("ol.lecciones");
-    ok((await progreso(p)) === "1 de " + paraEquipo("camara").length + " vistas", "al recargar sigue: «" + (await progreso(p)) + "»");
+    await p.reload(); await esperarAprender(p);
+    ok((await progreso(p, "defiendo")) === "1 de " + medio + " vistas", "al recargar sigue: «" + (await progreso(p, "defiendo")) + "»");
+    ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+    await ctx.close();
+  }
+  {
+    // Con móvil, Modos (de cámara) no está en la ruta: abierta con el buscador y marcada como vista, no cuenta en su nivel
+    const { ctx, p } = await abrir(b, base, PERFIL_MOVIL);
+    await p.goto(base + "#/aprender/la-rueda-de-modos"); await p.waitForSelector("[data-accion=marcar-vista]");
+    await p.click("[data-accion=marcar-vista]");
+    await p.click("a.volver"); await esperarAprender(p);
+    ok((await progreso(p, "defiendo")) === "0 de " + paraEquipo("movil", INDICE.niveles[1]).length + " vistas", "con móvil, una de cámara vista no cuenta: «" + (await progreso(p, "defiendo")) + "»");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -81,10 +101,10 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     ok(await p.getByRole("searchbox", { name: "Buscar" }).count() === 1, "un campo de búsqueda con nombre «Buscar»");
     ok((await p.getAttribute(CAMPO, "placeholder")) === INDICE.etiquetas.buscarAyuda, "con el ejemplo de lo que se puede buscar");
     ok(await p.locator("[role=search]").count() === 1, "dentro de una región de búsqueda");
-    ok(await p.locator("ol.lecciones[data-grupo='empieza']").count() === 1 && await p.locator("[data-testid=resultados-estado]").count() === 0, "sin escribir, se ve la lista");
+    ok(await conRuta(p) && await p.locator("[data-testid=resultados-estado]").count() === 0, "sin escribir, se ve la ruta");
 
     await buscar(p, "iso");
-    ok(await p.locator(EMPIEZA).count() === 0 && await p.locator("ol.lecciones[data-grupo='ajustes']").count() === 0, "al buscar, la lista de grupos desaparece");
+    ok(await p.locator(RUTA).count() === 0, "al buscar, la ruta desaparece");
     const t = await p.locator("[data-testid=resultados-glosario]").innerText();
     ok(/ISO/.test(t) && /sensibilidad a la luz/.test(t), "sale el término ISO con su definición: «" + t.replace(/\s+/g, " ").slice(0, 70) + "…»");
     const r = await filas(p, RESULTADOS);
@@ -105,7 +125,7 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     ok((await ids(p, RESULTADOS))[0] === "luz-dura-y-luz-suave", "dos palabras: «luz dura»");
 
     await p.fill(CAMPO, "a");
-    ok(await p.locator(EMPIEZA).count() === 1 && await p.locator("[data-testid=resultados-estado]").count() === 0, "con una sola letra no se busca: vuelve la lista");
+    ok(await conRuta(p) && await p.locator("[data-testid=resultados-estado]").count() === 0, "con una sola letra no se busca: vuelve la ruta");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -132,12 +152,12 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     }
     await p.fill(CAMPO, "$&");
     await p.waitForTimeout(150);
-    ok(await p.locator("[data-testid=resultados-estado]").count() === 0 && await p.locator(EMPIEZA).count() === 1, "«$&» solo son signos: no es una búsqueda y sigue la lista");
+    ok(await p.locator("[data-testid=resultados-estado]").count() === 0 && await conRuta(p), "«$&» solo son signos: no es una búsqueda y sigue la ruta");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
 
-  titulo("E: Intro no recarga, Borrar vuelve a la lista y la consulta sigue al volver de una lección");
+  titulo("E: Intro no recarga, Borrar vuelve a la ruta y la consulta sigue al volver de una lección");
   {
     const { ctx, p } = await abrir(b, base, PERFIL_CAMARA);
     await p.evaluate(() => { window.__marca = 1; });
@@ -151,7 +171,7 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     await p.click(RESULTADOS + " li a");
     await p.waitForSelector(".leccion-meta");
     ok(await p.evaluate(() => location.hash) === "#/aprender/" + primera, "un resultado abre su lección");
-    await p.click("a.volver"); await p.waitForSelector("ol.lecciones");
+    await p.click("a.volver"); await p.waitForSelector(RESULTADOS);
     ok(await p.inputValue(CAMPO) === "iso" && await p.locator(RESULTADOS).count() === 1, "al volver, la consulta y los resultados siguen");
 
     ok(await p.locator(".borrar-busqueda").count() === 1, "con texto hay botón «Borrar la búsqueda»");
@@ -159,7 +179,7 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     const caja = await p.locator(".borrar-busqueda").boundingBox();
     ok(caja.width >= 44 && caja.height >= 44, "de 44 px o más (" + Math.round(caja.width) + "×" + Math.round(caja.height) + ")");
     await p.click(".borrar-busqueda");
-    ok(await p.inputValue(CAMPO) === "" && await p.locator(EMPIEZA).count() === 1, "Borrar vacía el campo y vuelve la lista");
+    ok(await p.inputValue(CAMPO) === "" && await conRuta(p), "Borrar vacía el campo y vuelve la ruta");
     ok(await p.evaluate(() => document.activeElement === document.querySelector("#buscar-aprender")), "y el foco queda en el campo");
     ok(await p.locator(".borrar-busqueda").count() === 0, "sin texto, el botón no está");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
@@ -186,7 +206,8 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
   {
     const { ctx, p } = await abrir(b, base, PERFIL_CAMARA, { locale: "en-US" });
     const t = await p.locator(".pagina").innerText();
-    ok(/Start here/.test(t) && new RegExp("0 of " + paraEquipo("camara").length + " seen").test(t), "«Start here» y el contador en inglés");
+    // (innerText trae el texto como se ve: «LEVEL 1» va en mayúsculas)
+    ok(/Level 1/i.test(t) && /Beginner/.test(t) && /Your level/.test(t) && new RegExp("0 of " + paraEquipo("camara", INDICE.niveles[0]).length + " seen").test(t), "el nivel, «Your level» y el contador en inglés");
     ok(await p.getByRole("searchbox", { name: "Search" }).count() === 1, "el campo se llama «Search»");
     await buscar(p, "iso");
     ok(/^Lessons: \d+$/.test(await estado(p)), "estado: «" + (await estado(p)) + "»");

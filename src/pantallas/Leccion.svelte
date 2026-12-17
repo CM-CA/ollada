@@ -3,7 +3,8 @@
   import { ponerTitulo } from "../estado/titulo.js";
   import { config } from "../estado/datos.js";
   import { sinMovimiento } from "../estado/movimiento.js";
-  import { leccionPorId, etiquetaMinutos, etiquetaPara, indiceDeLeccion } from "../nucleo/lecciones.js";
+  import { leccionPorId, etiquetaMinutos, etiquetaPara, indiceDeLeccion, siguienteEnRuta, textoSiguienteNivel } from "../nucleo/lecciones.js";
+  import * as Perfil from "../nucleo/perfil.js";
   import ConTerminos from "../componentes/ConTerminos.svelte";
   import Dibujo from "../componentes/Dibujo.svelte";
   import Foto from "../componentes/Foto.svelte";
@@ -16,6 +17,9 @@
   const etiquetas = config.lecciones.indice.etiquetas;
   const leccion = $derived(leccionPorId(config, id));
   const indice = $derived(indiceDeLeccion(leccion));
+  // «Siguiente»: la lección que va detrás en la ruta y sirve para el equipo de la persona (si lo respondió en Hoy); en la última, el final de la ruta
+  const perfil = Perfil.cargar(config.perfil);
+  const siguiente = $derived(leccion ? siguienteEnRuta(config, id, perfil.respondidas.includes("equipo") ? perfil.equipo : null) : null);
   let titulo = $state();
 
   // Salta a un apartado: lo deja arriba y le da el foco, para quien navega con lector de pantalla o teclado. Con «reducir movimiento», sin deslizar.
@@ -93,5 +97,15 @@
         {leccionVista(id) ? etiquetas.quitarVista : etiquetas.marcarVista}
       </button>
     </div>
+
+    {#if siguiente}
+      <a class="siguiente" href="#/aprender/{siguiente.id}" data-testid="siguiente">
+        <span class="sig-rotulo">{siguiente.cambiaNivel ? textoSiguienteNivel(config, siguiente.nivel.titulo) : etiquetas.siguiente}</span>
+        <span class="sig-t">{siguiente.titulo}</span>
+        <span class="sig-min">{etiquetaMinutos(config, siguiente.minutos)}</span>
+      </a>
+    {:else}
+      <p class="fin-ruta" data-testid="fin-ruta">{etiquetas.finRuta}</p>
+    {/if}
   {/if}
 </div>

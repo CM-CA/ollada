@@ -20,7 +20,7 @@ function chico() {
   ];
   return {
     glosario: { iso: { termino: "ISO", texto: "La sensibilidad." }, "modo-av": { termino: "Modo Av / A", texto: "Tú eliges la apertura." } },
-    lecciones: { indice: { grupos: [{ id: "g", titulo: "G", subtitulo: "g", lecciones: ["a", "b", "c", "d"] }] }, porId: Object.fromEntries(lecciones.map((l) => [l.id, l])) }
+    lecciones: { indice: { niveles: [{ id: "empiezo", titulo: "N", subtitulo: "n", lecciones: ["a", "b", "c", "d"] }] }, porId: Object.fromEntries(lecciones.map((l) => [l.id, l])) }
   };
 }
 const ids = (r) => r.lecciones.map((l) => l.id);
@@ -47,7 +47,7 @@ prueba("busqueda: el índice trae todas las lecciones (25) con su idea clave sin
     assert.ok(l.idea.length > 10, l.id + " sin idea clave");
     assert.ok(!l.idea.includes("[["), l.id + ": la idea clave lleva marcas de términos");
   });
-  assert.deepEqual(ix.lecciones.map((l) => l.id), c.lecciones.indice.grupos.flatMap((g) => g.lecciones), "en el orden de la lista");
+  assert.deepEqual(ix.lecciones.map((l) => l.id), c.lecciones.indice.niveles.flatMap((n) => n.lecciones), "en el orden de la ruta");
 });
 
 prueba("busqueda: con menos de dos letras (o solo signos) no hay búsqueda", () => {
@@ -82,7 +82,7 @@ prueba("busqueda: sin tildes ni mayúsculas, y todas las palabras tienen que apa
   assert.deepEqual(ids(buscar(ix, "  luz   dura  ")), ids(buscar(ix, "luz dura")));
 });
 
-prueba("busqueda: antes van las que coinciden en el título, luego resumen, idea clave y texto; a igualdad, el orden de la lista", () => {
+prueba("busqueda: antes van las que coinciden en el título, luego resumen, idea clave y texto; a igualdad, el orden de la ruta", () => {
   const ix = crearIndice(chico());
   // «enfoque»: en el texto de «a» (primera de la lista) y en el título de «b»
   assert.deepEqual(ids(buscar(ix, "enfoque")), ["b", "a"]);

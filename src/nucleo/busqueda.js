@@ -30,10 +30,10 @@ function textosDe(leccion) {
   return (leccion.bloques || []).flatMap((b) => (Array.isArray(b.items) ? b.items : typeof b.texto === "string" ? [b.texto] : [])).map(textoPlano);
 }
 
-/** El índice de búsqueda: las lecciones, en el orden de la lista, con su texto normalizado, y los términos del glosario. */
+/** El índice de búsqueda: las lecciones, en el orden de la ruta, con su texto normalizado, y los términos del glosario. */
 export function crearIndice(config) {
   const { indice, porId } = config.lecciones;
-  const lecciones = indice.grupos.flatMap((g) => g.lecciones).map((id) => {
+  const lecciones = indice.niveles.flatMap((n) => n.lecciones).map((id) => {
     const l = porId[id];
     const idea = textoPlano(((l.bloques || []).find((b) => b.tipo === "idea") || {}).texto);
     return {

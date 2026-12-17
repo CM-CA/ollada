@@ -18,7 +18,7 @@ const CAPTURAS = process.env.E2E_CAPTURAS ? path.resolve(process.env.E2E_CAPTURA
 if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
 
 // Los dibujos de las lecciones de un idioma, en orden: [id de la lección, bloque del dibujo, posición del dibujo dentro de la lección (0, 1…)]
-const conDibujo = (idioma) => leerDatos(idioma, "lecciones.json").grupos.flatMap((g) => g.lecciones).flatMap((id) => leerDatos(idioma, "lecciones", id + ".json").bloques.filter((b) => b.tipo === "dibujo").map((b, k) => [id, b, k]));
+const conDibujo = (idioma) => leerDatos(idioma, "lecciones.json").niveles.flatMap((n) => n.lecciones).flatMap((id) => leerDatos(idioma, "lecciones", id + ".json").bloques.filter((b) => b.tipo === "dibujo").map((b, k) => [id, b, k]));
 
 ejecutar("dibujos", async ({ b, base }) => {
   for (const idioma of IDIOMAS) {

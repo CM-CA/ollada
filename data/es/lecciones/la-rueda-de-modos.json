@@ -148,10 +148,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Pon la cámara en Av y haz tres fotos de algo cercano con el fondo lejos: con la apertura más abierta, con una intermedia y con la más cerrada. Compara el fondo y mira qué tiempo eligió la cámara en cada una."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «Medir la luz y comprobarla»."
     }
   ]
 }

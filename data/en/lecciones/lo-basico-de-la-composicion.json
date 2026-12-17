@@ -84,10 +84,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Pick an object at home, like a cup or a plant. Take three photos of it: from far away, getting closer until it fills the photo, and with it at an intersection of the grid. Before each one, check the four edges. Compare which one best tells what you wanted to show."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Light: hard, soft, golden and blue”."
     }
   ]
 }

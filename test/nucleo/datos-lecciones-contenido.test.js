@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cargarDeDisco as cargarDatos, carpetaDeIdioma } from "../../scripts/datos-de-disco.mjs";
 import { minutosDeLectura, palabrasDeLeccion, PALABRAS_RECOMENDADAS_LECCION } from "../../src/nucleo/validacion/lecciones.js";
-import { indiceDeLeccion } from "../../src/nucleo/lecciones.js";
+import { indiceDeLeccion, siguienteEnRuta } from "../../src/nucleo/lecciones.js";
 import { prueba, copia, paso } from "./ayudas-datos.js";
 
 // El texto que ve quien lee una lección (sin las marcas de los términos), para buscar en él
@@ -29,8 +29,9 @@ const unida = (l, titulo, dibujos, para = "camara", marcas = /\b(Canon|EOS|iPhon
 const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
 
 // Las lecciones reescritas con la plantilla de la ruta (17 dic 2026): su nivel (el del perfil), una sola idea clave antes del primer apartado,
-// un solo «Pruébalo hoy» al final y, detrás, como mucho «Para seguir» con una sola lección que existe; los dibujos sin pie (lo dice el dibujo),
-// pocas citas a otras lecciones dentro del texto y la revisión del día en todos los idiomas. Devuelve el texto para buscar en él.
+// un solo «Pruébalo hoy», que es lo último, y `sigue`, la lección que va detrás en la ruta (el botón «Siguiente», que desde la tanda 6 sustituye al
+// párrafo «Para seguir»); los dibujos sin pie (lo dice el dibujo), pocas citas a otras lecciones dentro del texto y la revisión del día en todos
+// los idiomas. Devuelve el texto para buscar en él.
 const REESCRITA = "2026-12-17";
 const titulosDeLecciones = () => Object.values(cargarDatos().lecciones.porId).map((x) => x.titulo);
 const citasDe = (texto) => titulosDeLecciones().filter((t) => texto.includes("«" + t + "»"));
@@ -41,12 +42,10 @@ const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARC
   assert.equal(tipos.filter((t) => t === "idea").length, 1, "una sola idea clave");
   assert.ok(tipos.indexOf("idea") < tipos.indexOf("subtitulo"), "la idea clave va antes del primer apartado");
   assert.equal(tipos.filter((t) => t === "pruebalo").length, 1, "un solo «Pruébalo hoy»");
-  const detras = l.bloques.slice(tipos.indexOf("pruebalo") + 1);
-  assert.ok(detras.length <= 1, "el «Pruébalo hoy» va al final");
+  assert.equal(tipos.at(-1), "pruebalo", "el «Pruébalo hoy» es lo último");
   if (sigue) {
-    assert.equal(detras.length, 1, "termina con «Para seguir»");
-    assert.equal(detras[0].texto, "Para seguir: «" + sigue + "».", "«Para seguir» lleva una sola lección");
-    assert.ok(titulosDeLecciones().includes(sigue), "«" + sigue + "» es una lección que existe");
+    const s = siguienteEnRuta(cargarDatos(), l.id, null);
+    assert.equal(s && s.titulo, sigue, "detrás, en la ruta, va «" + sigue + "»");
   }
   // Sin pie, salvo los dibujos de `pies`, cuyo pie dice lo que el dibujo no (como la leyenda de «modos»)
   l.bloques.filter((b) => b.tipo === "dibujo").forEach((b) => assert.equal(Object.hasOwn(b, "pie"), pies.includes(b.id), "el dibujo «" + b.id + "» " + (pies.includes(b.id) ? "lleva su pie" : "no lleva un pie que repita lo que dice")));
@@ -125,7 +124,7 @@ prueba("lecciones: Luz difícil: contraluz, siluetas y flash (nivel medio: ver a
 
 prueba("lecciones: Editar tus fotos (nivel medio, nueva: un orden, cuándo parar, preajustes y un retrato en Snapseed)", () => {
   const l = cargarDatos().lecciones.porId["edicion-basica"];
-  const texto = conPlantilla(l, { titulo: "Editar tus fotos", nivel: "defiendo", dibujos: ["edicion"], marcas: MARCAS_SIN_IPHONE, sigue: "RAW y color" });
+  const texto = conPlantilla(l, { titulo: "Editar tus fotos", nivel: "defiendo", dibujos: ["edicion"], marcas: MARCAS_SIN_IPHONE, sigue: "La luna" });
   [/copia/i, /RAW/, /recorta/i, /endereza/i, /histograma/i, /luces/i, /sombras/i, /contraste/i, /balance de blancos/i, /saturación/i, /nitidez/i, /halos/i, /naranja/i, /preajuste/i,
     /Snapseed/, /gratuita/i, /no es destructiva/i, /cambian según/i, /Recortar y girar/, /Ajustar/, /Selectivo/, /Retrato/, /Suavizar piel/, /Aclarar ojos/, /Destacar rostro/, /Revelado RAW/,
     /porcelana/i, /se reconoce/i, /permiso/i, /Un ejemplo: editar un retrato/
@@ -144,11 +143,9 @@ prueba("lecciones: RAW y color (nivel experto: qué son, qué ganas con cada uno
   assert.ok(!/Snapseed|Un ejemplo: editar un retrato/.test(texto), "la edición va en «Editar tus fotos»");
 });
 
-prueba("lecciones: «Ajustes y equipo» y «Composición, luz y edición» llevan las lecciones partidas en su sitio, y El modo manual y Editar tus fotos existen en todos los idiomas", () => {
-  const { indice } = cargarDatos().lecciones;
-  const g = (id) => indice.grupos.find((x) => x.id === id);
-  assert.deepEqual(g("ajustes").lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "modos-de-medicion", "modos-de-enfoque", "distancias-focales"]);
-  assert.deepEqual(g("composicion-y-luz").lecciones, ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "contraluz-y-siluetas", "edicion-basica", "raw-y-jpeg"]);
+prueba("lecciones: El modo manual y Editar tus fotos están en su nivel (experto y medio) y existen en todos los idiomas", () => {
+  const n = cargarDatos().lecciones.indice.niveles;
+  assert.ok(n[2].lecciones.includes("el-manual-de-verdad") && n[1].lecciones.includes("edicion-basica"));
   for (const idioma of ["es", "en"]) {
     const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
     ["el-manual-de-verdad", "edicion-basica"].forEach((id) => assert.ok(ids.includes(id), idioma + ": " + id + " existe"));
@@ -197,16 +194,15 @@ prueba("lecciones: Comida (nivel medio, nueva: la luz de lado, el ángulo según
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: «Tipos de fotografía» lleva Macro y Comida por separado, todas para todos, y Comida existe en todos los idiomas", () => {
+prueba("lecciones: Macro y Comida van por separado y cierran el nivel medio, las dos para todos, y Comida existe en todos los idiomas", () => {
   const { indice, porId } = cargarDatos().lecciones;
-  const g = indice.grupos.find((x) => x.id === "tipos");
-  assert.deepEqual(g.lecciones, ["fotografia-de-paisaje", "fotografia-urbana", "fotografia-de-retrato", "fotografia-de-mascotas", "fotografia-macro", "fotografia-de-comida"]);
-  g.lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
+  assert.deepEqual(indice.niveles[1].lecciones.slice(-2), ["fotografia-macro", "fotografia-de-comida"]);
+  ["fotografia-macro", "fotografia-de-comida"].forEach((id) => assert.equal(porId[id].para, "todos", id));
   for (const idioma of ["es", "en"]) assert.ok(Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId).includes("fotografia-de-comida"), idioma + ": Comida existe");
 });
 
 prueba("lecciones: Atardecer y amanecer (nivel principiante: llegar antes, que el cielo no salga blanco y algo delante; sin la luna)", () => {
-  const texto = conPlantilla(cargarDatos().lecciones.porId["atardecer-y-amanecer"], { titulo: "Atardecer y amanecer", nivel: "empiezo", dibujos: ["sol"], sigue: "La luna" });
+  const texto = conPlantilla(cargarDatos().lecciones.porId["atardecer-y-amanecer"], { titulo: "Atardecer y amanecer", nivel: "empiezo", dibujos: ["sol"], sigue: "Retrato y familia" });
   [/Hoy/, /antes/i, /después/i, /al revés/i, /compensación/i, /-1/, /-2/, /toca el cielo/i, /baja el brillo/i, /silueta/i, /primer plano/i, /tercio/i,
     /gran angular/i, /tele/i, /nunca mires al sol/i, /receta/i, /brújula/i, /hora azul/i, /apoya/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -215,7 +211,7 @@ prueba("lecciones: Atardecer y amanecer (nivel principiante: llegar antes, que e
 });
 
 prueba("lecciones: La luna (nivel medio, nueva: medir solo la luna, ajustes de partida, el tele y el móvil)", () => {
-  const texto = conPlantilla(cargarDatos().lecciones.porId["fotografiar-la-luna"], { titulo: "La luna", nivel: "defiendo", dibujos: ["luna"], sigue: "Noche y larga exposición" });
+  const texto = conPlantilla(cargarDatos().lecciones.porId["fotografiar-la-luna"], { titulo: "La luna", nivel: "defiendo", dibujos: ["luna"], sigue: "Ciudad y arquitectura" });
   [/brillante/i, /cielo muy oscuro/i, /medición puntual/i, /elige una/i, /manual/i, /ISO 100/, /f\/11/, /1\/125 s/, /f\/8/, /1\/250 s/, /luna llena/i, /histograma/i, /cráteres/i,
     /medio grado/i, /400 mm/, /recórtala|recorta/i, /enfoca a mano/i, /lupa/i, /luna creciente fina|luna fina/i, /luz de la Tierra/i, /toca la luna/i, /baja el brillo/i, /modo noche/i, /paisaje/i, /Hoy/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -251,11 +247,11 @@ prueba("lecciones: Estrellas (nivel experto, nueva: un cielo oscuro, la cámara 
   assert.ok(!/filtro ND|Bulb|sedoso/i.test(texto), "la larga exposición tiene su lección");
 });
 
-prueba("lecciones: «Sol, luna y noche» lleva Noche y Estrellas por separado, todas para todos, y Estrellas existe en todos los idiomas", () => {
+prueba("lecciones: Noche y Estrellas van por separado y seguidas en el nivel experto, las dos para todos, y Estrellas existe en todos los idiomas", () => {
   const { indice, porId } = cargarDatos().lecciones;
-  const g = indice.grupos.find((x) => x.id === "cielo");
-  assert.deepEqual(g.lecciones, ["atardecer-y-amanecer", "fotografiar-la-luna", "fotografia-nocturna", "astrofotografia"]);
-  g.lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
+  const experto = indice.niveles[2].lecciones;
+  assert.equal(experto.indexOf("astrofotografia"), experto.indexOf("fotografia-nocturna") + 1);
+  ["fotografia-nocturna", "astrofotografia"].forEach((id) => assert.equal(porId[id].para, "todos", id));
   for (const idioma of ["es", "en"]) {
     const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
     assert.ok(ids.includes("astrofotografia"), idioma + ": Estrellas existe");
@@ -305,23 +301,21 @@ prueba("lecciones: Tu mirada: series y estilo propio (nivel experto, nueva: qué
   const texto = conPlantilla(l, { titulo: "Tu mirada: series y estilo propio", nivel: "controlo", dibujos: [], marcas: /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom|Photoshop|Instagram|VSCO|TikTok)\b/ });
   assert.deepEqual(fotosDe(l), ["ria-serie"]);
   assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
-  assert.equal(l.bloques.at(-1).tipo, "pruebalo", "es la última de la ruta: termina en su «Pruébalo hoy»");
+  assert.equal(siguienteEnRuta(cargarDatos(), "tu-mirada", null), null, "es la última de la ruta: no lleva «Siguiente»");
   [/serie/i, /tema/i, /juntas/i, /la misma luz/i, /gama de color/i, /encuadrar/i, /plano general/i, /detalle/i, /volver/i, /reglas/i, /blanco y negro/i, /preajuste/i, /misma familia/i,
     /pocas y buenas/i, /el orden también cuenta/i, /estilo/i, /decisiones repetidas/i, /mejores fotos/i, /en común/i, /otros fotógrafos/i, /un efecto no es un estilo/i, /álbum/i, /cinco fotos/i,
     /«Editar tus fotos»/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: «Domina la fotografía» reúne las cuatro de PRO, en el orden de la ruta, para todos y en todos los idiomas", () => {
+prueba("lecciones: las cuatro de PRO cierran el nivel experto, en el orden de la ruta, para todos y en todos los idiomas", () => {
   const { indice, porId } = cargarDatos().lecciones;
-  const g = indice.grupos.find((x) => x.id === "mirada");
-  assert.ok(g, "existe el grupo");
-  assert.equal(g.titulo, "Domina la fotografía");
-  assert.deepEqual(g.lecciones, ["distancia-altura-y-formato", "composicion-avanzada", "la-luz-como-herramienta", "tu-mirada"]);
-  g.lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
+  const pro = ["distancia-altura-y-formato", "composicion-avanzada", "la-luz-como-herramienta", "tu-mirada"];
+  assert.deepEqual(indice.niveles[2].lecciones.slice(-4), pro);
+  pro.forEach((id) => assert.equal(porId[id].para, "todos", id));
   for (const idioma of ["es", "en"]) {
     const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
-    g.lecciones.forEach((id) => assert.ok(ids.includes(id), idioma + ": " + id + " existe"));
+    pro.forEach((id) => assert.ok(ids.includes(id), idioma + ": " + id + " existe"));
   }
 });
 
@@ -343,25 +337,23 @@ prueba("lecciones: Composición (nivel principiante: el sujeto, los tercios, ace
 
 prueba("lecciones: La luz: dura, suave, dorada y azul (nivel principiante: cómo es la luz, cómo suavizarla, cuándo usar cada una y las dos horas del día)", () => {
   const l = cargarDatos().lecciones.porId["luz-dura-y-luz-suave"];
-  const texto = conPlantilla(l, { titulo: "La luz: dura, suave, dorada y azul", nivel: "empiezo", dibujos: ["luzdura", "horas"], sigue: "Atardecer y amanecer" });
+  const texto = conPlantilla(l, { titulo: "La luz: dura, suave, dorada y azul", nivel: "empiezo", dibujos: ["luzdura", "horas"], sigue: "El móvil: tocar, luz baja y zoom" });
   [/sombra/i, /tamaño/i, /mediodía/i, /nublado/i, /ventana/i, /cortina/i, /pared blanca/i, /retrato/i, /blanco y negro/i, /piel/i, /flash/i,
     /hora dorada/i, /hora azul/i, /Hoy/, /balance de blancos/i, /apoya/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: «Para el móvil» y «Composición, luz y edición» tienen las lecciones unidas, y las de composición, luz y edición son para todos", () => {
+prueba("lecciones: el nivel principiante empieza por Composición y La luz, para todos, y lleva El móvil, la única para móvil", () => {
   const { indice, porId } = cargarDatos().lecciones;
-  const g = (id) => indice.grupos.find((x) => x.id === id);
-  assert.deepEqual(g("movil").lecciones, ["toca-para-enfocar-y-exponer"]);
-  assert.equal(g("composicion-y-luz").titulo, "Composición, luz y edición");
-  assert.deepEqual(g("composicion-y-luz").lecciones, ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "contraluz-y-siluetas", "edicion-basica", "raw-y-jpeg"]);
-  g("composicion-y-luz").lecciones.forEach((l) => assert.equal(porId[l].para, "todos", l));
-  ["composicion", "luz", "despues", "lugares", "personas", "cerca-noche"].forEach((id) => assert.equal(g(id), undefined, "el grupo «" + id + "» ya no existe"));
+  const principiante = indice.niveles[0].lecciones;
+  assert.deepEqual(principiante.slice(0, 3), ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "toca-para-enfocar-y-exponer"]);
+  ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave"].forEach((id) => assert.equal(porId[id].para, "todos", id));
+  assert.equal(porId["toca-para-enfocar-y-exponer"].para, "movil");
 });
 
 prueba("lecciones: Paisaje y viajes (nivel principiante: tres planos, el horizonte en un tercio, todo nítido, madrugar, otro punto de vista y respeto)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-paisaje"];
-  const texto = conPlantilla(l, { titulo: "Paisaje y viajes", nivel: "empiezo", dibujos: ["paisaje", "viajes"], sigue: "Ciudad y arquitectura" });
+  const texto = conPlantilla(l, { titulo: "Paisaje y viajes", nivel: "empiezo", dibujos: ["paisaje", "viajes"], sigue: "Modos: apertura, tiempo e ISO" });
   [/primer plano/i, /plano medio/i, /fondo/i, /tercio/i, /cuadrícula/i, /modo paisaje/i, /f\/11/, /apoya/i, /mediodía/i, /hora dorada/i, /menos gente/i, /punto de vista/i,
     /detalle/i, /una persona/i, /tamaño/i, /pregunta antes/i, /saludar/i, /costumbres/i, /0,5x/, /pellizc/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -370,7 +362,7 @@ prueba("lecciones: Paisaje y viajes (nivel principiante: tres planos, el horizon
 
 prueba("lecciones: Retrato y familia (nivel principiante: luz suave, ojos nítidos, fondo, distancia y altura, hablar, y con niños a su altura y sin posar)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-retrato"];
-  const texto = conPlantilla(l, { titulo: "Retrato y familia", nivel: "empiezo", dibujos: ["retrato", "familia"], sigue: "Luz difícil: contraluz, siluetas y flash" });
+  const texto = conPlantilla(l, { titulo: "Retrato y familia", nivel: "empiezo", dibujos: ["retrato", "familia"], sigue: "Paisaje y viajes" });
   [/ventana/i, /sombra/i, /nublado/i, /hora dorada/i, /sol fuerte/i, /ojo/i, /fondo sencillo/i, /aleja a la persona del fondo/i, /borroso/i, /modo retrato/i, /gran angular/i, /nariz/i,
     /zoom/i, /altura de sus ojos/i, /habla/i, /niños/i, /patata/i, /jugar/i, /detalles/i, /manos/i, /divertido/i, /guarda la cámara/i, /pelo/i, /2x o 3x/, /la luz es la de arriba/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -385,14 +377,14 @@ prueba("lecciones: Retrato y familia (nivel principiante: luz suave, ojos nítid
   }
 });
 
-prueba("lecciones: «Tipos de fotografía» va detrás de «Sol, luna y noche» y solo la sigue «Domina la fotografía», y las lecciones de origen que se unieron el 14 dic ya no existen en ningún idioma", () => {
-  const { indice } = cargarDatos().lecciones;
-  // Las de nivel experto sobre la mirada (17 dic 2026) cierran la lista, como cierran la ruta
-  assert.deepEqual(indice.grupos.map((x) => x.titulo).slice(-3), ["Sol, luna y noche", "Tipos de fotografía", "Domina la fotografía"]);
-  // Las lecciones del grupo, en «Tipos de fotografía» lleva Macro y Comida por separado. Comida (`fotografia-de-comida`) se unió el 14 dic
-  // y volvió el 17 dic como lección propia, al partir «De cerca: macro y comida»
+prueba("lecciones: ninguna lleva ya «Para seguir» (ni «Related» en inglés): lo sustituye «Siguiente»; y las lecciones de origen que se unieron el 14 dic ya no existen", () => {
   for (const idioma of ["es", "en"]) {
-    const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
+    const { porId } = cargarDatos(carpetaDeIdioma(idioma)).lecciones;
+    Object.values(porId).forEach((l) => {
+      assert.equal(l.bloques.at(-1).tipo, "pruebalo", idioma + "/" + l.id + ": el «Pruébalo hoy» es lo último");
+      assert.ok(!l.bloques.some((b) => b.tipo === "parrafo" && /^(Para seguir|Related):/.test(b.texto)), idioma + "/" + l.id + ": sin «Para seguir»");
+    });
+    const ids = Object.keys(porId);
     ["fotografia-de-viajes", "fotografia-de-arquitectura", "familia-y-ninos", "fauna-y-aves", "fotografia-deportiva"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " ya no existe"));
   }
 });

@@ -101,7 +101,7 @@ details.licencia { margin-top: 10px; padding: 4px 16px; background: var(--tarjet
 details.licencia summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-height: 44px; padding: 8px 0; box-sizing: border-box; cursor: pointer; font: 700 1rem/1.3 var(--cuerpo); }
 details.licencia summary small { color: var(--suave); font: 500 0.90625rem/1.3 var(--cuerpo); }
 details.licencia pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--suave); font: 0.8125rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-/* El buscador de Aprender, su estado («Lecciones: 3»), los términos del glosario que salen al buscar y el contador de «Empieza aquí» */
+/* El buscador de Aprender, su estado («Lecciones: 3») y los términos del glosario que salen al buscar */
 .buscador { position: relative; margin: 0 0 8px; }
 .buscador input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 48px 10px 14px; border: 1px solid var(--borde); border-radius: 12px; background: var(--tarjeta); color: var(--texto); font: 1rem/1.3 var(--cuerpo); -webkit-appearance: none; appearance: none; }
 .buscador input::placeholder { color: var(--suave); opacity: 1; }
@@ -117,3 +117,30 @@ details.licencia pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: a
 .glosario-res dt { font: 700 1.0625rem/1.25 var(--cuerpo); }
 .glosario-res dd { margin: 4px 0 0; color: var(--suave); font-size: 0.9375rem; line-height: 1.45; }
 .lec-r strong { color: var(--texto); font-weight: 700; }
+/* La ruta de Aprender: cada nivel es un desplegable (el de la persona, abierto) con su número, «Tu nivel», el título, el subtítulo y el contador de
+   vistas con una barra; dentro, sus lecciones. La flecha se dibuja con dos bordes porque la letra no la tiene. */
+details.nivel { margin: 0 0 14px; }
+details.nivel > summary { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 44px 14px 16px; list-style: none; cursor: pointer; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; }
+details.nivel > summary::-webkit-details-marker { display: none; }
+details.nivel > summary::after { content: ""; position: absolute; right: 18px; top: 22px; width: 10px; height: 10px; border-right: 2.5px solid var(--suave); border-bottom: 2.5px solid var(--suave); transform: rotate(45deg); }
+details.nivel[open] > summary { margin-bottom: 10px; }
+details.nivel[open] > summary::after { top: 27px; transform: rotate(-135deg); }
+details.nivel > summary:focus-visible { outline: 3px solid var(--azul-hora); outline-offset: 2px; }
+.nivel-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.nivel-num { color: var(--suave); font: 800 0.8125rem/1.2 var(--cuerpo); text-transform: uppercase; letter-spacing: 0.06em; }
+.nivel-tuyo { padding: 2px 9px; border-radius: 999px; background: var(--texto); color: var(--tarjeta); font: 800 0.8125rem/1.3 var(--cuerpo); }
+/* «Nueva» o «Actualizada» en la cabecera de un nivel: como en las filas, pero en línea con «Nivel N» */
+.nivel-novedad { margin: 0; padding: 1px 8px; }
+.nivel-t { font: 400 1.5rem/1.2 var(--display); overflow-wrap: anywhere; } /* con la letra muy grande, una palabra larga («Principiante») se parte antes que salirse */
+.nivel-sub { color: var(--suave); font-size: 0.9375rem; line-height: 1.4; }
+.nivel-progreso { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--suave); font: 700 0.875rem/1.3 var(--cuerpo); }
+.nivel-barra { flex: 0 0 96px; height: 6px; border-radius: 3px; background: var(--gris-fondo); overflow: hidden; }
+.nivel-barra span { display: block; height: 100%; border-radius: 3px; background: var(--verde); }
+/* «Siguiente» al final de la lección: una tarjeta con la lección que va detrás en la ruta (y «Siguiente nivel: …» si cambia de nivel) */
+.siguiente { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; min-height: 44px; margin: 18px 0 6px; padding: 14px 44px 14px 16px; box-sizing: border-box; background: var(--tarjeta); border: 2px solid var(--texto); border-radius: 16px; color: var(--texto); text-decoration: none; }
+.siguiente::after { content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; margin-top: -6px; border-right: 2.5px solid var(--texto); border-bottom: 2.5px solid var(--texto); transform: rotate(-45deg); }
+.siguiente:focus-visible { outline: 3px solid var(--azul-hora); outline-offset: 2px; }
+.sig-rotulo { grid-column: 1 / -1; color: var(--suave); font: 800 0.8125rem/1.2 var(--cuerpo); text-transform: uppercase; letter-spacing: 0.06em; }
+.sig-t { font: 700 1.125rem/1.25 var(--cuerpo); overflow-wrap: anywhere; }
+.sig-min { color: var(--suave); font: 600 0.875rem/1.2 var(--cuerpo); white-space: nowrap; }
+.fin-ruta { margin: 18px 0 6px; color: var(--suave); }

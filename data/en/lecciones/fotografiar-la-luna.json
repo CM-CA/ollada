@@ -70,10 +70,6 @@
     {
       "tipo": "pruebalo",
       "texto": "When Today says the moon is high, take three photos: one with the camera's exposure, another with spot metering on the moon and another in manual at 1/125 s, f/11 and ISO 100. Compare them. With a phone, take one without touching anything and another tapping the moon and lowering the brightness."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Night and long exposure”."
     }
   ]
 }

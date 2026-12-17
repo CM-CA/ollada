@@ -9,30 +9,44 @@ const filaDe = (porId, id) => {
   return { id, titulo: l.titulo, resumen: l.resumen, minutos: l.minutos, para: l.para, revision: revisionDe(l) };
 };
 
-// La lista agrupada, con lo que se ve de cada lección en su fila.
-export function listaDeLecciones(config) {
-  const { indice, porId } = config.lecciones;
-  return indice.grupos.map((g) => ({
-    id: g.id, titulo: g.titulo, subtitulo: g.subtitulo,
-    lecciones: g.lecciones.map((id) => filaDe(porId, id))
-  }));
-}
-
-// «Empieza aquí»: lo básico, que repite lecciones de los grupos. Con el equipo de la persona («movil» o «camara», lo que respondió en Hoy)
-// salen las que son para todos o para ese equipo (una rueda de modos no existe en un móvil); con cualquier otro valor, que es no saberlo, salen todas.
-export function empiezaAqui(config, equipo) {
-  const { indice, porId } = config.lecciones;
+// La ruta de Aprender (lecciones.json → niveles): los niveles del perfil, en orden, y en cada uno sus lecciones en el orden de la ruta.
+// Con el equipo de la persona («movil» o «camara», lo que respondió en Hoy) solo salen las que son para todos o para ese equipo (una rueda de
+// modos no existe en un móvil); con cualquier otro valor, que es no saberlo, salen todas.
+const sirveA = (equipo) => {
   const conocido = equipo === "movil" || equipo === "camara";
-  return {
-    id: "empieza", titulo: indice.empieza.titulo, subtitulo: indice.empieza.subtitulo,
-    lecciones: indice.empieza.lecciones.map((id) => filaDe(porId, id)).filter((l) => !conocido || l.para === "todos" || l.para === equipo)
-  };
+  return (fila) => !conocido || fila.para === "todos" || fila.para === equipo;
+};
+const nivelDe = (n, i) => ({ id: n.id, numero: i + 1, titulo: n.titulo });
+
+export function rutaPorNiveles(config, equipo) {
+  const { indice, porId } = config.lecciones;
+  const sirve = sirveA(equipo);
+  return indice.niveles.map((n, i) => ({ ...nivelDe(n, i), subtitulo: n.subtitulo, lecciones: n.lecciones.map((id) => filaDe(porId, id)).filter(sirve) }));
 }
 
-// Todas las lecciones, en el orden de la lista, con lo que hace falta para saber cuáles son nuevas o están actualizadas: { id, revision }
+// El nivel por el que se empieza: el del perfil si se respondió y existe; si no, el primero (principiante)
+export function nivelDeInicio(config, perfil) {
+  const niveles = config.lecciones.indice.niveles;
+  const respondido = !!perfil && Array.isArray(perfil.respondidas) && perfil.respondidas.includes("nivel");
+  return respondido && niveles.some((n) => n.id === perfil.nivel) ? perfil.nivel : niveles[0].id;
+}
+
+// «Siguiente»: la lección que va detrás en la ruta y sirve para el equipo de la persona, con su nivel y si es de otro nivel; null en la última
+// (o con un id que no está en la ruta). Desde una lección de otro equipo, abierta con el buscador, también lleva a la siguiente que sí sirve.
+export function siguienteEnRuta(config, id, equipo) {
+  const { indice, porId } = config.lecciones;
+  const sirve = sirveA(equipo);
+  const pasos = indice.niveles.flatMap((n, i) => n.lecciones.map((x) => ({ id: x, nivel: nivelDe(n, i) })));
+  const pos = pasos.findIndex((p) => p.id === id);
+  if (pos < 0) return null;
+  const sig = pasos.slice(pos + 1).find((p) => sirve(filaDe(porId, p.id)));
+  return sig ? { ...filaDe(porId, sig.id), nivel: sig.nivel, cambiaNivel: sig.nivel.id !== pasos[pos].nivel.id } : null;
+}
+
+// Todas las lecciones, en el orden de la ruta, con lo que hace falta para saber cuáles son nuevas o están actualizadas: { id, revision }
 export function todasLasLecciones(config) {
   const { indice, porId } = config.lecciones;
-  return indice.grupos.flatMap((g) => g.lecciones.map((id) => ({ id, revision: revisionDe(porId[id]) })));
+  return indice.niveles.flatMap((n) => n.lecciones.map((id) => ({ id, revision: revisionDe(porId[id]) })));
 }
 
 // Una lección completa, o null si no existe. Solo cuentan las lecciones propias de `porId`: «constructor» o «__proto__» no son lecciones.
@@ -52,6 +66,9 @@ const MAX_ECO = 60;
 export const textoSinResultados = (config, q) => poner(config.lecciones.indice.etiquetas.sinResultados, { q: q.length > MAX_ECO ? q.slice(0, MAX_ECO) + "…" : q });
 export const textoProgreso = (config, n, total) => poner(config.lecciones.indice.etiquetas.progreso, { n, total });
 export const textoResultados = (config, n) => poner(config.lecciones.indice.etiquetas.resultados, { n });
+// «Nivel 2» y «Siguiente nivel: Medio»
+export const textoNivel = (config, n) => poner(config.lecciones.indice.etiquetas.nivel, { n });
+export const textoSiguienteNivel = (config, nivel) => poner(config.lecciones.indice.etiquetas.siguienteNivel, { nivel });
 
 // El índice de apartados de una lección: sus subtítulos, en orden, con la posición de su bloque (para saltar a él) y sin las marcas del glosario.
 // Con menos de tres apartados no hay índice: no hace falta para moverse por un texto corto.

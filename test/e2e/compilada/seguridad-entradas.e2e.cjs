@@ -101,7 +101,7 @@ ejecutar("seguridad-entradas", async ({ b, base }) => {
       if (nombre === "lugar con HTML en el nombre") ok(await p.evaluate(() => document.body.innerText.includes("<img src=x")), etiqueta + ": el nombre se ve tal cual, como texto");
       // Y se puede seguir usando: Aprender y el aviso legal abren, y al volver a Hoy la app responde
       await p.evaluate(() => { location.hash = "#/aprender"; });
-      await p.waitForSelector("ol.lecciones a", { timeout: 5000 }).catch(() => null);
+      await p.waitForSelector("details.nivel > summary", { timeout: 5000 }).catch(() => null);
       ok(await p.locator("ol.lecciones a").count() > 0, etiqueta + ": Aprender sigue funcionando");
       await p.evaluate(() => { location.hash = "#/aviso-legal"; });
       ok(await p.locator(".aviso").count() === 1, etiqueta + ": el aviso legal abre");

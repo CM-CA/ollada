@@ -92,10 +92,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Pon la cámara en M sobre algo firme y ajusta hasta que el indicador marque 0. Haz una foto, otra con el tiempo doble y otra con la mitad. Compara cuánto cambia la claridad: eso es un paso de luz."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «RAW y color»."
     }
   ]
 }
