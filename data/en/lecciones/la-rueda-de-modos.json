@@ -148,10 +148,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Put the camera in Av and take three photos of something close with the background far away: with the widest aperture, a middle one and the narrowest. Compare the background and look at which shutter speed the camera chose for each one."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Metering and checking the light”."
     }
   ]
 }

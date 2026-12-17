@@ -29,6 +29,6 @@ export function cargarDeDisco(carpeta = CARPETA_DATOS) {
   });
   const indiceLecciones = leer("lecciones.json");
   const porId = {};
-  (indiceLecciones.grupos || []).forEach((g) => (g.lecciones || []).forEach((id) => { porId[id] = leer("lecciones/" + id + ".json"); }));
+  (indiceLecciones.niveles || []).forEach((n) => (n.lecciones || []).forEach((id) => { porId[id] = leer("lecciones/" + id + ".json"); }));
   return { comun: leer("comun.json"), indice, generos, perfil: leer("perfil.json"), glosario: leer("glosario.json"), dibujos: leer("dibujos.json"), recetas, lecciones: { indice: indiceLecciones, porId } };
 }

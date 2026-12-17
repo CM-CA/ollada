@@ -22,7 +22,7 @@ if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
 // Las medidas de cada foto salen de src/fotos/index.js (un módulo ES: se lee como texto para no mezclar formatos)
 const FOTOS = Function("return {" + fs.readFileSync(path.join(RAIZ, "src", "fotos", "index.js"), "utf8").split("export const FOTOS = {")[1].split("};")[0] + "}")();
 // Las lecciones de un idioma que llevan fotos: [id de la lección, bloques «foto» en orden]
-const conFotos = (idioma) => leerDatos(idioma, "lecciones.json").grupos.flatMap((g) => g.lecciones)
+const conFotos = (idioma) => leerDatos(idioma, "lecciones.json").niveles.flatMap((n) => n.lecciones)
   .map((id) => [id, leerDatos(idioma, "lecciones", id + ".json").bloques.filter((b) => b.tipo === "foto")]).filter(([, f]) => f.length);
 
 // Espera a que cada foto de la lección esté descargada (son lazy: se lleva cada una a la pantalla)

@@ -3,7 +3,7 @@
   import { etiquetaMinutos } from "../nucleo/lecciones.js";
   import { etiquetaDeLeccion, leccionVista } from "../estado/lecciones.svelte.js";
 
-  // Una fila de la lista de Aprender (en un grupo, en «Empieza aquí» o entre los resultados): la marca (Nueva, Actualizada o Vista), el título,
+  // Una fila de la lista de Aprender (en un nivel de la ruta o entre los resultados): la marca (Nueva, Actualizada o Vista), el título,
   // la duración y una línea de texto, que es el resumen de la lección o, en los resultados, su idea clave (con su rótulo).
   let { leccion, detalle, rotulo = "" } = $props();
   const et = config.lecciones.indice.etiquetas;

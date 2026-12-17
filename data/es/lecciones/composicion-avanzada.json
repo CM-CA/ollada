@@ -85,10 +85,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Haz dos fotos del mismo sitio: una con tres capas (algo cerca, algo en medio y algo lejos) y otra con un sujeto pequeño rodeado de cielo, agua o pared. ¿Cuál cuenta mejor el sitio?"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «La luz como herramienta: dirección y sombras»."
     }
   ]
 }

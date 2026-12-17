@@ -85,10 +85,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Take two photos of the same place: one with three layers (something near, something in the middle and something far) and another with a small subject surrounded by sky, water or wall. Which one tells the place better?"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Light as a tool: direction and shadows”."
     }
   ]
 }

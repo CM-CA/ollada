@@ -154,4 +154,14 @@ async function ejecutar(nombre, cuerpo, opcionesServidor) {
   process.exit(fallos ? 1 : 0);
 }
 
-module.exports = { RAIZ, VIGO, PONTE, LUGAR, PERFIL, leerDatos, playwright, servir, urlHoy, simulada, previsionConCambios, nuevaPagina, ok, titulo, ejecutar };
+// Aprender es una ruta en tres niveles (tanda 6, 17 dic 2026): el nivel de la persona va abierto y los demás plegados, con sus lecciones en la página
+// pero sin verse. Para esperar a Aprender basta con los niveles; para tocar una lección desde la lista, antes se abre su nivel si está plegado.
+const esperarAprender = (p) => p.waitForSelector("details.nivel > summary");
+async function tocarLeccion(p, id) {
+  const enlace = "ol.lecciones a[href='#/aprender/" + id + "']";
+  const plegado = await p.$eval(enlace, (a) => { const d = a.closest("details.nivel"); return d && !d.open ? d.dataset.nivel : null; });
+  if (plegado) await p.click("details.nivel[data-nivel='" + plegado + "'] > summary");
+  await p.click(enlace);
+}
+
+module.exports = { RAIZ, VIGO, PONTE, LUGAR, PERFIL, leerDatos, playwright, servir, urlHoy, simulada, previsionConCambios, nuevaPagina, ok, titulo, ejecutar, esperarAprender, tocarLeccion };

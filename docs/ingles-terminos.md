@@ -28,6 +28,10 @@ Los términos que se repiten en `data/en/` y en `src/idioma/en.js`, para que se 
 | histograma | histogram |
 | verticales convergentes | converging verticals |
 | punto de fuga | vanishing point |
+| la ruta (de principiante a PRO, en Aprender) | the path |
+| Nivel 1, Tu nivel | Level 1, Your level |
+| Principiante, Medio, Experto (los niveles, como en el perfil) | Beginner, Intermediate, Expert |
+| Siguiente, Siguiente nivel: Medio | Next, Next level: Intermediate |
 | distancia focal | focal length (gran angular: wide angle; tele: telephoto) |
 | filtro ND (densidad neutra) | ND (neutral density) filter |
 | enfoque simple | single focus (AF-S, One Shot) |

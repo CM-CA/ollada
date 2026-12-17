@@ -10,7 +10,7 @@
  * `compilada/dibujos.e2e.cjs` y, en inglés, que no quede español en ellos, la prueba del inglés (que pide `conDibujos`).
  */
 "use strict";
-const { LUGAR, nuevaPagina } = require("./ayudas.cjs");
+const { LUGAR, nuevaPagina, leerDatos } = require("./ayudas.cjs");
 
 const MOVIL = { equipo: "movil", marca: "desconocida", objetivos: [], tripode: "no", nivel: "empiezo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const CAMARA = { equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
@@ -98,10 +98,10 @@ async function recorrer({ b, base, locale = "es-ES", viewport, conDibujos = fals
   // Aprender y cada lección (con su primer término del glosario abierto)
   {
     const { ctx, p } = await ab({ perfil: MOVIL, lugar: LUGAR });
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones a");
+    await p.goto(base + "#/aprender"); await p.waitForSelector("details.nivel > summary");
     salida["aprender"] = await texto(p, conDibujos);
-    // «Empieza aquí» repite lecciones de los grupos: cada una se recorre una vez
-    const ids = [...new Set(await p.$$eval("ol.lecciones a", (as) => as.map((a) => a.getAttribute("href").replace("#/aprender/", ""))))];
+    // Todas las lecciones, en el orden de la ruta: el perfil es de móvil y su ruta no trae las de cámara, que se abren desde el buscador
+    const ids = leerDatos("es", "lecciones.json").niveles.flatMap((n) => n.lecciones);
     for (const id of ids) {
       await p.goto(base + "#/aprender/" + id); await p.waitForSelector(".bloque-parrafo, .bloque-lista");
       salida["leccion/" + id] = await texto(p, conDibujos);

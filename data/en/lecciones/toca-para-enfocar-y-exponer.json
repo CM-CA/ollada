@@ -97,10 +97,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Point at a window from inside your home. Take a photo tapping the bright part (outside) and another tapping the dark part (inside). Then repeat the first one lowering the brightness a little more. Compare how much the whole photo changes."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Sunset and sunrise”."
     }
   ]
 }

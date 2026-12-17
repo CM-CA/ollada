@@ -26,79 +26,54 @@
     "resultados": "Lecciones: {n}",
     "sinResultados": "No hay nada sobre «{q}». Prueba con otra palabra, por ejemplo ISO, enfoque o contraluz.",
     "progreso": "{n} de {total} vistas",
-    "indice": "En esta lección"
+    "indice": "En esta lección",
+    "nivel": "Nivel {n}",
+    "tuNivel": "Tu nivel",
+    "siguiente": "Siguiente",
+    "siguienteNivel": "Siguiente nivel: {nivel}",
+    "finRuta": "Has llegado al final de la ruta. Repasa cualquier lección cuando quieras o búscala en Aprender."
   },
-  "empieza": {
-    "titulo": "Empieza aquí",
-    "subtitulo": "Lo básico, para quien empieza.",
-    "lecciones": [
-      "la-rueda-de-modos",
-      "toca-para-enfocar-y-exponer",
-      "lo-basico-de-la-composicion"
-    ]
-  },
-  "grupos": [
+  "niveles": [
     {
-      "id": "ajustes",
-      "titulo": "Ajustes y equipo",
-      "subtitulo": "Para recordar qué hace cada ajuste y cuándo usarlo.",
-      "lecciones": [
-        "la-rueda-de-modos",
-        "el-manual-de-verdad",
-        "modos-de-medicion",
-        "modos-de-enfoque",
-        "distancias-focales"
-      ]
-    },
-    {
-      "id": "movil",
-      "titulo": "Para el móvil",
-      "subtitulo": "Para quien dispara con el móvil.",
-      "lecciones": [
-        "toca-para-enfocar-y-exponer"
-      ]
-    },
-    {
-      "id": "composicion-y-luz",
-      "titulo": "Composición, luz y edición",
-      "subtitulo": "Cómo ordenar la foto, aprovechar la luz y editarla.",
+      "id": "empiezo",
+      "titulo": "Principiante",
+      "subtitulo": "Mejores fotos sin tocar ajustes.",
       "lecciones": [
         "lo-basico-de-la-composicion",
         "luz-dura-y-luz-suave",
+        "toca-para-enfocar-y-exponer",
+        "atardecer-y-amanecer",
+        "fotografia-de-retrato",
+        "fotografia-de-paisaje"
+      ]
+    },
+    {
+      "id": "defiendo",
+      "titulo": "Medio",
+      "subtitulo": "Elige tú el fondo y el movimiento.",
+      "lecciones": [
+        "la-rueda-de-modos",
+        "modos-de-medicion",
+        "modos-de-enfoque",
+        "distancias-focales",
         "contraluz-y-siluetas",
         "edicion-basica",
-        "raw-y-jpeg"
-      ]
-    },
-    {
-      "id": "cielo",
-      "titulo": "Sol, luna y noche",
-      "subtitulo": "Atardeceres, amaneceres, luna, noche y estrellas.",
-      "lecciones": [
-        "atardecer-y-amanecer",
         "fotografiar-la-luna",
-        "fotografia-nocturna",
-        "astrofotografia"
-      ]
-    },
-    {
-      "id": "tipos",
-      "titulo": "Tipos de fotografía",
-      "subtitulo": "Paisaje y viajes, ciudad, retrato, animales y deporte, macro y comida.",
-      "lecciones": [
-        "fotografia-de-paisaje",
         "fotografia-urbana",
-        "fotografia-de-retrato",
         "fotografia-de-mascotas",
         "fotografia-macro",
         "fotografia-de-comida"
       ]
     },
     {
-      "id": "mirada",
-      "titulo": "Domina la fotografía",
-      "subtitulo": "El encuadre, la composición, la luz y tu propia mirada.",
+      "id": "controlo",
+      "titulo": "Experto",
+      "subtitulo": "Domina la fotografía: el manual, la noche, el encuadre y tu propia mirada.",
       "lecciones": [
+        "el-manual-de-verdad",
+        "raw-y-jpeg",
+        "fotografia-nocturna",
+        "astrofotografia",
         "distancia-altura-y-formato",
         "composicion-avanzada",
         "la-luz-como-herramienta",

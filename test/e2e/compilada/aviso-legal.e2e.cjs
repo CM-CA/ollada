@@ -57,7 +57,7 @@ ejecutar("aviso-legal", async ({ b, base }) => {
   }
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones a");
+    await p.goto(base + "#/aprender"); await p.waitForSelector("details.nivel > summary");
     ok(await p.locator(".pildora-aviso a").textContent() === "v" + VERSION + " · Aviso legal", "Aprender acaba con la misma píldora");
     ok(await p.locator(".pildora-aviso a").getAttribute("href") === "#/aviso-legal", "apunta a #/aviso-legal");
     await p.click(".pildora-aviso a"); await p.waitForSelector(".aviso");

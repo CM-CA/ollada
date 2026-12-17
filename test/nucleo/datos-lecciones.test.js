@@ -1,4 +1,4 @@
-// Pruebas de la validación de las lecciones (estructura, bloques, grupos, minutos, fotos y dibujos). Se ejecutan con: npm test (o npx vitest run). Las ayudas comunes están en ayudas-datos.js.
+// Pruebas de la validación de las lecciones (estructura, bloques, la ruta por niveles, minutos, fotos y dibujos). Se ejecutan con: npm test (o npx vitest run). Las ayudas comunes están en ayudas-datos.js.
 import assert from "node:assert/strict";
 import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from "../../scripts/datos-de-disco.mjs";
 import * as Datos from "../../src/nucleo/validacion/index.js";
@@ -14,7 +14,7 @@ const LECCION = "la-rueda-de-modos";
 const palabrasDe = (n) => Array.from({ length: n }, (_, i) => "palabra" + i).join(" ");
 
 const bloquesDe = (c) => c.lecciones.porId[LECCION].bloques;
-// Mete un bloque en la lección de prueba antes de su «Pruébalo hoy», para que siga la plantilla (detrás solo va «Para seguir»)
+// Mete un bloque en la lección de prueba antes de su «Pruébalo hoy», para que siga la plantilla (el «Pruébalo hoy» es lo último)
 const meter = (c, b) => { const bl = bloquesDe(c); bl.splice(bl.findIndex((x) => x.tipo === "pruebalo"), 0, b); };
 
 const FOTO = Object.keys(FOTOS)[0];
@@ -36,7 +36,7 @@ const bloqueSimulador = (c) => c.lecciones.porId["la-rueda-de-modos"].bloques.fi
 prueba("lecciones: los datos reales son válidos y están en la carga", async () => {
   const c = cargarDatos();
   assert.deepEqual(Datos.validar(c), []);
-  assert.ok(c.lecciones.indice.grupos[0].lecciones.includes(LECCION));
+  assert.ok(c.lecciones.indice.niveles[1].lecciones.includes(LECCION));
   assert.deepEqual((await datosIncluidos()).lecciones, c.lecciones);
 });
 
@@ -45,7 +45,7 @@ prueba("lecciones: falta el índice", () => {
 });
 
 prueba("lecciones: una del índice sin archivo", () => {
-  assert.ok(contiene(errores((c) => { c.lecciones.indice.grupos[0].lecciones.push("fantasma"); }), "fantasma"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.niveles[0].lecciones.push("fantasma"); }), "fantasma"));
 });
 
 prueba("lecciones: bloque desconocido, sin texto o dibujo sin alt", () => {
@@ -103,50 +103,47 @@ prueba("lecciones: límites de palabras, minutos y público", () => {
   assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.noExiste = ""; }), "etiquetas.noExiste"));
 });
 
-// Una lección con la plantilla de la ruta (17 dic 2026): una idea clave antes del primer apartado, un solo «Pruébalo hoy» al final y, como mucho,
-// el párrafo de «Para seguir» detrás. Al ponerle su `nivel` (el del perfil: empiezo, defiendo o controlo), la validación vigila la plantilla.
+// Una lección con la plantilla de la ruta (17 dic 2026): una idea clave antes del primer apartado y un solo «Pruébalo hoy», que es lo último
+// (desde la tanda 6, «Siguiente» sustituye al párrafo «Para seguir»). Su `nivel` es el del nivel de la ruta en el que está: la de prueba, en el medio.
 const conPlantilla = (c, cambiar) => {
   const l = c.lecciones.porId[LECCION];
-  l.nivel = "empiezo";
+  l.nivel = "defiendo";
   l.bloques = [
     { tipo: "dibujo", id: "modos", alt: "Un dibujo" },
     { tipo: "idea", texto: "La idea clave." },
     { tipo: "subtitulo", texto: "Qué es" }, { tipo: "parrafo", texto: "Un párrafo." },
     { tipo: "subtitulo", texto: "Cómo se hace" }, { tipo: "lista", items: ["Un paso.", "Otro paso."] },
     { tipo: "subtitulo", texto: "Con el móvil" }, { tipo: "parrafo", texto: "Otro párrafo." },
-    { tipo: "pruebalo", texto: "Haz una foto." },
-    { tipo: "parrafo", texto: "Para seguir: «Composición»." }
+    { tipo: "pruebalo", texto: "Haz una foto." }
   ];
   if (cambiar) cambiar(l);
 };
 
-prueba("lecciones: el nivel es opcional y, si está, uno de los del perfil (empiezo, defiendo o controlo)", () => {
-  ["empiezo", "defiendo", "controlo"].forEach((n) => assert.deepEqual(errores((c) => conPlantilla(c, (l) => { l.nivel = n; })), [], n));
+prueba("lecciones: el nivel es obligatorio y es el del nivel de la ruta en el que está la lección", () => {
+  assert.deepEqual(errores((c) => conPlantilla(c)), []);
+  ["empiezo", "controlo"].forEach((n) => assert.ok(contiene(errores((c) => conPlantilla(c, (l) => { l.nivel = n; })), "lecciones/la-rueda-de-modos.nivel: debe ser «defiendo»"), n));
   ["experto", "", 1, null].forEach((n) => assert.ok(contiene(errores((c) => conPlantilla(c, (l) => { l.nivel = n; })), ".nivel"), JSON.stringify(n)));
-  assert.deepEqual(errores((c) => conPlantilla(c, (l) => { delete l.nivel; })), [], "sin nivel también vale (las que aún no se han reescrito)");
+  assert.ok(contiene(errores((c) => conPlantilla(c, (l) => { delete l.nivel; })), ".nivel"), "sin nivel no vale: todas siguen la ruta");
 });
 
-prueba("lecciones: con nivel, la lección sigue la plantilla: una sola idea clave, antes del primer apartado", () => {
+prueba("lecciones: la lección sigue la plantilla: una sola idea clave, antes del primer apartado", () => {
   const otraIdea = (l) => { l.bloques.splice(4, 0, { tipo: "idea", texto: "Otra idea." }); };
   assert.ok(contiene(errores((c) => conPlantilla(c, otraIdea)), "una sola idea clave"));
   const sinIdea = (l) => { l.bloques = l.bloques.filter((b) => b.tipo !== "idea"); };
   assert.ok(contiene(errores((c) => conPlantilla(c, sinIdea)), "una sola idea clave"));
   const ideaTarde = (l) => { const [idea] = l.bloques.splice(1, 1); l.bloques.splice(3, 0, idea); };
   assert.ok(contiene(errores((c) => conPlantilla(c, ideaTarde)), "antes del primer apartado"));
-  // Sin nivel no se vigila (las lecciones que aún no se han reescrito tienen varias ideas)
-  assert.ok(!contiene(errores((c) => conPlantilla(c, (l) => { otraIdea(l); delete l.nivel; })), "idea clave"));
 });
 
-prueba("lecciones: con nivel, un solo «Pruébalo hoy», al final, y detrás como mucho el párrafo de «Para seguir»", () => {
+prueba("lecciones: un solo «Pruébalo hoy», y es lo último (ni siquiera el antiguo «Para seguir» va detrás)", () => {
   const otroPruebalo = (l) => { l.bloques.splice(4, 0, { tipo: "pruebalo", texto: "Otra práctica." }); };
   assert.ok(contiene(errores((c) => conPlantilla(c, otroPruebalo)), "un solo «Pruébalo hoy»"));
   const sinPruebalo = (l) => { l.bloques = l.bloques.filter((b) => b.tipo !== "pruebalo"); };
   assert.ok(contiene(errores((c) => conPlantilla(c, sinPruebalo)), "un solo «Pruébalo hoy»"));
   const algoDetras = (l) => { l.bloques.push({ tipo: "lista", items: ["Algo más."] }); };
   assert.ok(contiene(errores((c) => conPlantilla(c, algoDetras)), "al final"));
-  const dosParrafosDetras = (l) => { l.bloques.push({ tipo: "parrafo", texto: "Y otro párrafo." }); };
-  assert.ok(contiene(errores((c) => conPlantilla(c, dosParrafosDetras)), "al final"));
-  assert.deepEqual(errores((c) => conPlantilla(c, (l) => { l.bloques.pop(); })), [], "sin «Para seguir», el «Pruébalo hoy» puede ser lo último");
+  const paraSeguir = (l) => { l.bloques.push({ tipo: "parrafo", texto: "Para seguir: «Composición»." }); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, paraSeguir)), "al final"));
 });
 
 prueba("lecciones: el pie de un dibujo es opcional (si el dibujo ya lo dice todo), pero si está lleva texto", () => {
@@ -203,10 +200,10 @@ prueba("dibujos: se validan los textos de cada dibujo y que la lección cite un 
   assert.ok(contiene(errores((c) => { c.lecciones.porId["la-rueda-de-modos"].bloques[0].id = "inventado"; }), "el dibujo «inventado» no existe"));
 });
 
-prueba("lecciones: «Ajustes y equipo» trae los ajustes en orden (modos, el modo manual, medir la luz, enfocar y objetivos)", () => {
-  const g = cargarDatos().lecciones.indice.grupos.find((x) => x.id === "ajustes");
-  assert.equal(g.titulo, "Ajustes y equipo");
-  assert.deepEqual(g.lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "modos-de-medicion", "modos-de-enfoque", "distancias-focales"]);
+prueba("lecciones: el nivel medio empieza por los ajustes de cámara, en orden (modos, medir la luz, enfocar y objetivos), y el manual abre el experto", () => {
+  const n = cargarDatos().lecciones.indice.niveles;
+  assert.deepEqual(n[1].lecciones.slice(0, 4), ["la-rueda-de-modos", "modos-de-medicion", "modos-de-enfoque", "distancias-focales"]);
+  assert.equal(n[2].lecciones[0], "el-manual-de-verdad");
 });
 
 prueba("simulador: la lección lleva un bloque «simulador» con todos sus textos, en los dos idiomas", () => {
@@ -237,20 +234,23 @@ prueba("simulador: se valida el bloque (id, textos, niveles y alternativa)", () 
   assert.ok(contiene(cambiar((b) => { b.textos.grano[1] = " "; }), "textos.grano[1]: falta el texto"));
 });
 
-prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, después de «Ajustes y equipo»", () => {
+prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 25 lecciones una sola vez, y lecciones.json ya no tiene grupos ni «Empieza aquí»", () => {
+  for (const idioma of idiomasDeDatos()) {
+    const { indice, porId } = cargarDatos(carpetaDeIdioma(idioma)).lecciones;
+    assert.deepEqual(indice.niveles.map((n) => n.id), ["empiezo", "defiendo", "controlo"], idioma);
+    assert.deepEqual(indice.niveles.map((n) => n.lecciones.length), [6, 11, 8], idioma);
+    // Las 25: las 16 de la unión del 14 dic, La luna, El modo manual, Editar tus fotos, Comida y Estrellas (que se separaron de otras) y las cuatro
+    // nuevas de PRO, todas del 17 dic, en la ruta de principiante a PRO
+    const ids = indice.niveles.flatMap((n) => n.lecciones);
+    assert.equal(ids.length, 25, idioma);
+    assert.equal(new Set(ids).size, 25, idioma);
+    indice.niveles.forEach((n) => n.lecciones.forEach((id) => assert.equal(porId[id].nivel, n.id, idioma + ": " + id)));
+    assert.ok(!Object.hasOwn(indice, "grupos") && !Object.hasOwn(indice, "empieza"), idioma + ": sin grupos ni «Empieza aquí»");
+  }
+  // La única lección solo para móvil va en el nivel principiante
   const { indice, porId } = cargarDatos().lecciones;
-  const grupos = indice.grupos;
-  assert.deepEqual(grupos.map((g) => g.id), ["ajustes", "movil", "composicion-y-luz", "cielo", "tipos", "mirada"]);
-  assert.equal(grupos[1].titulo, "Para el móvil");
-  assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
-  // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
-  grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
-  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 25: las 16 de la unión del 14 dic, La luna (que se separó de
-  // «Sol y luna»), El modo manual y Editar tus fotos (que se separaron de Modos y de «RAW, color y edición»), Comida (que se separó de
-  // «De cerca: macro y comida»), Estrellas (que se separó de «Noche y larga exposición») y las cuatro nuevas de PRO, el 17 dic, en la ruta de principiante a PRO; irán saliendo más al separar y escribir lecciones
-  const ids = grupos.flatMap((g) => g.lecciones);
-  assert.equal(ids.length, 25);
-  assert.equal(new Set(ids).size, 25);
+  assert.deepEqual(indice.niveles.flatMap((n) => n.lecciones).filter((id) => porId[id].para === "movil"), ["toca-para-enfocar-y-exponer"]);
+  assert.ok(indice.niveles[0].lecciones.includes("toca-para-enfocar-y-exponer"));
 });
 
 // El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto
@@ -265,21 +265,24 @@ prueba("lecciones: los minutos de cada una siguen sus palabras (hasta 250, 2 min
   });
 });
 
-prueba("lecciones: «Empieza aquí» es una lista aparte con lo básico, y todas sus lecciones están también en un grupo", () => {
-  const { indice } = cargarDatos().lecciones;
-  assert.equal(indice.empieza.titulo, "Empieza aquí");
-  assert.deepEqual(indice.empieza.lecciones, ["la-rueda-de-modos", "toca-para-enfocar-y-exponer", "lo-basico-de-la-composicion"]);
-  const enGrupos = new Set(indice.grupos.flatMap((g) => g.lecciones));
-  indice.empieza.lecciones.forEach((id) => assert.ok(enGrupos.has(id), id));
-});
-
-prueba("lecciones: «Empieza aquí» y las etiquetas del buscador, validadas", () => {
-  assert.ok(contiene(errores((c) => { delete c.lecciones.indice.empieza; }), "empieza"));
-  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.titulo = ""; }), "empieza.titulo"));
-  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.subtitulo = ""; }), "empieza.subtitulo"));
-  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones = []; }), "empieza.lecciones"));
-  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones.push("fantasma"); }), "fantasma"));
-  assert.ok(contiene(errores((c) => { c.lecciones.indice.empieza.lecciones.push("la-rueda-de-modos"); }), "repetida"));
+prueba("lecciones: los niveles de la ruta y las etiquetas del buscador y de la ruta, validados", () => {
+  const n = (c) => c.lecciones.indice.niveles;
+  assert.ok(contiene(errores((c) => { delete c.lecciones.indice.niveles; }), "lecciones.json.niveles"));
+  assert.ok(contiene(errores((c) => { n(c).pop(); }), "lecciones.json.niveles: deben ser los 3 niveles del perfil"));
+  assert.ok(contiene(errores((c) => { n(c).reverse(); }), "lecciones.json.niveles[0].id: debe ser «empiezo»"));
+  assert.ok(contiene(errores((c) => { n(c)[0].id = "facil"; }), "lecciones.json.niveles[0].id: debe ser «empiezo»"));
+  assert.ok(contiene(errores((c) => { n(c)[0].titulo = ""; }), "niveles[0].titulo"));
+  assert.ok(contiene(errores((c) => { n(c)[1].subtitulo = " "; }), "niveles[1].subtitulo"));
+  assert.ok(contiene(errores((c) => { n(c)[2].lecciones = []; }), "niveles[2].lecciones"));
+  assert.ok(contiene(errores((c) => { n(c)[0].lecciones.push("la-rueda-de-modos"); }), "repetida"));
+  // Una lección en un nivel que no es el suyo
+  assert.ok(contiene(errores((c) => { n(c)[0].lecciones = n(c)[0].lecciones.filter((id) => id !== "fotografia-de-paisaje"); n(c)[1].lecciones.push("fotografia-de-paisaje"); }),
+    "lecciones/fotografia-de-paisaje.nivel: debe ser «defiendo»"));
+  ["nivel", "tuNivel", "siguiente", "siguienteNivel", "finRuta"].forEach((k) => {
+    assert.ok(contiene(errores((c) => { delete c.lecciones.indice.etiquetas[k]; }), "etiquetas." + k), k);
+  });
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.nivel = "Nivel"; }), "etiquetas.nivel: debe llevar el hueco {n}"));
+  assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.siguienteNivel = "Siguiente nivel"; }), "etiquetas.siguienteNivel: debe llevar el hueco {nivel}"));
   ["buscar", "buscarAyuda", "borrarBusqueda", "glosario", "resultados", "sinResultados", "progreso"].forEach((k) => {
     assert.ok(contiene(errores((c) => { delete c.lecciones.indice.etiquetas[k]; }), "etiquetas." + k), k);
   });

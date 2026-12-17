@@ -30,9 +30,9 @@ ejecutar("selector-idioma", async ({ b, base }) => {
     ok((await pulsado(p)).join() === "es", pantalla + ": «Español» marcado (el teléfono está en español)");
     ok(await p.locator(".selector-idioma button[data-idioma=es]").evaluate((e) => getComputedStyle(e, "::before").content.startsWith('"✓')), pantalla + ": lo marcado lleva ✓ (no solo color)");
     const caja = await p.locator(".selector-idioma").boundingBox();
-    const antes = await p.locator(pantalla === "Hoy" ? "details.instalar" : "ol.lecciones >> nth=-1").boundingBox();
+    const antes = await p.locator(pantalla === "Hoy" ? "details.instalar" : "details.nivel >> nth=-1").boundingBox();
     ok(caja.x >= 0 && caja.x + caja.width <= 390, pantalla + ": el selector cabe en 390 px");
-    ok(caja.y >= antes.y + antes.height, pantalla + ": va después de " + (pantalla === "Hoy" ? "«Instalar la app»" : "la última lección"));
+    ok(caja.y >= antes.y + antes.height, pantalla + ": va después de " + (pantalla === "Hoy" ? "«Instalar la app»" : "el último nivel de la ruta"));
   }
   ok((await lang(p)) === "es", "teléfono en español: <html lang> = es");
   ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));

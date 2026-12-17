@@ -106,10 +106,6 @@
     {
       "tipo": "pruebalo",
       "texto": "Put someone in backlight and turn on the histogram. Take one photo with evaluative metering and another with spot metering on their face, and compare the photo and which way the graph moves."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Focusing: auto and manual”."
     }
   ]
 }

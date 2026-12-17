@@ -2,18 +2,79 @@
 import assert from "node:assert/strict";
 import { it } from "vitest";
 import { cargarDeDisco as cargarDatos } from "../../scripts/datos-de-disco.mjs";
-import { listaDeLecciones, todasLasLecciones, leccionPorId, etiquetaMinutos, etiquetaPara, empiezaAqui, textoSinResultados, textoProgreso, textoResultados } from "../../src/nucleo/lecciones.js";
+import { rutaPorNiveles, nivelDeInicio, siguienteEnRuta, todasLasLecciones, leccionPorId, etiquetaMinutos, etiquetaPara, textoSinResultados, textoProgreso, textoResultados, textoNivel, textoSiguienteNivel } from "../../src/nucleo/lecciones.js";
 
 const prueba = it;
 
-prueba("lecciones: la lista agrupa y trae lo que se ve en cada fila", () => {
-  const lista = listaDeLecciones(cargarDatos());
-  assert.equal(lista[0].id, "ajustes");
-  assert.equal(lista[0].titulo, "Ajustes y equipo");
-  assert.equal(lista[0].subtitulo, "Para recordar qué hace cada ajuste y cuándo usarlo.");
-  assert.deepEqual(lista[0].lecciones[0], {
-    id: "la-rueda-de-modos", titulo: "Modos: apertura, tiempo e ISO", resumen: "Qué da y qué cuesta cada ajuste, y cómo elegir tú el fondo con Av y el movimiento con Tv, con un simulador para probarlo.", minutos: 6, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || ""
+// La ruta de principiante a experto (tanda 6, 17 dic 2026): los tres niveles del perfil, cada lección una vez y en el orden de la ruta
+const RUTA = {
+  empiezo: ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "toca-para-enfocar-y-exponer", "atardecer-y-amanecer", "fotografia-de-retrato", "fotografia-de-paisaje"],
+  defiendo: ["la-rueda-de-modos", "modos-de-medicion", "modos-de-enfoque", "distancias-focales", "contraluz-y-siluetas", "edicion-basica", "fotografiar-la-luna",
+    "fotografia-urbana", "fotografia-de-mascotas", "fotografia-macro", "fotografia-de-comida"],
+  controlo: ["el-manual-de-verdad", "raw-y-jpeg", "fotografia-nocturna", "astrofotografia", "distancia-altura-y-formato", "composicion-avanzada",
+    "la-luz-como-herramienta", "tu-mirada"]
+};
+const idsDe = (n) => n.lecciones.map((l) => l.id);
+
+prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con su número, título y subtítulo, y cada lección con lo que se ve en su fila", () => {
+  const c = cargarDatos();
+  const r = rutaPorNiveles(c, null);
+  assert.deepEqual(r.map((n) => [n.id, n.numero, n.titulo]), [["empiezo", 1, "Principiante"], ["defiendo", 2, "Medio"], ["controlo", 3, "Experto"]]);
+  assert.equal(r[0].subtitulo, "Mejores fotos sin tocar ajustes.");
+  r.forEach((n) => assert.deepEqual(idsDe(n), RUTA[n.id], n.id));
+  assert.deepEqual(r[1].lecciones[0], {
+    id: "la-rueda-de-modos", titulo: "Modos: apertura, tiempo e ISO", resumen: "Qué da y qué cuesta cada ajuste, y cómo elegir tú el fondo con Av y el movimiento con Tv, con un simulador para probarlo.", minutos: 6, para: "camara", revision: leccionPorId(c, "la-rueda-de-modos").revision || ""
   });
+});
+
+prueba("lecciones: la ruta se adapta al equipo: con móvil, sin las de cámara; con cámara, sin la del móvil; y sin saberlo, todas", () => {
+  const c = cargarDatos();
+  const cuantas = (e) => rutaPorNiveles(c, e).map((n) => n.lecciones.length);
+  assert.deepEqual(cuantas("movil"), [6, 8, 7]);
+  assert.deepEqual(cuantas("camara"), [5, 11, 8]);
+  [undefined, null, "", "tablet", "__proto__", "todos", 5].forEach((e) => assert.deepEqual(cuantas(e), [6, 11, 8], String(e)));
+  assert.ok(!rutaPorNiveles(c, "movil").flatMap(idsDe).some((id) => c.lecciones.porId[id].para === "camara"), "con móvil no sale ninguna de cámara");
+  assert.ok(!rutaPorNiveles(c, "camara").flatMap(idsDe).includes("toca-para-enfocar-y-exponer"), "con cámara no sale la del móvil");
+  // Filtrar no cambia el orden
+  assert.deepEqual(rutaPorNiveles(c, "movil")[1].lecciones.map((l) => l.id), RUTA.defiendo.filter((id) => c.lecciones.porId[id].para !== "camara"));
+});
+
+prueba("lecciones: se empieza en el nivel del perfil si se respondió; si no, o si ese nivel ya no existe, en el primero", () => {
+  const c = cargarDatos();
+  assert.equal(nivelDeInicio(c, { nivel: "controlo", respondidas: ["nivel"] }), "controlo");
+  assert.equal(nivelDeInicio(c, { nivel: "defiendo", respondidas: ["equipo", "nivel"] }), "defiendo");
+  assert.equal(nivelDeInicio(c, { nivel: "controlo", respondidas: ["equipo"] }), "empiezo", "sin responder el nivel");
+  assert.equal(nivelDeInicio(c, { nivel: "maestro", respondidas: ["nivel"] }), "empiezo", "un nivel que no existe");
+  [null, undefined, {}, { respondidas: "nivel", nivel: "controlo" }, { respondidas: ["nivel"], nivel: "__proto__" }].forEach((p) => assert.equal(nivelDeInicio(c, p), "empiezo", JSON.stringify(p)));
+});
+
+prueba("lecciones: «Siguiente» es la siguiente de la ruta, con su nivel, también al pasar de un nivel a otro, y en la última no hay", () => {
+  const c = cargarDatos();
+  const s = siguienteEnRuta(c, "atardecer-y-amanecer", null);
+  assert.equal(s.id, "fotografia-de-retrato");
+  assert.equal(s.titulo, "Retrato y familia");
+  assert.equal(s.minutos, 3);
+  assert.deepEqual(s.nivel, { id: "empiezo", numero: 1, titulo: "Principiante" });
+  assert.equal(s.cambiaNivel, false);
+  const n = siguienteEnRuta(c, "fotografia-de-paisaje", null);
+  assert.equal(n.id, "la-rueda-de-modos");
+  assert.equal(n.cambiaNivel, true);
+  assert.deepEqual(n.nivel, { id: "defiendo", numero: 2, titulo: "Medio" });
+  assert.equal(siguienteEnRuta(c, "fotografia-de-comida", null).id, "el-manual-de-verdad");
+  assert.equal(siguienteEnRuta(c, "astrofotografia", null).id, "distancia-altura-y-formato");
+  assert.equal(siguienteEnRuta(c, "tu-mirada", null), null, "la última de la ruta");
+  [undefined, null, "", "no-existe", "__proto__", "constructor"].forEach((id) => assert.equal(siguienteEnRuta(c, id, null), null, String(id)));
+});
+
+prueba("lecciones: «Siguiente» se salta lo que no es para tu equipo, también desde una lección de otro equipo abierta con el buscador", () => {
+  const c = cargarDatos();
+  assert.equal(siguienteEnRuta(c, "luz-dura-y-luz-suave", "camara").id, "atardecer-y-amanecer", "con cámara se salta El móvil");
+  assert.equal(siguienteEnRuta(c, "luz-dura-y-luz-suave", "movil").id, "toca-para-enfocar-y-exponer");
+  const m = siguienteEnRuta(c, "fotografia-de-paisaje", "movil");
+  assert.equal(m.id, "distancias-focales", "con móvil, el nivel medio empieza en Objetivos");
+  assert.equal(m.cambiaNivel, true);
+  assert.equal(siguienteEnRuta(c, "la-rueda-de-modos", "movil").id, "distancias-focales", "desde una de cámara abierta con el buscador");
+  assert.equal(siguienteEnRuta(c, "fotografia-de-comida", "movil").id, "raw-y-jpeg", "con móvil, el nivel experto empieza en RAW y color");
 });
 
 prueba("lecciones: leccionPorId da la lección completa o null", () => {
@@ -33,45 +94,27 @@ prueba("lecciones: las etiquetas de duración y de para quién es", () => {
   assert.equal(etiquetaPara(c, "todos"), "Para todos");
 });
 
-prueba("lecciones: todasLasLecciones da id y revisión de cada una, en el orden de la lista, y la revisión es «» si la lección no la tiene", () => {
+prueba("lecciones: todasLasLecciones da id y revisión de cada una, en el orden de la ruta, y la revisión es «» si la lección no la tiene", () => {
   const c = cargarDatos();
   const lista = todasLasLecciones(c);
-  assert.deepEqual(lista.map((l) => l.id), listaDeLecciones(c).flatMap((g) => g.lecciones.map((l) => l.id)));
+  assert.deepEqual(lista.map((l) => l.id), rutaPorNiveles(c, null).flatMap((n) => n.lecciones.map((l) => l.id)), "en el orden de la ruta");
+  assert.equal(lista.length, 25);
   assert.ok(lista.length > 15);
   lista.forEach((l) => assert.deepEqual(Object.keys(l).sort(), ["id", "revision"]));
   c.lecciones.porId["la-rueda-de-modos"].revision = "2026-12-01";
   assert.equal(todasLasLecciones(c).find((l) => l.id === "la-rueda-de-modos").revision, "2026-12-01");
-  assert.equal(listaDeLecciones(c)[0].lecciones[0].revision, "2026-12-01");
+  assert.equal(rutaPorNiveles(c, null)[1].lecciones[0].revision, "2026-12-01");
   delete c.lecciones.porId["fotografia-macro"].revision;
   assert.equal(todasLasLecciones(c).find((l) => l.id === "fotografia-macro").revision, "");
-});
-
-const IDS_EMPIEZA = ["la-rueda-de-modos", "toca-para-enfocar-y-exponer", "lo-basico-de-la-composicion"];
-const idsDe = (g) => g.lecciones.map((l) => l.id);
-
-prueba("lecciones: «Empieza aquí» sin perfil trae todas las básicas, con lo que se ve en cada fila", () => {
-  const e = empiezaAqui(cargarDatos(), null);
-  assert.equal(e.id, "empieza");
-  assert.equal(e.titulo, "Empieza aquí");
-  assert.deepEqual(idsDe(e), IDS_EMPIEZA);
-  assert.deepEqual(e.lecciones[0], { id: "la-rueda-de-modos", titulo: "Modos: apertura, tiempo e ISO", resumen: "Qué da y qué cuesta cada ajuste, y cómo elegir tú el fondo con Av y el movimiento con Tv, con un simulador para probarlo.", minutos: 6, para: "camara", revision: leccionPorId(cargarDatos(), "la-rueda-de-modos").revision || "" });
-});
-
-prueba("lecciones: «Empieza aquí» se adapta al equipo: con móvil sin las de cámara, con cámara sin las de móvil", () => {
-  const c = cargarDatos();
-  assert.deepEqual(idsDe(empiezaAqui(c, "movil")), ["toca-para-enfocar-y-exponer", "lo-basico-de-la-composicion"]);
-  assert.deepEqual(idsDe(empiezaAqui(c, "camara")), ["la-rueda-de-modos", "lo-basico-de-la-composicion"]);
-});
-
-prueba("lecciones: «Empieza aquí» con un equipo que no existe (o sin saberlo) enseña todas", () => {
-  const c = cargarDatos();
-  [undefined, null, "", "tablet", "__proto__", "todos", 5].forEach((e) => assert.deepEqual(idsDe(empiezaAqui(c, e)), IDS_EMPIEZA, String(e)));
 });
 
 prueba("lecciones: los textos con huecos se rellenan sin interpretar los símbolos de sustitución", () => {
   const c = cargarDatos();
   assert.equal(textoProgreso(c, 2, 4), "2 de 4 vistas");
   assert.equal(textoResultados(c, 3), "Lecciones: 3");
+  assert.equal(textoNivel(c, 2), "Nivel 2");
+  assert.equal(textoSiguienteNivel(c, "Medio"), "Siguiente nivel: Medio");
+  assert.equal(textoSiguienteNivel(c, "$& {nivel}"), "Siguiente nivel: $& {nivel}", "sin interpretar símbolos de sustitución");
   ["iso", "$&", "$1 $` $'", "<img src=x onerror=alert(1)>", "{n} {q}"].forEach((q) => {
     const t = textoSinResultados(c, q);
     assert.ok(t.includes("«" + q + "»"), "lleva la consulta tal cual: " + t);

@@ -1,12 +1,13 @@
-// La pantalla Aprender: la barra de abajo (Hoy | Aprender), la lista de lecciones y cada lección. Se comprueba que la barra no tapa el final de
-// Hoy, que se llega a las lecciones y se vuelve (también con el botón «atrás»), que Hoy conserva su estado al volver (sin pedir la previsión otra
-// vez), que una lección que no existe lo dice y que todo se ve bien en 320, 360 y 390 px, en claro y oscuro, con letra normal y ancha.
+// La pantalla Aprender: la barra de abajo (Hoy | Aprender), la ruta de lecciones en tres niveles y cada lección. Se comprueba que la barra no tapa
+// el final de Hoy, que se llega a las lecciones y se vuelve (también con el botón «atrás»), que Hoy conserva su estado al volver (sin pedir la
+// previsión otra vez), que una lección que no existe lo dice, que «Siguiente» lleva por la ruta y que todo se ve bien en 320, 360 y 390 px, en
+// claro y oscuro, con letra normal y ancha.
 //
 // Ejecutar: node test/e2e/compilada/aprender.e2e.cjs   (antes: npm run build)
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar, esperarAprender, tocarLeccion } = require("../ayudas.cjs");
 
 const dist = path.join(RAIZ, "dist");
 if (!fs.existsSync(path.join(dist, "index.html"))) {
@@ -15,9 +16,11 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
 }
 
 const PERFIL_MOVIL = { equipo: "movil", marca: "desconocida", objetivos: [], tripode: "no", nivel: "empiezo", respondidas: ["equipo", "tripode", "nivel"] };
+// Sin responder el equipo: la ruta trae las 25
+const PERFIL_SIN_EQUIPO = { equipo: "movil", marca: "desconocida", objetivos: [], tripode: "no", nivel: "empiezo", respondidas: ["nivel"] };
 const LETRA_ANCHA = "* { font-family: 'DejaVu Sans', sans-serif !important; }";
 const INDICE = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones.json"), "utf8"));
-const IDS = INDICE.grupos.flatMap((g) => g.lecciones);
+const IDS = INDICE.niveles.flatMap((n) => n.lecciones);
 const TOTAL = IDS.length;
 // Lo que debe verse de cada lección sale de sus datos: el título y la etiqueta «Para cámara» / «Para móvil» según `para`
 const LECCIONES = Object.fromEntries(IDS.map((id) => [id, JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones", id + ".json"), "utf8"))]));
@@ -44,30 +47,44 @@ ejecutar("aprender", async ({ b, base }) => {
     await ctx.close();
   }
 
-  titulo("B: la lista: se llega desde la barra, con su grupo y la duración de cada lección");
+  titulo("B: la ruta: se llega desde la barra; tres niveles en orden, el tuyo abierto y con «Tu nivel», los demás plegados con su contador");
   {
+    // PERFIL es de cámara y de nivel medio
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     await p.click("nav.nav-inferior a[href='#/aprender']");
-    await p.waitForSelector("ol.lecciones");
+    await esperarAprender(p);
     ok(await hash(p) === "#/aprender", "la dirección es #/aprender (" + await hash(p) + ")");
     const l = await p.evaluate(() => ({
-      h1: document.querySelector("h1").textContent.trim(), grupo: (document.querySelector("main h2:not(.selector-idioma h2)") || { textContent: "" }).textContent.trim(),
-      grupos: [...document.querySelectorAll("main h2:not(.selector-idioma h2)")].map((h) => h.textContent.trim()),
-      filas: [...document.querySelectorAll("ol.lecciones:not([data-grupo='empieza']) li a")].map((a) => ({ href: a.getAttribute("href"), t: a.querySelector(".lec-t").textContent.trim(), min: a.querySelector(".lec-min").textContent.trim(), r: a.querySelector(".lec-r").textContent.trim() })),
-      empieza: [...document.querySelectorAll("ol.lecciones[data-grupo='empieza'] li a")].map((a) => a.getAttribute("href").replace("#/aprender/", "")),
+      h1: document.querySelector("h1").textContent.trim(),
+      niveles: [...document.querySelectorAll("details.nivel")].map((d) => ({
+        id: d.dataset.nivel, abierto: d.open, num: d.querySelector(".nivel-num").textContent.trim(), t: d.querySelector(".nivel-t").textContent.trim(),
+        sub: d.querySelector(".nivel-sub").textContent.trim(), tuyo: !!d.querySelector(".nivel-tuyo"), progreso: d.querySelector(".nivel-progreso").textContent.replace(/\s+/g, " ").trim(),
+        lista: (d.querySelector("ol.lecciones") || { dataset: {} }).dataset.lista, filas: d.querySelectorAll("ol.lecciones li a").length
+      })),
+      // Dentro de un nivel plegado las lecciones están en la página pero no se pintan (checkVisibility lo sabe; el tamaño, no)
+      visibles: [...document.querySelectorAll("ol.lecciones li a")].filter((a) => a.checkVisibility()).map((a) => a.getAttribute("href").replace("#/aprender/", "")),
+      primera: (() => { const a = document.querySelector("details.nivel[open] ol.lecciones li a"); return { href: a.getAttribute("href"), t: a.querySelector(".lec-t").textContent.trim(), min: a.querySelector(".lec-min").textContent.trim(), r: a.querySelector(".lec-r").textContent.trim() }; })(),
+      sinGrupos: !document.querySelector("[data-grupo]") && !document.body.innerText.includes("Empieza aquí"),
       foco: document.activeElement && document.activeElement.tagName, scroll: window.scrollY
     }));
     ok(l.h1 === "Aprender", "el título es «Aprender» (" + l.h1 + ")");
-    ok(l.grupo === INDICE.empieza.titulo, "lo primero de la lista es «Empieza aquí» (" + l.grupo + ")");
-    ok(l.grupos.join("|") === [INDICE.empieza.titulo].concat(INDICE.grupos.map((g) => g.titulo)).join("|") && l.grupos[2] === "Para el móvil", "«Empieza aquí» y los grupos, en orden: " + l.grupos.join(" | "));
-    ok(l.filas.length === TOTAL, "tantas filas en los grupos como lecciones del índice (" + l.filas.length + " y " + TOTAL + ")");
-    // El perfil de PERFIL es de cámara: «Empieza aquí» no lleva las de móvil
-    const paraCamara = INDICE.empieza.lecciones.filter((id) => ["todos", "camara"].includes(LECCIONES[id].para));
-    ok(l.empieza.join() === paraCamara.join() && !l.empieza.includes("toca-para-enfocar-y-exponer"), "«Empieza aquí», con perfil de cámara: " + l.empieza.join(", "));
-    ok(l.filas[0].href === "#/aprender/la-rueda-de-modos" && l.filas[0].t === TITULOS["la-rueda-de-modos"] && l.filas[0].min === LECCIONES["la-rueda-de-modos"].minutos + " min" && l.filas[0].r.length > 0, "la primera fila: " + JSON.stringify(l.filas[0]));
+    const esperados = INDICE.niveles.map((n, i) => [n.id, "Nivel " + (i + 1), n.titulo, n.subtitulo, n.id]);
+    ok(JSON.stringify(l.niveles.map((n) => [n.id, n.num, n.t, n.sub, n.lista])) === JSON.stringify(esperados), "los tres niveles, en orden, con su número, título y subtítulo: " + l.niveles.map((n) => n.num + " " + n.t).join(" | "));
+    ok(l.niveles.map((n) => n.abierto).join() === "false,true,false", "solo va abierto el nivel del perfil, Medio (" + l.niveles.map((n) => n.abierto).join() + ")");
+    ok(l.niveles.filter((n) => n.tuyo).map((n) => n.id).join() === "defiendo", "«Tu nivel» solo en el suyo");
+    // Con cámara no sale la del móvil: 5, 11 y 8 lecciones, y cada contador empieza en 0
+    ok(l.niveles.map((n) => n.filas).join() === "5,11,8", "con cámara, 5, 11 y 8 lecciones (" + l.niveles.map((n) => n.filas).join() + ")");
+    ok(l.niveles.map((n) => n.progreso).join("|") === "0 de 5 vistas|0 de 11 vistas|0 de 8 vistas", "los contadores: " + l.niveles.map((n) => n.progreso).join(" | "));
+    ok(l.visibles.join() === INDICE.niveles[1].lecciones.join(), "solo se ven las del nivel abierto (" + l.visibles.length + ")");
+    ok(l.primera.href === "#/aprender/la-rueda-de-modos" && l.primera.t === TITULOS["la-rueda-de-modos"] && l.primera.min === LECCIONES["la-rueda-de-modos"].minutos + " min" && l.primera.r.length > 0, "la primera fila del nivel abierto: " + JSON.stringify(l.primera));
+    ok(l.sinGrupos, "ya no hay «Empieza aquí» ni grupos por temas");
     ok(l.foco === "H1" && l.scroll === 0, "el foco va al título y la ventana está arriba (" + l.foco + ", " + l.scroll + ")");
     ok((await activo(p)).join() === "Aprender", "Aprender pasa a ser el activo (" + (await activo(p)) + ")");
+    // Tocar un nivel plegado lo abre y enseña sus lecciones
+    await p.click("details.nivel[data-nivel='controlo'] > summary");
+    ok(await p.evaluate(() => document.querySelector("details.nivel[data-nivel='controlo']").open), "tocar «Experto» lo abre");
+    ok(await p.locator("ol.lecciones[data-lista='controlo'] a[href='#/aprender/tu-mirada']").isVisible(), "y se ven sus lecciones");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -76,8 +93,8 @@ ejecutar("aprender", async ({ b, base }) => {
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
-    await p.click("nav.nav-inferior a[href='#/aprender']"); await p.waitForSelector("ol.lecciones");
-    await p.click("ol.lecciones li a");
+    await p.click("nav.nav-inferior a[href='#/aprender']"); await esperarAprender(p);
+    await p.click("details.nivel[open] ol.lecciones li a");
     await p.waitForSelector(".leccion-meta");
     ok(await hash(p) === "#/aprender/la-rueda-de-modos", "la dirección es la de la lección (" + await hash(p) + ")");
     const l = await p.evaluate(() => ({
@@ -104,13 +121,13 @@ ejecutar("aprender", async ({ b, base }) => {
     ok(await p.locator(".def").count() === 0, "tocarlo otra vez la cierra");
 
     // El botón «atrás» del navegador: de la lección a la lista y de la lista a Hoy
-    await p.goBack(); await p.waitForSelector("ol.lecciones");
+    await p.goBack(); await esperarAprender(p);
     ok(await hash(p) === "#/aprender", "«atrás» desde la lección vuelve a la lista (" + await hash(p) + ")");
     await p.goBack(); await p.waitForSelector(".veredicto");
     ok(await hash(p) === "#/hoy", "y «atrás» otra vez vuelve a Hoy (" + await hash(p) + ")");
     // Y el enlace «← Aprender» de la lección lleva a la lista
     await p.goForward(); await p.goForward(); await p.waitForSelector(".leccion-meta");
-    await p.click("a.volver"); await p.waitForSelector("ol.lecciones");
+    await p.click("a.volver"); await esperarAprender(p);
     ok(await hash(p) === "#/aprender", "«← Aprender» vuelve a la lista (" + await hash(p) + ")");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
@@ -124,7 +141,7 @@ ejecutar("aprender", async ({ b, base }) => {
     ok(await p.getAttribute("[data-tab=luna]", "aria-selected") === "true", "la pestaña «Noche» está elegida");
     const antes = p.llamadas.forecast;
     ok(antes === 1, "hasta aquí, una sola petición de la previsión (" + antes + ")");
-    await p.click("nav.nav-inferior a[href='#/aprender']"); await p.waitForSelector("ol.lecciones");
+    await p.click("nav.nav-inferior a[href='#/aprender']"); await esperarAprender(p);
     await p.click("nav.nav-inferior a[href='#/hoy']"); await p.waitForSelector(".veredicto");
     ok(await p.getAttribute("[data-tab=luna]", "aria-selected") === "true", "al volver, la pestaña sigue siendo «Noche»");
     ok(p.llamadas.forecast === 1, "y la previsión no se ha vuelto a pedir (" + p.llamadas.forecast + ")");
@@ -140,7 +157,7 @@ ejecutar("aprender", async ({ b, base }) => {
     const enlace = await p.evaluate(() => { const a = document.querySelector(".pagina a[href='#/aprender']"); return a ? a.textContent.trim() : null; });
     ok(enlace, "hay un enlace a Aprender (" + enlace + ")");
     await p.click(".pagina a[href='#/aprender']");
-    await p.waitForSelector("ol.lecciones");
+    await esperarAprender(p);
     ok(await hash(p) === "#/aprender", "y lleva a la lista (" + await hash(p) + ")");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
@@ -203,16 +220,17 @@ ejecutar("aprender", async ({ b, base }) => {
     await ctx.close();
   }
 
-  titulo("I: las lecciones: cada una se abre desde la lista, con su título y su dibujo (o su foto, en las de PRO), sin desbordar a 320 px");
+  titulo("I: las lecciones: cada una se abre desde la ruta, con su título y su dibujo (o su foto, en las de PRO), sin desbordar a 320 px");
   {
     ok(Object.keys(ESPERADAS).every((id) => IDS.includes(id) && TITULOS[id] === ESPERADAS[id][0] && PARA[id] === ESPERADAS[id][1]), "el índice trae las lecciones esperadas, con su título y para quién son (" + IDS.join(", ") + ")");
-    const { ctx, p } = await nuevaPagina(b, { viewport: { width: 320, height: 800 }, perfil: PERFIL, lugar: LUGAR });
-    await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
-    const filas = await p.evaluate(() => [...document.querySelectorAll("ol.lecciones:not([data-grupo='empieza']) li a")].map((a) => a.querySelector(".lec-t").textContent.trim()));
-    ok(JSON.stringify(filas) === JSON.stringify(IDS.map((id) => TITULOS[id])), "la lista las muestra en orden: " + filas.join(" | "));
+    // Sin responder el equipo, la ruta trae las 25
+    const { ctx, p } = await nuevaPagina(b, { viewport: { width: 320, height: 800 }, perfil: PERFIL_SIN_EQUIPO, lugar: LUGAR });
+    await p.goto(base + "#/aprender"); await esperarAprender(p);
+    const filas = await p.evaluate(() => [...document.querySelectorAll("ol.lecciones li a")].map((a) => a.querySelector(".lec-t").textContent.trim()));
+    ok(JSON.stringify(filas) === JSON.stringify(IDS.map((id) => TITULOS[id])), "la ruta las muestra todas, en orden: " + filas.join(" | "));
     for (const id of IDS) {
-      await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
-      await p.click("ol.lecciones li a[href='#/aprender/" + id + "']");
+      await p.goto(base + "#/aprender"); await esperarAprender(p);
+      await tocarLeccion(p, id);
       await p.waitForSelector(".leccion-meta"); await p.waitForSelector("figure.dibujo svg, figure.foto img", { state: "attached" });
       // La imagen principal es la primera figura: un dibujo (su svg y su nombre accesible) o, en las de PRO, una foto (su img y su alt)
       const r = await p.evaluate(() => {
@@ -343,6 +361,49 @@ ejecutar("aprender", async ({ b, base }) => {
     } else console.log("   (todas las lecciones tienen tres apartados o más: no hay una corta que probar)");
   }
 
+  titulo("M: «Siguiente» al final de la lección: la siguiente de la ruta, también al cambiar de nivel, según tu equipo, y el final de la ruta");
+  {
+    const siguiente = (p) => p.evaluate(() => {
+      const a = document.querySelector("a.siguiente");
+      return a ? { href: a.getAttribute("href"), rotulo: a.querySelector(".sig-rotulo").textContent.trim(), t: a.querySelector(".sig-t").textContent.trim(), min: a.querySelector(".sig-min").textContent.trim(), alto: a.getBoundingClientRect().height } : null;
+    });
+    const abrirLeccion = async (p, id) => { await p.goto(base + "#/aprender/" + id); await p.waitForSelector(".leccion-meta"); };
+    // Con cámara (PERFIL)
+    let { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
+    await abrirLeccion(p, "atardecer-y-amanecer");
+    let s = await siguiente(p);
+    ok(s && s.href === "#/aprender/fotografia-de-retrato" && s.rotulo === "Siguiente" && s.t === "Retrato y familia" && s.min === "3 min", "Atardecer: «Siguiente», Retrato y familia: " + JSON.stringify(s));
+    ok(s && s.alto >= 44, "se toca bien (" + (s && s.alto) + " px)");
+    ok(!(await p.evaluate(() => document.querySelector(".pagina").innerText.includes("Para seguir"))), "ya no lleva el párrafo «Para seguir»");
+    // Tocarla abre la siguiente arriba, con el foco en su título y su nombre en la pestaña
+    await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await p.click("a.siguiente");
+    await p.waitForFunction(() => document.querySelector("h1").textContent.trim() === "Retrato y familia");
+    const tras = await p.evaluate(() => ({ hash: location.hash, scroll: window.scrollY, foco: document.activeElement && document.activeElement.tagName, titulo: document.title }));
+    ok(tras.hash === "#/aprender/fotografia-de-retrato" && tras.scroll === 0 && tras.foco === "H1" && tras.titulo.startsWith("Retrato y familia"), "abre Retrato y familia, arriba y con el foco en el título: " + JSON.stringify(tras));
+    await abrirLeccion(p, "luz-dura-y-luz-suave");
+    ok((await siguiente(p)).href === "#/aprender/atardecer-y-amanecer", "con cámara, La luz lleva a Atardecer (se salta El móvil)");
+    await abrirLeccion(p, "fotografia-de-paisaje");
+    s = await siguiente(p);
+    ok(s && s.href === "#/aprender/la-rueda-de-modos" && s.rotulo === "Siguiente nivel: Medio", "al acabar un nivel: «Siguiente nivel: Medio», Modos: " + JSON.stringify(s));
+    await abrirLeccion(p, "tu-mirada");
+    ok(await siguiente(p) === null, "en la última de la ruta no hay «Siguiente»");
+    ok((await p.locator("[data-testid=fin-ruta]").innerText()).trim() === INDICE.etiquetas.finRuta, "y dice que se ha llegado al final de la ruta");
+    ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+    await ctx.close();
+    // Con móvil se salta las de cámara, también desde una de cámara abierta con el buscador
+    ({ ctx, p } = await nuevaPagina(b, { perfil: PERFIL_MOVIL, lugar: LUGAR }));
+    await abrirLeccion(p, "luz-dura-y-luz-suave");
+    ok((await siguiente(p)).href === "#/aprender/toca-para-enfocar-y-exponer", "con móvil, La luz lleva a El móvil");
+    await abrirLeccion(p, "fotografia-de-paisaje");
+    s = await siguiente(p);
+    ok(s && s.href === "#/aprender/distancias-focales" && s.rotulo === "Siguiente nivel: Medio", "con móvil, el nivel medio empieza en Objetivos: " + JSON.stringify(s));
+    await abrirLeccion(p, "la-rueda-de-modos");
+    ok((await siguiente(p)).href === "#/aprender/distancias-focales", "desde Modos (de cámara), la siguiente que sirve con móvil");
+    ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+    await ctx.close();
+  }
+
   titulo("F: medidas: 320, 360 y 390 px, claro y oscuro, letra normal y ancha");
   for (const esquema of ["light", "dark"]) {
     for (const [nombreLetra, css] of [["la del sistema", null], ["una letra ancha", LETRA_ANCHA]]) {
@@ -350,7 +411,7 @@ ejecutar("aprender", async ({ b, base }) => {
         for (const destino of ["#/hoy", "#/aprender", ...IDS.map((id) => "#/aprender/" + id)]) {
           const { ctx, p } = await nuevaPagina(b, { viewport: { width: ancho, height: 900 }, colorScheme: esquema, perfil: PERFIL, lugar: LUGAR });
           await p.goto(base + destino);
-          await p.waitForSelector(destino === "#/hoy" ? ".veredicto" : destino === "#/aprender" ? "ol.lecciones" : ".leccion-meta");
+          await p.waitForSelector(destino === "#/hoy" ? ".veredicto" : destino === "#/aprender" ? "details.nivel > summary" : ".leccion-meta");
           if (css) await p.addStyleTag({ content: css });
           const r = await p.evaluate(() => {
             const borde = document.documentElement.clientWidth, main = document.querySelector("main");

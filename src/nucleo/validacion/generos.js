@@ -181,8 +181,8 @@ export function validarGeneros(config, errores) {
     validarComunesGenero(g, d, errores);
     if (g.motor === "puntos-ventana") validarPuntosVentana(g, d, errores);
     if (g.motor === "mejor-hora-nocturna") {
-      const grupos = ((config.lecciones || {}).indice || {}).grupos;
-      validarNocturno(g, d, errores, Array.isArray(grupos) ? grupos.flatMap((x) => (esObjeto(x) && Array.isArray(x.lecciones) ? x.lecciones : [])) : []);
+      const niveles = ((config.lecciones || {}).indice || {}).niveles;
+      validarNocturno(g, d, errores, Array.isArray(niveles) ? niveles.flatMap((x) => (esObjeto(x) && Array.isArray(x.lecciones) ? x.lecciones : [])) : []);
     }
   });
   return true;

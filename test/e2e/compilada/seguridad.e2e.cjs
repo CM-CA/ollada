@@ -19,7 +19,7 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
   process.exit(1);
 }
 const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const IDS = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones.json"), "utf8")).grupos.flatMap((g) => g.lecciones);
+const IDS = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "es", "lecciones.json"), "utf8")).niveles.flatMap((n) => n.lecciones);
 
 ejecutar("seguridad", async ({ b, base }) => {
   titulo("la política está en la página compilada y es estricta");
@@ -47,7 +47,7 @@ ejecutar("seguridad", async ({ b, base }) => {
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
     await p.click("#instalar summary");
-    await p.click("nav.nav-inferior a[href='#/aprender']"); await p.waitForSelector("ol.lecciones");
+    await p.click("nav.nav-inferior a[href='#/aprender']"); await p.waitForSelector("details.nivel > summary");
     for (const id of IDS) {
       await p.evaluate((h) => { location.hash = h; }, "#/aprender/" + id);
       await p.waitForSelector(".leccion-meta");
