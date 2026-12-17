@@ -29,6 +29,8 @@ const decimal = (v, cifras) => v == null ? "—" : Number(v).toLocaleString(loca
 // Guion que no se parte al final de línea («nor-noreste» no queda cortado)
 const unida = (p) => (p || "").replace(/-/g, "‑");
 const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+// La primera letra en minúscula, para meter una etiqueta o un título dentro de una frase («Poco probable» → «… poco probable»)
+const minus = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 // Rellena los {huecos} de un texto con sus valores; un hueco sin valor sale como «—»
 const plantilla = (texto, valores) => texto.replace(/\{(\w+)\}/g, (_, k) => (k in valores ? valores[k] : "—"));
 
@@ -49,4 +51,4 @@ function trozosDePlantilla(texto, valores, negrita = []) {
   return trozos;
 }
 
-export { hm, fechaEnZona, otraHora, pct, decimal, unida, mayus, plantilla, trozosDePlantilla };
+export { hm, fechaEnZona, otraHora, pct, decimal, unida, mayus, minus, plantilla, trozosDePlantilla };

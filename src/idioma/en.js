@@ -85,6 +85,10 @@ export default {
   "panel.sinPrevision": "No forecast available for these days.",
   "panel.verDatos": "See the forecast data",
   "panel.quePesa": "What counts toward the score",
+  // What a screen reader hears when the tab or the day changes (src/nucleo/avisoPanel.js)
+  "aviso.panel": "{genero}, {dia}: {veredicto}.",
+  "aviso.panelConDato": "{genero}, {dia}: {veredicto}. {dato}.",
+  "aviso.mejorHora": "Best time, {hora}, with {nubes} cloud cover",
 
   // Today's light
   "luz.deHoy": "Today's light",
