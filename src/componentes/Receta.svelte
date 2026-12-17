@@ -56,10 +56,10 @@
       <p class="consejo"><ConTerminos texto={receta.segunSemaforo} /></p>
     {/if}
     {#if receta.buscar}
-      <h3>{T.titulos.buscar}</h3>
+      <h2>{T.titulos.buscar}</h2>
       <p id="buscar-hoy"><ConTerminos texto={receta.buscar} /></p>
     {/if}
-    <h3>{T.titulos.pasos}</h3>
+    <h2>{T.titulos.pasos}</h2>
     <ol>
       {#each receta.pasos as paso}
         <li><strong>{paso.titulo}.</strong> <ConTerminos texto={paso.texto} /></li>
@@ -77,7 +77,7 @@
     {#if receta.nota}
       <p class="consejo"><ConTerminos texto={receta.nota} /></p>
     {/if}
-    <h3>{T.titulos.avisos}</h3>
+    <h2>{T.titulos.avisos}</h2>
     {#each receta.avisos as aviso}
       <p class="aviso-fijo">⚠ <ConTerminos texto={aviso} /></p>
     {/each}

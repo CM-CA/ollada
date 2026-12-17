@@ -19,10 +19,10 @@
 </script>
 
 <section class="selector-idioma" lang={idioma}>
-  <h3>Idioma / Language</h3>
+  <h2>Idioma / Language</h2>
   <div class="idiomas">
     {#each OPCIONES as o (o.valor)}
-      <button type="button" data-idioma={o.valor} aria-pressed={o.valor === idioma} onclick={() => elegir(o.valor)}>{o.nombre}</button>
+      <button type="button" data-idioma={o.valor} lang={o.valor} aria-pressed={o.valor === idioma} onclick={() => elegir(o.valor)}>{o.nombre}</button>
     {/each}
   </div>
   {#if sinGuardar}

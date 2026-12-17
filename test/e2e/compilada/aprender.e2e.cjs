@@ -53,8 +53,8 @@ ejecutar("aprender", async ({ b, base }) => {
     await p.waitForSelector("ol.lecciones");
     ok(await hash(p) === "#/aprender", "la dirección es #/aprender (" + await hash(p) + ")");
     const l = await p.evaluate(() => ({
-      h1: document.querySelector("h1").textContent.trim(), grupo: (document.querySelector("h3:not(.selector-idioma h3)") || { textContent: "" }).textContent.trim(),
-      grupos: [...document.querySelectorAll("h3:not(.selector-idioma h3)")].map((h) => h.textContent.trim()),
+      h1: document.querySelector("h1").textContent.trim(), grupo: (document.querySelector("main h2:not(.selector-idioma h2)") || { textContent: "" }).textContent.trim(),
+      grupos: [...document.querySelectorAll("main h2:not(.selector-idioma h2)")].map((h) => h.textContent.trim()),
       filas: [...document.querySelectorAll("ol.lecciones:not([data-grupo='empieza']) li a")].map((a) => ({ href: a.getAttribute("href"), t: a.querySelector(".lec-t").textContent.trim(), min: a.querySelector(".lec-min").textContent.trim(), r: a.querySelector(".lec-r").textContent.trim() })),
       empieza: [...document.querySelectorAll("ol.lecciones[data-grupo='empieza'] li a")].map((a) => a.getAttribute("href").replace("#/aprender/", "")),
       foco: document.activeElement && document.activeElement.tagName, scroll: window.scrollY
@@ -305,7 +305,7 @@ ejecutar("aprender", async ({ b, base }) => {
       navs: document.querySelectorAll("nav.indice-leccion").length,
       etiqueta: (document.querySelector("nav.indice-leccion") || { getAttribute: () => "" }).getAttribute("aria-label"),
       botones: [...document.querySelectorAll("nav.indice-leccion button")].map((x) => x.textContent.trim()),
-      subtitulos: [...document.querySelectorAll("h3.bloque-subtitulo")].map((h) => h.textContent.trim()),
+      subtitulos: [...document.querySelectorAll("h2.bloque-subtitulo")].map((h) => h.textContent.trim()),
       trasLaMeta: !!document.querySelector(".apr-meta + nav.indice-leccion"),
       bajo: Math.min(...[...document.querySelectorAll("nav.indice-leccion button")].map((x) => x.getBoundingClientRect().height))
     }));
@@ -315,7 +315,7 @@ ejecutar("aprender", async ({ b, base }) => {
     ok(l.bajo >= 44, "cada botón se toca bien (" + Math.round(l.bajo) + " px de alto)");
     const ultimo = l.botones.length - 1;
     await p.locator("nav.indice-leccion button").nth(ultimo).click();
-    await p.waitForFunction((t) => { const h = document.activeElement; return !!h && h.tagName === "H3" && h.textContent.trim() === t; }, l.subtitulos[ultimo]);
+    await p.waitForFunction((t) => { const h = document.activeElement; return !!h && h.tagName === "H2" && h.textContent.trim() === t; }, l.subtitulos[ultimo]);
     await p.waitForFunction(() => { const y = window.scrollY; if (window.__y === y) return true; window.__y = y; return false; }, null, { polling: 120 });
     const pos = await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { top: r.top, alto: window.innerHeight, y: window.scrollY, hash: location.hash }; });
     ok(pos.y > 0 && pos.top >= -1 && pos.top < pos.alto, "al pulsar el último, su subtítulo queda a la vista y con el foco (a " + Math.round(pos.top) + " px del borde, " + Math.round(pos.y) + " px de scroll)");

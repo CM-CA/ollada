@@ -44,8 +44,8 @@
 
   <details class="datos" id="datos" bind:open={hoy.datosAbiertos}>
   <summary>{t("panel.verDatos")}</summary>
-  <h3>{t("panel.quePesa")}</h3>
-  <table>
+  <h2>{t("panel.quePesa")}</h2>
+  <div class="tabla-desplazable"><table>
     <thead><tr><th>{t("puntos.factor")}</th><th>{t("puntos.queSignifica")}</th><th class="num">{t("puntos.puntos")}</th></tr></thead>
     <tbody>
       {#each r.factores as f}
@@ -53,16 +53,16 @@
       {/each}
       <tr class="total"><td colspan="2">{t("puntos.total")}</td><td class="num">{r.total} / 100</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
-  <h3>{t("puntos.capasNubes")}</h3>
+  <h2>{t("puntos.capasNubes")}</h2>
   <div class="capas">
     <Barra etiqueta={t("tabla.bajas")} valor={r.capas.bajas} color="var(--barra-baja)" />
     <Barra etiqueta={t("tabla.medias")} valor={r.capas.medias} color="var(--barra-media)" />
     <Barra etiqueta={t("tabla.altas")} valor={r.capas.altas} color="var(--barra-alta)" />
   </div>
 
-  <h3>{t("puntos.horasAnalizadas")}</h3>
+  <h2>{t("puntos.horasAnalizadas")}</h2>
   <table class="horas">
     <thead><tr><th>{t("tabla.hora")}</th><th class="num">{t("tabla.bajas")}</th><th class="num">{t("tabla.medias")}</th><th class="num">{t("tabla.altas")}</th><th class="num">{t("tabla.mmh")}</th><th class="num">{t("tabla.prob")}</th><th class="num">{t("tabla.visib")}</th></tr></thead>
     <tbody>

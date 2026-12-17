@@ -59,7 +59,7 @@ ejecutar("solo-contenido", async ({ b, base }) => {
 
   titulo("después se publica un cambio de la app: ahora sí avisa, aunque hubiera una versión de contenido esperando");
   const html = path.join(copia, "index.html");
-  fs.writeFileSync(html, fs.readFileSync(html, "utf8").replace("<title>Ollada</title>", "<title>Ollada (versión 2)</title>"));
+  fs.writeFileSync(html, fs.readFileSync(html, "utf8").replace("</title>", '</title><meta name="prueba-version" content="2">'));
   const cambioDeApp = construirServiceWorker(copia, "ffffffffffff");
   publicar(cambioDeApp.texto);
   await buscarVersionNueva(p);
@@ -67,7 +67,9 @@ ejecutar("solo-contenido", async ({ b, base }) => {
   ok(/Hay una versión nueva/.test(await p.locator("[data-testid=aviso-version]").innerText()), "aparece el aviso");
   await Promise.all([p.waitForEvent("load"), p.click("[data-accion=actualizar]")]);
   await p.waitForSelector("[data-tab]"); await controlada(p);
-  ok(await p.title() === "Ollada (versión 2)", "«Actualizar» lleva a la última versión: «" + await p.title() + "»");
+  // (la marca va en la página porque la app cambia el título en cada pantalla)
+  const version = await p.evaluate(() => document.querySelector("meta[name=prueba-version]")?.content);
+  ok(version === "2", "«Actualizar» lleva a la última versión: «" + version + "»");
   await ctx.close();
 
   titulo("ante la duda se avisa: si el service worker nuevo no contesta a la pregunta, sale el aviso (pasados unos segundos)");

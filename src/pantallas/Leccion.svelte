@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { ponerTitulo } from "../estado/titulo.js";
   import { config } from "../estado/datos.js";
   import { sinMovimiento } from "../estado/movimiento.js";
   import { leccionPorId, etiquetaMinutos, etiquetaPara, indiceDeLeccion } from "../nucleo/lecciones.js";
@@ -25,7 +26,7 @@
     h.focus({ preventScroll: true });
   }
 
-  onMount(() => { window.scrollTo(0, 0); titulo.focus(); if (leccion) abrirLeccion(id); });
+  onMount(() => { window.scrollTo(0, 0); titulo.focus(); ponerTitulo(leccion ? leccion.titulo : etiquetas.noExiste); if (leccion) abrirLeccion(id); });
 </script>
 
 <div class="pagina">
@@ -50,7 +51,7 @@
 
     {#each leccion.bloques as b, i}
       {#if b.tipo === "subtitulo"}
-        <h3 class="bloque-subtitulo" id={"apartado-" + i} tabindex="-1"><ConTerminos texto={b.texto} /></h3>
+        <h2 class="bloque-subtitulo" id={"apartado-" + i} tabindex="-1"><ConTerminos texto={b.texto} /></h2>
       {:else if b.tipo === "parrafo"}
         <p class="bloque-parrafo"><ConTerminos texto={b.texto} /></p>
       {:else if b.tipo === "lista"}

@@ -112,7 +112,7 @@ ejecutar("veredicto", async ({ b, base }) => {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     const r = await p.evaluate(() => ({
-      secciones: [...document.querySelectorAll("#panel h3")].map((h) => [h.textContent.trim(), getComputedStyle(h).fontFamily]),
+      secciones: [...document.querySelectorAll("#panel h2:not(.titulo)")].map((h) => [h.textContent.trim(), getComputedStyle(h).fontFamily]),
       app: getComputedStyle(document.querySelector("header.cabecera h1")).fontFamily
     }));
     ok(r.secciones.length >= 1, "hay títulos de sección en Hoy (" + r.secciones.map((x) => x[0]).join(", ") + ")");

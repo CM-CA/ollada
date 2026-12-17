@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { ponerTitulo } from "../estado/titulo.js";
   import { config } from "../estado/datos.js";
   import { listaDeLecciones, empiezaAqui, textoProgreso, textoResultados, textoSinResultados } from "../nucleo/lecciones.js";
   import * as Perfil from "../nucleo/perfil.js";
@@ -28,7 +29,7 @@
   // Intro cierra el teclado del móvil para ver los resultados (y, al no ser un formulario, no recarga la página)
   const alTeclear = (e) => { if (e.key === "Enter") e.currentTarget.blur(); };
 
-  onMount(() => { window.scrollTo(0, 0); titulo.focus(); });
+  onMount(() => { window.scrollTo(0, 0); titulo.focus(); ponerTitulo(indice.titulo); });
 </script>
 
 <div class="pagina">
@@ -47,7 +48,7 @@
   {#if resultado.activa}
     <p class="apr-estado" role="status" data-testid="resultados-estado">{mensaje}</p>
     {#if resultado.terminos.length}
-      <h3>{et.glosario}</h3>
+      <h2>{et.glosario}</h2>
       <dl class="glosario-res" data-testid="resultados-glosario">
         {#each resultado.terminos as t (t.id)}
           <div><dt>{t.termino}</dt><dd>{t.texto}</dd></div>
@@ -62,7 +63,7 @@
       </ol>
     {/if}
   {:else}
-    <h3>{empieza.titulo}</h3>
+    <h2>{empieza.titulo}</h2>
     <p class="subtitulo">{empieza.subtitulo}</p>
     <p class="apr-progreso" data-testid="progreso-empieza">{textoProgreso(config, vistas, empieza.lecciones.length)}</p>
     <ol class="lecciones" data-grupo="empieza">
@@ -72,7 +73,7 @@
     </ol>
 
     {#each grupos as g (g.id)}
-      <h3>{g.titulo}</h3>
+      <h2>{g.titulo}</h2>
       <p class="subtitulo">{g.subtitulo}</p>
       <ol class="lecciones" data-grupo={g.id}>
         {#each g.lecciones as l (l.id)}

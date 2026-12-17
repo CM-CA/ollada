@@ -25,7 +25,7 @@ ejecutar("selector-idioma", async ({ b, base }) => {
     await p.goto(url);
     await p.waitForSelector(".selector-idioma");
     ok(await p.locator(".selector-idioma").count() === 1, pantalla + ": un solo selector");
-    ok((await p.locator(".selector-idioma h3").innerText()) === "Idioma / Language", pantalla + ": rótulo «Idioma / Language»");
+    ok((await p.locator(".selector-idioma h2").innerText()) === "Idioma / Language", pantalla + ": rótulo «Idioma / Language»");
     ok((await p.locator(".selector-idioma button").evaluateAll((l) => l.map((e) => e.dataset.idioma))).join() === "es,en", pantalla + ": opciones es, en (sin «Automático»)");
     ok((await pulsado(p)).join() === "es", pantalla + ": «Español» marcado (el teléfono está en español)");
     ok(await p.locator(".selector-idioma button[data-idioma=es]").evaluate((e) => getComputedStyle(e, "::before").content.startsWith('"✓')), pantalla + ": lo marcado lleva ✓ (no solo color)");

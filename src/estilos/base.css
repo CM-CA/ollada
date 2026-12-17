@@ -26,10 +26,11 @@
   }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fondo); color: var(--texto); font: 17px/1.5 var(--cuerpo); }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.0625rem/1.5 var(--cuerpo); }
 main { max-width: 760px; margin: 0 auto; padding: 0 0 80px; }   /* el relleno de abajo deja el final de cada pantalla por encima de la barra */
 .pagina { padding: 20px 16px 0; }   /* pantallas sin cabecera */
 .cuerpo { padding: 0 16px; }        /* lo que va bajo la cabecera, que ocupa todo el ancho */
-h1, h3 { color: var(--texto); }
+h1, h2, h3 { color: var(--texto); }
 h1 { font: 400 1.6rem/1.2 var(--display); margin: 0 0 4px; }   /* la serif es solo para el nombre de la app y los títulos de pantalla */
-h3 { font: 700 21px/1.2 var(--cuerpo); margin: 26px 0 12px; }
+/* Los títulos de sección (H2): los de las pantallas y del panel; los H3 son los de dentro de «Cómo se calcula» */
+h2 { font: 700 1.3125rem/1.2 var(--cuerpo); margin: 26px 0 12px; }

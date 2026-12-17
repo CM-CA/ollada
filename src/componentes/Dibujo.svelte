@@ -7,7 +7,8 @@
   // imagen con el texto alternativo del bloque; todo lo que dice el dibujo está también en ese texto y en el pie.
   let { id, alt } = $props();
   const dibujo = $derived(DIBUJOS[id]);
-  const svg = $derived(dibujo ? dibujo.pintar(config.dibujos[id]) : "");
+  // El SVG de dentro va oculto al lector de pantalla: si no, se anunciaría como otra imagen con sus palabras sueltas
+  const svg = $derived(dibujo ? dibujo.pintar(config.dibujos[id]).replace("<svg", '<svg aria-hidden="true" focusable="false"') : "");
 </script>
 
 {#if dibujo}

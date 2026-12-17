@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { ponerTitulo } from "../estado/titulo.js";
   import { t } from "../idioma/index.js";
   import { version } from "../version.js";
   // Los avisos de licencia de lo que va dentro de la app: los mismos archivos que hay en el repositorio, incluidos al compilar
@@ -13,7 +14,7 @@
   // llega algo), lo que lleva dentro (cada cosa con el texto completo de su licencia, que pide conservar el aviso) y los créditos de los datos. Las
   // licencias de lo de dentro son textos legales en inglés y no se traducen. No hay dirección, NIF ni correo del titular: se le escribe por GitHub.
   let titulo = $state();
-  onMount(() => { window.scrollTo(0, 0); titulo.focus(); });
+  onMount(() => { window.scrollTo(0, 0); titulo.focus(); ponerTitulo(t("aviso.titulo")); });
 
   const dentro = [
     { nombre: "SunCalc", licencia: "BSD-2-Clause", uso: t("aviso.suncalc"), texto: suncalc },
