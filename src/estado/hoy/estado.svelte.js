@@ -4,6 +4,7 @@
  */
 import { config, S } from "../datos.js";
 import { evaluarDia } from "../../nucleo/dias.js";
+import { hm } from "../../nucleo/formato.js";
 
 export const hoy = $state({
   // lugar
@@ -24,12 +25,16 @@ export const listaActual = () => { const g = generoActual(); return g && hoy.lis
 export const indiceActual = () => (hoy.indice >= listaActual().length ? 0 : hoy.indice);
 export const itemActual = () => listaActual()[indiceActual()];
 
-// El semáforo del día elegido (null si todavía no hay previsión). Lo usa la cabecera para elegir el cielo.
-export function resultadoActual() {
-  const g = generoActual(), item = itemActual();
+// El semáforo de un día de la lista con el lugar, la previsión y la hora de Hoy (null si todavía no hay previsión).
+// Lo usan los botones de los días y los paneles; resultadoActual() es el del día elegido (la cabecera elige con él el cielo).
+export function resultadoDe(g, item) {
   if (!g || !item || !hoy.prev) return null;
   return evaluarDia({ S, g, prev: hoy.prev, item, lat: hoy.lat, lon: hoy.lon, ahora: hoy.ahora });
 }
+export const resultadoActual = () => resultadoDe(generoActual(), itemActual());
+
+// «19:05» en la hora del lugar elegido (la zona de la previsión). Acepta milisegundos o una fecha; sin hora, «—».
+export const hmLugar = (x) => hm(x instanceof Date ? x.getTime() : x, hoy.prev?.zona);
 
 // `vistaLista` dice si el panel se ve; `pintado` sube cada vez que el panel se dibuja de nuevo desde cero
 // (cambio de pestaña, de día, de trípode, de equipo o previsión nueva), igual que hacía hoy.html, y

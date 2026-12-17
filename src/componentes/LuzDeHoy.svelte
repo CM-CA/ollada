@@ -1,7 +1,6 @@
 <script>
-  import { hoy } from "../estado/hoy.svelte.js";
+  import { hoy, hmLugar } from "../estado/hoy.svelte.js";
   import { fechaLugar } from "../nucleo/dias.js";
-  import { hm } from "../nucleo/formato.js";
   import { tituloDeLaLuz } from "../nucleo/franja.js";
   import { t } from "../idioma/index.js";
 
@@ -14,7 +13,6 @@
   let { item, sol, luz } = $props();
 
   const titulo = $derived(tituloDeLaLuz(item.fecha, fechaLugar(hoy.ahora, hoy.prev), fechaLugar(hoy.ahora + 24 * 3600000, hoy.prev)));
-  const horaSol = (d) => hm(d && d.getTime(), hoy.prev?.zona);
   const color = (b) => b.tramo === "dia"
     ? `color-mix(in srgb, var(--sol) ${Math.round(b.mezcla)}%, var(--oro))`
     : `color-mix(in srgb, var(--azul-hora) ${Math.round(b.mezcla)}%, var(--violeta))`;
@@ -27,8 +25,8 @@
     {#if luz.ahora !== null}<i class="ahora" style:left="{luz.ahora * 100}%">●</i>{/if}
   </div>
   <div class="horas">
-    <div><b>{horaSol(sol.horaDorada)}</b>{t("luz.horaDorada")}</div>
-    <div><b>{hm(item.evento, hoy.prev?.zona)}</b>{t("luz.puesta")}</div>
-    <div><b>{horaSol(sol.finHoraAzul)}</b>{t("luz.horaAzul")}</div>
+    <div><b>{hmLugar(sol.horaDorada)}</b>{t("luz.horaDorada")}</div>
+    <div><b>{hmLugar(item.evento)}</b>{t("luz.puesta")}</div>
+    <div><b>{hmLugar(sol.finHoraAzul)}</b>{t("luz.horaAzul")}</div>
   </div>
 </section>
