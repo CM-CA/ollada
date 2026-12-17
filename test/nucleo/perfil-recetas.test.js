@@ -2,7 +2,7 @@
 // Mismas comprobaciones que test/perfil-recetas.test.cjs, pero sobre la lógica nueva (src/).
 import assert from "node:assert/strict";
 import { it } from "vitest";
-import { cargarDeDisco as cargarDatos } from "../../scripts/datos-de-disco.mjs";
+import { cargarDeDisco as cargarDatos, carpetaDeIdioma } from "../../scripts/datos-de-disco.mjs";
 import * as Perfil from "../../src/nucleo/perfil.js";
 import * as Recetas from "../../src/nucleo/recetas.js";
 
@@ -357,4 +357,20 @@ prueba("recetas: en nivel experto, la de cámara de amanecer y atardecer enlaza 
   });
   assert.equal(receta("luna", camara({ nivel: "controlo", objetivos: ["tele"], tripode: "si" })).leccion, "fotografiar-la-luna", "luna, experto, en M");
   assert.equal(receta("luna", camara({ nivel: "controlo" })).leccion, "fotografiar-la-luna", "luna, experto");
+});
+
+prueba("recetas: en experto con trípode, la velocidad da cifras después de la puesta (atardecer) y antes de la salida (amanecer), a f/8", () => {
+  // Digital Photography School y Contrastly coinciden: a f/8 e ISO 100, unos diez minutos después de la puesta, de 1 a 3 s; hacia los veinte,
+  // de 15 a 30 s. Al amanecer, lo mismo al revés. El angular abre de f/11 a f/8: a f/11, a los veinte minutos se pasaría de 30 s (tanda 8)
+  const EN = cargarDatos(carpetaDeIdioma("en"));
+  const velocidad = (c, g, objetivos) => Recetas.construir(c, g, Perfil.efectivo(camara({ nivel: "controlo", tripode: "si", objetivos })), null)
+    .pasos.find((p) => p.titulo === "Velocidad" || p.titulo === "Shutter speed").texto;
+  for (const objetivos of [["kit"], ["tele"]]) {
+    const angular = objetivos[0] === "kit";
+    const tarde = velocidad(cfg, "atardecer", objetivos), manana = velocidad(cfg, "amanecer", objetivos);
+    ["Después de la puesta", "diez minutos después", "de 1 a 3 s", "de 15 a 30 s"].forEach((t) => assert.ok(tarde.includes(t), objetivos + ", atardecer: falta «" + t + "» en «" + tarde + "»"));
+    ["Antes de que salga", "veinte minutos antes", "de 15 a 30 s", "de 1 a 3 s"].forEach((t) => assert.ok(manana.includes(t), objetivos + ", amanecer: falta «" + t + "» en «" + manana + "»"));
+    if (angular) { assert.ok(tarde.includes("abre a f/8"), "el angular abre a f/8 tras la puesta"); assert.ok(manana.includes("con f/8"), "y antes de la salida"); }
+    ["atardecer", "amanecer"].forEach((g) => { const en = velocidad(EN, g, objetivos); ["1 to 3 s", "15 to 30 s"].forEach((t) => assert.ok(en.includes(t), objetivos + ", " + g + " en inglés: falta «" + t + "» en «" + en + "»")); });
+  }
 });

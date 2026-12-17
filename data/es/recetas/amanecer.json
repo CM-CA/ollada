@@ -96,7 +96,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Con f/11 e ISO 100, escalera según el sol: tocando el horizonte, 1/60 s; recién salido, 1/125 s; ya alto y fuerte, 1/250 s. Antes de que salga, más lenta. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+          "controlo": "Con f/11 e ISO 100, escalera según el sol: tocando el horizonte, 1/60 s; recién salido, 1/125 s; ya alto y fuerte, 1/250 s. Antes de que salga, con f/8: unos veinte minutos antes, de 15 a 30 s; a diez minutos, de 1 a 3 s. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
         },
         {
           "titulo": "Enfoque",
@@ -184,7 +184,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Con f/8 e ISO 100, escalera según el sol: tocando el horizonte, 1/125 s; recién salido, 1/250 s; ya alto y fuerte, 1/500 s. Antes de que salga, más lenta. Si el disco del sol sale grande y blanco, un paso más rápida. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+          "controlo": "Con f/8 e ISO 100, escalera según el sol: tocando el horizonte, 1/125 s; recién salido, 1/250 s; ya alto y fuerte, 1/500 s. Antes de que salga: unos veinte minutos antes, de 15 a 30 s; a diez minutos, de 1 a 3 s. Si el disco del sol sale grande y blanco, un paso más rápida. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
         },
         {
           "titulo": "Enfoque",

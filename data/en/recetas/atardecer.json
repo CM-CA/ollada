@@ -94,7 +94,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "With f/11 and ISO 100, a ladder by the sun: still high and strong, 1/250 s; near the horizon, 1/125 s; touching it, 1/60 s; after that, one step slower every few minutes. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+          "controlo": "With f/11 and ISO 100, a ladder by the sun: still high and strong, 1/250 s; near the horizon, 1/125 s; touching it, 1/60 s. After sunset, open up to f/8: about ten minutes later, 1 to 3 s; at twenty minutes, 15 to 30 s. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
         },
         {
           "titulo": "Focus",
@@ -182,7 +182,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "With f/8 and ISO 100, a ladder by the sun: still high and strong, 1/500 s; near the horizon, 1/250 s; touching it, 1/125 s; after that, one step slower every few minutes. If the sun's disc comes out big and white, one step faster. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+          "controlo": "With f/8 and ISO 100, a ladder by the sun: still high and strong, 1/500 s; near the horizon, 1/250 s; touching it, 1/125 s. After sunset: about ten minutes later, 1 to 3 s; at twenty minutes, 15 to 30 s. If the sun's disc comes out big and white, one step faster. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
         },
         {
           "titulo": "Focus",
