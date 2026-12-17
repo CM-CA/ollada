@@ -9,19 +9,21 @@ export default {
     const fy = 10, fw = 150, fh = 104;
     const marca = (cx, cy, n, r = 10) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FONDO}" stroke="${TINTA}" stroke-width="2.5"/>${texto(cx, cy + r * 0.6, 800, r + 5, TINTA, n, "middle")}`;
     const estrellas = [[26, 24], [56, 14], [84, 32], [110, 18], [126, 44], [42, 50], [98, 56], [18, 62]];
-    // `rayas`: cada estrella es una rayita corta en vez de un punto
+    // `rayas`: cada estrella es una rayita corta en vez de un punto. Las escenas son fotos de noche, con colores fijos (iguales en claro y
+    // oscuro): cielo oscuro que se aclara hacia el horizonte, estrellas blancas y la colina negra
     const escena = (fx, id, rayas) => {
       const cielo = estrellas.map(([dx, dy]) => {
         const x = fx + dx, y = fy + dy;
         return rayas
-          ? `<path d="M${x} ${y}l12 5" stroke="${TINTA}" stroke-width="2.5" stroke-linecap="round" fill="none"/>`
-          : `<circle cx="${x + 6}" cy="${y + 2.5}" r="2.3" fill="${TINTA}"/>`;
+          ? `<path d="M${x} ${y}l12 5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none"/>`
+          : `<circle cx="${x + 6}" cy="${y + 2.5}" r="2.3" fill="#ffffff"/>`;
       }).join("");
-      return `<defs><clipPath id="dib-astro-${id}"><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="10"/></clipPath></defs>
+      return `<defs><clipPath id="dib-astro-${id}"><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="10"/></clipPath>
+    <linearGradient id="dib-astro-cielo-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1a"/><stop offset="1" stop-color="#26305e"/></linearGradient></defs>
   <g clip-path="url(#dib-astro-${id})">
-    <rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="${SUAVE}" opacity=".14"/>
+    <rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="url(#dib-astro-cielo-${id})"/>
     ${cielo}
-    <path d="M${fx} ${fy + 84}Q${fx + 38} ${fy + 66} ${fx + 78} ${fy + 84}T${fx + fw} ${fy + 78}V${fy + fh}H${fx}Z" fill="${SUAVE}" opacity=".55" stroke="${TINTA}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${fx} ${fy + 84}Q${fx + 38} ${fy + 66} ${fx + 78} ${fy + 84}T${fx + fw} ${fy + 78}V${fy + fh}H${fx}Z" fill="#04060d"/>
   </g>
   <rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="10" fill="none" stroke="${TINTA}" stroke-width="2.5"/>`;
     };

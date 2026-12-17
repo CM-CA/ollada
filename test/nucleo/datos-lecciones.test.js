@@ -240,12 +240,12 @@ prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, despu
   assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
   // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
   grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
-  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 20: las 16 de la unión del 14 dic, La luna (que se separó de
-  // «Sol y luna»), El modo manual y Editar tus fotos (que se separaron de Modos y de «RAW, color y edición») y Comida (que se separó de
-  // «De cerca: macro y comida»), el 17 dic, en la ruta de principiante a PRO; irán saliendo más al separar y escribir lecciones
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 21: las 16 de la unión del 14 dic, La luna (que se separó de
+  // «Sol y luna»), El modo manual y Editar tus fotos (que se separaron de Modos y de «RAW, color y edición»), Comida (que se separó de
+  // «De cerca: macro y comida») y Estrellas (que se separó de «Noche y larga exposición»), el 17 dic, en la ruta de principiante a PRO; irán saliendo más al separar y escribir lecciones
   const ids = grupos.flatMap((g) => g.lecciones);
-  assert.equal(ids.length, 20);
-  assert.equal(new Set(ids).size, 20);
+  assert.equal(ids.length, 21);
+  assert.equal(new Set(ids).size, 21);
 });
 
 // El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto

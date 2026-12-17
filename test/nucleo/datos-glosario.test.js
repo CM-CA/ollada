@@ -60,15 +60,15 @@ prueba("glosario: los términos de las lecciones nuevas existen", () => {
   });
 });
 
-// Con luna casi nueva la pantalla no enseña brújula ni receta y manda a una lección: tiene que ser una que exista
-prueba("luna casi nueva: el enlace a la lección lleva texto y apunta a una lección que existe, en los dos idiomas", async () => {
+// Con luna casi nueva la pantalla no enseña brújula ni receta y manda a una lección: tiene que ser una que exista, la de las estrellas (17 dic 2026)
+prueba("luna casi nueva: el enlace a la lección lleva texto y apunta a una lección que existe, «Estrellas», en los dos idiomas", async () => {
   let e = errores((c) => { c.generos.luna.casiNueva.leccion = "no-existe"; });
   assert.ok(contiene(e, "casiNueva.leccion") && contiene(e, "no-existe"), e.join("\n"));
   e = errores((c) => { delete c.generos.luna.casiNueva.enlace; });
   assert.ok(contiene(e, "casiNueva.enlace"), e.join("\n"));
   for (const id of IDIOMAS_DE_DATOS) {
     const l = (await datosIncluidos(id)).generos.luna.casiNueva;
-    assert.equal(l.leccion, "fotografia-nocturna", id);
+    assert.equal(l.leccion, "astrofotografia", id);
     assert.ok(l.enlace.length > 5, id);
   }
 });
