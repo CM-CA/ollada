@@ -3,9 +3,8 @@
 //
 // Ejecutar: node test/e2e/compilada/zona-horaria.e2e.cjs   (antes: npm run build)
 "use strict";
-const { LUGAR, nuevaPagina, simulada, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { LUGAR, PERFIL, nuevaPagina, simulada, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
-const PERFIL = { equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const texto = async (p, sel) => (await p.locator(sel).first().innerText()).replace(/\s+/g, " ").trim();
 
 // Lo que se ve en Hoy con un teléfono en `zona`: el estado, la luz de hoy, la luna, el cielo de la cabecera y los días

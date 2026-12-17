@@ -6,20 +6,19 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos } = require("../ayudas.cjs");
 
 if (!fs.existsSync(path.join(RAIZ, "dist", "index.html"))) {
   console.log("FALLA: no hay dist/. Compila antes con: npm run build");
   process.exit(1);
 }
-const leer = (...ruta) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", ...ruta), "utf8"));
 const IDIOMAS = fs.readdirSync(path.join(RAIZ, "data"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
 const LOCALE = { es: "es-ES", en: "en-US" };
 const CAPTURAS = process.env.E2E_CAPTURAS ? path.resolve(process.env.E2E_CAPTURAS) : null;
 if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
 
 // Los dibujos de las lecciones de un idioma, en orden: [id de la lección, bloque del dibujo, posición del dibujo dentro de la lección (0, 1…)]
-const conDibujo = (idioma) => leer(idioma, "lecciones.json").grupos.flatMap((g) => g.lecciones).flatMap((id) => leer(idioma, "lecciones", id + ".json").bloques.filter((b) => b.tipo === "dibujo").map((b, k) => [id, b, k]));
+const conDibujo = (idioma) => leerDatos(idioma, "lecciones.json").grupos.flatMap((g) => g.lecciones).flatMap((id) => leerDatos(idioma, "lecciones", id + ".json").bloques.filter((b) => b.tipo === "dibujo").map((b, k) => [id, b, k]));
 
 ejecutar("dibujos", async ({ b, base }) => {
   for (const idioma of IDIOMAS) {

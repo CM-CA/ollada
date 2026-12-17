@@ -4,9 +4,8 @@
 //
 // Ejecutar: node test/e2e/compilada/datos-plegados.e2e.cjs   (antes: npm run build)
 "use strict";
-const { LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
-const PERFIL = { equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const visible = (p, texto) => p.locator("#panel h2", { hasText: texto }).first().isVisible().catch(() => false);
 const pestana = (p, i) => p.locator("[role=tab]").nth(i).click();
 

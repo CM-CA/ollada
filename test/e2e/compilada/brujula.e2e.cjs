@@ -8,7 +8,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
 const dist = path.join(RAIZ, "dist");
 if (!fs.existsSync(path.join(dist, "index.html"))) {
@@ -16,7 +16,6 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
   process.exit(1);
 }
 
-const PERFIL = { equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const SANTIAGO_DE_CHILE = { lat: -33.45, lon: -70.66, nombre: "Santiago de Chile", origen: "busqueda" };
 const A_LAS_21 = "2026-11-19T21:00:00+01:00"; // la noche del 19 ya está en curso y la luna en el cielo
 const LETRA_ANCHA = "* { font-family: 'DejaVu Sans', sans-serif !important; }";
@@ -35,7 +34,6 @@ const leer = (p) => p.evaluate(() => {
 });
 // Lo que dicen los grados de la primera línea: «Mira hacia el sur-sureste (174°).»
 const direccion = (linea) => { const m = /^(?:Al [a-z]+, m|M)ira hacia el (\S+) \((\d+)°\)\.$/.exec(linea || ""); return m ? { palabra: m[1].replace(/\u2011/g, "-"), grados: Number(m[2]) } : null; };
-
 
 // ---- El sensor simulado ----
 // Cuenta las escuchas de los eventos de orientación (para ver que no queda ninguna colgada) y deja elegir qué contesta el permiso del iPhone.
