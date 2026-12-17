@@ -8,6 +8,7 @@ Decisión del 2026-11-26. Hasta entonces todo el repositorio llevaba la licencia
 |---|---|
 | El código (`src/`, `scripts/`, `test/`, `public/`…) | PolyForm Noncommercial 1.0.0 (`LICENSE`) |
 | Los textos y la documentación (`data/`, `docs/`, `README.md`) | CC BY-NC-SA 4.0 (`LICENSE-CONTENIDO`) |
+| Las fotos de las lecciones (`src/fotos/`) | Todos los derechos reservados (desde el 2026-12-17: ver abajo) |
 | El nombre «Ollada» y su icono | Sin licencia (lo dice `LICENSE`) |
 | Lo de terceros | La suya: SunCalc, Svelte y Vite en `licencias/`; Figtree y Young Serif en `src/fuentes/` |
 
@@ -30,6 +31,14 @@ Descartadas: MIT, BSD y Apache (permiten vender), GPL, AGPL y MPL (permiten vend
 - **Las zonas grises** de «no comercial» existen (por ejemplo, un blog personal con publicidad); PolyForm las acota mejor que Creative Commons, pero no desaparecen.
 - **Texto escrito con ayuda de IA**: en algunos países, lo generado solo por IA puede no estar protegido por copyright. No cambia la licencia elegida, solo cuánto protege.
 - Esto no es asesoramiento legal.
+
+## Las fotos de las lecciones (2026-12-17)
+
+Las fotos de `src/fotos/` son del autor, que las firma como «@un.vigues.con.camara»: la firma va en cada foto como marca de agua, abajo a la derecha. Tienen **todos los derechos reservados** y no entran en PolyForm Noncommercial ni en CC BY-NC-SA. Lo pidió el autor al añadir las cuatro lecciones de PRO, que llevan fotos suyas, porque hasta entonces `LICENSE` cubría «todo el repositorio» y con él, sin decirlo, las fotos.
+
+- Lo dicen la cabecera de `LICENSE`, la tabla del README y la pantalla «Aviso legal», en «Licencias» (`aviso.fotos`, en español y en inglés). La licencia general dice «salvo las fotos de las lecciones». Lo comprueba `test/nucleo/licencias.test.js`.
+- Las cuatro fotos de la fuente se publicaron el 2026-12-01 dentro del código, con su licencia: como con el MIT, quien las copió antes del cambio conserva esa licencia sobre esa copia. Desde el 2026-12-17 llevan también la marca de agua.
+- La marca de agua no impide copiarlas, pero dice de quién son allí donde aparezcan. Esto no es asesoramiento legal.
 
 ## Qué obligan las dependencias
 

@@ -475,3 +475,43 @@ Comprobación hecha el 2026-11-26 (páginas leídas ese día: Photography Life, 
 - Un paso que sobra en un ajuste se quita en otro y la foto queda igual de clara: B&H Explora (un paso menos de tiempo se compensa abriendo la apertura o subiendo el ISO); REI; Photography Life (leída antes).
 - El reto de «Interior» (f/2, 1/250 s e ISO 1600 es la única combinación bien expuesta con el movimiento congelado y sin pasar de ISO 1600) sale de la cuenta del propio simulador, no de una fuente.
 - Dejado fuera por una sola fuente o sin acuerdo: el EV de una habitación con luz de casa, porque Photography Life da 5 y Ken Rockwell 7; el simulador usa 6 como valor medio para «Interior» y no muestra el número en la lección. Tampoco se dice cuánto grano o cuánto desenfoque sale con cada ajuste, porque depende de la cámara y del objetivo (por eso el pie del simulador lo avisa); los valores de desenfoque y de grano del dibujo son solo un esquema.
+
+## Domina la fotografía: El encuadre (distancia, altura y formato)
+Páginas leídas el 2026-12-17. En las cuatro lecciones de este grupo se anotaron el sitio y lo que dice, no la dirección de cada página. Dos o más fuentes por afirmación.
+- El zoom solo recorta lo que se ve desde donde estás; lo que tapa a qué y lo grande que sale el sujeto frente al fondo dependen de la distancia, así que moverse cambia la escena y el zoom no: PetaPixel (dos artículos, de 2017 y de 2018); Fstoppers; DIYPhotography; Cornicello; 35mmc.
+- Alejarse y usar el tele acerca el fondo al sujeto (la «compresión», que sale de la distancia y no del objetivo): las mismas.
+- A la altura de los ojos, lo natural y lo más visto; desde abajo, el sujeto parece más grande, y desde arriba, más pequeño: Expert Photography; Digital Photography School; SLR Lounge; LMU; O'Reilly; Skylum.
+- Desde abajo, el fondo pasa a ser el cielo: Fstoppers; Digital Photography School; iPhone Photography School; PetaPixel; O'Reilly.
+- Lo ancho, en horizontal, y lo alto, en vertical; el vertical llena la pantalla del móvil y es el que mejor se ve en las redes: Adobe; Expert Photography; PictureCorrect; Fstoppers; Adorama; Skylum; y las de «Composición: El encuadre» (TechRadar, Canon Europe).
+- Hacer las dos si se duda es un consejo de la lección; que no se puede añadir lo que no se capturó, de «Composición: El encuadre» (Tuts+).
+- En el móvil, dar unos pasos en vez de pellizcar la pantalla: las de «Móvil: Zoom y lentes».
+- **Dejado fuera** por tener una sola fuente o no ser de esta lección: el plano holandés (la cámara inclinada) y la perspectiva forzada. La regla de los tercios tiene su casa en «Composición».
+
+## Domina la fotografía: Composición avanzada (capas, espacio, color y formas)
+Páginas leídas el 2026-12-17.
+- Algo cerca, algo en medio y algo lejos dan profundidad, y la mirada entra por delante y viaja hasta el fondo; no todas las fotos necesitan las tres capas: Adobe; SLR Lounge; O'Reilly; Expert Photography; PetaPixel; Adorama.
+- Con bruma, lo lejano se ve más claro y con menos contraste (la perspectiva atmosférica), y eso separa las capas: Light Stalking; Wikipedia (perspectiva atmosférica); LibreTexts; CapCut.
+- El espacio negativo destaca al sujeto, da calma o soledad y enseña lo grande que es el sitio: PetaPixel; Adobe; Adorama; B&H Explora; iPhone Photography School; KEH; DIYPhotography; Corel; Digital Camera World. Más espacio hacia donde mira o va el sujeto: también las de «Composición: El encuadre» (TechRadar, Canon Europe, PetaPixel).
+- Colores opuestos (complementarios) dan contraste; vecinos (análogos), armonía; un solo color fuerte en una escena tranquila atrae la mirada: Whitewall; Digital Photography School; Expert Photography; Adorama; Format; NIC (pressbooks).
+- Una forma que se repite hace un patrón, que da ritmo, y lo que lo rompe se lleva la mirada: Expert Photography; Adorama; Fstoppers; Shotkit; Australian Photography.
+- Una silueta funciona si su forma se reconoce: las de «La luz: Contraluz y siluetas».
+- La cuadrícula del móvil para repartir lo que entra: las de «Composición: Lo básico de la composición» (Adobe, PetaPixel).
+- **Dejado fuera** por tener una sola fuente o no ser de esta lección: la proporción áurea y su espiral, la regla 60/30/10 y las tríadas de color. La regla de los tercios, en «Composición».
+
+## Domina la fotografía: La luz como herramienta (dirección y sombras)
+Páginas leídas el 2026-12-17.
+- De frente, colores vivos y foto plana, con las sombras detrás del sujeto; de lado, relieve, volumen y textura; a contraluz, siluetas y sombras que vienen hacia la cámara: CUNY OpenLab; TechRadar; MasterClass; Sony; B&H Explora; Präkel.
+- Con el sol bajo, la luz llega de lado y las sombras se alargan; a mediodía, desde arriba, cortas y duras; con el cielo cubierto, suave y con poca dirección: las mismas, y las de «La luz: Luz dura y luz suave».
+- Una sombra puede ser una línea, repetir una forma o ser el sujeto, y se ve mejor con sol y el sol bajo: Adobe; Amateur Photographer; Picfair; 500px.
+- La cámara lleva lo oscuro hacia un gris medio, así que unas sombras grises se arreglan bajando la exposición: las de «Técnica: Modos de medición» (B&H Explora, Adorama, Expert Photography).
+- A contraluz, el parasol evita los brillos: las de «Parasol y filtro UV».
+- En el móvil, tocar la parte clara de la pantalla y bajar el brillo: las de «Móvil: Toca para enfocar y exponer».
+- **Dejado fuera**: esconder el sol detrás del sujeto (una sola fuente, PhotoWorkout); la luz de borde, el reflector y la luz cenital (no son de esta lección); el flash de relleno tiene su casa en «Luz difícil».
+
+## Domina la fotografía: Tu mirada (series y estilo propio)
+Páginas leídas el 2026-12-17.
+- Una serie son varias fotos de un tema que se entienden mejor juntas, unidas por algo que se ve (el tema, la luz, el color, la forma de encuadrar), y cada una aporta algo distinto: TechRadar; Zoner; Fstoppers; Photofocus; SLR Lounge; B&H Explora; prints4sure; Canva.
+- Cómo hacerla (un tema cercano al que volver, las reglas decididas antes, volver varias veces, revelarlas todas igual, elegir pocas y ordenarlas): las mismas.
+- El estilo es la suma de decisiones repetidas (qué, desde dónde, con qué luz y cómo se revela); se ve juntando las mejores fotos; mirar a otros sirve para aprender, pero copiar sus preajustes no da un estilo: Full Frame (en Medium); PetaPixel; Digital Photography School; Expert Photography; DIYPhotography; Photography Life; Luminous Landscape; Format.
+- En el móvil, un álbum por serie y el mismo filtro para todas: consejo de la lección a partir de lo anterior.
+- Sin marcas de apps ni de redes: la lección dice «preajuste» y «filtro».

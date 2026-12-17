@@ -45,7 +45,7 @@ ejecutar("fotos", async ({ b, base }) => {
 
   for (const idioma of IDIOMAS) {
     const lecciones = conFotos(idioma);
-    ok(lecciones.length === 2, idioma + ": dos lecciones con fotos (" + lecciones.map(([id]) => id).join(", ") + ")");
+    ok(lecciones.length === 6, idioma + ": seis lecciones con fotos, las dos de la fuente y las cuatro de PRO (" + lecciones.map(([id]) => id).join(", ") + ")");
     for (const [esquema, tema, anchos] of [["light", "claro", [320, 360, 390]], ["dark", "oscuro", [360]]]) {
       for (const ancho of anchos) {
         titulo(idioma + ", tema " + tema + ", " + ancho + " px: las fotos se ven enteras, sin desbordar y con su texto");

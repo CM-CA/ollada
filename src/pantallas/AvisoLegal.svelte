@@ -38,6 +38,7 @@
   <ul class="bloque-lista">
     <li>{t("aviso.codigo")} <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a></li>
     <li>{t("aviso.contenido")} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></li>
+    <li>{t("aviso.fotos")}</li>
     <li>{t("aviso.marca")}</li>
   </ul>
   <p class="bloque-parrafo">{t("aviso.comercial")} <a href="https://github.com/CM-CA/ollada/issues">{t("aviso.pedir")}</a>.</p>

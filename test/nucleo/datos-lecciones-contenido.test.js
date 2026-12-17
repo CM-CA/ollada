@@ -240,7 +240,7 @@ prueba("lecciones: Noche y larga exposición (nivel experto: lo que se mueve se 
 
 prueba("lecciones: Estrellas (nivel experto, nueva: un cielo oscuro, la cámara quieta y enfocada en una estrella, los ajustes y qué hacer si sale mal; con el móvil)", () => {
   const l = cargarDatos().lecciones.porId["astrofotografia"];
-  const texto = conPlantilla(l, { titulo: "Estrellas", nivel: "controlo", dibujos: ["astro"] });
+  const texto = conPlantilla(l, { titulo: "Estrellas", nivel: "controlo", dibujos: ["astro"], sigue: "El encuadre: distancia, altura y formato" });
   [/cielo oscuro/i, /lejos de las luces/i, /despejada/i, /pronóstico/i, /luna nueva/i, /Hoy/, /Vía Láctea/, /luz roja/i,
     /trípode/i, /disparador remoto/i, /temporizador/i, /autoenfoque/i, /a mano/i, /estrella más brillante/i, /planeta/i, /lupa/i, /más pequeño/i, /sin tocar el aro/i,
     /gran angular/i, /f\/2,8/, /1600/, /3200/, /6400/, /modo manual/i, /10 a 20 segundos/i, /rayitas/i, /menos ancho/i, /RAW/, /balance de blancos/i,
@@ -249,8 +249,6 @@ prueba("lecciones: Estrellas (nivel experto, nueva: un cielo oscuro, la cámara 
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/regla de los|NPF|dos segundos|se adapta|adaptación|hiperfocal|microfibra|batería|momento del año/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista, hiperfocal)");
   assert.ok(!/filtro ND|Bulb|sedoso/i.test(texto), "la larga exposición tiene su lección");
-  // La lección que la sigue en la ruta, «El encuadre: distancia, altura y formato», llega en la tanda 5: hasta entonces termina en su «Pruébalo hoy»
-  assert.equal(l.bloques.at(-1).tipo, "pruebalo", "sin «Para seguir» hasta que exista la siguiente lección de la ruta");
 });
 
 prueba("lecciones: «Sol, luna y noche» lleva Noche y Estrellas por separado, todas para todos, y Estrellas existe en todos los idiomas", () => {
@@ -262,6 +260,68 @@ prueba("lecciones: «Sol, luna y noche» lleva Noche y Estrellas por separado, t
     const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
     assert.ok(ids.includes("astrofotografia"), idioma + ": Estrellas existe");
     assert.ok(!ids.includes("larga-exposicion-y-filtros"), idioma + ": la larga exposición sigue dentro de Noche");
+  }
+});
+
+// Tanda 5 de la ruta (17 dic 2026): el nivel experto, segunda parte. Cuatro lecciones nuevas sobre la mirada, con fotos del autor en vez de dibujos
+const fotosDe = (l) => l.bloques.filter((b) => b.tipo === "foto").map((b) => b.id);
+prueba("lecciones: El encuadre: distancia, altura y formato (nivel experto, nueva: moverse antes que el zoom, la altura de la cámara y horizontal o vertical)", () => {
+  const l = cargarDatos().lecciones.porId["distancia-altura-y-formato"];
+  const texto = conPlantilla(l, { titulo: "El encuadre: distancia, altura y formato", nivel: "controlo", dibujos: [], sigue: "Composición avanzada: capas, espacio, color y formas" });
+  assert.deepEqual(fotosDe(l), ["gaviota-horizontal", "gaviota-vertical"]);
+  assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
+  [/distancia/i, /altura/i, /horizontal/i, /vertical/i, /zoom/i, /recorta/i, /te mueves/i, /tapa/i, /fondo/i, /llenar el encuadre/i, /con los pies/i, /tele/i, /gran angular/i,
+    /altura de tus ojos/i, /desde abajo/i, /más grande/i, /cielo/i, /desde arriba/i, /más pequeño/i, /suelo/i, /cascada/i, /redes/i, /haz las dos/i, /girar la cámara/i, /recortar después/i,
+    /pellizcar/i, /da unos pasos/i, /«Objetivos, parasol y filtro UV»/, /«El móvil: tocar, luz baja y zoom»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/holandés|inclinad|regla de los tercios|perspectiva forzada/i.test(texto), "lo que no está en las fuentes o tiene su casa en otra lección se queda fuera");
+});
+
+prueba("lecciones: Composición avanzada: capas, espacio, color y formas (nivel experto, nueva)", () => {
+  const l = cargarDatos().lecciones.porId["composicion-avanzada"];
+  const texto = conPlantilla(l, { titulo: "Composición avanzada: capas, espacio, color y formas", nivel: "controlo", dibujos: [], sigue: "La luz como herramienta: dirección y sombras" });
+  assert.deepEqual(fotosDe(l), ["ria-capas", "isla-espacio"]);
+  assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
+  [/primer plano/i, /plano medio/i, /fondo/i, /profundidad/i, /no todas necesitan/i, /bruma/i, /más clara cuanto más lejos/i, /espacio negativo/i, /calma/i, /soledad/i,
+    /hacia donde mira/i, /tensa/i, /opuestos/i, /azul y el naranja/i, /contraste/i, /vecinos/i, /armonía/i, /acento/i, /poca cantidad/i, /patrón/i, /rompe/i, /siluetas/i, /al instante/i, /cuadrícula/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/proporción áurea|espiral|60\/30\/10|tríada|triádic|regla de los tercios/i.test(texto), "lo que tiene una sola fuente o su casa en «Composición» se queda fuera");
+});
+
+prueba("lecciones: La luz como herramienta: dirección y sombras (nivel experto, nueva: de frente, de lado y a contraluz, y las sombras que componen)", () => {
+  const l = cargarDatos().lecciones.porId["la-luz-como-herramienta"];
+  const texto = conPlantilla(l, { titulo: "La luz como herramienta: dirección y sombras", nivel: "controlo", dibujos: [], sigue: "Tu mirada: series y estilo propio" });
+  assert.deepEqual(fotosDe(l), ["muralla-luz-lateral", "mirador-contraluz"]);
+  assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
+  [/de frente/i, /plana/i, /relieve/i, /de lado/i, /volumen/i, /textura/i, /piedra/i, /corteza/i, /contraluz/i, /silueta/i, /vienen hacia ti/i, /rodea al sujeto/i, /sol bajo/i,
+    /sombras se alargan/i, /mediodía/i, /cortas y duras/i, /cielo cubierto/i, /suave/i, /guiar la mirada/i, /ser el sujeto/i, /día de sol/i, /aclarar lo oscuro/i, /baja la exposición/i,
+    /sol a la espalda/i, /parasol/i, /toca la parte clara/i, /baja el brillo/i, /«Luz difícil: contraluz, siluetas y flash»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/esconde el sol|tapa el sol|tápalo|reflector|flash de relleno|cenital|bordes de luz/i.test(texto), "lo que tiene una sola fuente o no está en ellas se queda fuera (esconder el sol tras el sujeto, la luz de borde)");
+});
+
+prueba("lecciones: Tu mirada: series y estilo propio (nivel experto, nueva: qué es una serie, cómo hacerla y el estilo; la última de la ruta)", () => {
+  const l = cargarDatos().lecciones.porId["tu-mirada"];
+  const texto = conPlantilla(l, { titulo: "Tu mirada: series y estilo propio", nivel: "controlo", dibujos: [], marcas: /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom|Photoshop|Instagram|VSCO|TikTok)\b/ });
+  assert.deepEqual(fotosDe(l), ["ria-serie"]);
+  assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
+  assert.equal(l.bloques.at(-1).tipo, "pruebalo", "es la última de la ruta: termina en su «Pruébalo hoy»");
+  [/serie/i, /tema/i, /juntas/i, /la misma luz/i, /gama de color/i, /encuadrar/i, /plano general/i, /detalle/i, /volver/i, /reglas/i, /blanco y negro/i, /preajuste/i, /misma familia/i,
+    /pocas y buenas/i, /el orden también cuenta/i, /estilo/i, /decisiones repetidas/i, /mejores fotos/i, /en común/i, /otros fotógrafos/i, /un efecto no es un estilo/i, /álbum/i, /cinco fotos/i,
+    /«Editar tus fotos»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+});
+
+prueba("lecciones: «Domina la fotografía» reúne las cuatro de PRO, en el orden de la ruta, para todos y en todos los idiomas", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const g = indice.grupos.find((x) => x.id === "mirada");
+  assert.ok(g, "existe el grupo");
+  assert.equal(g.titulo, "Domina la fotografía");
+  assert.deepEqual(g.lecciones, ["distancia-altura-y-formato", "composicion-avanzada", "la-luz-como-herramienta", "tu-mirada"]);
+  g.lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
+  for (const idioma of ["es", "en"]) {
+    const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
+    g.lecciones.forEach((id) => assert.ok(ids.includes(id), idioma + ": " + id + " existe"));
   }
 });
 
@@ -325,9 +385,10 @@ prueba("lecciones: Retrato y familia (nivel principiante: luz suave, ojos nítid
   }
 });
 
-prueba("lecciones: «Tipos de fotografía» va al final, y las lecciones de origen que se unieron el 14 dic ya no existen en ningún idioma", () => {
+prueba("lecciones: «Tipos de fotografía» va detrás de «Sol, luna y noche» y solo la sigue «Domina la fotografía», y las lecciones de origen que se unieron el 14 dic ya no existen en ningún idioma", () => {
   const { indice } = cargarDatos().lecciones;
-  assert.deepEqual(indice.grupos.map((x) => x.titulo).slice(-2), ["Sol, luna y noche", "Tipos de fotografía"]);
+  // Las de nivel experto sobre la mirada (17 dic 2026) cierran la lista, como cierran la ruta
+  assert.deepEqual(indice.grupos.map((x) => x.titulo).slice(-3), ["Sol, luna y noche", "Tipos de fotografía", "Domina la fotografía"]);
   // Las lecciones del grupo, en «Tipos de fotografía» lleva Macro y Comida por separado. Comida (`fotografia-de-comida`) se unió el 14 dic
   // y volvió el 17 dic como lección propia, al partir «De cerca: macro y comida»
   for (const idioma of ["es", "en"]) {

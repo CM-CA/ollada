@@ -19,10 +19,15 @@ const meter = (c, b) => { const bl = bloquesDe(c); bl.splice(bl.findIndex((x) =>
 
 const FOTO = Object.keys(FOTOS)[0];
 
-// Las fotos de las lecciones son de una misma fuente de Vigo, de noche, y van por pares con el mismo encuadre (se comparan a simple vista)
+// Las fotos de las lecciones, todas del autor: los dos pares de una misma fuente de Vigo, de noche, con el mismo encuadre (se comparan a simple vista), y las de
+// las cuatro lecciones de PRO (17 dic 2026)
 const FOTOS_DE_LECCION = {
   "fotografia-urbana": ["fuente-quemada", "fuente-protegida"], // «Si te sale así»: +1 y -1, mismo tiempo e ISO
-  "fotografia-nocturna": ["fuente-agua-congelada", "fuente-agua-en-velo"] // 1/125 s y 1 s
+  "fotografia-nocturna": ["fuente-agua-congelada", "fuente-agua-en-velo"], // 1/125 s y 1 s
+  "distancia-altura-y-formato": ["gaviota-horizontal", "gaviota-vertical"],
+  "composicion-avanzada": ["ria-capas", "isla-espacio"],
+  "la-luz-como-herramienta": ["muralla-luz-lateral", "mirador-contraluz"],
+  "tu-mirada": ["ria-serie"]
 };
 
 /* ---------- El simulador de exposición: un tipo de bloque con su propio texto ---------- */
@@ -60,7 +65,7 @@ prueba("lecciones: una foto debe existir en src/fotos/ y llevar su texto alterna
   assert.ok(!contiene(errores((c) => { meter(c, { tipo: "foto", id: FOTO, alt: palabrasDe(500), pie: palabrasDe(100) }); }), "palabras"));
 });
 
-prueba("lecciones: Ciudad y arquitectura y Noche y larga exposición enseñan con dos fotos de la fuente, en español y en inglés", () => {
+prueba("lecciones: las que llevan fotos tienen las suyas, en orden, con su texto alternativo y su pie, en español y en inglés", () => {
   for (const idioma of idiomasDeDatos()) {
     for (const [id, esperadas] of Object.entries(FOTOS_DE_LECCION)) {
       const fotos = cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId[id].bloques.filter((b) => b.tipo === "foto");
@@ -235,17 +240,17 @@ prueba("simulador: se valida el bloque (id, textos, niveles y alternativa)", () 
 prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, después de «Ajustes y equipo»", () => {
   const { indice, porId } = cargarDatos().lecciones;
   const grupos = indice.grupos;
-  assert.deepEqual(grupos.map((g) => g.id), ["ajustes", "movil", "composicion-y-luz", "cielo", "tipos"]);
+  assert.deepEqual(grupos.map((g) => g.id), ["ajustes", "movil", "composicion-y-luz", "cielo", "tipos", "mirada"]);
   assert.equal(grupos[1].titulo, "Para el móvil");
   assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
   // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
   grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
-  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 21: las 16 de la unión del 14 dic, La luna (que se separó de
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 25: las 16 de la unión del 14 dic, La luna (que se separó de
   // «Sol y luna»), El modo manual y Editar tus fotos (que se separaron de Modos y de «RAW, color y edición»), Comida (que se separó de
-  // «De cerca: macro y comida») y Estrellas (que se separó de «Noche y larga exposición»), el 17 dic, en la ruta de principiante a PRO; irán saliendo más al separar y escribir lecciones
+  // «De cerca: macro y comida»), Estrellas (que se separó de «Noche y larga exposición») y las cuatro nuevas de PRO, el 17 dic, en la ruta de principiante a PRO; irán saliendo más al separar y escribir lecciones
   const ids = grupos.flatMap((g) => g.lecciones);
-  assert.equal(ids.length, 21);
-  assert.equal(new Set(ids).size, 21);
+  assert.equal(ids.length, 25);
+  assert.equal(new Set(ids).size, 25);
 });
 
 // El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto

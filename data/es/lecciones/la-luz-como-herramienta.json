@@ -1,0 +1,82 @@
+{
+  "id": "la-luz-como-herramienta",
+  "titulo": "La luz como herramienta: dirección y sombras",
+  "resumen": "Desde dónde llega la luz cambia la foto: de frente, de lado o a contraluz, y qué hacer para que las sombras trabajen a tu favor.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "muralla-luz-lateral",
+      "alt": "Una muralla de piedra y un árbol grande en un parque, con el sol bajo de la tarde entrando de lado. La piedra se ve dorada y con relieve, y las sombras largas de los árboles cruzan la hierba.",
+      "pie": "Con el sol bajo y de lado, la piedra enseña su relieve y las sombras de los árboles cruzan la hierba."
+    },
+    {
+      "tipo": "idea",
+      "texto": "La luz no solo ilumina: según de dónde venga, cambia la foto. De frente, todo se ve plano; de lado, aparecen el relieve y las sombras; a contraluz, quedan las siluetas."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "De dónde viene la luz"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "De frente, con el sol detrás de ti: los colores se ven vivos y los detalles, claros, pero las sombras caen detrás del sujeto y la foto queda plana, sin relieve.",
+        "De lado: las sombras caen a un lado del sujeto y dibujan su volumen y su textura, como la piedra de un muro o la corteza de un árbol.",
+        "A contraluz, con el sol delante: el sujeto se oscurece hasta quedar en silueta y las sombras vienen hacia ti. Cómo exponerlo, en «Luz difícil: contraluz, siluetas y flash»."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo elegirla"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "No puedes mover el sol, pero sí moverte tú: rodea al sujeto y mira cómo cambia la luz al dar la vuelta. Con el sol bajo, al principio y al final del día, la luz llega de lado y las sombras se alargan; a mediodía, el sol cae desde arriba y las sombras son cortas y duras, justo debajo de las cosas. Con el cielo cubierto, la luz es suave y la dirección se nota menos."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Las sombras también componen"
+    },
+    {
+      "tipo": "foto",
+      "id": "mirador-contraluz",
+      "alt": "Una terraza al atardecer, con el sol delante. Una persona, a contraluz y en silueta, hace una foto apoyada en la barandilla de cristal; al fondo, el mar y unas islas. Las sombras de la persona y de los postes se alargan por el suelo hacia la cámara.",
+      "pie": "A contraluz, la persona queda en silueta y las sombras largas cruzan el suelo hacia ti, como líneas."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Una sombra puede guiar la mirada como una línea, repetir una forma o ser el sujeto. Para que se vea bien, busca un día de sol, a primera o a última hora. Y cuida la exposición: la cámara tiende a aclarar lo oscuro, así que si las sombras salen grises, baja la exposición para que vuelvan a ser sombras."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Fallos típicos"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Disparar siempre con el sol a la espalda: sale todo correcto, pero plano.",
+        "A contraluz, dejar que el sol dé en el objetivo: los brillos lavan la foto. Usa el [[parasol|parasol]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Con el móvil vale lo mismo: rodea al sujeto antes de disparar. Si a contraluz el móvil aclara tanto que pierdes la silueta, toca la parte clara de la pantalla y baja el brillo."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Con el sol bajo, busca algo con textura (un muro, un tronco, una escultura) y hazle tres fotos dando la vuelta a su alrededor: con el sol detrás de ti, de lado y delante. Compara el relieve y las sombras."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Tu mirada: series y estilo propio»."
+    }
+  ]
+}

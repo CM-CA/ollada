@@ -1,0 +1,95 @@
+{
+  "id": "distancia-altura-y-formato",
+  "titulo": "El encuadre: distancia, altura y formato",
+  "resumen": "Dónde te pones, a qué altura pones la cámara y si la foto va en horizontal o en vertical: tres decisiones que cambian lo que cuenta la foto.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "gaviota-horizontal",
+      "alt": "Una gaviota de pie en la arena mojada de una playa, al atardecer, con su reflejo debajo; detrás, las olas y, en el horizonte, unas islas. Es una foto horizontal y la gaviota ocupa poco.",
+      "pie": "En horizontal manda la playa: la gaviota es un punto en mitad de la arena y el horizonte."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Antes de disparar, decide tres cosas: a qué distancia te pones, a qué altura pones la cámara y si la foto va en horizontal o en vertical. Cada una cambia lo que cuenta la foto."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué decides al encuadrar"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Encuadrar es elegir qué entra en la foto y qué se queda fuera. El zoom solo recorta lo que ves desde donde estás. Si te mueves, cambia la propia escena: qué tapa a qué, lo grande que se ve el sujeto frente al fondo y lo que queda detrás."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "La distancia: muévete antes de usar el zoom"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Primero elige dónde te pones: la distancia decide cuánto pesa el sujeto frente al fondo. Después ajusta el zoom para llenar el encuadre (el gran angular y el tele, en «Objetivos, parasol y filtro UV»). Acercarte con los pies deja fuera lo que sobra; alejarte y usar el tele acerca el fondo al sujeto."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "La altura: baja o sube la cámara"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "A la altura de tus ojos es como lo ve todo el mundo: lo más natural, pero también lo más visto.",
+        "Desde abajo, el sujeto parece más grande y el fondo pasa a ser el cielo, que limpia la foto.",
+        "Desde arriba, el sujeto parece más pequeño y el fondo pasa a ser el suelo."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "El formato: horizontal o vertical"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Lo ancho pide horizontal: un horizonte, una playa, un paisaje que se extiende. Lo alto pide vertical: una persona, un árbol, un edificio, una cascada. El vertical, además, llena la pantalla del móvil y es el que mejor se ve en las redes."
+    },
+    {
+      "tipo": "foto",
+      "id": "gaviota-vertical",
+      "alt": "La misma gaviota en una foto vertical: ocupa más, con su reflejo debajo y huellas en la arena; arriba, las olas, unas rocas y las islas.",
+      "pie": "En vertical manda la gaviota: ella, su reflejo y las huellas llenan la foto."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si dudas, haz las dos: girar la cámara cuesta un segundo, y recortar después te deja menos foto."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Fallos típicos"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Hacerlo todo de pie y a la altura de los ojos.",
+        "Usar el zoom para no dar dos pasos: la foto se recorta, pero lo que estorba sigue delante.",
+        "Disparar siempre en horizontal, también lo que es alto."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El móvil se gira con una mano y baja hasta el suelo sin esfuerzo: aprovéchalo. En vez de pellizcar la pantalla para acercarte, da unos pasos (más en «El móvil: tocar, luz baja y zoom»)."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Elige algo cerca de casa (un árbol, una farola, una estatua) y hazle una foto de cada manera: de lejos y de cerca, desde abajo y desde arriba, en horizontal y en vertical. Compáralas y quédate con la que mejor cuente lo que viste."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Composición avanzada: capas, espacio, color y formas»."
+    }
+  ]
+}

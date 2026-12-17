@@ -1,0 +1,94 @@
+{
+  "id": "composicion-avanzada",
+  "titulo": "Composición avanzada: capas, espacio, color y formas",
+  "resumen": "Cuando ya sabes colocar el sujeto, compón con todo lo demás: capas que dan profundidad, espacio vacío a propósito, colores que se entienden y formas que se repiten.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "ria-capas",
+      "alt": "Un atardecer naranja sobre una ría vista desde lo alto. Abajo, árboles negros a contraluz; en medio, el agua y el puerto; al fondo, unas islas; arriba, el cielo con nubes finas. Todo es de la misma gama de naranjas.",
+      "pie": "Cuatro capas, de la más oscura a la más clara: los árboles, el puerto, las islas y el cielo. Y un solo color, el naranja, en todas."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Cuando ya sabes colocar el sujeto, compón con todo lo demás: separa la foto en capas, deja espacio vacío a propósito, elige los colores y busca formas que se repitan."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Capas: cerca, en medio y lejos"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Una foto con algo cerca (el primer plano), algo en medio (el plano medio) y algo lejos (el fondo) se lee con profundidad, aunque sea plana. No todas necesitan las tres capas, pero cuando las hay, la mirada entra por delante y viaja hasta el fondo."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Con bruma o con el sol bajo, cada capa se ve más clara cuanto más lejos está, y eso las separa, como en la foto de arriba."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Espacio: el vacío también compone"
+    },
+    {
+      "tipo": "foto",
+      "id": "isla-espacio",
+      "alt": "Un mar en calma al anochecer. Una isla pequeña y oscura en el horizonte, a la derecha, una luna creciente muy fina justo encima del horizonte y un punto de luz más arriba, en el cielo naranja y azul; el resto de la foto es cielo y agua.",
+      "pie": "La isla y la luna ocupan muy poco: el cielo y el agua vacíos son los que dan la calma."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El espacio negativo es la parte de la foto en la que no pasa nada: un cielo liso, el agua, una pared. Rodear al sujeto de vacío lo destaca, da calma o soledad y enseña lo grande que es el sitio. Deja más espacio hacia donde mira o va el sujeto; si lo pegas al borde hacia el que mira, la foto se vuelve tensa."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Color: menos colores, más fuerza"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Colores opuestos, como el azul y el naranja, se refuerzan entre sí: dan contraste.",
+        "Colores vecinos, como el amarillo, el naranja y el rojo de un atardecer, dan armonía.",
+        "Un solo color fuerte en una escena tranquila atrae la mirada: úsalo como acento, en poca cantidad."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Formas: líneas, figuras y patrones"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Fíjate en las formas antes que en las cosas: líneas, triángulos, círculos, curvas. Cuando una forma se repite, hace un patrón, que da ritmo; si algo lo rompe, la mirada va directa a lo distinto. A contraluz, las siluetas dejan solo la forma: funcionan si se reconocen al instante."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Fallos típicos"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Muchas cosas y ninguna clara: si no distingues las capas, quita alguna o cambia de sitio.",
+        "Una mancha de color fuerte en un borde: se lleva la mirada aunque no sea el sujeto. Encuadra para dejarla fuera."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Todo esto vale igual con el móvil. La cuadrícula de la cámara ayuda a repartir las capas, y como el móvil es pequeño, es fácil acercarlo al suelo para meter algo en primer plano."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Haz dos fotos del mismo sitio: una con tres capas (algo cerca, algo en medio y algo lejos) y otra con un sujeto pequeño rodeado de cielo, agua o pared. ¿Cuál cuenta mejor el sitio?"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «La luz como herramienta: dirección y sombras»."
+    }
+  ]
+}

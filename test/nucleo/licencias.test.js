@@ -67,3 +67,22 @@ prueba("licencias: cada cosa de terceros que va dentro de la app tiene su aviso 
   // Todo lo que está en `dependencies` (lo que se empaqueta) tiene aviso: hoy, solo SunCalc
   assert.deepEqual(Object.keys(JSON.parse(leer("package.json")).dependencies || {}), ["suncalc"]);
 });
+
+// Las fotos de las lecciones son del autor y no entran en las licencias libres: se pidió dejarlo claro al añadir las cuatro lecciones de PRO, que las
+// llevan con su firma, «@un.vigues.con.camara», como marca de agua (17 dic 2026)
+prueba("licencias: las fotos de las lecciones (src/fotos/) quedan fuera de las licencias: todos los derechos reservados, con la firma del autor, en LICENSE, el README y el aviso legal", () => {
+  const FIRMA = "@un.vigues.con.camara";
+  const cabecera = leer("LICENSE").split("# PolyForm Noncommercial License 1.0.0")[0];
+  assert.match(cabecera, /src\/fotos\//, "LICENSE nombra la carpeta de las fotos");
+  assert.ok(cabecera.includes(FIRMA), "LICENSE lleva la firma");
+  assert.match(cabecera, /todos los derechos reservados/i); assert.match(cabecera, /all rights reserved/i);
+  const r = leer("README.md");
+  assert.match(r, /src\/fotos\//); assert.ok(r.includes(FIRMA)); assert.match(r, /todos los derechos reservados/i);
+  for (const [idioma, reservados, salvo] of [["es", /todos los derechos reservados/i, /salvo las fotos/i], ["en", /all rights reserved/i, /except the photos/i]]) {
+    const textos = leer("src", "idioma", idioma + ".js");
+    const fotos = (textos.match(/"aviso\.fotos": "([^"]+)"/) || [])[1] || "";
+    assert.ok(fotos.includes(FIRMA) && reservados.test(fotos), idioma + ": «aviso.fotos» dice de quién son y que se reservan los derechos: " + fotos);
+    assert.match((textos.match(/"aviso\.propia": "([^"]+)"/) || [])[1] || "", salvo, idioma + ": la licencia general deja fuera las fotos");
+  }
+  assert.match(leer("src", "pantallas", "AvisoLegal.svelte"), /t\("aviso\.fotos"\)/, "el aviso legal lo muestra");
+});

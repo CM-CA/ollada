@@ -1,0 +1,75 @@
+{
+  "id": "tu-mirada",
+  "titulo": "Your eye: series and personal style",
+  "resumen": "How to go from single photos to a series with a theme and some rules, and how to find in your best photos what is already your style.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "ria-serie",
+      "alt": "Three photos of sunsets on the same estuary, one above the other. At the top, the sun over some islands, with dark trees in front; in the middle, rocks with seagulls and a tower behind; at the bottom, the tower on an island and a calm sea. All three share the oranges of sunset.",
+      "pie": "A series: the same theme (the islands at sunset), the same light and the same range of colors, with a different foreground in each photo."
+    },
+    {
+      "tipo": "idea",
+      "texto": "A good single photo can happen by luck; a series shows an eye. Choose a theme, give it some rules (the light, the color, the framing) and repeat them until they can be recognized."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What a series is"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A series is several photos of one theme that make more sense together. What joins them shows without being explained: the same theme, the same light, a similar range of colors, a way of framing. Within that, each photo brings something different: a wide view, a detail, another moment."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "How to make one"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Choose a theme you have nearby and can go back to: your neighborhood, a beach, a tree through the year.",
+        "Decide the rules before you go out: the time of day, the format, color or black and white.",
+        "Go back several times and take lots of photos.",
+        "Edit them all the same way, with the same preset, so they look like one family (more in “Editing your photos”).",
+        "Choose few and good ones: take out without regret the ones that don't fit, even if you like them, and put them in order, because the order counts too."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Your style"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Style isn't chosen from a menu: it is the sum of your repeated decisions. What you photograph, from where, in what light and how you edit it. To see it, put your best photos together and look for what they have in common: that is what is already yours. Look at other photographers' work to learn, but don't copy their presets: an effect isn't a style."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Common mistakes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Mixing different edits in the same series.",
+        "Adding weak photos just to have more.",
+        "Changing theme every day: an eye is built by repeating."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "With a phone, make an album for each series and edit all its photos with the same filter or preset. That way you'll see right away which one doesn't fit."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Choose a theme you have nearby and make a series of five photos in a week, with the same light or the same range of colors. Put them together and take out the one that doesn't fit."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "composicion-avanzada",
+  "titulo": "Advanced composition: layers, space, color and shapes",
+  "resumen": "Once you know where to put the subject, compose with everything else: layers that give depth, empty space on purpose, colors that make sense and shapes that repeat.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "ria-capas",
+      "alt": "An orange sunset over an estuary seen from above. At the bottom, black trees against the light; in the middle, the water and the port; in the background, some islands; at the top, the sky with thin clouds. Everything is in the same range of oranges.",
+      "pie": "Four layers, from darkest to lightest: the trees, the port, the islands and the sky. And a single color, orange, in all of them."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Once you know where to put the subject, compose with everything else: split the photo into layers, leave empty space on purpose, choose the colors and look for shapes that repeat."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Layers: near, middle and far"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A photo with something near (the foreground), something in the middle (the middle ground) and something far away (the background) reads with depth, even though it is flat. Not every photo needs all three layers, but when they are there, the eye comes in at the front and travels to the back."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "With haze or a low sun, each layer looks lighter the farther away it is, and that separates them, as in the photo above."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Space: emptiness also composes"
+    },
+    {
+      "tipo": "foto",
+      "id": "isla-espacio",
+      "alt": "A calm sea at nightfall. A small dark island on the horizon, on the right, a very thin crescent moon just above the horizon and a point of light higher up, in the orange and blue sky; the rest of the photo is sky and water.",
+      "pie": "The island and the moon take up very little: the empty sky and water are what give the calm."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Negative space is the part of the photo where nothing happens: a plain sky, water, a wall. Surrounding the subject with emptiness makes it stand out, gives calm or loneliness and shows how big the place is. Leave more space where the subject is looking or going; if you put it against the edge it faces, the photo becomes tense."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Color: fewer colors, more strength"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Opposite colors, like blue and orange, reinforce each other: they give contrast.",
+        "Neighboring colors, like the yellow, orange and red of a sunset, give harmony.",
+        "A single strong color in a quiet scene draws the eye: use it as an accent, in small amounts."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Shapes: lines, figures and patterns"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Look at shapes before things: lines, triangles, circles, curves. When a shape repeats, it makes a pattern, which gives rhythm; if something breaks it, the eye goes straight to what is different. Against the light, silhouettes leave only the shape: they work if you recognize them at once."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Common mistakes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Lots of things and none of them clear: if you can't tell the layers apart, take something out or move.",
+        "A patch of strong color at an edge: it pulls the eye even when it isn't the subject. Frame it out."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "All of this works the same with a phone. The camera grid helps you spread out the layers, and since the phone is small, it's easy to bring it close to the ground to put something in the foreground."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Take two photos of the same place: one with three layers (something near, something in the middle and something far) and another with a small subject surrounded by sky, water or wall. Which one tells the place better?"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Light as a tool: direction and shadows”."
+    }
+  ]
+}

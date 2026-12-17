@@ -24,7 +24,7 @@ const LECCIONES = Object.fromEntries(IDS.map((id) => [id, JSON.parse(fs.readFile
 const TITULOS = Object.fromEntries(IDS.map((id) => [id, LECCIONES[id].titulo]));
 const PARA = Object.fromEntries(IDS.map((id) => [id, INDICE.etiquetas.para[LECCIONES[id].para]]));
 // Que los datos de ejemplo no se hayan vaciado: estas lecciones tienen que estar, con su título y su etiqueta
-const ESPERADAS = { "la-rueda-de-modos": ["Modos: apertura, tiempo e ISO", "Para cámara"], "el-manual-de-verdad": ["El modo manual", "Para cámara"], "edicion-basica": ["Editar tus fotos", "Para todos"], "toca-para-enfocar-y-exponer": ["El móvil: tocar, luz baja y zoom", "Para móvil"], "lo-basico-de-la-composicion": ["Composición", "Para todos"], "luz-dura-y-luz-suave": ["La luz: dura, suave, dorada y azul", "Para todos"], "contraluz-y-siluetas": ["Luz difícil: contraluz, siluetas y flash", "Para todos"], "raw-y-jpeg": ["RAW y color", "Para todos"], "modos-de-medicion": ["Medir la luz y comprobarla", "Para cámara"], "modos-de-enfoque": ["Enfocar: automático y a mano", "Para cámara"], "distancias-focales": ["Objetivos, parasol y filtro UV", "Para todos"], "atardecer-y-amanecer": ["Atardecer y amanecer", "Para todos"], "fotografiar-la-luna": ["La luna", "Para todos"], "fotografia-nocturna": ["Noche y larga exposición", "Para todos"], "astrofotografia": ["Estrellas", "Para todos"], "fotografia-de-paisaje": ["Paisaje y viajes", "Para todos"], "fotografia-urbana": ["Ciudad y arquitectura", "Para todos"], "fotografia-de-retrato": ["Retrato y familia", "Para todos"], "fotografia-de-mascotas": ["Mascotas, fauna y deporte", "Para todos"], "fotografia-macro": ["Macro", "Para todos"], "fotografia-de-comida": ["Comida", "Para todos"] };
+const ESPERADAS = { "la-rueda-de-modos": ["Modos: apertura, tiempo e ISO", "Para cámara"], "el-manual-de-verdad": ["El modo manual", "Para cámara"], "edicion-basica": ["Editar tus fotos", "Para todos"], "toca-para-enfocar-y-exponer": ["El móvil: tocar, luz baja y zoom", "Para móvil"], "lo-basico-de-la-composicion": ["Composición", "Para todos"], "luz-dura-y-luz-suave": ["La luz: dura, suave, dorada y azul", "Para todos"], "contraluz-y-siluetas": ["Luz difícil: contraluz, siluetas y flash", "Para todos"], "raw-y-jpeg": ["RAW y color", "Para todos"], "modos-de-medicion": ["Medir la luz y comprobarla", "Para cámara"], "modos-de-enfoque": ["Enfocar: automático y a mano", "Para cámara"], "distancias-focales": ["Objetivos, parasol y filtro UV", "Para todos"], "atardecer-y-amanecer": ["Atardecer y amanecer", "Para todos"], "fotografiar-la-luna": ["La luna", "Para todos"], "fotografia-nocturna": ["Noche y larga exposición", "Para todos"], "astrofotografia": ["Estrellas", "Para todos"], "fotografia-de-paisaje": ["Paisaje y viajes", "Para todos"], "fotografia-urbana": ["Ciudad y arquitectura", "Para todos"], "fotografia-de-retrato": ["Retrato y familia", "Para todos"], "fotografia-de-mascotas": ["Mascotas, fauna y deporte", "Para todos"], "fotografia-macro": ["Macro", "Para todos"], "fotografia-de-comida": ["Comida", "Para todos"], "distancia-altura-y-formato": ["El encuadre: distancia, altura y formato", "Para todos"], "composicion-avanzada": ["Composición avanzada: capas, espacio, color y formas", "Para todos"], "la-luz-como-herramienta": ["La luz como herramienta: dirección y sombras", "Para todos"], "tu-mirada": ["Tu mirada: series y estilo propio", "Para todos"] };
 
 const activo = (p) => p.evaluate(() => [...document.querySelectorAll("nav.nav-inferior a")].filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.textContent.trim()));
 const hash = (p) => p.evaluate(() => location.hash);
@@ -203,7 +203,7 @@ ejecutar("aprender", async ({ b, base }) => {
     await ctx.close();
   }
 
-  titulo("I: las lecciones: cada una se abre desde la lista, con su título y su dibujo, sin desbordar a 320 px");
+  titulo("I: las lecciones: cada una se abre desde la lista, con su título y su dibujo (o su foto, en las de PRO), sin desbordar a 320 px");
   {
     ok(Object.keys(ESPERADAS).every((id) => IDS.includes(id) && TITULOS[id] === ESPERADAS[id][0] && PARA[id] === ESPERADAS[id][1]), "el índice trae las lecciones esperadas, con su título y para quién son (" + IDS.join(", ") + ")");
     const { ctx, p } = await nuevaPagina(b, { viewport: { width: 320, height: 800 }, perfil: PERFIL, lugar: LUGAR });
@@ -213,14 +213,18 @@ ejecutar("aprender", async ({ b, base }) => {
     for (const id of IDS) {
       await p.goto(base + "#/aprender"); await p.waitForSelector("ol.lecciones");
       await p.click("ol.lecciones li a[href='#/aprender/" + id + "']");
-      await p.waitForSelector(".leccion-meta"); await p.waitForSelector("figure.dibujo svg");
-      const r = await p.evaluate(() => ({
-        h1: document.querySelector("h1").textContent.trim(), ancho: document.querySelector("figure.dibujo svg").getBoundingClientRect().width,
-        alt: document.querySelector("figure.dibujo [role=img]").getAttribute("aria-label"), pagina: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        meta: document.querySelector(".leccion-meta").textContent.trim()
-      }));
+      await p.waitForSelector(".leccion-meta"); await p.waitForSelector("figure.dibujo svg, figure.foto img", { state: "attached" });
+      // La imagen principal es la primera figura: un dibujo (su svg y su nombre accesible) o, en las de PRO, una foto (su img y su alt)
+      const r = await p.evaluate(() => {
+        const f = document.querySelector("figure.dibujo, figure.foto"), dibujo = f.classList.contains("dibujo");
+        return {
+          h1: document.querySelector("h1").textContent.trim(), ancho: f.querySelector(dibujo ? "svg" : "img").getBoundingClientRect().width,
+          alt: dibujo ? f.querySelector("[role=img]").getAttribute("aria-label") : f.querySelector("img").getAttribute("alt"), pagina: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          meta: document.querySelector(".leccion-meta").textContent.trim()
+        };
+      });
       ok(r.h1 === TITULOS[id], id + ": el título es «" + r.h1 + "»");
-      ok(r.ancho > 0 && r.alt.length > 20, id + ": su dibujo carga y tiene texto alternativo");
+      ok(r.ancho > 0 && r.alt.length > 20, id + ": su dibujo o su foto carga y tiene texto alternativo");
       ok(r.pagina <= 0, id + ": no desborda a 320 px");
       ok(r.meta.endsWith(" · " + PARA[id]), id + ": «" + r.meta + "» (debe acabar en «" + PARA[id] + "»)");
       // Cada término tocable de la lección abre su definición (y tocarlo otra vez la cierra)
