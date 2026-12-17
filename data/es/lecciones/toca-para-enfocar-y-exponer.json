@@ -1,144 +1,106 @@
 {
   "id": "toca-para-enfocar-y-exponer",
   "titulo": "El móvil: tocar, luz baja y zoom",
-  "resumen": "Dónde tocar y cuánto brillo, qué hacer con poca luz y cuándo usar cada zoom.",
-  "minutos": 7,
+  "resumen": "Dónde tocar y cuánto brillo, qué hacer con poca luz y cómo acercarte sin perder calidad.",
+  "minutos": 5,
   "para": "movil",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "toca",
-      "alt": "Dos fotos de un atardecer hechas con un móvil. Tocando el cielo claro, el cielo conserva el color y el suelo queda oscuro. Tocando el suelo oscuro, se ve el suelo, pero el cielo sale casi blanco.",
-      "pie": "Tocas lo claro: el cielo conserva el color y el suelo queda oscuro. Tocas lo oscuro: se ve el suelo y el cielo sale casi blanco."
+      "alt": "Dos fotos de un atardecer hechas con un móvil. Tocando el cielo claro, el cielo conserva el color y el suelo queda oscuro. Tocando el suelo oscuro, se ve el suelo, pero el cielo sale casi blanco."
     },
     {
       "tipo": "idea",
-      "texto": "Toca lo que quieres ver bien y ajusta el brillo hasta que te guste. Si la luz cambia, bloquéalo."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Antes de disparar, toca en la pantalla lo que quieres ver bien: una cara, la luna, el cielo junto al sol. El móvil enfoca ahí y, en muchos móviles, mide también la luz de ese punto. Cómo lo hace cambia según tu móvil (iPhone, Pixel, Samsung…), pero la idea es la misma."
+      "texto": "Toca lo que quieres ver bien y ajusta el brillo. Con poca luz, no muevas el móvil. Y para acercarte, usa los botones de zoom."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué cambia según dónde toques"
+      "texto": "Toca lo que quieres ver bien"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Antes de disparar, toca en la pantalla lo que más te importa: una cara, el cielo junto al sol, un edificio. El móvil enfoca ahí y, en muchos móviles, mide también la luz de ese punto. Cómo lo hace cambia según tu móvil (iPhone, Pixel, Samsung…), pero la idea es la misma:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Tocas una zona clara (el cielo de un atardecer, la luna): la foto se oscurece y el cielo conserva el color.",
-        "Tocas una zona oscura (el suelo, una sombra): la foto se aclara y el cielo puede salir casi blanco, sin detalle."
+        "Tocas una zona clara, como el cielo de un atardecer: la foto se oscurece y el cielo conserva el color.",
+        "Tocas una zona oscura, como el suelo o una sombra: la foto se aclara y el cielo puede salir casi blanco, sin detalle."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "El brillo, a tu gusto"
+      "texto": "El brillo, y bloquearlo"
     },
     {
       "tipo": "parrafo",
-      "texto": "Tras tocar aparece un control de brillo. En iPhone y en Pixel es un icono de sol junto al punto que tocaste: arrástralo hacia arriba para aclarar y hacia abajo para oscurecer. En otros móviles es un control parecido; si no lo ves, busca en los ajustes de la cámara. A esto se le llama [[compensacion|compensación de exposición]]. En un atardecer, bájalo un poco: el cielo mantiene el color."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Bloquear para que no cambie"
+      "texto": "Tras tocar aparece un control de brillo. En iPhone y en Pixel es un icono de sol junto al punto que tocaste: arrástralo hacia arriba para aclarar y hacia abajo para oscurecer. En otros móviles es un control parecido; si no lo ves, búscalo en los ajustes de la cámara. A esto se le llama [[compensacion|compensación de exposición]]."
     },
     {
       "tipo": "parrafo",
-      "texto": "Si vuelves a tocar o la luz cambia, el móvil vuelve a medir y el brillo puede saltar. Para evitarlo, [[bloqueo-ae-af|bloquea el enfoque y la exposición]]: mantén pulsado el punto hasta que salga el aviso (en iPhone, «AE/AF Lock») o toca el candado si tu móvil lo muestra, como el Pixel."
+      "texto": "Si vuelves a tocar o la luz cambia, el móvil vuelve a medir y el brillo puede saltar. Para que no cambie, [[bloqueo-ae-af|bloquea el enfoque y la exposición]]: mantén pulsado el punto hasta que salga el aviso (en iPhone, «AE/AF Lock») o toca el candado si tu móvil lo muestra."
     },
     {
-      "tipo": "pruebalo",
-      "texto": "Apunta a una ventana desde dentro de casa. Haz una foto tocando la parte clara (fuera) y otra tocando la parte oscura (dentro). Compara cuánto cambia toda la foto."
+      "tipo": "parrafo",
+      "texto": "Con la luna pasa lo mismo, pero más: tócala y baja el brillo hasta que se vean sus manchas. Más en «La luna»."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Poca luz: el modo noche"
+      "texto": "Con poca luz, no lo muevas"
     },
     {
       "tipo": "dibujo",
       "id": "noche",
-      "alt": "Dos barras de tiempo. Con luz, la foto dura un instante. Con modo noche, el móvil hace varias fotos seguidas durante unos segundos y las junta en una; hay que mantenerlo quieto.",
-      "pie": "Con luz, un instante. Con modo noche, varias fotos seguidas durante unos segundos: el móvil debe estar quieto."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Con poca luz, el móvil necesita tiempo para ver. Tu parte es no moverlo: apóyalo."
+      "alt": "Dos barras de tiempo. Con luz, la foto dura un instante. Con modo noche, el móvil hace varias fotos seguidas durante unos segundos y las junta en una; hay que mantenerlo quieto."
     },
     {
       "tipo": "parrafo",
-      "texto": "Cuando hay poca luz, el móvil suele activar solo el modo noche (según tu móvil, verás un icono o un aviso en pantalla; en otros hay que elegirlo en el menú de modos de la cámara). No hace una foto: hace varias seguidas durante unos segundos y las junta en una más clara."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Qué hacer con poca luz"
+      "texto": "Cuando hay poca luz, el móvil suele activar solo el modo noche (según tu móvil, verás un icono o un aviso; en otros se elige en el menú de modos de la cámara). No hace una foto: hace varias seguidas durante unos segundos y las junta en una más clara. Tu parte es que el móvil no se mueva:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Quédate quieto hasta que termine la captura. Si te mueves durante esos segundos, la foto sale movida.",
-        "Apoya el móvil en una pared, un muro o un poste, o ponlo en un trípode: ayuda mucho.",
-        "Usa el temporizador de unos segundos, para no mover el móvil al pulsar el botón.",
+        "Quédate quieto hasta que termine la captura. Si te mueves, la foto sale movida.",
+        "Déjalo apoyado en una pared, un muro o un poste, o ponlo en un trípode.",
+        "Usa el temporizador de unos segundos para no moverlo al pulsar el botón.",
         "No uses el flash: en iPhone y en Pixel, con el flash puesto el modo noche no funciona."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "La luna es distinta"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "La luna brilla mucho en un cielo muy oscuro. Si el móvil mide la luz de todo el cielo, la luna sale como una mancha blanca. Toca sobre la luna y baja el brillo hasta que se vean sus manchas, como al principio de esta lección. Si aun así sale demasiado clara, prueba a apagar el modo noche."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Con el móvil la luna sale pequeña: funciona mejor dentro de un paisaje, con edificios o árboles."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Cuando anochezca, haz dos fotos de una calle con farolas: una con el móvil en la mano y otra apoyado en un muro, con el temporizador. Compara la nitidez."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Zoom: botones o dedos"
+      "texto": "El zoom: botones, no dedos"
     },
     {
       "tipo": "dibujo",
       "id": "zoom",
-      "alt": "Dos formas de hacer zoom en el móvil. Los botones 0,5x, 1x y 3x suelen cambiar de lente. Con los dedos, el móvil recorta una parte de la foto y la amplía.",
-      "pie": "Botones: suelen cambiar de lente. Con los dedos: recorta una parte y la amplía."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Para acercarte, toca los botones de zoom y no pellizques: pellizcar recorta la foto y pierde calidad."
+      "alt": "Dos formas de hacer zoom en el móvil. Los botones 0,5x, 1x y 3x suelen cambiar de lente. Con los dedos, el móvil recorta una parte de la foto y la amplía."
     },
     {
       "tipo": "parrafo",
-      "texto": "Los números 0,5x, 1x, 2x o 3x de la cámara son botones de zoom. En muchos móviles cada uno cambia de lente: 0,5x es un gran angular, que mete más en la foto; 1x es la lente principal; 2x o 3x acercan con otra lente. Cuáles tienes y qué números salen cambia según tu móvil."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "El zoom digital"
+      "texto": "Los números 0,5x, 1x, 2x o 3x de la cámara son botones de zoom. En muchos móviles cada uno cambia de lente: el 0,5x es un gran angular y mete más en la foto, el 1x es la lente principal y el 2x o el 3x acercan con otra lente. Cuáles tienes cambia según tu móvil."
     },
     {
       "tipo": "parrafo",
-      "texto": "Si pellizcas la pantalla, o pasas del último botón, el móvil hace [[zoom-digital|zoom digital]]: recorta una parte de la foto y la agranda. No añade detalle: la foto pierde calidad y se ve pixelada. El programa de algunos móviles lo disimula, pero la calidad baja."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Qué hacer con el zoom"
+      "texto": "Si pellizcas la pantalla, o pasas del último botón, el móvil hace [[zoom-digital|zoom digital]]: recorta una parte de la foto y la agranda. No añade detalle, así que la foto pierde calidad, aunque algunos móviles lo disimulan."
     },
     {
       "tipo": "lista",
       "items": [
-        "Para acercarte, toca los botones (2x, 3x…) en lugar de pellizcar. En muchos móviles usan otra lente.",
-        "Si ya estás en el último botón y no llegas, acércate tú o haz la foto sin zoom y recórtala después: es lo mismo que el zoom digital, pero con más control.",
-        "Para meter más en la foto (un paisaje, una calle), prueba el 0,5x si tu móvil lo tiene."
+        "Para acercarte, toca los botones: usan otra lente.",
+        "Si ya estás en el último botón y no llegas, acércate tú o haz la foto sin zoom y recórtala después: es lo mismo, pero con más control.",
+        "Para meter más en la foto, como un paisaje o una calle, prueba el 0,5x si tu móvil lo tiene."
       ]
     },
     {
       "tipo": "pruebalo",
-      "texto": "Haz la misma foto tres veces: con el botón 1x, con un botón de zoom (2x o 3x) y pellizcando hasta el mismo encuadre. Amplía las tres en la pantalla y compara el detalle."
+      "texto": "Apunta a una ventana desde dentro de casa. Haz una foto tocando la parte clara (fuera) y otra tocando la parte oscura (dentro). Después repite la primera bajando un poco más el brillo. Compara cuánto cambia toda la foto."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Atardecer y amanecer»."
     }
   ]
 }

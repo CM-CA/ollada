@@ -1,24 +1,24 @@
 {
   "id": "fotografia-de-retrato",
   "titulo": "Retrato y familia",
-  "resumen": "Luz suave, ojos nítidos y un fondo que no distraiga; y con niños, a su altura, con tiempo rápido y sin posar.",
-  "minutos": 5,
+  "resumen": "Luz suave, ojos nítidos y un fondo que no distraiga; y con niños, a su altura y sin posar.",
+  "minutos": 3,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "retrato",
-      "alt": "Un retrato visto de lado. A la izquierda, una ventana deja entrar una luz suave sobre una persona: 1, luz suave. En la cara, un cuadrado de enfoque marca el ojo: 2, ojo enfocado. Detrás, a cierta distancia, el fondo se ve borroso: 3, fondo lejos y borroso.",
-      "pie": "1 Luz suave de una ventana. 2 El enfoque, en el ojo. 3 El fondo, lejos de la persona: sale borroso."
+      "alt": "Un retrato visto de lado. A la izquierda, una ventana deja entrar una luz suave sobre una persona: 1, luz suave. En la cara, un cuadrado de enfoque marca el ojo: 2, ojo enfocado. Detrás, a cierta distancia, el fondo se ve borroso: 3, fondo lejos y borroso."
     },
     {
       "tipo": "idea",
-      "texto": "Un buen retrato sale de tres cosas: luz suave, ojos nítidos y un fondo que no compita con la cara. Con niños, ponte a su altura y déjalos jugar: los mejores momentos no se posan."
+      "texto": "Un buen retrato pide luz suave, los ojos nítidos y un fondo que no compita con la cara."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Luz suave"
+      "texto": "La luz: suave"
     },
     {
       "tipo": "parrafo",
@@ -26,24 +26,24 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Ojos y fondo"
+      "texto": "Los ojos y el fondo"
     },
     {
       "tipo": "lista",
       "items": [
-        "Enfoca el ojo: si sale movido, el retrato se pierde. Muchas cámaras detectan los ojos, y en muchos móviles basta tocarlos en la pantalla.",
-        "Abre la [[apertura|apertura]], por ejemplo f/2,8 o más abierta, para que el fondo salga borroso.",
+        "Enfoca el ojo: si sale borroso, el retrato se pierde. Muchas cámaras detectan los ojos solas.",
+        "Busca un fondo sencillo: uno recargado distrae.",
         "Aleja a la persona del fondo: cuanto más lejos esté de él, más borroso saldrá.",
-        "Un fondo recargado distrae: busca uno sencillo."
+        "Si tu cámara tiene modo retrato (un icono con una cabeza), úsalo: elige una [[apertura|apertura]] abierta para desenfocar más el fondo. Si ya usas Av, ábrela tú: más en «Modos de disparo y manual»."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Objetivo y altura"
+      "texto": "Distancia y altura"
     },
     {
       "tipo": "parrafo",
-      "texto": "Un gran angular muy cerca de la cara agranda la nariz y no favorece. Favorece más un tele corto (por ejemplo, 85 mm en cámaras de formato completo) o la parte larga del zoom: aléjate un poco y acércate con el zoom (más en «Objetivos, parasol y filtro UV»). Ponte a la altura de sus ojos: desde muy arriba o muy abajo el retrato favorece menos."
+      "texto": "Un gran angular muy cerca de la cara agranda la nariz y no favorece. Aléjate un poco y acércate con el zoom: la cara sale más natural. Ponte a la altura de sus ojos: desde muy arriba o muy abajo, el retrato favorece menos."
     },
     {
       "tipo": "subtitulo",
@@ -55,37 +55,20 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Con niños: sin posar"
+      "texto": "Con niños"
     },
     {
       "tipo": "dibujo",
       "id": "familia",
-      "alt": "Un niño jugando, visto de lado, con una ventana a su izquierda y la cámara a su derecha, a la altura de su cabeza, con una línea de puntos entre las dos. 1, a su altura: la cámara está a la altura de la cabeza del niño. 2, luz natural: la luz entra por la ventana. 3, tiempo corto: unas rayitas junto al niño marcan que se mueve.",
-      "pie": "1 A su altura. 2 Luz natural de una ventana. 3 Tiempo corto: el niño se mueve."
+      "alt": "Un niño pequeño sentado en el suelo, visto de lado, que juega a hacer una torre de bloques, con una ventana a su izquierda y la cámara a su derecha, a la altura de sus ojos, con una línea de puntos entre las dos. 1, a su altura: la cámara está a la altura de los ojos del niño. 2, luz natural: la luz entra por la ventana. 3, jugando: el niño juega con sus bloques, sin posar."
     },
     {
       "tipo": "parrafo",
-      "texto": "Agáchate o siéntate en el suelo para que la cámara quede a la altura de sus ojos, como en «Mascotas, fauna y deporte». En vez de pedirles que digan «patata», déjalos jugar y ten la cámara lista: los mejores momentos aparecen solos."
+      "texto": "Agáchate o siéntate en el suelo para que la cámara quede a la altura de sus ojos. En vez de pedirles que digan «patata», déjalos jugar y ten la cámara lista: los mejores momentos aparecen solos. Fíjate también en los detalles, como unas manos pequeñas, y hazlo divertido y corto: si se cansan, guarda la cámara."
     },
     {
       "tipo": "parrafo",
-      "texto": "Fíjate también en los detalles, como unas manos pequeñas. Hazlo divertido y sin alargarlo: si se cansan o no quieren, guarda la cámara."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Con niños: luz y ajustes"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "La luz es la de arriba: suave, junto a una ventana o en un día nublado. Para que no salgan movidos:"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Un [[velocidad|tiempo]] de 1/250 s o más rápido si se mueven (más en «Mascotas, fauna y deporte»).",
-        "Dentro de casa hay menos luz: sube el [[iso|ISO]]; es mejor algo de grano que una foto movida.",
-        "[[enfoque-continuo|Enfoque continuo]], para que la cámara siga al niño mientras corre (más en «Enfocar: automático y a mano»)."
-      ]
+      "texto": "La luz es la de arriba: suave, junto a una ventana o fuera en un día nublado. Los niños se mueven mucho, y con poca luz salen movidos: llévalos a donde haya más luz."
     },
     {
       "tipo": "subtitulo",
@@ -93,19 +76,15 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En el modo retrato, el desenfoque lo hace el programa del móvil, no la lente, y puede fallar en el pelo, en las gafas y en los bordes. En muchos móviles, la lente de 2x o 3x favorece más que la normal, que deforma las caras de cerca. Toca la pantalla sobre su cara o sus ojos para enfocar, como en «El móvil: tocar, luz baja y zoom». Con poca luz el movimiento sale borroso: busca una ventana o sal a la luz del día."
+      "texto": "En el modo retrato, el desenfoque lo hace el programa del móvil, no la lente, y puede fallar en el pelo, en las gafas y en los bordes. En muchos móviles, la lente de 2x o 3x favorece más que la normal, que deforma las caras de cerca. Toca la pantalla sobre sus ojos para enfocarlos."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pon a alguien junto a una ventana. Haz una foto con la persona pegada a la pared del fondo y otra con ella a unos pasos de la pared; en las dos, enfoca sus ojos. Compara el fondo."
     },
     {
       "tipo": "parrafo",
       "texto": "Para seguir: «Luz difícil: contraluz, siluetas y flash»."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Pon a alguien junto a una ventana. Haz una foto con la persona pegada a la pared del fondo y otra con ella a unos pasos; en las dos, enfoca sus ojos. Compara el fondo."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Fotografía a un niño jugando junto a una ventana o en un día nublado: una vez desde tu altura y otra agachado, a la suya. Compara cuál te mete más en su mundo."
     }
   ]
 }

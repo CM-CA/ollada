@@ -38,10 +38,10 @@ prueba("busqueda: textoPlano deja la etiqueta de los términos y nada más", () 
   [undefined, null, 5].forEach((x) => assert.equal(textoPlano(x), ""));
 });
 
-prueba("busqueda: el índice trae las 16 lecciones con su idea clave sin marcas, y los términos del glosario", () => {
+prueba("busqueda: el índice trae todas las lecciones (17) con su idea clave sin marcas, y los términos del glosario", () => {
   const c = cargarDatos();
   const ix = crearIndice(c);
-  assert.equal(ix.lecciones.length, 16);
+  assert.equal(ix.lecciones.length, 17);
   assert.equal(ix.terminos.length, Object.keys(c.glosario).length);
   ix.lecciones.forEach((l) => {
     assert.ok(l.idea.length > 10, l.id + " sin idea clave");

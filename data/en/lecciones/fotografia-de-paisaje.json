@@ -1,24 +1,20 @@
 {
   "id": "fotografia-de-paisaje",
   "titulo": "Landscape and travel",
-  "resumen": "Layers, horizon, aperture and light for a good landscape; and getting up early, changing your point of view and respecting people when you travel.",
-  "minutos": 5,
+  "resumen": "Three layers, the horizon on a third and everything sharp for a good landscape; and getting up early, another point of view and respect when you travel.",
+  "minutos": 4,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "paisaje",
-      "alt": "A landscape inside the rule-of-thirds grid. The horizon sits on the lower line, not in the middle. Three layers are marked: 1, the foreground, some rocks; 2, the middle ground, some trees; 3, the background, the mountains.",
-      "pie": "Horizon on a third, not in the middle. Three layers: 1 foreground, 2 middle ground, 3 background."
+      "alt": "A landscape inside the rule-of-thirds grid. The horizon sits on the lower line, not in the middle. Three layers are marked: 1, the foreground, some rocks; 2, the middle ground, some trees; 3, the background, the mountains."
     },
     {
       "tipo": "idea",
-      "texto": "In a landscape, look for depth: something in the foreground, the horizon on a third and the aperture closed. When you travel, get up early: the light is better and there are fewer people."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "In a landscape the goal is for the photo to have depth and look sharp from the nearest to the farthest. You get it with composition, aperture, a firm support and the light. A wide angle fits more scene (more in “Lenses, hood and UV filter”)."
+      "texto": "A landscape needs depth: something close, the horizon on a third and everything sharp. When you travel, get up early: there is better light and fewer people."
     },
     {
       "tipo": "subtitulo",
@@ -26,81 +22,69 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "If there's only a distant background, the photo looks flat. Look for something in the foreground (rocks, flowers, a fence), something in the middle ground (trees, a house) and the background (mountains, the sea). That way the eye travels through the photo and it gains depth. If the foreground is empty, get closer or move."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Put the horizon on the top line or the bottom line of the [[regla-de-tercios|rule-of-thirds grid]], not in the middle. With a beautiful sky, leave the horizon low and the sky takes up more of the photo; with a beautiful foreground, leave it high. Turn on the grid on the screen: almost all cameras and phones have it (on a phone, in the camera settings) and it also helps keep the horizon straight."
+      "texto": "If there is only a distant background, the photo looks flat. Look for something in the foreground, like some rocks, flowers or a fence; something in the middle ground, like some trees or a house; and the background, like mountains or the sea. That way the eye travels through the photo. If the foreground is empty, get closer or move."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Get everything sharp"
+      "texto": "The horizon, on a third"
     },
     {
-      "tipo": "lista",
-      "items": [
-        "Close the [[apertura|aperture]], for example to f/11 or f/16: that way the foreground and the background both look sharp. If you use [[modo-av|Av]], you only have to choose it.",
-        "With the aperture closed little light comes in and the shutter time gets longer. Rest the camera on a tripod or on something firm so the photo doesn't come out blurred.",
-        "Keep the [[iso|ISO]] low and raise it only if, even so, the shutter time is still too long to take the photo without support."
-      ]
+      "tipo": "parrafo",
+      "texto": "Put the horizon on the top or the bottom line of the grid, not in the middle. With a beautiful sky, keep it low and the sky will fill more of the photo; with a beautiful foreground, keep it high. The grid also helps you keep the horizon straight."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Light: get up early"
+      "texto": "Everything sharp"
     },
     {
       "tipo": "parrafo",
-      "texto": "Avoid the strong midday sun: it gives hard shadows and a lot of contrast. At the start and end of the day the light is softer and the sky has color. That is the [[hora-dorada|golden hour]], which Today already shows you under Sunrise and Sunset (more in “Light: hard, soft, golden and blue”)."
+      "texto": "In a landscape you want everything sharp, from the nearest to the farthest. If your camera has a landscape mode (a mountains icon), use it: it is made for that. If you already use Av, close the [[apertura|aperture]] to f/11 (more in “Shooting modes and manual”). With the aperture closed, less light comes in and the photo takes longer: rest the camera on something steady so it doesn't come out blurred."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The light: get up early"
     },
     {
       "tipo": "parrafo",
-      "texto": "On a trip, getting up early has another advantage: early in the day there are fewer people at famous places, and it's easier to get the monument with no one in front of it."
+      "texto": "Avoid the strong midday sun: it gives hard shadows and a lot of contrast. At the start and end of the day the light is softer and the sky has color: it is the [[hora-dorada|golden hour]], which Today marks for you in Sunrise and Sunset."
     },
     {
       "tipo": "dibujo",
       "id": "viajes",
-      "alt": "Two drawings of the same monument. On the left, early in the morning: the sun is low, the light is soft, the shadow is long and faint and there is just one person: 1, early. On the right, at midday: the sun is high, the light is hard, the shadow is short and dark and there are many people: 2, midday.",
-      "pie": "1 Early: soft light and few people. 2 Midday: hard light and more people."
+      "alt": "Two drawings of the same monument. On the left, early in the morning: the sun is low, the light is soft, the shadow is long and faint and there is just one person: 1, early. On the right, at midday: the sun is high, the light is hard, the shadow is short and dark and there are many people: 2, midday."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "When you travel, getting up early has another advantage: first thing in the morning there are fewer people at the famous places, and it is easier for the monument to come out with nobody in front."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Another point of view"
+      "texto": "Another point of view, and people"
     },
     {
       "tipo": "lista",
       "items": [
-        "Change your point of view: go up to a high spot, or try another angle and other light, instead of repeating the usual photo.",
-        "Alternate a wide photo of the place with closer ones, of details.",
-        "A person in the photo gives an idea of the size of the place."
+        "Look for another point of view: climb somewhere high or try another angle, instead of repeating the usual photo.",
+        "Alternate a general photo of the place with closer ones, of details.",
+        "A person in the photo gives an idea of the size of the place.",
+        "Ask before photographing someone up close: learn to greet and ask permission in their language, and if they say no, respect it. Respect the local customs too."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "With people"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "Ask before photographing someone up close: learn how to say hello and ask permission in their language. If they don't want to, respect that. Respect local customs too."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "With a phone"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "The same applies: three layers, the horizon on a third with the grid turned on and the phone braced on something firm. If your phone has the 0.5x lens, fit more landscape into the photo. For a detail, move closer yourself or use the zoom buttons (2x, 3x) instead of pinching the screen, and tap on what interests you to focus. In a landscape, tap the sky so it doesn't come out blown out, as in “The phone: tap, low light and zoom”."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Sun and moon”, “Night and long exposure” and “City and architecture” (for streets and cities)."
+      "texto": "All of the above applies: three layers, the horizon on a third and the phone resting on something if there is little light. If your phone has the 0.5x lens, it takes in more landscape. For a detail, get closer yourself or use the zoom buttons instead of pinching. And tap the sky so it doesn't come out white."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Choose a landscape with something close by. Take one photo with the horizon in the middle and another with the horizon on a third and that something in the foreground. Compare which has more depth."
+      "texto": "Pick a landscape with something close. Take a photo with the horizon in the middle and another with the horizon on a third and that something in the foreground. Compare which one has more depth."
     },
     {
-      "tipo": "pruebalo",
-      "texto": "Pick a monument or a square and photograph it twice: first thing in the morning and at midday. Compare the light and how many people there are. Then find another point of view and a detail."
+      "tipo": "parrafo",
+      "texto": "Related: “City and architecture”."
     }
   ]
 }

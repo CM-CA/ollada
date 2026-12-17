@@ -1,24 +1,20 @@
 {
   "id": "fotografia-de-paisaje",
   "titulo": "Paisaje y viajes",
-  "resumen": "Tres planos, horizonte, apertura y luz para un buen paisaje; y madrugar, cambiar de punto de vista y respetar a la gente cuando viajas.",
-  "minutos": 5,
+  "resumen": "Tres planos, el horizonte en un tercio y todo nítido para un buen paisaje; y madrugar, otro punto de vista y respeto cuando viajas.",
+  "minutos": 4,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "paisaje",
-      "alt": "Un paisaje dentro de la cuadrícula de tercios. El horizonte está sobre la línea de abajo, no en el medio. Se marcan tres planos: 1, el primer plano, unas rocas; 2, el plano medio, unos árboles; 3, el fondo, las montañas.",
-      "pie": "Horizonte en un tercio, no en el medio. Tres planos: 1 primer plano, 2 plano medio, 3 fondo."
+      "alt": "Un paisaje dentro de la cuadrícula de tercios. El horizonte está sobre la línea de abajo, no en el medio. Se marcan tres planos: 1, el primer plano, unas rocas; 2, el plano medio, unos árboles; 3, el fondo, las montañas."
     },
     {
       "tipo": "idea",
-      "texto": "En un paisaje, busca profundidad: algo en primer plano, el horizonte en un tercio y la apertura cerrada. De viaje, madruga: hay mejor luz y menos gente."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "En un paisaje se busca que la foto tenga profundidad y que se vea nítida de lo más cercano a lo más lejano. Se consigue con la composición, la apertura, un apoyo firme y la luz. Un gran angular mete más escena (más en «Objetivos, parasol y filtro UV»)."
+      "texto": "Un paisaje pide profundidad: algo cerca, el horizonte en un tercio y todo nítido. De viaje, madruga: hay mejor luz y menos gente."
     },
     {
       "tipo": "subtitulo",
@@ -26,23 +22,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Si solo hay un fondo lejano, la foto se ve plana. Busca algo en primer plano (unas rocas, flores, una valla), algo en el plano medio (árboles, una casa) y el fondo (montañas, el mar). Así el ojo recorre la foto y gana profundidad. Si el primer plano está vacío, acércate o cambia de sitio."
+      "texto": "Si solo hay un fondo lejano, la foto se ve plana. Busca algo en primer plano, como unas rocas, unas flores o una valla; algo en el plano medio, como unos árboles o una casa; y el fondo, como unas montañas o el mar. Así el ojo recorre la foto. Si el primer plano está vacío, acércate o cambia de sitio."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "El horizonte, en un tercio"
     },
     {
       "tipo": "parrafo",
-      "texto": "Pon el horizonte sobre la línea de arriba o sobre la de abajo de la [[regla-de-tercios|cuadrícula de tercios]], no en el medio. Con un cielo bonito, déjalo abajo y el cielo ocupa más foto; con un primer plano bonito, déjalo arriba. Activa la cuadrícula en la pantalla: casi todas las cámaras y los móviles la tienen (en el móvil, en los ajustes de la cámara) y también sirve para que el horizonte salga recto."
+      "texto": "Pon el horizonte sobre la línea de arriba o la de abajo de la cuadrícula, no en el medio. Con un cielo bonito, déjalo abajo y el cielo ocupará más foto; con un primer plano bonito, déjalo arriba. La cuadrícula también te ayuda a que el horizonte salga recto."
     },
     {
       "tipo": "subtitulo",
       "texto": "Que salga todo nítido"
     },
     {
-      "tipo": "lista",
-      "items": [
-        "Cierra la [[apertura|apertura]], por ejemplo a f/11 o f/16: así se ven nítidos el primer plano y el fondo. Si usas [[modo-av|Av]], solo tienes que elegirla.",
-        "Con la apertura cerrada entra poca luz y el tiempo se alarga. Apoya la cámara en un trípode o en algo firme para que la foto no salga movida.",
-        "Mantén el [[iso|ISO]] bajo y súbelo solo si, aun así, el tiempo sigue siendo demasiado largo para hacer la foto sin apoyo."
-      ]
+      "tipo": "parrafo",
+      "texto": "En un paisaje se quiere nítido de lo más cercano a lo más lejano. Si tu cámara tiene modo paisaje (un icono de montañas), úsalo: está pensado para eso. Si ya usas Av, cierra la [[apertura|apertura]] a f/11 (más en «Modos de disparo y manual»). Con la apertura cerrada entra menos luz y la foto tarda más en hacerse: apoya la cámara en algo firme para que no salga movida."
     },
     {
       "tipo": "subtitulo",
@@ -50,37 +46,29 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Evita el sol fuerte del mediodía: da sombras duras y mucho contraste. Al principio y al final del día la luz es más suave y el cielo tiene color. Es la [[hora-dorada|hora dorada]], que Hoy ya te marca en Amanecer y en Atardecer (más en «La luz: dura, suave, dorada y azul»)."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "En un viaje, madrugar tiene otra ventaja: a primera hora hay menos gente en los sitios famosos y es más fácil que el monumento salga sin nadie delante."
+      "texto": "Evita el sol fuerte del mediodía: da sombras duras y mucho contraste. Al principio y al final del día la luz es más suave y el cielo tiene color: es la [[hora-dorada|hora dorada]], que Hoy te marca en Amanecer y en Atardecer."
     },
     {
       "tipo": "dibujo",
       "id": "viajes",
-      "alt": "Dos dibujos del mismo monumento. A la izquierda, a primera hora: el sol está bajo, la luz es suave, la sombra es larga y tenue y solo hay una persona: 1, temprano. A la derecha, al mediodía: el sol está alto, la luz es dura, la sombra es corta y oscura y hay mucha gente: 2, mediodía.",
-      "pie": "1 Temprano: luz suave y poca gente. 2 Mediodía: luz dura y más gente."
+      "alt": "Dos dibujos del mismo monumento. A la izquierda, a primera hora: el sol está bajo, la luz es suave, la sombra es larga y tenue y solo hay una persona: 1, temprano. A la derecha, al mediodía: el sol está alto, la luz es dura, la sombra es corta y oscura y hay mucha gente: 2, mediodía."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "De viaje, madrugar tiene otra ventaja: a primera hora hay menos gente en los sitios famosos y es más fácil que el monumento salga sin nadie delante."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Otro punto de vista"
+      "texto": "Otro punto de vista, y las personas"
     },
     {
       "tipo": "lista",
       "items": [
-        "Cambia de punto de vista: sube a un sitio alto o prueba otro ángulo y otra luz, en vez de repetir la foto de siempre.",
-        "Alterna una foto general del lugar con otras más cercanas, de detalles.",
-        "Una persona en la foto da idea del tamaño del lugar."
+        "Busca otro punto de vista: sube a un sitio alto o prueba otro ángulo, en vez de repetir la foto de siempre.",
+        "Alterna una foto general del lugar con otras de cerca, de detalles.",
+        "Una persona en la foto da idea del tamaño del lugar.",
+        "Pregunta antes de fotografiar a alguien de cerca: aprende a saludar y a pedir permiso en su idioma, y si no quiere, respétalo. Respeta también las costumbres del lugar."
       ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Con las personas"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Pregunta antes de fotografiar a alguien de cerca: aprende a saludar y a pedir permiso en su idioma. Si no quiere, respétalo. Respeta también las costumbres del lugar."
     },
     {
       "tipo": "subtitulo",
@@ -88,19 +76,15 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Vale lo mismo: tres planos, el horizonte en un tercio con la cuadrícula activada y el móvil apoyado en algo firme. Si tu móvil tiene la lente 0,5x, mete más paisaje en la foto. Para un detalle, acércate tú o usa los botones de zoom (2x, 3x) en vez de pellizcar la pantalla, y toca sobre lo que te interesa para enfocar. En el paisaje, toca el cielo para que no salga quemado, como en «El móvil: tocar, luz baja y zoom»."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «Sol y luna», «Noche y larga exposición» y «Ciudad y arquitectura» (para calles y ciudades)."
+      "texto": "Vale todo lo anterior: tres planos, el horizonte en un tercio y el móvil apoyado si hay poca luz. Si tu móvil tiene la lente 0,5x, mete más paisaje. Para un detalle, acércate tú o usa los botones de zoom en vez de pellizcar. Y toca el cielo para que no salga blanco."
     },
     {
       "tipo": "pruebalo",
       "texto": "Elige un paisaje con algo cerca. Haz una foto con el horizonte en el medio y otra con el horizonte en un tercio y ese algo en primer plano. Compara cuál tiene más profundidad."
     },
     {
-      "tipo": "pruebalo",
-      "texto": "Elige un monumento o una plaza y fotografíalo dos veces: a primera hora y a mediodía. Compara la luz y cuánta gente hay. Después busca otro punto de vista y un detalle."
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Ciudad y arquitectura»."
     }
   ]
 }

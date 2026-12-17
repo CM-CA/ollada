@@ -1,144 +1,106 @@
 {
   "id": "toca-para-enfocar-y-exponer",
   "titulo": "The phone: tap, low light and zoom",
-  "resumen": "Where to tap and how much brightness, what to do in low light and which zoom to use.",
-  "minutos": 7,
+  "resumen": "Where to tap and how much brightness, what to do in low light and how to get closer without losing quality.",
+  "minutos": 5,
   "para": "movil",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "toca",
-      "alt": "Two photos of a sunset taken with a phone. Tapping the bright sky, the sky keeps its color and the ground comes out dark. Tapping the dark ground, you can see the ground, but the sky comes out almost white.",
-      "pie": "You tap the bright part: the sky keeps its color and the ground goes dark. You tap the dark part: the ground shows and the sky comes out almost white."
+      "alt": "Two photos of a sunset taken with a phone. Tapping the bright sky, the sky keeps its color and the ground comes out dark. Tapping the dark ground, you can see the ground, but the sky comes out almost white."
     },
     {
       "tipo": "idea",
-      "texto": "Tap what you want to see well and adjust the brightness until you like it. If the light changes, lock it."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Before shooting, tap on the screen what you want to see well: a face, the moon, the sky next to the sun. The phone focuses there and, on many phones, also measures the light at that point. How it does this varies with your phone (iPhone, Pixel, Samsung…), but the idea is the same."
+      "texto": "Tap what you want to see well and adjust the brightness. In low light, don't move the phone. And to get closer, use the zoom buttons."
     },
     {
       "tipo": "subtitulo",
-      "texto": "What changes depending on where you tap"
+      "texto": "Tap what you want to see well"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Before you shoot, tap on the screen what matters most to you: a face, the sky next to the sun, a building. The phone focuses there and, on many phones, also measures the light at that point. How it does it changes from phone to phone (iPhone, Pixel, Samsung…), but the idea is the same:"
     },
     {
       "tipo": "lista",
       "items": [
-        "You tap a bright area (a sunset sky, the moon): the photo gets darker and the sky keeps its color.",
-        "You tap a dark area (the ground, a shadow): the photo gets brighter and the sky may come out almost white, with no detail."
+        "You tap a bright area, like the sky at sunset: the photo gets darker and the sky keeps its color.",
+        "You tap a dark area, like the ground or a shadow: the photo gets brighter and the sky can come out almost white, with no detail."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Brightness, to your taste"
+      "texto": "Brightness, and locking it"
     },
     {
       "tipo": "parrafo",
-      "texto": "After tapping, a brightness control appears. On iPhone and on Pixel it is a sun icon next to the point you tapped: drag it up to brighten and down to darken. On other phones it is a similar control; if you don't see it, look in the camera settings. This is called [[compensacion|exposure compensation]]. At sunset, lower it a little: the sky keeps its color."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Lock it so it doesn't change"
+      "texto": "After you tap, a brightness control appears. On iPhone and Pixel it is a sun icon next to the point you tapped: drag it up to brighten and down to darken. On other phones it is a similar control; if you don't see it, look for it in the camera settings. This is called [[compensacion|exposure compensation]]."
     },
     {
       "tipo": "parrafo",
-      "texto": "If you tap again or the light changes, the phone measures again and the brightness can jump. To avoid that, [[bloqueo-ae-af|lock focus and exposure]]: hold your finger on the point until the notice appears (on iPhone, “AE/AF Lock”) or tap the padlock if your phone shows one, like the Pixel."
+      "texto": "If you tap again or the light changes, the phone measures again and the brightness can jump. To keep it, [[bloqueo-ae-af|lock focus and exposure]]: press and hold the point until the notice appears (on iPhone, “AE/AF Lock”) or tap the padlock if your phone shows one."
     },
     {
-      "tipo": "pruebalo",
-      "texto": "Point at a window from inside your home. Take one photo tapping the bright part (outside) and another tapping the dark part (inside). Compare how much the whole photo changes."
+      "tipo": "parrafo",
+      "texto": "The same happens with the moon, only more so: tap it and lower the brightness until its markings show. More in “The moon”."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Low light: night mode"
+      "texto": "In low light, don't move it"
     },
     {
       "tipo": "dibujo",
       "id": "noche",
-      "alt": "Two time bars. With light, the photo lasts an instant. With night mode, the phone takes several photos in a row over a few seconds and combines them into one; you have to hold it still.",
-      "pie": "With light, an instant. With night mode, several photos in a row over a few seconds: the phone must be still."
-    },
-    {
-      "tipo": "idea",
-      "texto": "In low light, the phone needs time to see. Your part is not to move it: brace it."
+      "alt": "Two time bars. With light, the photo lasts an instant. With night mode, the phone takes several photos in a row over a few seconds and combines them into one; you have to hold it still."
     },
     {
       "tipo": "parrafo",
-      "texto": "When there is little light, the phone usually turns on night mode by itself (depending on your phone, you'll see an icon or a notice on screen; on others you have to choose it in the camera's modes menu). It doesn't take one photo: it takes several in a row over a few seconds and combines them into a brighter one."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "What to do in low light"
+      "texto": "When there is little light, the phone usually switches to night mode on its own (depending on your phone, you will see an icon or a notice; on others you choose it from the camera's modes menu). It doesn't take one photo: it takes several in a row over a few seconds and merges them into a brighter one. Your job is to keep the phone from moving:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Stay still until the capture finishes. If you move during those seconds, the photo comes out blurred.",
-        "Rest the phone against a wall, a ledge or a post, or put it on a tripod: it helps a lot.",
-        "Use the timer of a few seconds, so you don't move the phone when you press the button.",
-        "Don't use the flash: on iPhone and on Pixel, with the flash on, night mode doesn't work."
+        "Stay still until the capture finishes. If you move, the photo comes out blurred.",
+        "Keep it resting against a wall or a post, or put it on a tripod.",
+        "Use the few-second timer so you don't move it when you press the button.",
+        "Don't use the flash: on iPhone and Pixel, night mode doesn't work with the flash on."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "The moon is different"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "The moon is very bright in a very dark sky. If the phone measures the light of the whole sky, the moon comes out as a white blob. Tap on the moon and lower the brightness until its markings show, as at the start of this lesson. If it still comes out too bright, try turning night mode off."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "With a phone the moon comes out small: it works better inside a landscape, with buildings or trees."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "When night falls, take two photos of a street with lamp posts: one with the phone in your hand and another braced on a wall, with the timer. Compare the sharpness."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Zoom: buttons or fingers"
+      "texto": "Zoom: buttons, not fingers"
     },
     {
       "tipo": "dibujo",
       "id": "zoom",
-      "alt": "Two ways of zooming on a phone. The 0.5x, 1x and 3x buttons usually switch lenses. With your fingers, the phone crops part of the photo and enlarges it.",
-      "pie": "Buttons: they usually switch lenses. With your fingers: it crops part of it and enlarges it."
-    },
-    {
-      "tipo": "idea",
-      "texto": "To get closer, tap the zoom buttons and don't pinch: pinching crops the photo and loses quality."
+      "alt": "Two ways of zooming on a phone. The 0.5x, 1x and 3x buttons usually switch lenses. With your fingers, the phone crops part of the photo and enlarges it."
     },
     {
       "tipo": "parrafo",
-      "texto": "The numbers 0.5x, 1x, 2x or 3x on the camera are zoom buttons. On many phones each one switches lens: 0.5x is a wide-angle, which fits more into the photo; 1x is the main lens; 2x or 3x get closer with another lens. Which ones you have and which numbers appear depends on your phone."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Digital zoom"
+      "texto": "The numbers 0.5x, 1x, 2x or 3x in the camera are zoom buttons. On many phones each one switches lens: 0.5x is a wide angle and takes in more, 1x is the main lens, and 2x or 3x get closer with another lens. Which ones you have depends on your phone."
     },
     {
       "tipo": "parrafo",
-      "texto": "If you pinch the screen, or go past the last button, the phone uses [[zoom-digital|digital zoom]]: it crops part of the photo and enlarges it. It adds no detail: the photo loses quality and looks pixelated. The software on some phones hides it, but the quality drops."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "What to do with zoom"
+      "texto": "If you pinch the screen, or go past the last button, the phone uses [[zoom-digital|digital zoom]]: it crops part of the photo and enlarges it. It doesn't add detail, so the photo loses quality, although some phones hide it."
     },
     {
       "tipo": "lista",
       "items": [
-        "To get closer, tap the buttons (2x, 3x…) instead of pinching. On many phones they use another lens.",
-        "If you're already on the last button and can't reach, walk closer or take the photo without zoom and crop it afterwards: it's the same as digital zoom, but with more control.",
-        "To fit more into the photo (a landscape, a street), try 0.5x if your phone has it."
+        "To get closer, tap the buttons: they use another lens.",
+        "If you are already on the last button and it isn't enough, get closer yourself, or take the photo without zoom and crop it later: it is the same, but with more control.",
+        "To fit more in, like a landscape or a street, try 0.5x if your phone has it."
       ]
     },
     {
       "tipo": "pruebalo",
-      "texto": "Take the same photo three times: with the 1x button, with a zoom button (2x or 3x) and pinching to the same framing. Enlarge all three on the screen and compare the detail."
+      "texto": "Point at a window from inside your home. Take a photo tapping the bright part (outside) and another tapping the dark part (inside). Then repeat the first one lowering the brightness a little more. Compare how much the whole photo changes."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Sunset and sunrise”."
     }
   ]
 }

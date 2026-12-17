@@ -1,0 +1,79 @@
+{
+  "id": "fotografiar-la-luna",
+  "titulo": "La luna",
+  "resumen": "Por qué la luna sale como una mancha blanca y cómo conseguir que se vean sus cráteres, con la cámara y con el móvil.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "luna",
+      "alt": "Dos dibujos de la misma luna. En el primero (1), muy clara: un disco liso, sin cráteres. En el segundo (2), bien expuesta: el disco gris con sus cráteres a la vista."
+    },
+    {
+      "tipo": "idea",
+      "texto": "La luna es muy brillante en un cielo muy oscuro: si la cámara mide todo el cielo, la quema. Mide solo la luna."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Por qué sale blanca"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La cámara mide la luz de toda la escena y busca que salga en un tono medio. De noche casi todo es cielo negro, así que aclara la foto, y la luna, que está iluminada por el sol, sale como un disco blanco y liso, sin cráteres."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo exponerla"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Hay dos formas. Elige una, no las dos a la vez:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Con [[medicion|medición puntual]] sobre la luna, en Av, Tv o P: la cámara mide solo la luna e ignora el cielo negro (más en «Medir la luz y comprobarla»).",
+        "En modo manual, con unos ajustes de partida: para una luna llena, ISO 100, f/11 y 1/125 s, que equivale a f/8 y 1/250 s. Con menos luna, alarga un poco el tiempo."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "En los dos casos, apoya la cámara y mira el [[histograma|histograma]]: la luna debe quedar clara, pero sin pegarse al borde derecho. Si se ven los cráteres, está bien."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuanto más tele, mejor"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La luna mide en el cielo lo mismo que el sol, medio grado. Con 200 mm sale pequeña, alrededor del 8 % del ancho de la foto en una cámara APS-C, y con 400 mm o más se ve con detalle. Si no llegas, recórtala después: la luna aguanta bastante. Enfoca a mano, con la lupa de la pantalla (más en «Enfocar: automático y a mano»)."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Una luna fina"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Una luna creciente fina, al anochecer, queda muy bien dentro de un paisaje. Ahí mide el cielo, no la luna: lo que importa es el paisaje con la luna dentro. A veces se ve el resto del disco muy tenue: es la luz de la Tierra."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Toca la luna en la pantalla y baja el brillo hasta que se vean sus manchas. Si aun así sale demasiado clara, prueba a apagar el modo noche. Con el móvil la luna sale pequeña: funciona mejor dentro de un paisaje, con edificios o árboles. Para acercarte, usa los botones de zoom, no los dedos."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Cuando Hoy diga que la luna está alta, haz tres fotos: una con la exposición de la cámara, otra con medición puntual sobre la luna y otra en manual con 1/125 s, f/11 e ISO 100. Compáralas. Con el móvil, haz una sin tocar nada y otra tocando la luna y bajando el brillo."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Noche y larga exposición»."
+    }
+  ]
+}

@@ -1,139 +1,69 @@
 {
   "id": "lo-basico-de-la-composicion",
   "titulo": "Composición",
-  "resumen": "Sujeto claro, tercios, encuadre y líneas que guían la mirada, para que la foto cuente algo.",
-  "minutos": 7,
+  "resumen": "Qué enseñar en la foto y dónde ponerlo: el sujeto, los tercios, acercarte y las líneas que llevan la mirada.",
+  "minutos": 5,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "composicion",
-      "alt": "Una foto dividida en nueve cuadros por dos líneas verticales y dos horizontales. Una persona, con la cabeza en uno de los cruces de la izquierda: 1, sujeto. El horizonte pasa por una de las líneas horizontales, abajo, y no por el medio: 2, horizonte. A la derecha de la persona queda espacio libre: 3, espacio libre.",
-      "pie": "1 El sujeto, en un cruce de la cuadrícula. 2 El horizonte, sobre una línea y no en el medio. 3 Espacio libre al otro lado del sujeto."
+      "alt": "Una foto dividida en nueve cuadros por dos líneas verticales y dos horizontales. Una persona, con la cabeza en uno de los cruces de la izquierda: 1, sujeto. El horizonte pasa por una de las líneas horizontales, abajo, y no por el medio: 2, horizonte. A la derecha de la persona queda espacio libre: 3, espacio libre."
     },
     {
       "tipo": "idea",
-      "texto": "Una buena foto sabe de qué trata: decide qué quieres enseñar y haz que todo lo demás le ayude."
+      "texto": "Una buena foto sabe de qué trata: elige lo principal y haz que todo lo demás le ayude o se quede fuera."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Elige un sujeto"
+      "texto": "Qué es componer"
     },
     {
       "tipo": "parrafo",
-      "texto": "Antes de disparar, pregúntate qué es lo principal. Elige un sujeto claro y haz que lo demás le ayude o, si no, quítalo: busca un fondo sencillo y fíjate en lo que distrae."
+      "texto": "Componer es decidir qué entra en la foto y dónde va cada cosa. No pide ningún ajuste: sirve igual con el móvil que con la cámara en automático. Antes de disparar, pregúntate qué es lo principal: una persona, un árbol, un barco. Eso es el sujeto, y todo lo demás está para ayudarle."
     },
     {
       "tipo": "subtitulo",
-      "texto": "La regla de los tercios y el equilibrio"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Activa la cuadrícula de la cámara o del móvil (está en los ajustes de la cámara o de la pantalla). Con la [[regla-de-tercios|regla de los tercios]], pon el sujeto sobre una línea o en un cruce, y el horizonte sobre una de las líneas horizontales, no en el medio. En un retrato, los ojos van cerca de la línea de arriba."
+      "texto": "Antes de disparar, cinco pasos"
     },
     {
       "tipo": "lista",
       "items": [
-        "Si pones el sujeto a un lado, deja espacio libre al otro: lo pesado (un sujeto grande, un color fuerte) se compensa con algo más ligero en otra parte.",
-        "Cambia tu punto de vista: agáchate, súbete a algo o rodea el sujeto, en vez de disparar siempre a la altura de los ojos."
+        "Elige el sujeto y busca un fondo sencillo, sin cosas que lo distraigan.",
+        "Activa la cuadrícula de la pantalla, en los ajustes de la cámara o del móvil. Con la [[regla-de-tercios|regla de los tercios]], pon el sujeto sobre una línea o en un cruce, y el horizonte sobre una de las líneas horizontales, no en el medio. La cuadrícula también te ayuda a que salga recto. En un retrato, los ojos van cerca de la línea de arriba.",
+        "Si el sujeto va a un lado, deja espacio libre al otro, mejor por delante: hacia donde mira o hacia donde se mueve.",
+        "Acércate hasta que el sujeto llene la foto. Si no puedes, usa el zoom.",
+        "Recorre con la vista los cuatro bordes, no solo el centro: busca postes, ramas, personas o colores que compitan con el sujeto. Y no cortes a una persona por las articulaciones (muñecas, codos, rodillas, tobillos): o la dejas entera o cortas claramente por otra parte."
       ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Acércate y mira los bordes"
     },
     {
       "tipo": "dibujo",
       "id": "encuadre",
-      "alt": "Dos fotos de la misma escena, una persona de pie. A la izquierda, la foto hecha de lejos: la persona sale pequeña, sobra espacio y un poste se cuela por el borde derecho. Un rectángulo discontinuo marca lo que enseña la foto de la derecha. A la derecha, la foto hecha de cerca: la persona llena la foto y no hay nada más.",
-      "pie": "1 De lejos: sobra espacio y hay un poste. 2 De cerca: el sujeto llena la foto y no hay nada más."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Encuadrar es decidir qué entra en la foto y qué se queda fuera. Casi siempre mejora acercándote."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Es común dejar demasiado espacio vacío por no acercarse. Acércate al sujeto, o usa el zoom si no puedes: se ve mejor de qué trata la foto y quitas lo que distrae. Si el fondo cuenta algo, deja un poco. En el móvil, acércate tú antes que usar el zoom digital, como en «El móvil: tocar, luz baja y zoom»."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Antes de disparar, recorre con la vista los cuatro bordes, no solo el centro: busca postes, ramas, personas o colores que compitan con el sujeto. Y no cortes a una persona por las articulaciones (muñecas, codos, rodillas, tobillos): o la dejas entera o cortas claramente por otra parte."
+      "alt": "Dos fotos de la misma escena, una persona de pie. A la izquierda, la foto hecha de lejos: la persona sale pequeña, sobra espacio y un poste se cuela por el borde derecho. Un rectángulo discontinuo marca lo que enseña la foto de la derecha. A la derecha, la foto hecha de cerca: la persona llena la foto y no hay nada más."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Vertical, aire y marcos"
+      "texto": "Líneas y marcos que llevan al sujeto"
     },
     {
       "tipo": "parrafo",
-      "texto": "No uses siempre el horizontal: prueba también en vertical y elige según lo que quieras enseñar y dónde vayas a verla (por ejemplo, el vertical queda bien en el móvil y en las redes)."
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Deja más espacio por delante de lo que se mueve, o de hacia donde mira una persona, que por detrás: así parece tener adónde ir.",
-        "Un marco natural, como una puerta, una ventana, un arco o unas ramas, rodea al sujeto, lo destaca y da profundidad.",
-        "Deja margen alrededor: luego puedes recortar o cambiar de formato, pero no puedes añadir lo que no capturaste."
-      ]
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Elige un objeto de casa. Hazle una foto desde lejos, otra acercándote hasta que llene la foto y otra en vertical. Antes de cada disparo, mira los cuatro bordes."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Líneas y puntos de fuga"
+      "texto": "Las [[lineas-guia|líneas guía]] llevan la mirada hasta el sujeto: una carretera, unas vías, un camino, una valla o la orilla de un río. Funcionan mejor si empiezan cerca, en el primer plano, y recorren toda la foto. Cuando son paralelas en la realidad, en la foto parecen juntarse a lo lejos, en un [[punto-de-fuga|punto de fuga]], y dan profundidad."
     },
     {
       "tipo": "dibujo",
       "id": "fuga",
-      "alt": "Dos dibujos de una carretera recta que se junta a lo lejos, con una persona al fondo, sobre una cuadrícula de tercios. A la izquierda, el punto de fuga está en el centro de la foto: 1, centro, va bien con escenas simétricas. A la derecha, el punto de fuga está en un cruce de la cuadrícula, a un tercio: 2, en un tercio, más dinámico que en el centro.",
-      "pie": "1 Punto de fuga en el centro: va bien con escenas simétricas. 2 En un tercio: más dinámico que en el centro."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Las líneas que se juntan a lo lejos llevan la mirada: pon al sujeto donde acaban, o coloca el punto de fuga con intención."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Las [[lineas-guia|líneas guía]] llevan la mirada por la foto hasta el sujeto. Cuando unas líneas son paralelas en la realidad (una carretera, unas vías, un pasillo), en la foto parecen juntarse en un [[punto-de-fuga|punto de fuga]] y dan sensación de profundidad."
+      "alt": "Dos dibujos de una carretera recta que se junta a lo lejos, con una persona al fondo, sobre una cuadrícula de tercios. A la izquierda, el punto de fuga está en el centro de la foto: 1, centro, va bien con escenas simétricas. A la derecha, el punto de fuga está en un cruce de la cuadrícula, a un tercio: 2, en un tercio, más dinámico que en el centro."
     },
     {
       "tipo": "lista",
       "items": [
-        "Carreteras, vías, caminos, puentes, vallas, ríos y filas de árboles.",
-        "Mejor si empiezan en el primer plano: así recorren toda la foto.",
-        "Las diagonales van del primer plano al fondo y dan profundidad."
+        "Pon al sujeto donde acaban las líneas: funcionan como flechas que lo señalan.",
+        "El punto de fuga en el centro va bien con escenas simétricas, como un pasillo; en un cruce de la cuadrícula suele quedar más dinámico.",
+        "Acércate al principio de las líneas y baja la cámara: se juntan más y la foto gana profundidad.",
+        "Un marco natural, como una puerta, una ventana, un arco o unas ramas, rodea al sujeto y lo destaca."
       ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Dónde poner el punto de fuga"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "En el centro va bien con escenas simétricas, como un pasillo o una carretera recta. En un cruce de la cuadrícula de tercios suele ser más dinámico. Si pones al sujeto en el punto de fuga o delante de él, las líneas funcionan como flechas que lo señalan."
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Acércate al principio de las líneas y baja la cámara: convergen más.",
-        "Un gran angular alarga las líneas y exagera la perspectiva.",
-        "Si te mueves unos pasos o cambias la altura, las líneas unen distinto el primer plano con el fondo."
-      ]
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Activa la cuadrícula para poner el punto de fuga en un cruce. En muchos móviles, el 0,5x es un gran angular: alarga las líneas y exagera la perspectiva."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Unas líneas que se juntan hacia el horizonte dan profundidad. Las verticales de un edificio que se juntan por inclinar la cámara suelen parecer un error: míralo en «Ciudad y arquitectura»."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Busca una carretera, un camino o un pasillo. Haz una foto con el punto de fuga en el centro y otra moviéndote hasta que quede en un tercio. Si puedes, pon a alguien al fondo y mira cómo las líneas lo señalan."
     },
     {
       "tipo": "subtitulo",
@@ -141,11 +71,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Es una guía, no una ley. Lo redondo o cuadrado y las escenas simétricas suelen quedar mejor centrados. Aprende las reglas y rómpelas a propósito, no por descuido."
+      "texto": "Los tercios son una guía, no una ley. Lo redondo, lo cuadrado y las escenas simétricas suelen quedar mejor centrados. La foto en vertical va bien con lo que es alto, como una persona de pie o un árbol. Aprende las reglas y rómpelas a propósito, no por descuido."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La cuadrícula está en los ajustes de la cámara del móvil. Para acercarte, muévete tú o usa los botones de zoom, no los dedos (más en «El móvil: tocar, luz baja y zoom»). El 0,5x, si tu móvil lo tiene, abarca más: alarga las líneas y exagera la perspectiva. Y la foto en vertical queda bien en la pantalla del móvil y en las redes."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Elige un objeto (una taza, una planta, una persona) y hazle tres fotos: centrado, en un cruce de la izquierda y en uno de la derecha. Mira cuál cuenta mejor lo que querías enseñar."
+      "texto": "Elige un objeto de casa, como una taza o una planta. Hazle tres fotos: desde lejos, acercándote hasta que llene la foto y con él en un cruce de la cuadrícula. Antes de cada una, mira los cuatro bordes. Compara cuál cuenta mejor lo que querías enseñar."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «La luz: dura, suave, dorada y azul»."
     }
   ]
 }

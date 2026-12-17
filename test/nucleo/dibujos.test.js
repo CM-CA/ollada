@@ -10,6 +10,22 @@ const prueba = it;
 const ES = cargarDeDisco(carpetaDeIdioma("es"));
 const idsCitados = (c) => [...new Set(Object.values(c.lecciones.porId).flatMap((l) => l.bloques.filter((b) => b.tipo === "dibujo").map((b) => b.id)))];
 const lineas = (v) => (Array.isArray(v) ? v : [v]);
+// Los dibujos que son fotos: la escena se pinta con colores fijos, iguales en claro y oscuro (un cielo quemado es blanco en los dos temas);
+// el marco y los textos sí usan los del tema
+const FOTOS = ["toca", "luces", "contraluz", "blancos", "horas", "sol"];
+// Las escenas de un dibujo: lo que hay dentro de cada <g clip-path="…"> (con los <g> que lleve dentro)
+const escenasDe = (svg) => {
+  const escenas = [];
+  for (const m of svg.matchAll(/<g clip-path="url\(#[^"]+\)">/g)) {
+    let nivel = 0, i = m.index;
+    for (const e of svg.slice(m.index).matchAll(/<g\b|<\/g>/g)) {
+      nivel += e[0] === "</g>" ? -1 : 1;
+      if (nivel === 0) { i = m.index + e.index; break; }
+    }
+    escenas.push(svg.slice(m.index, i));
+  }
+  return escenas;
+};
 
 prueba("cada dibujo citado en una lección tiene su función y sus textos", () => {
   const citados = idsCitados(ES);
@@ -42,11 +58,26 @@ prueba("los textos del dibujo tienen la letra de la app y los colores salen de l
     textos.forEach((t) => assert.match(t, /font-family="Figtree, sans-serif"/, id + ": un <text> sin la letra Figtree: " + t));
     // Los colores del tema (claro y oscuro) no van escritos en el dibujo: lo hacen las variables de estilos/base.css
     for (const hex of ["#ffffff", "#1f2740", "#59607f", "#18213a", "#ecebf5", "#a8afcb"]) {
-      // «toca», «luces», «contraluz» y «blancos» dibujan fotos (colores fijos, iguales en claro y oscuro): ahí sí puede haber blanco y tinta fijos
-      assert.ok(!svg.toLowerCase().includes(hex) || ["toca", "luces", "contraluz", "blancos"].includes(id) && ["#ffffff", "#1f2740"].includes(hex), id + ": el color " + hex + " debe salir de var(--dibujo-…)");
+      // Los que son fotos (FOTOS) tienen colores fijos, iguales en claro y oscuro: ahí sí puede haber blanco y tinta fijos
+      assert.ok(!svg.toLowerCase().includes(hex) || FOTOS.includes(id) && ["#ffffff", "#1f2740"].includes(hex), id + ": el color " + hex + " debe salir de var(--dibujo-…)");
     }
     assert.match(svg, /var\(--dibujo-tinta\)/, id + ": usa la tinta del tema");
   }
+});
+
+prueba("la hora dorada y la azul, y el atardecer medido de dos maneras, son fotos: sus escenas tienen colores fijos, iguales en claro y oscuro", () => {
+  // En gris no se ve qué luz es dorada ni qué cielo es azul, y en el tema oscuro se daban la vuelta: el cielo quemado salía oscuro y el suelo en
+  // sombra, claro. Las escenas no usan los colores del tema, y el cielo de cada una es un degradado de color (17 dic 2026)
+  for (const id of ["horas", "sol"]) {
+    const escenas = escenasDe(DIBUJOS[id].pintar(ES.dibujos[id]));
+    assert.equal(escenas.length, 2, id + ": dos escenas");
+    escenas.forEach((e, k) => {
+      assert.ok(!e.includes("var(--dibujo-"), id + ", escena " + (k + 1) + ": usa colores del tema");
+      assert.match(e, /fill="url\(#dib-[a-z]+-cielo-[ab]\)"/, id + ", escena " + (k + 1) + ": el cielo es un degradado");
+    });
+  }
+  // Las fotos que ya lo eran siguen igual
+  for (const id of ["toca", "contraluz"]) escenasDe(DIBUJOS[id].pintar(ES.dibujos[id])).forEach((e) => assert.ok(!e.includes("var(--dibujo-"), id + ": usa colores del tema"));
 });
 
 prueba("un texto con & o < no rompe el dibujo", () => {
