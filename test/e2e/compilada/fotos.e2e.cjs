@@ -81,6 +81,29 @@ ejecutar("fotos", async ({ b, base }) => {
     }
   }
 
+  titulo("en una ventana de PC (1366 × 768): las fotos caben en el 80 % del alto, con su proporción y centradas");
+  {
+    // Las verticales (la flor, la gaviota) y la serie, casi cuadrada, medían más que la pantalla y había que bajar para verlas enteras (tanda 8)
+    const ALTO = 768;
+    const { ctx, p } = await nuevaPagina(b, { viewport: { width: 1366, height: ALTO }, lugar: LUGAR });
+    for (const [id, fotos] of conFotos("es")) {
+      await p.goto(base + "#/aprender/" + id); await p.waitForSelector("figure.foto img", { state: "attached" });
+      await cargarFotos(p, fotos.length);
+      const figuras = await p.evaluate(() => [...document.querySelectorAll("figure.foto")].map((f) => {
+        const c = f.querySelector("img").getBoundingClientRect(), m = f.getBoundingClientRect();
+        return { w: c.width, h: c.height, izq: c.left - m.left, der: m.right - c.right };
+      }));
+      fotos.forEach((bloque, k) => {
+        const f = figuras[k], m = FOTOS[bloque.id], nombre = id + " · " + bloque.id;
+        ok(f.h <= ALTO * 0.8 + 1, nombre + ": cabe en el 80 % del alto (" + Math.round(f.h) + " px de " + ALTO + ")");
+        ok(Math.abs(f.h / f.w - m.alto / m.ancho) < 0.01, nombre + ": conserva su proporción (" + (f.h / f.w).toFixed(3) + " frente a " + (m.alto / m.ancho).toFixed(3) + ")");
+        ok(Math.abs(f.izq - f.der) <= 2, nombre + ": centrada (" + Math.round(f.izq) + " y " + Math.round(f.der) + " px a los lados)");
+      });
+    }
+    ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+    await ctx.close();
+  }
+
   titulo("sin conexión: tras la primera carga, las lecciones con fotos las siguen mostrando");
   const { ctx, p } = await nuevaPagina(b, { permisos: false, serviceWorkers: "allow", lugar: { lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" } });
   await p.goto(base + "#/aprender/fotografia-urbana"); await p.waitForSelector("figure.foto img", { state: "attached" });
