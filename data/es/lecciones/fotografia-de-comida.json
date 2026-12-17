@@ -1,0 +1,73 @@
+{
+  "id": "fotografia-de-comida",
+  "titulo": "Comida",
+  "resumen": "La luz que mejor le sienta a un plato, el ángulo según su forma y cómo hacer la foto antes de que la comida cambie.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "comida",
+      "alt": "Tres dibujos de un plato visto desde ángulos distintos. 1, desde arriba: una pizza redonda vista desde arriba, con sus ingredientes repartidos, para platos planos. 2, a 45 grados: un cuenco visto en perspectiva, un buen punto de partida. 3, de lado: una hamburguesa vista de perfil, con el pan de arriba, la carne y el pan de abajo, para platos altos."
+    },
+    {
+      "tipo": "idea",
+      "texto": "La comida se ve mejor con luz natural y suave que llegue de lado, y desde el ángulo que pide el plato: desde arriba si es plano, de lado si es alto."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "La luz"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La mejor luz es la natural y suave, la de una ventana grande, con la luz entrando de lado. El sol directo da sombras duras: busca un día nublado. Un cartón o un papel blanco junto al plato devuelve luz a las sombras."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Las bombillas de interior tiñen la comida de naranja: si tu cámara te deja, ajusta el [[balance-de-blancos|balance de blancos]]."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "El ángulo"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Desde arriba, para los platos planos, como una pizza o una mesa con varios platos.",
+        "A unos 45°, un buen punto de partida: sirve para muchos platos.",
+        "De lado, a la altura del plato, para los altos, como una hamburguesa o una tarta."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Rápido y sencillo"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "La comida cambia enseguida, porque se derrite o se seca: haz la foto pronto.",
+        "Un fondo sencillo y pocos objetos alrededor: que nada compita con el plato.",
+        "Con poca luz, usa un trípode: te deja alargar el [[velocidad|tiempo]].",
+        "Apaga el flash, sobre todo con el móvil o en un restaurante."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Toca la pantalla sobre el plato: enfoca ahí y te deja ajustar el brillo. En un restaurante, busca dentro del local el sitio con mejor luz, junto a una ventana si puede ser."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pon un plato junto a una ventana, con la luz entrando de lado, y fotografíalo desde arriba, a 45° y de lado. ¿Cuál le queda mejor? Prueba también con un cartón blanco junto al plato."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «El modo manual»."
+    }
+  ]
+}

@@ -52,7 +52,7 @@
         "lente": "angular",
         "tripode": "si"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "atardecer-y-amanecer",
       "buscar": "Today is for landscapes. Put something in the foreground (rocks, a railing, a person) and keep the horizon in the lower third. At 18 mm the sun takes up less than 1% of the photo's width: it's just a dot, so don't make it the only thing you look at.",
       "pasos": [
         {
@@ -136,7 +136,7 @@
         "lente": "tele",
         "tripode": "si"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "atardecer-y-amanecer",
       "nota": "With a telephoto lens the sun moves quickly across the frame: loosen the tripod head and reframe every few minutes.",
       "buscar": "Today is for details. With a telephoto lens the sun comes out big (at 200 mm it takes up about 8% of the photo's width on an APS-C camera): look for silhouettes, a boat, a bird or layers of hills or islands.",
       "pasos": [
@@ -220,7 +220,7 @@
         "equipo": "camara",
         "lente": "tele"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "atardecer-y-amanecer",
       "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
       "buscar": "Today is for details. With a telephoto lens the sun comes out big (at 200 mm it takes up about 8% of the photo's width on an APS-C camera): look for silhouettes, a boat, a bird or layers of hills or islands.",
       "pasos": [
@@ -298,7 +298,7 @@
       "si": {
         "equipo": "camara"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "atardecer-y-amanecer",
       "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
       "buscar": "Today is for landscapes. Put something in the foreground (rocks, a railing, a person) and keep the horizon in the lower third. At 18 mm the sun takes up less than 1% of the photo's width: it's just a dot, so don't make it the only thing you look at.",
       "pasos": [

@@ -1,20 +1,20 @@
 {
   "id": "fotografia-macro",
-  "titulo": "De cerca: macro y comida",
-  "resumen": "Macro: poca zona nítida, luz suave y una cámara que no se mueva. Comida: luz natural de lado, el ángulo según el plato y rapidez.",
-  "minutos": 5,
+  "titulo": "Macro",
+  "resumen": "Qué es la macro, por qué de cerca casi nada sale nítido, cómo evitar que algo se mueva y cómo acercarte sin un objetivo macro.",
+  "minutos": 3,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "macro",
-      "alt": "Dos dibujos de tres flores en fila, vistas de lado, con la cámara a la izquierda. A la izquierda, con la apertura abierta, solo la flor del medio cae dentro de la franja nítida, que es muy fina, y las otras dos salen borrosas: 1, abierta. A la derecha, con la apertura cerrada, la franja es más ancha y las tres flores salen nítidas, pero hace falta más luz: 2, cerrada.",
-      "pie": "1 Apertura abierta: solo una franja fina es nítida. 2 Apertura cerrada: más zona nítida, pero entra menos luz."
+      "alt": "Dos dibujos de tres flores en fila, vistas de lado, con la cámara a la izquierda. A la izquierda, con la apertura abierta, solo la flor del medio cae dentro de la franja nítida, que es muy fina, y las otras dos salen borrosas: 1, abierta. A la derecha, con la apertura cerrada, la franja es más ancha y las tres flores salen nítidas, pero hace falta más luz: 2, cerrada."
     },
     {
       "tipo": "idea",
-      "texto": "Cuanto más cerca estás, menos cabe nítido: en macro, lo que decide la foto es dónde enfocas y que nada se mueva. En la comida, luz suave de lado y el ángulo según la altura del plato."
+      "texto": "Cuanto más cerca estás, menos cabe nítido: en macro, lo que decide la foto es dónde enfocas y que nada se mueva."
     },
     {
       "tipo": "subtitulo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La [[macro|fotografía macro]] acerca lo pequeño (una flor, un insecto, una gota) hasta que llena la foto. En sentido estricto, el sujeto sale en el sensor de su tamaño real (1:1), pero algunos objetivos que se llaman «macro» solo llegan a la mitad (1:2)."
+      "texto": "La [[macro|fotografía macro]] acerca lo pequeño, como una flor, un insecto o una gota, hasta que llena la foto. En sentido estricto, el sujeto sale en el sensor de su tamaño real (1:1), pero algunos objetivos que se llaman «macro» solo llegan a la mitad (1:2)."
     },
     {
       "tipo": "subtitulo",
@@ -34,7 +34,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pasa a [[enfoque-manual|enfoque manual]] y amplía la imagen en la pantalla. Para afinar, gira el aro o acerca y aleja la cámara muy poco a poco hasta que lo importante se vea nítido."
+      "texto": "Pasa a [[enfoque-manual|enfoque manual]] y amplía la imagen en la pantalla (más en «Enfocar: automático y a mano»). Para afinar, gira el aro o acerca y aleja la cámara muy poco a poco hasta que lo importante se vea nítido."
     },
     {
       "tipo": "subtitulo",
@@ -43,7 +43,7 @@
     {
       "tipo": "lista",
       "items": [
-        "Sujeto quieto: trípode y [[disparador|temporizador]] (o disparador remoto), para no tocar la cámara.",
+        "Sujeto quieto: trípode y [[disparador|temporizador]], o disparador remoto, para no tocar la cámara.",
         "Un insecto o una flor con brisa: tiempo rápido y la cámara bien sujeta. De cerca, hasta una brisa se nota mucho.",
         "Luz suave, como la de un día nublado. A primera hora de la mañana los insectos suelen estar más tranquilos.",
         "Si el objetivo no enfoca, estás más cerca de su distancia mínima de enfoque: aléjate un poco."
@@ -55,47 +55,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Los filtros de aproximación y los tubos de extensión te dejan acercarte más con el objetivo que ya tienes, sin comprar uno macro."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "La comida: la luz"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "La mejor luz es la natural y suave, la de una ventana grande, con la luz entrando de lado. El sol directo da sombras duras: busca un día nublado. Un cartón o un papel blanco junto al plato devuelve luz a las sombras."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "La comida: el ángulo"
-    },
-    {
-      "tipo": "dibujo",
-      "id": "comida",
-      "alt": "Tres dibujos de un plato visto desde ángulos distintos. 1, desde arriba: una pizza redonda vista desde arriba, con sus ingredientes repartidos, para platos planos. 2, a 45 grados: un cuenco visto en perspectiva, un buen punto de partida. 3, de lado: una hamburguesa vista de perfil, con el pan de arriba, la carne y el pan de abajo, para platos altos.",
-      "pie": "1 Desde arriba: platos planos. 2 A 45°: un buen punto de partida. 3 De lado: platos altos."
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Desde arriba, para los platos planos, como una pizza o una mesa con varios platos.",
-        "A unos 45°, un buen punto de partida: sirve para muchos platos.",
-        "De lado, a la altura del plato, para los altos, como una hamburguesa o una tarta."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "La comida: rápido y sencillo"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "La comida cambia enseguida (se derrite, se seca): haz la foto pronto.",
-        "Un fondo sencillo y pocos objetos alrededor: que nada compita con el plato.",
-        "Con poca luz, usa un trípode: te deja alargar el [[velocidad|tiempo]].",
-        "Apaga el flash, sobre todo con el móvil o en un restaurante.",
-        "Las bombillas de interior tiñen la comida de naranja: ajusta el [[balance-de-blancos|balance de blancos]]."
-      ]
+      "texto": "Hay dos formas de acercarte más con el objetivo que ya tienes, sin comprar uno macro. Los filtros de aproximación se enroscan delante, como un filtro. Los tubos de extensión van entre la cámara y el objetivo; con ellos se pierde algo de luz y ya no se puede enfocar a lo lejos."
     },
     {
       "tipo": "subtitulo",
@@ -103,19 +63,15 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En muchos móviles hay un modo macro integrado; si no, se puede añadir una lente de clip. Apoya el móvil o usa un trípode, busca buena luz, suave si puedes, y cuida que tu sombra no caiga sobre el sujeto. Con la comida, tocar la pantalla sobre el plato enfoca y deja ajustar la exposición (más en «El móvil: tocar, luz baja y zoom»). En un restaurante, busca dentro del local el sitio con mejor luz."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «Enfocar: automático y a mano» y «Editar tus fotos»."
+      "texto": "En muchos móviles hay un modo macro integrado; si no, se puede añadir una lente de clip. Apoya el móvil o usa un trípode, busca una luz suave y cuida que tu sombra no caiga sobre el sujeto."
     },
     {
       "tipo": "pruebalo",
       "texto": "Busca una flor o una hoja con la luz de un día nublado y apoya la cámara. Haz una foto desde cerca y mira qué parte sale nítida; si tu cámara tiene apertura, prueba abierta y cerrada. Compara."
     },
     {
-      "tipo": "pruebalo",
-      "texto": "Pon un plato junto a una ventana, con la luz entrando de lado, y fotografíalo desde arriba, a 45° y de lado. ¿Cuál le queda mejor? Prueba también con un cartón blanco junto al plato."
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Comida»."
     }
   ]
 }

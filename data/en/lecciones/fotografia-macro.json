@@ -1,20 +1,20 @@
 {
   "id": "fotografia-macro",
-  "titulo": "Close up: macro and food",
-  "resumen": "Macro: very little in focus, soft light and a camera that doesn't move. Food: natural side light, an angle that fits the dish and speed.",
-  "minutos": 5,
+  "titulo": "Macro",
+  "resumen": "What macro is, why almost nothing is sharp up close, how to keep anything from moving and how to get closer without a macro lens.",
+  "minutos": 3,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "macro",
-      "alt": "Two drawings of three flowers in a row, seen from the side, with the camera on the left. On the left, with the aperture open, only the middle flower falls inside the very thin sharp slice, and the other two come out blurry: 1, open. On the right, with the aperture closed, the slice is wider and all three flowers come out sharp, but more light is needed: 2, closed.",
-      "pie": "1 Open aperture: only a thin slice is sharp. 2 Closed aperture: more in focus, but less light gets in."
+      "alt": "Two drawings of three flowers in a row, seen from the side, with the camera on the left. On the left, with the aperture open, only the middle flower falls inside the very thin sharp slice, and the other two come out blurry: 1, open. On the right, with the aperture closed, the slice is wider and all three flowers come out sharp, but more light is needed: 2, closed."
     },
     {
       "tipo": "idea",
-      "texto": "The closer you are, the less fits in focus: in macro, what makes the photo is where you focus and that nothing moves. With food, soft light from the side and an angle that fits the height of the dish."
+      "texto": "The closer you are, the less fits in focus: in macro, what decides the photo is where you focus and that nothing moves."
     },
     {
       "tipo": "subtitulo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "[[macro|Macro photography]] brings small things (a flower, an insect, a drop) close until they fill the photo. Strictly speaking, the subject appears on the sensor at its real size (1:1), but some lenses called “macro” only reach half that (1:2)."
+      "texto": "[[macro|Macro photography]] brings small things, like a flower, an insect or a drop, close until they fill the photo. Strictly speaking, the subject appears on the sensor at its real size (1:1), but some lenses called “macro” only reach half (1:2)."
     },
     {
       "tipo": "subtitulo",
@@ -30,11 +30,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Up close, what's sharp is a very thin slice: if you focus on an insect's head, its body is already blurry. Closing the [[apertura|aperture]] widens the slice, but less light gets in and you need a slower shutter speed."
+      "texto": "Up close, what's sharp is a very thin slice: if you focus on an insect's head, its body already comes out blurry. Closing the [[apertura|aperture]] widens the slice, but less light comes in and you need a slower shutter speed."
     },
     {
       "tipo": "parrafo",
-      "texto": "Switch to [[enfoque-manual|manual focus]] and zoom in on the image on the screen. To fine-tune, turn the ring or move the camera closer and farther, very slowly, until what matters looks sharp."
+      "texto": "Switch to [[enfoque-manual|manual focus]] and zoom in on the screen (more in “Focusing: auto and manual”). To fine-tune, turn the ring or move the camera closer and farther very slightly until what matters looks sharp."
     },
     {
       "tipo": "subtitulo",
@@ -43,10 +43,10 @@
     {
       "tipo": "lista",
       "items": [
-        "Still subject: a tripod and the [[disparador|timer]] (or a remote release), so you don't touch the camera.",
-        "An insect or a flower in a breeze: a fast shutter speed and the camera held firmly. Up close, even a breeze is very noticeable.",
+        "A still subject: a tripod and the [[disparador|timer]], or a remote release, so you don't touch the camera.",
+        "An insect or a flower in a breeze: a fast shutter speed and the camera held firmly. Up close, even a breeze shows a lot.",
         "Soft light, like on an overcast day. Early in the morning, insects tend to be calmer.",
-        "If the lens won't focus, you're closer than its minimum focusing distance: step back a little."
+        "If the lens won't focus, you're closer than its minimum focusing distance: back off a little."
       ]
     },
     {
@@ -55,67 +55,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Close-up filters and extension tubes let you get closer with the lens you already have, without buying a macro lens."
+      "texto": "There are two ways to get closer with the lens you already have, without buying a macro one. Close-up filters screw on the front, like a filter. Extension tubes go between the camera and the lens; with them you lose some light and can no longer focus far away."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Food: the light"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "The best light is soft, natural light, like from a big window, coming in from the side. Direct sun casts hard shadows: look for an overcast day. A white card or a sheet of paper next to the plate bounces light back into the shadows."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Food: the angle"
-    },
-    {
-      "tipo": "dibujo",
-      "id": "comida",
-      "alt": "Three drawings of a dish seen from different angles. 1, overhead: a round pizza seen from above, with its toppings spread out, for flat dishes. 2, at 45 degrees: a bowl seen in perspective, a good place to start. 3, side-on: a burger seen from the side, with the top bun, the patty and the bottom bun, for tall dishes.",
-      "pie": "1 Overhead: flat dishes. 2 At 45°: a good place to start. 3 Side-on: tall dishes."
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Overhead, for flat dishes, like a pizza or a table with several plates.",
-        "At about 45°, a good place to start: it works for many dishes.",
-        "Side-on, at the height of the plate, for tall ones, like a burger or a cake."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Food: quick and simple"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Food changes quickly (it melts, it dries out): take the photo soon.",
-        "A simple background and few objects around: let nothing compete with the plate.",
-        "In low light, use a tripod: it lets you lengthen the [[velocidad|shutter speed]].",
-        "Turn off the flash, especially on a phone or in a restaurant.",
-        "Indoor bulbs tint food orange: adjust the [[balance-de-blancos|white balance]]."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "With a phone"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Many phones have a built-in macro mode; if not, you can add a clip-on lens. Rest the phone or use a tripod, look for good light, soft if you can, and make sure your shadow doesn't fall on the subject. With food, tapping the screen on the plate focuses and lets you adjust the exposure (more in “The phone: tap, low light and zoom”). In a restaurant, look inside for the spot with the best light."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Focusing: auto and manual” and “Editing your photos”."
+      "texto": "Many phones have a built-in macro mode; if not, you can add a clip-on lens. Rest the phone on something or use a tripod, look for soft light and make sure your shadow doesn't fall on the subject."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Find a flower or a leaf in the light of an overcast day and support the camera. Take a photo from close up and see which part comes out sharp; if your camera has an aperture, try it open and closed. Compare."
+      "texto": "Find a flower or a leaf in the light of an overcast day and rest the camera on something. Take a photo up close and see which part comes out sharp; if your camera lets you change the aperture, try it wide open and closed down. Compare."
     },
     {
-      "tipo": "pruebalo",
-      "texto": "Put a plate next to a window, with the light coming in from the side, and photograph it from above, at 45° and side-on. Which one suits it best? Also try a white card next to the plate."
+      "tipo": "parrafo",
+      "texto": "Related: “Food”."
     }
   ]
 }

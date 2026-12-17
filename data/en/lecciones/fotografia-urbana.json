@@ -4,17 +4,17 @@
   "resumen": "Lines, frames and straight verticals for the street and for buildings, and how to look after the lights at night.",
   "minutos": 6,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "urbana",
-      "alt": "A street in perspective. The edges of the sidewalk and the building fronts form lines that lead the eye to the back: 1, leading lines. On one side, a door acts as a frame: 2, frame. In the middle, a small person walks through a pool of light: 3, pool of light.",
-      "pie": "Street in perspective. 1 Leading lines. 2 Frame: a door or a window. 3 Pool of light: wait for someone to step in."
+      "alt": "A street in perspective. The edges of the sidewalk and the building fronts form lines that lead the eye to the back: 1, leading lines. On one side, a door acts as a frame: 2, frame. In the middle, a small person walks through a pool of light: 3, pool of light."
     },
     {
       "tipo": "idea",
-      "texto": "In the street you can't arrange anything: pick the setting and wait for life to pass through it. In a building, the most noticeable thing is a crooked vertical. At night, protect the lights."
+      "texto": "In the city the scene is already set: your job is to choose where you look at it from and to wait for the moment something happens."
     },
     {
       "tipo": "subtitulo",
@@ -22,11 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Look for [[lineas-guia|leading lines]]: a street, a railing or the shadow of a building that lead the eye to your subject. Also look for a natural frame, like a door or a window."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Pick a background you like and wait for someone to walk through it."
+      "texto": "On the street you can't place anything. Look for [[lineas-guia|leading lines]], like a street, a railing or the shadow of a building, that lead the eye to your subject, and for a natural frame, like a door or a window. Then choose a background you like and wait for someone to walk through it."
     },
     {
       "tipo": "subtitulo",
@@ -34,17 +30,16 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "If you tilt the camera up to fit in a tall building, [[verticales-convergentes|converging verticals]] make it look like it's falling backward. Keep the camera level, using the grid or the level on the screen, and step back until it fits. If you can't, leave room around it: later you can crop or straighten the lines when editing, and that takes space."
+      "texto": "If you tilt the camera up to fit in a tall building, [[verticales-convergentes|converging verticals]] make it look like it's falling backward. Keep the camera level, using the grid or the level on the screen, and step back until it fits. If you can't, leave some margin around it: later you can crop or straighten the lines when editing, and that needs room."
     },
     {
       "tipo": "dibujo",
       "id": "arquitectura",
-      "alt": "Two drawings of the same building. On the left, with the camera tilted up: the vertical lines come together at the top and the building seems to fall backward: 1, tilted camera. On the right, with the camera level: the verticals are straight and parallel: 2, level camera.",
-      "pie": "1 Camera tilted up: the verticals come together. 2 Level camera: straight verticals."
+      "alt": "Two drawings of the same building. On the left, with the camera tilted up: the vertical lines come together at the top and the building seems to fall backward: 1, tilted camera. On the right, with the camera level: the verticals are straight and parallel: 2, level camera."
     },
     {
       "tipo": "parrafo",
-      "texto": "A wide angle (the one that takes in more of the scene) fits the whole building or a small room, but it exaggerates tilted verticals: tilt the camera even less."
+      "texto": "A wide angle fits the whole building or a small room, but it exaggerates tilted verticals: with it, tilt the camera even less."
     },
     {
       "tipo": "subtitulo",
@@ -53,50 +48,49 @@
     {
       "tipo": "lista",
       "items": [
-        "Symmetry, [[lineas-guia|lines]], patterns and details: a balcony, an ornament, the material of the facade.",
-        "Reflections in glass, puddles or fountains.",
-        "A person or a car in the photo gives an idea of the size.",
-        "Another point of view: crouch down, climb onto something or look from the side, not just straight on and at eye level."
+        "Symmetry, lines, patterns and details: a balcony, an ornament, the material of the facade.",
+        "Reflections in windows, puddles or fountains.",
+        "A person or a car in the photo gives a sense of scale.",
+        "Another point of view: crouch, climb onto something or look from the side, not only from the front and at eye level."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "By day: light and settings"
+      "texto": "Daylight"
     },
     {
       "tipo": "parrafo",
-      "texto": "You don't have to avoid harsh sun: its strong shadows can be the subject of the photo. A pool of light between buildings sets off whoever walks through it, and in the [[hora-dorada|golden hour]] the light is softer and warmer. Use a [[velocidad|shutter speed]] of 1/200 s or faster so that someone walking comes out sharp, and a middle [[apertura|aperture]], for example f/5.6 or f/8. In [[modo-av|Av or A]], watch that the shutter speed doesn't get longer."
+      "texto": "There's no need to run from harsh sun: its strong shadows can be the subject of the photo. A pool of light between buildings picks out whoever walks through it, and in the [[hora-dorada|golden hour]] the light is softer and warmer. For someone walking to come out sharp, use a [[velocidad|shutter speed]] of 1/200 s or faster and a middle aperture, for example f/5.6 or f/8; in Av, watch that the shutter speed doesn't get too slow."
     },
     {
       "tipo": "parrafo",
-      "texto": "For buildings, the [[hora-azul|blue hour]] gives facades good color, and an overcast sky gives a more serious feel. Since the building doesn't move, close the [[apertura|aperture]] (f/8 or more) and use a tripod: it lets you lengthen the shutter speed."
+      "texto": "For buildings, the [[hora-azul|blue hour]] gives the facades good color, and an overcast sky, a more serious mood. Since the building doesn't move, close the aperture to f/8 or more and put the camera on a tripod: it lets you use a slower shutter speed."
     },
     {
       "tipo": "subtitulo",
-      "texto": "At night: lights and shadows"
+      "texto": "At night: protect the lights"
     },
     {
       "tipo": "dibujo",
       "id": "luces",
-      "alt": "Two photos of the same street at night, with a street lamp. In the first, too bright, the lamp's light burns out: it is a white blob with no detail. In the second, with the brightness lowered, the lamp and its light show detail, and the dark parts stay dark.",
-      "pie": "Too bright: the lights burn out. With the brightness lowered: the light shows detail and the dark parts stay dark."
+      "alt": "Two photos of the same street at night, with a street lamp. In the first, too bright, the lamp's light burns out: it is a white blob with no detail. In the second, with the brightness lowered, the lamp and its light show detail, and the dark parts stay dark."
     },
     {
       "tipo": "parrafo",
-      "texto": "Strong lights tend to come out as white blobs with no detail."
+      "texto": "Strong lights tend to come out as white blobs with no detail. To avoid it:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Protect the lights: lower the exposure until you can see detail in the brightest part; the dark parts will stay dark. On a camera, with negative [[compensacion|exposure compensation]]: start at -1 and, if needed, go down to -2; on many phones, tap the strongest light and lower the brightness.",
-        "Better in the [[hora-azul|blue hour]]: the sky still has color and there is less contrast with the lights.",
-        "Open the aperture as much as you can, raise the [[iso|ISO]] only as needed (with strong lights, 400 to 800 often does) and, handheld, don't go below 1/100 s. With a tripod and a long time, cars leave light trails.",
-        "Clean the lens and take off the UV filter: a smudge or filter makes halos around lights."
+        "Lower the exposure until you can see detail in the brightest part; the dark areas will stay dark. On a camera, with [[compensacion|exposure compensation]]: start at -1 and, if needed, go down to -2. On many phones, tap the strongest light and lower the brightness.",
+        "Better in the blue hour: the sky still has color and contrasts less with the lights.",
+        "Open the aperture as wide as you can, raise the [[iso|ISO]] only as much as you need (with strong lights, 400 to 800 is usually enough) and, handheld, don't go below 1/100 s. With a tripod and a slow shutter speed, cars leave light trails (more in “Night and long exposure”).",
+        "Clean the lens and take off the UV filter, if you use one: a smudge or a filter makes halos around the lights (more in “Lenses, hood and UV filter”)."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "If it looks like this"
+      "texto": "If it comes out like this"
     },
     {
       "tipo": "foto",
@@ -116,27 +110,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Not everyone likes being in a photo. If someone notices, be friendly; if they ask you to delete it, delete it. If a recognizable person is going to appear and you're going to publish the photo, the prudent thing is to ask permission; with children, be even more careful. Rules change from one country to another (in Spain, the law protects each person's image) and this is not legal advice."
+      "texto": "Not everyone likes being in a photo. If someone notices, be friendly; if they ask you to delete it, delete it. If a recognizable person will be in the photo and you're going to publish it, the sensible thing is to ask their permission; with children, take even more care. The rules change from one country to another (in Spain, the law protects each person's image) and this is not legal advice."
     },
     {
       "tipo": "subtitulo",
-      "texto": "With a phone"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "It goes more unnoticed than a camera. To get closer, move closer yourself instead of pinching the screen, as in “The phone: tap, low light and zoom”. Turn on the grid in the camera settings to check that the lines are straight. On many phones, 0.5x is a wide angle and exaggerates tilted verticals: for a building, use 1x and step back. At night, with night mode, stay still: anything that moves can come out blurry."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Composition”, “Landscape and travel” and “Night and long exposure” (for car trails)."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Pick a spot with street lamps. Take a photo, then another with the brightness lowered (tap the strongest light), and compare. If someone recognizable appears, ask them before publishing."
+      "texto": "It goes more unnoticed than a camera. To get closer, move yourself or use the zoom buttons, instead of pinching the screen. Turn on the grid to check that the lines are straight. On many phones, 0.5x is a wide angle and exaggerates tilted verticals: for a building, use 1x and step back. At night, with night mode, stay still: anything that moves can come out blurred."
     },
     {
       "tipo": "pruebalo",
       "texto": "Pick a tall building. Take one photo tilting the camera up and another from farther away, with the camera level. Compare the verticals."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Pets, wildlife and sports”."
     }
   ]
 }

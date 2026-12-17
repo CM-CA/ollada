@@ -24,7 +24,7 @@ const LECCIONES = Object.fromEntries(IDS.map((id) => [id, JSON.parse(fs.readFile
 const TITULOS = Object.fromEntries(IDS.map((id) => [id, LECCIONES[id].titulo]));
 const PARA = Object.fromEntries(IDS.map((id) => [id, INDICE.etiquetas.para[LECCIONES[id].para]]));
 // Que los datos de ejemplo no se hayan vaciado: estas lecciones tienen que estar, con su título y su etiqueta
-const ESPERADAS = { "la-rueda-de-modos": ["Modos: apertura, tiempo e ISO", "Para cámara"], "el-manual-de-verdad": ["El modo manual", "Para cámara"], "edicion-basica": ["Editar tus fotos", "Para todos"], "toca-para-enfocar-y-exponer": ["El móvil: tocar, luz baja y zoom", "Para móvil"], "lo-basico-de-la-composicion": ["Composición", "Para todos"], "luz-dura-y-luz-suave": ["La luz: dura, suave, dorada y azul", "Para todos"], "contraluz-y-siluetas": ["Luz difícil: contraluz, siluetas y flash", "Para todos"], "raw-y-jpeg": ["RAW y color", "Para todos"], "modos-de-medicion": ["Medir la luz y comprobarla", "Para cámara"], "modos-de-enfoque": ["Enfocar: automático y a mano", "Para cámara"], "distancias-focales": ["Objetivos, parasol y filtro UV", "Para todos"], "atardecer-y-amanecer": ["Atardecer y amanecer", "Para todos"], "fotografiar-la-luna": ["La luna", "Para todos"], "fotografia-nocturna": ["Noche y larga exposición", "Para todos"], "fotografia-de-paisaje": ["Paisaje y viajes", "Para todos"], "fotografia-urbana": ["Ciudad y arquitectura", "Para todos"], "fotografia-de-retrato": ["Retrato y familia", "Para todos"], "fotografia-de-mascotas": ["Mascotas, fauna y deporte", "Para todos"], "fotografia-macro": ["De cerca: macro y comida", "Para todos"] };
+const ESPERADAS = { "la-rueda-de-modos": ["Modos: apertura, tiempo e ISO", "Para cámara"], "el-manual-de-verdad": ["El modo manual", "Para cámara"], "edicion-basica": ["Editar tus fotos", "Para todos"], "toca-para-enfocar-y-exponer": ["El móvil: tocar, luz baja y zoom", "Para móvil"], "lo-basico-de-la-composicion": ["Composición", "Para todos"], "luz-dura-y-luz-suave": ["La luz: dura, suave, dorada y azul", "Para todos"], "contraluz-y-siluetas": ["Luz difícil: contraluz, siluetas y flash", "Para todos"], "raw-y-jpeg": ["RAW y color", "Para todos"], "modos-de-medicion": ["Medir la luz y comprobarla", "Para cámara"], "modos-de-enfoque": ["Enfocar: automático y a mano", "Para cámara"], "distancias-focales": ["Objetivos, parasol y filtro UV", "Para todos"], "atardecer-y-amanecer": ["Atardecer y amanecer", "Para todos"], "fotografiar-la-luna": ["La luna", "Para todos"], "fotografia-nocturna": ["Noche y larga exposición", "Para todos"], "fotografia-de-paisaje": ["Paisaje y viajes", "Para todos"], "fotografia-urbana": ["Ciudad y arquitectura", "Para todos"], "fotografia-de-retrato": ["Retrato y familia", "Para todos"], "fotografia-de-mascotas": ["Mascotas, fauna y deporte", "Para todos"], "fotografia-macro": ["Macro", "Para todos"], "fotografia-de-comida": ["Comida", "Para todos"] };
 
 const activo = (p) => p.evaluate(() => [...document.querySelectorAll("nav.nav-inferior a")].filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.textContent.trim()));
 const hash = (p) => p.evaluate(() => location.hash);
@@ -252,18 +252,20 @@ ejecutar("aprender", async ({ b, base }) => {
     {
       const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
       await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+      // La receta de cámara enlaza a la lección de su escena: amanecer y atardecer, a «Atardecer y amanecer»; la luna, a «La luna»
+      const SOL = "atardecer-y-amanecer", LUNA = "fotografiar-la-luna";
       const a = await enlaceDe(p, "atardecer");
-      ok(a && a.href === "#/aprender/la-rueda-de-modos" && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes(TITULOS["la-rueda-de-modos"] + " · " + LECCIONES["la-rueda-de-modos"].minutos + " min"), "Atardecer con cámara: el enlace a «" + TITULOS["la-rueda-de-modos"] + "» (" + JSON.stringify(a) + ")");
+      ok(a && a.href === "#/aprender/" + SOL && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes(TITULOS[SOL] + " · " + LECCIONES[SOL].minutos + " min"), "Atardecer con cámara: el enlace a «" + TITULOS[SOL] + "» (" + JSON.stringify(a) + ")");
       const orden = await p.evaluate(() => { const l = document.querySelector("#receta a.aprende-por-que"), ol = document.querySelector("#receta ol"); return !!(ol.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); });
       ok(orden, "va después de los pasos");
       const luna = await enlaceDe(p, "luna");
-      ok(luna && luna.href === "#/aprender/la-rueda-de-modos", "Noche con trípode «a veces» (hoy sin él): también la rueda de modos (" + JSON.stringify(luna) + ")");
+      ok(luna && luna.href === "#/aprender/" + LUNA && luna.texto.includes(TITULOS[LUNA] + " · " + LECCIONES[LUNA].minutos + " min"), "Noche con trípode «a veces» (hoy sin él): el enlace a «" + TITULOS[LUNA] + "» (" + JSON.stringify(luna) + ")");
       await p.click("[data-tripode=si]");
       const manual = await p.evaluate(() => { const a = document.querySelector("#receta a.aprende-por-que"); return a ? a.getAttribute("href") : null; });
-      ok(manual === "#/aprender/la-rueda-de-modos", "al decir que hoy sí llevas trípode, la receta pasa a modo M y el enlace sigue en «" + TITULOS["la-rueda-de-modos"] + "» (" + manual + ")");
+      ok(manual === "#/aprender/" + LUNA, "al decir que hoy sí llevas trípode, la receta pasa a modo M y el enlace sigue en «" + TITULOS[LUNA] + "» (" + manual + ")");
       await p.click("#receta a.aprende-por-que");
       await p.waitForSelector(".leccion-meta");
-      ok(await hash(p) === "#/aprender/la-rueda-de-modos" && await p.locator("h1").innerText() === TITULOS["la-rueda-de-modos"], "al pulsarlo se abre esa lección (" + await hash(p) + ")");
+      ok(await hash(p) === "#/aprender/" + LUNA && await p.locator("h1").innerText() === TITULOS[LUNA], "al pulsarlo se abre esa lección (" + await hash(p) + ")");
       ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
       await ctx.close();
     }
@@ -272,7 +274,7 @@ ejecutar("aprender", async ({ b, base }) => {
       await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
       await enlaceDe(p, "amanecer");
       await p.click("#receta a.aprende-por-que"); await p.waitForSelector(".leccion-meta");
-      ok(await hash(p) === "#/aprender/la-rueda-de-modos" && await p.locator("h1").innerText() === TITULOS["la-rueda-de-modos"], "el enlace de la receta abre la lección");
+      ok(await hash(p) === "#/aprender/atardecer-y-amanecer" && await p.locator("h1").innerText() === TITULOS["atardecer-y-amanecer"], "el enlace de la receta de Amanecer abre «" + TITULOS["atardecer-y-amanecer"] + "»");
       await ctx.close();
     }
     {

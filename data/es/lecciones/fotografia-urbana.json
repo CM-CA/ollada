@@ -4,17 +4,17 @@
   "resumen": "Líneas, marcos y verticales rectas para la calle y los edificios, y cómo cuidar las luces de noche.",
   "minutos": 6,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "urbana",
-      "alt": "Una calle en perspectiva. Los bordes de la acera y las fachadas forman líneas que llevan la mirada hacia el fondo: 1, líneas guía. A un lado, una puerta hace de marco: 2, marco. En el centro, una persona pequeña camina por un charco de luz: 3, charco de luz.",
-      "pie": "Calle en perspectiva. 1 Líneas guía. 2 Marco: una puerta o una ventana. 3 Charco de luz: espera a que alguien entre."
+      "alt": "Una calle en perspectiva. Los bordes de la acera y las fachadas forman líneas que llevan la mirada hacia el fondo: 1, líneas guía. A un lado, una puerta hace de marco: 2, marco. En el centro, una persona pequeña camina por un charco de luz: 3, charco de luz."
     },
     {
       "tipo": "idea",
-      "texto": "En la calle no puedes colocar nada: elige el escenario y espera a que pase la vida por él. En un edificio, lo que más se nota es una vertical torcida. De noche, protege las luces."
+      "texto": "En la ciudad la escena ya está hecha: tu trabajo es elegir desde dónde la miras y esperar el momento en que pasa algo."
     },
     {
       "tipo": "subtitulo",
@@ -22,11 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Busca [[lineas-guia|líneas guía]]: una calle, una barandilla o la sombra de un edificio que lleven la mirada hasta tu sujeto. Busca también un marco natural, como una puerta o una ventana."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Elige un fondo que te guste y espera a que alguien pase por él."
+      "texto": "En la calle no puedes colocar nada. Busca [[lineas-guia|líneas guía]], como una calle, una barandilla o la sombra de un edificio, que lleven la mirada hasta tu sujeto, y un marco natural, como una puerta o una ventana. Después elige un fondo que te guste y espera a que alguien pase por él."
     },
     {
       "tipo": "subtitulo",
@@ -39,12 +35,11 @@
     {
       "tipo": "dibujo",
       "id": "arquitectura",
-      "alt": "Dos dibujos del mismo edificio. A la izquierda, con la cámara inclinada hacia arriba: las líneas verticales se juntan arriba y el edificio parece caerse hacia atrás: 1, cámara inclinada. A la derecha, con la cámara a nivel: las verticales son rectas y paralelas: 2, cámara a nivel.",
-      "pie": "1 Cámara inclinada hacia arriba: las verticales se juntan. 2 Cámara a nivel: verticales rectas."
+      "alt": "Dos dibujos del mismo edificio. A la izquierda, con la cámara inclinada hacia arriba: las líneas verticales se juntan arriba y el edificio parece caerse hacia atrás: 1, cámara inclinada. A la derecha, con la cámara a nivel: las verticales son rectas y paralelas: 2, cámara a nivel."
     },
     {
       "tipo": "parrafo",
-      "texto": "Un gran angular (el que abarca más escena) mete el edificio entero o una sala pequeña, pero acentúa las verticales inclinadas: inclina aún menos la cámara."
+      "texto": "Un gran angular mete el edificio entero o una sala pequeña, pero acentúa las verticales inclinadas: con él, inclina la cámara aún menos."
     },
     {
       "tipo": "subtitulo",
@@ -53,7 +48,7 @@
     {
       "tipo": "lista",
       "items": [
-        "Simetría, [[lineas-guia|líneas]], patrones y detalles: un balcón, un adorno, el material de la fachada.",
+        "Simetría, líneas, patrones y detalles: un balcón, un adorno, el material de la fachada.",
         "Reflejos en cristales, charcos o fuentes.",
         "Una persona o un coche en la foto dan idea del tamaño.",
         "Otro punto de vista: agáchate, súbete a algo o mira de lado, no solo de frente y a la altura de los ojos."
@@ -61,37 +56,36 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "De día: luz y ajustes"
+      "texto": "La luz de día"
     },
     {
       "tipo": "parrafo",
-      "texto": "No hace falta huir del sol duro: sus sombras marcadas pueden ser el tema de la foto. Un charco de luz entre edificios recorta a quien pase por él, y en la [[hora-dorada|hora dorada]] la luz es más suave y cálida. Usa un [[velocidad|tiempo]] de 1/200 s o más rápido para que quien camina salga nítido, y una [[apertura|apertura]] intermedia, por ejemplo f/5,6 o f/8. En [[modo-av|Av o A]], vigila que el tiempo no se alargue."
+      "texto": "No hace falta huir del sol duro: sus sombras marcadas pueden ser el tema de la foto. Un charco de luz entre edificios recorta a quien pase por él, y en la [[hora-dorada|hora dorada]] la luz es más suave y cálida. Para que quien camina salga nítido, usa un [[velocidad|tiempo]] de 1/200 s o más rápido y una apertura intermedia, por ejemplo f/5,6 o f/8; en Av, vigila que el tiempo no se alargue."
     },
     {
       "tipo": "parrafo",
-      "texto": "Para los edificios, la [[hora-azul|hora azul]] da buen color a las fachadas, y un cielo nublado, un aire más serio. Como el edificio no se mueve, cierra la [[apertura|apertura]] (f/8 o más) y usa un trípode: te deja alargar el tiempo."
+      "texto": "Para los edificios, la [[hora-azul|hora azul]] da buen color a las fachadas, y un cielo nublado, un aire más serio. Como el edificio no se mueve, cierra la apertura a f/8 o más y pon la cámara en un trípode: te deja alargar el tiempo."
     },
     {
       "tipo": "subtitulo",
-      "texto": "De noche: luces y sombras"
+      "texto": "De noche: protege las luces"
     },
     {
       "tipo": "dibujo",
       "id": "luces",
-      "alt": "Dos fotos de la misma calle de noche, con una farola. En la primera, muy clara, la luz de la farola se quema: es una mancha blanca sin detalle. En la segunda, con el brillo más bajo, se ve la farola y su luz con detalle, y lo oscuro se queda oscuro.",
-      "pie": "Muy clara: las luces se queman. Con el brillo más bajo: se ve el detalle de la luz y lo oscuro se queda oscuro."
+      "alt": "Dos fotos de la misma calle de noche, con una farola. En la primera, muy clara, la luz de la farola se quema: es una mancha blanca sin detalle. En la segunda, con el brillo más bajo, se ve la farola y su luz con detalle, y lo oscuro se queda oscuro."
     },
     {
       "tipo": "parrafo",
-      "texto": "Las luces fuertes tienden a salir como manchas blancas sin detalle."
+      "texto": "Las luces fuertes tienden a salir como manchas blancas, sin detalle. Para evitarlo:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Protege las luces: baja la exposición hasta que se vea el detalle en lo más brillante; lo oscuro se quedará oscuro. En cámara, con la [[compensacion|compensación]] negativa: empieza por -1 y, si hace falta, baja hasta -2; en muchos móviles, toca la luz más fuerte y baja el brillo.",
-        "Mejor en la [[hora-azul|hora azul]]: el cielo aún tiene color y contrasta menos con las luces.",
-        "Abre la apertura todo lo que puedas, sube el [[iso|ISO]] solo lo justo (con luces fuertes, 400 a 800 suele bastar) y, a pulso, no bajes de 1/100 s. Con un trípode y un tiempo largo, los coches dejan estelas de luz.",
-        "Limpia la lente y quita el filtro UV: una mancha o un filtro hacen halos con las luces."
+        "Baja la exposición hasta que se vea el detalle en lo más brillante; lo oscuro se quedará oscuro. En cámara, con la [[compensacion|compensación]]: empieza por -1 y, si hace falta, baja hasta -2. En muchos móviles, toca la luz más fuerte y baja el brillo.",
+        "Mejor en la hora azul: el cielo aún tiene color y contrasta menos con las luces.",
+        "Abre la apertura todo lo que puedas, sube el [[iso|ISO]] solo lo justo (con luces fuertes, de 400 a 800 suele bastar) y, a pulso, no bajes de 1/100 s. Con un trípode y un tiempo largo, los coches dejan estelas de luz (más en «Noche y larga exposición»).",
+        "Limpia la lente y quita el filtro UV, si lo llevas: una mancha o un filtro hacen halos con las luces (más en «Objetivos, parasol y filtro UV»)."
       ]
     },
     {
@@ -124,19 +118,15 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pasa más desapercibido que una cámara. Para acercarte, hazlo tú en vez de pellizcar la pantalla, como en «El móvil: tocar, luz baja y zoom». Activa la cuadrícula en los ajustes de la cámara para comprobar que las líneas están rectas. En muchos móviles, el 0,5x es un gran angular y acentúa las verticales inclinadas: para un edificio usa el 1x y aléjate. De noche, con el modo noche, quédate quieto: lo que se mueva puede salir borroso."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «Composición», «Paisaje y viajes» y «Noche y larga exposición» (para las estelas de los coches)."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Elige un rincón con farolas. Haz una foto y otra con el brillo más bajo, tocando la luz más fuerte, y compara. Si sale alguien reconocible, pregúntale antes de publicarla."
+      "texto": "Pasa más desapercibido que una cámara. Para acercarte, hazlo tú o usa los botones de zoom, en vez de pellizcar la pantalla. Activa la cuadrícula para comprobar que las líneas están rectas. En muchos móviles, el 0,5x es un gran angular y acentúa las verticales inclinadas: para un edificio, usa el 1x y aléjate. De noche, con el modo noche, quédate quieto: lo que se mueva puede salir borroso."
     },
     {
       "tipo": "pruebalo",
       "texto": "Elige un edificio alto. Haz una foto inclinando la cámara hacia arriba y otra desde más lejos, con la cámara a nivel. Compara las verticales."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Mascotas, fauna y deporte»."
     }
   ]
 }

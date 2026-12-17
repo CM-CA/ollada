@@ -155,6 +155,56 @@ prueba("lecciones: «Ajustes y equipo» y «Composición, luz y edición» lleva
   }
 });
 
+// Tanda 3 de la ruta (17 dic 2026): el resto del nivel medio. «De cerca: macro y comida» se parte en «Macro» y «Comida»
+prueba("lecciones: Ciudad y arquitectura (nivel medio: componer con lo que hay, verticales rectas, la luz de día, las luces de noche y las personas)", () => {
+  const l = cargarDatos().lecciones.porId["fotografia-urbana"];
+  const texto = conPlantilla(l, { titulo: "Ciudad y arquitectura", nivel: "defiendo", dibujos: ["urbana", "arquitectura", "luces"], sigue: "Mascotas, fauna y deporte" });
+  [/líneas guía/i, /marco/i, /1\/200/, /f\/5,6/, /f\/8/, /ISO/, /hora dorada/i, /permiso/i, /niños/i, /borr/i, /pellizc/i, /esper/i, /hora azul/i, /compensación/i, /1\/100/, /estelas/i, /filtro UV/i, /brillo/i,
+    /Si te sale así/, /empieza por -1/i, /hasta -2/, /400 a 800/, /asesoramiento legal/i, /cambian de un país a otro/i,
+    /verticales convergentes/i, /a nivel/i, /aléjate/i, /margen/i, /recortar/i, /simetría/i, /patrones/i, /reflejos/i, /persona o un coche/i, /punto de vista/i, /nublado/i, /trípode/i, /gran angular/i, /0,5x/, /cuadrícula/i,
+    /en muchos móviles/i, /«Noche y larga exposición»/, /«Objetivos, parasol y filtro UV»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/tilt|descentrable|ISO bajo/i.test(texto), "lo que tiene una sola fuente se queda fuera (objetivo descentrable, ISO bajo)");
+  assert.equal((texto.match(/reflejos/gi) || []).length, 1, "los reflejos salen una sola vez");
+});
+
+prueba("lecciones: Mascotas, fauna y deporte (nivel medio: más rápido que el sujeto, el enfoque que lo sigue, la mascota a su altura y la fauna a distancia)", () => {
+  const l = cargarDatos().lecciones.porId["fotografia-de-mascotas"];
+  const texto = conPlantilla(l, { titulo: "Mascotas, fauna y deporte", nivel: "defiendo", dibujos: ["deporte", "mascotas", "fauna"], marcas: MARCAS_SIN_IPHONE, sigue: "Macro" });
+  [/altura/i, /ojos/i, /nublado/i, /primera y última hora/i, /flash directo/i, /oscuro/i, /juguete/i, /premio/i, /ruido/i, /paciencia/i, /acostumbr/i, /fondo/i, /apertura/i,
+    /tiempos de partida/i, /1\/500 s/, /1\/1000 s/, /balón o una moto/i, /Tv o S/, /ISO/, /grano/i, /enfoque continuo/i, /AF-C/, /ráfaga/i, /anticípa/i, /memoria se llena/i, /teleobjetivo/i,
+    /distancia/i, /despacio/i, /bruscos/i, /nido/i, /amanecer/i, /atardecer/i, /hora dorada/i, /altura de sus ojos/i, /iPhone/, /pellizc/i, /espera a que se acerque/i, /«Objetivos, parasol y filtro UV»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/comedero|cebo|alimentar|ISO automático|modo deportes?|estrés|sesiones cortas/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (comederos, cebos, ISO automático, «modo Deportes», señales de estrés)");
+  assert.equal((texto.match(/1\/1000 s/g) || []).length, 2, "1/1000 s sale solo en la lista de tiempos de partida (animal que vuela y deporte muy rápido)");
+});
+
+prueba("lecciones: Macro (nivel medio: qué es, la franja nítida, que no se mueva nada y cómo acercarte sin objetivo macro)", () => {
+  const l = cargarDatos().lecciones.porId["fotografia-macro"];
+  const texto = conPlantilla(l, { titulo: "Macro", nivel: "defiendo", dibujos: ["macro"], sigue: "Comida" });
+  [/macro/i, /1:1/, /1:2/, /franja/i, /apertura/i, /enfoque manual/i, /amplía/i, /aleja/i, /trípode/i, /temporizador/i, /insecto/i, /brisa/i, /nublado/i, /distancia mínima de enfoque/i,
+    /filtros de aproximación/i, /tubos de extensión/i, /pierde/i, /en muchos móviles/i, /modo macro/i, /lente de clip/i, /sombra/i, /«Enfocar: automático y a mano»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/tubo|hielo|nevera|frío|f\/22|difracción|zoom digital/i.test(texto.replace(/tubos de extensión/gi, "")), "lo que tiene una sola fuente se queda fuera (enfriar insectos, difracción, zoom digital)");
+  assert.ok(!/plato|comida/i.test(texto.replace("«Comida»", "")), "la comida tiene su lección (solo se cita, para seguir)");
+});
+
+prueba("lecciones: Comida (nivel medio, nueva: la luz de lado, el ángulo según el plato y rápido y sencillo)", () => {
+  const l = cargarDatos().lecciones.porId["fotografia-de-comida"];
+  const texto = conPlantilla(l, { titulo: "Comida", nivel: "defiendo", dibujos: ["comida"], sigue: "El modo manual" });
+  [/la natural y suave/i, /ventana/i, /de lado/i, /sombras duras/i, /cartón/i, /desde arriba/i, /pizza/i, /45°/, /hamburguesa/i, /tarta/i, /enseguida/i, /fondo sencillo/i, /apaga el flash/i,
+    /bombillas/i, /balance de blancos/i, /trípode/i, /restaurante/i, /toca/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+});
+
+prueba("lecciones: «Tipos de fotografía» lleva Macro y Comida por separado, todas para todos, y Comida existe en todos los idiomas", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const g = indice.grupos.find((x) => x.id === "tipos");
+  assert.deepEqual(g.lecciones, ["fotografia-de-paisaje", "fotografia-urbana", "fotografia-de-retrato", "fotografia-de-mascotas", "fotografia-macro", "fotografia-de-comida"]);
+  g.lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
+  for (const idioma of ["es", "en"]) assert.ok(Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId).includes("fotografia-de-comida"), idioma + ": Comida existe");
+});
+
 prueba("lecciones: Atardecer y amanecer (nivel principiante: llegar antes, que el cielo no salga blanco y algo delante; sin la luna)", () => {
   const texto = conPlantilla(cargarDatos().lecciones.porId["atardecer-y-amanecer"], { titulo: "Atardecer y amanecer", nivel: "empiezo", dibujos: ["sol"], sigue: "La luna" });
   [/Hoy/, /antes/i, /después/i, /al revés/i, /compensación/i, /-1/, /-2/, /toca el cielo/i, /baja el brillo/i, /silueta/i, /primer plano/i, /tercio/i,
@@ -242,21 +292,6 @@ prueba("lecciones: Paisaje y viajes (nivel principiante: tres planos, el horizon
   assert.ok(!/vendedor|dron|serie de fotos|propina|textura/i.test(texto), "lo que tiene una sola fuente se queda fuera (comprar a quien fotografías, drones, series de fotos, texturas)");
 });
 
-prueba("lecciones: Ciudad y arquitectura (urbana y arquitectura, en una sola, con las verticales rectas y las luces de noche)", () => {
-  const l = cargarDatos().lecciones.porId["fotografia-urbana"];
-  const texto = unida(l, "Ciudad y arquitectura", ["urbana", "arquitectura", "luces"], "todos", MARCAS);
-  [/líneas guía/i, /marco/i, /1\/200/, /f\/5,6/, /f\/8/, /ISO/, /hora dorada/i, /permiso/i, /niños/i, /borr/i, /pellizc/i, /esper/i, /hora azul/i, /compensación/i, /1\/100/, /estelas/i, /filtro UV/i, /brillo/i,
-    /Si te sale así/, /empieza por -1/i, /hasta -2/, /400 a 800/, /asesoramiento legal/i, /cambian de un país a otro/i,
-    /verticales convergentes/i, /a nivel/i, /aléjate/i, /margen/i, /recortar/i, /simetría/i, /patrones/i, /reflejos/i, /persona o un coche/i, /punto de vista/i, /nublado/i, /trípode/i, /gran angular/i, /0,5x/, /cuadrícula/i,
-    /en muchos móviles/i, /Composición/, /Paisaje y viajes/, /Noche y larga exposición/, /El móvil: tocar, luz baja y zoom/
-  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  SIN_CITARSE(texto, "Ciudad y arquitectura");
-  assert.ok(!/tilt|descentrable|ISO bajo/i.test(texto), "lo que tiene una sola fuente se queda fuera (objetivo descentrable, ISO bajo)");
-  // Los reflejos se nombran una vez (en «Qué buscar en un edificio»), no también en «Compón con lo que hay»
-  assert.equal((texto.match(/reflejos/gi) || []).length, 1, "los reflejos salen una sola vez");
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-urbana"), "2026-12-14", idioma);
-});
-
 prueba("lecciones: Retrato y familia (nivel principiante: luz suave, ojos nítidos, fondo, distancia y altura, hablar, y con niños a su altura y sin posar)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-retrato"];
   const texto = conPlantilla(l, { titulo: "Retrato y familia", nivel: "empiezo", dibujos: ["retrato", "familia"], sigue: "Luz difícil: contraluz, siluetas y flash" });
@@ -274,44 +309,13 @@ prueba("lecciones: Retrato y familia (nivel principiante: luz suave, ojos nítid
   }
 });
 
-prueba("lecciones: Mascotas, fauna y deporte (mascotas, fauna y aves y deportiva, en una sola, con una lista de tiempos de partida)", () => {
-  const l = cargarDatos().lecciones.porId["fotografia-de-mascotas"];
-  const texto = unida(l, "Mascotas, fauna y deporte", ["mascotas", "deporte", "fauna"], "todos", MARCAS_SIN_IPHONE);
-  [/altura/i, /ojos/i, /nublado/i, /primera y última hora/i, /flash directo/i, /oscuro/i, /juguete/i, /premio/i, /ruido/i, /paciencia/i, /acostumbr/i, /fondo/i, /apertura/i,
-    /tiempos de partida/i, /1\/500 s/, /1\/1000 s/, /balón o una moto/i, /Tv o S/, /ISO/, /grano/i, /enfoque continuo/i, /AF-C/, /ráfaga/i, /anticípa/i, /memoria se llena/i, /teleobjetivo/i,
-    /distancia/i, /despacio/i, /bruscos/i, /nido/i, /amanecer/i, /atardecer/i, /hora dorada/i, /altura de sus ojos/i, /iPhone/, /pellizc/i, /espera a que se acerque/i,
-    /La luz: dura, suave, dorada y azul/, /El móvil: tocar, luz baja y zoom/, /Objetivos, parasol y filtro UV/, /Retrato y familia/
-  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  SIN_CITARSE(texto, "Mascotas, fauna y deporte");
-  assert.ok(!/comedero|cebo|alimentar|ISO automático|modo deportes?|estrés|sesiones cortas/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (comederos, cebos, ISO automático, «modo Deportes», señales de estrés)");
-  // Los tiempos de partida van en una sola lista, no repetidos en cada apartado
-  assert.equal((texto.match(/1\/1000 s/g) || []).length, 2, "1/1000 s sale solo en la lista de tiempos de partida (animal que vuela y deporte muy rápido)");
-  assert.equal(l.bloques.filter((b) => b.tipo === "pruebalo").length, 3, "un «Pruébalo hoy» para la mascota, otro para las aves y otro para el deporte");
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-de-mascotas"), "2026-12-14", idioma);
-});
-
-prueba("lecciones: De cerca: macro y comida (macro y comida, en una sola)", () => {
-  const l = cargarDatos().lecciones.porId["fotografia-macro"];
-  const texto = unida(l, "De cerca: macro y comida", ["macro", "comida"], "todos", MARCAS);
-  [/macro/i, /1:1/, /1:2/, /franja/i, /apertura/i, /enfoque manual/i, /amplía/i, /aleja/i, /trípode/i, /temporizador/i, /insecto/i, /brisa/i, /nublado/i, /distancia mínima de enfoque/i, /filtros de aproximación/i, /tubos de extensión/i,
-    /en muchos móviles/i, /modo macro/i, /sombra/i,
-    /la natural y suave/i, /ventana/i, /de lado/i, /sombras duras/i, /cartón/i, /desde arriba/i, /pizza/i, /45°/, /hamburguesa/i, /tarta/i, /enseguida/i, /fondo sencillo/i, /apaga el flash/i, /bombillas/i, /balance de blancos/i,
-    /El móvil: tocar, luz baja y zoom/, /Enfocar: automático y a mano/, /Editar tus fotos/
-  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  SIN_CITARSE(texto, "De cerca: macro y comida");
-  assert.ok(!/tubo|hielo|nevera|frío|f\/22|difracción|zoom digital/i.test(texto.replace(/tubos de extensión/gi, "")), "lo que tiene una sola fuente se queda fuera (enfriar insectos, difracción, zoom digital)");
-  assert.ok(!/pide mesa|mesa junto a la ventana|limpia el plato|f\/1,8|1\/100/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (mesa junto a la ventana, limpiar el plato, cifras de apertura y tiempo)");
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-macro"), "2026-12-14", idioma);
-});
-
-prueba("lecciones: «Tipos de fotografía» reúne las cinco lecciones por tema, al final, y las seis lecciones de origen ya no existen en ningún idioma", () => {
-  const { indice, porId } = cargarDatos().lecciones;
-  const g = (id) => indice.grupos.find((x) => x.id === id);
+prueba("lecciones: «Tipos de fotografía» va al final, y las lecciones de origen que se unieron el 14 dic ya no existen en ningún idioma", () => {
+  const { indice } = cargarDatos().lecciones;
   assert.deepEqual(indice.grupos.map((x) => x.titulo).slice(-2), ["Sol, luna y noche", "Tipos de fotografía"]);
-  assert.deepEqual(g("tipos").lecciones, ["fotografia-de-paisaje", "fotografia-urbana", "fotografia-de-retrato", "fotografia-de-mascotas", "fotografia-macro"]);
-  g("tipos").lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
+  // Las lecciones del grupo, en «Tipos de fotografía» lleva Macro y Comida por separado. Comida (`fotografia-de-comida`) se unió el 14 dic
+  // y volvió el 17 dic como lección propia, al partir «De cerca: macro y comida»
   for (const idioma of ["es", "en"]) {
     const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
-    ["fotografia-de-viajes", "fotografia-de-arquitectura", "familia-y-ninos", "fauna-y-aves", "fotografia-deportiva", "fotografia-de-comida"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " ya no existe"));
+    ["fotografia-de-viajes", "fotografia-de-arquitectura", "familia-y-ninos", "fauna-y-aves", "fotografia-deportiva"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " ya no existe"));
   }
 });
