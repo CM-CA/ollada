@@ -1,39 +1,47 @@
 {
   "id": "luz-dura-y-luz-suave",
   "titulo": "Light: hard, soft, golden and blue",
-  "resumen": "Why some shadows cut and others blend, and the two most beautiful lights of the day.",
+  "resumen": "Why some shadows are sharp and others blend, how to soften the light and when the two most beautiful lights of the day arrive.",
   "minutos": 5,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "luzdura",
-      "alt": "Two drawings of a ball on a table with its shadow. On the left, the light comes from a small source, like the sun: the shadow has a sharp edge: 1, hard light. On the right, the light comes from a large source, like a window or an overcast sky: the shadow is soft and blends into the light: 2, soft light.",
-      "pie": "1 Hard light: small source, sharp shadow. 2 Soft light: large source, shadow that blends."
+      "alt": "Two drawings of a ball on a table with its shadow. On the left, the light comes from a small source, like the sun: the shadow has a sharp edge: 1, hard light. On the right, the light comes from a large source, like a window or an overcast sky: the shadow is soft and blends into the light: 2, soft light."
     },
     {
       "tipo": "idea",
-      "texto": "Light looks like its source: small, it is hard and leaves sharp shadows; large, it is soft and its shadows blend."
+      "texto": "Look at the shadows: if they have a sharp edge, the light is hard; if they blend, it is soft. And the most beautiful light of the day comes with the sun low and lasts a short time."
     },
     {
       "tipo": "subtitulo",
-      "texto": "What changes"
+      "texto": "Hard light and soft light"
     },
     {
       "tipo": "parrafo",
-      "texto": "With hard light, the shadow has a sharp edge and there is a lot of contrast. With soft light, the shadow blends gradually into the light and everything looks calmer."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "What it depends on"
+      "texto": "With hard light, the shadow has a sharp edge and there is a lot of contrast. With soft light, the shadow blends gradually into the light and everything looks calmer. The difference is in the light source:"
     },
     {
       "tipo": "lista",
       "items": [
-        "The size of the source compared to the subject: the high sun, the camera's flash or an indoor lamp without a diffuser are small sources; an overcast sky or a window are large sources.",
-        "Distance: the closer the light, the softer.",
-        "Time of day: midday sun is hard, and a low sun is softer."
+        "Its size, compared to the subject: the high sun, a flash or a bare bulb are small sources and give hard light; an overcast sky or a window are large sources and give soft light.",
+        "Its distance: the closer the light, the softer.",
+        "The time of day: the midday sun is hard; with the sun low, the light softens."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "How to soften it"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Look for shade or wait for an overcast day: clouds spread the sunlight.",
+        "Indoors, use a window: with direct sun it is hard; with a sheer curtain, soft.",
+        "Bring the light closer to the subject or bounce it off a white wall."
       ]
     },
     {
@@ -44,25 +52,9 @@
       "tipo": "lista",
       "items": [
         "Soft light: it flatters in a portrait and hides skin imperfections.",
-        "Hard light: it adds drama, emphasizes textures, and works well in black and white. But it also brings out skin imperfections."
+        "Hard light: it adds drama, brings out textures and works well in black and white. But it also brings out skin imperfections.",
+        "A common mistake: the camera's or phone's flash, from the front, is a small source and gives hard light."
       ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "How to soften it"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Look for shade or an overcast day: clouds spread the sunlight.",
-        "Indoors, use a window: with direct sun it is hard, and with a sheer curtain, soft.",
-        "Bring the light closer to the subject or bounce it off a white wall.",
-        "The flash on a camera or phone, pointed straight ahead, is a small source: it gives hard light."
-      ]
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Take a photo of a cup (or a person) at midday, in direct sun, and another in the shade or next to a window. Compare the edges of the shadows."
     },
     {
       "tipo": "subtitulo",
@@ -71,44 +63,47 @@
     {
       "tipo": "dibujo",
       "id": "horas",
-      "alt": "Two drawings of the same place. In the first (1), the golden hour: a low sun, half above the horizon, with a tree and its long shadow. In the second (2), the blue hour: the sun has set, the sky is dark and the buildings have lit windows.",
-      "pie": "1 Golden hour: low sun and warm light. 2 Blue hour: sun gone and blue sky."
-    },
-    {
-      "tipo": "idea",
-      "texto": "The two best lights of the day last a short time: the golden hour, with the sun low, and the blue hour, just as it leaves."
+      "alt": "Two drawings of the same place, a house and a tree. In the first (1), the golden hour: the low sun gives a warm, golden light, and the shadows of the house and the tree are long. In the second (2), the blue hour: the sun has set, the sky is blue and the windows and the street lamp are lit."
     },
     {
       "tipo": "parrafo",
-      "texto": "The golden hour is the hour after sunrise and the hour before sunset. The light is warm and soft, the shadows are long and the colours look richer. It works for almost everything: landscape, city, portrait."
+      "texto": "The [[hora-dorada|golden hour]] is the hour after sunrise and the hour before sunset. The light is warm and soft, the shadows are long and the colors look richer. It works for almost everything: landscape, city, portrait."
     },
     {
       "tipo": "parrafo",
-      "texto": "The blue hour is the stretch before sunrise and after sunset, when the sun is already below the horizon but the sky still has light. Everything turns blue, and lit lights (street lamps, windows) stand out a lot. There is little light: use a tripod."
+      "texto": "The [[hora-azul|blue hour]] is the stretch before sunrise and after sunset, when the sun is already below the horizon but the sky still has light. Everything turns blue, and lights that are on, like street lamps and windows, stand out a lot."
     },
     {
       "tipo": "parrafo",
-      "texto": "Both last between a few minutes and an hour, depending on the season and the place. The Today screen gives you when they start: in Sunset, “golden hour from…” and “blue hour until…”."
+      "texto": "Both last between a few minutes and an hour, depending on the season and the place. The Today screen tells you when they start: in Sunset, “golden hour from…” and “blue hour until…”."
     },
     {
       "tipo": "subtitulo",
-      "texto": "What to adjust in each"
+      "texto": "What to keep in mind in each"
     },
     {
       "tipo": "lista",
       "items": [
-        "In the golden hour the sun is often in front of you or to the side: see “Difficult light: backlight, silhouettes and flash” if the face comes out dark.",
-        "In the blue hour, automatic [[balance-de-blancos|white balance]] can switch the blue off so everything looks neutral. Try “daylight” to keep it.",
-        "If the light drops, raise the [[iso|ISO]] or lengthen the shutter speed with the camera resting."
+        "In the golden hour the sun is often in front of you or to the side: if someone's face comes out dark, see “Difficult light: backlight, silhouettes and flash”.",
+        "In the blue hour there is little light: rest the camera or phone on something steady so the photo doesn't come out blurred.",
+        "Automatic [[balance-de-blancos|white balance]] can cancel the blue so everything looks neutral. If your camera lets you change it, try “daylight” to keep it."
       ]
     },
     {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
       "tipo": "parrafo",
-      "texto": "Related: “Sun and moon”."
+      "texto": "The light is the same for the phone as for the camera. In the blue hour, many phones switch to night mode on their own: stay still until it finishes, as in “The phone: tap, low light and zoom”."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Look in Today for when the golden hour starts and go out 20 minutes earlier. Take the same photo every 10 minutes until the sun sets and compare how the colour changes."
+      "texto": "Check in Today when the golden hour starts and go out 20 minutes earlier. Take the same photo every 10 minutes until the sun sets and compare how the color and the shadows change."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Sunset and sunrise”."
     }
   ]
 }

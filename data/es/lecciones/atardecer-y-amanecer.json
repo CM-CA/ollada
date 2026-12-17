@@ -1,20 +1,20 @@
 {
   "id": "atardecer-y-amanecer",
-  "titulo": "Sol y luna",
-  "resumen": "Qué medir, qué velocidad poner y qué buscar según tu objetivo en un atardecer, un amanecer o con la luna.",
-  "minutos": 8,
+  "titulo": "Atardecer y amanecer",
+  "resumen": "Cuándo llegar, cómo evitar que el cielo salga blanco y qué poner delante para que la foto cuente algo.",
+  "minutos": 4,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "sol",
-      "alt": "Dos dibujos del mismo atardecer. En el primero (1), mides el cielo: el cielo conserva sus colores y el suelo, con un árbol, sale en sombra. En el segundo (2), mides el suelo: el suelo se ve con detalle y el cielo sale quemado, blanco.",
-      "pie": "1 Mides el cielo: color arriba, sombra abajo. 2 Mides el suelo: detalle abajo, cielo quemado."
+      "alt": "Dos dibujos del mismo atardecer. En el primero (1), mides el cielo: el cielo conserva sus colores, con las nubes encendidas, y el suelo y el árbol salen oscuros, como una silueta. En el segundo (2), mides el suelo: el suelo y el árbol se ven con su color y su detalle, y el cielo sale quemado, casi blanco."
     },
     {
       "tipo": "idea",
-      "texto": "En un atardecer, la luz del cielo es mucho más fuerte que la del suelo: decide qué quieres que se vea bien y sacrifica lo otro."
+      "texto": "En un atardecer, el cielo tiene mucha más luz que el suelo: decide qué quieres ver bien. Casi siempre es el cielo, y lo del suelo queda como una silueta."
     },
     {
       "tipo": "subtitulo",
@@ -22,129 +22,58 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Llega 20 o 30 minutos antes de la hora de la puesta que te da Hoy, para tener la cámara lista. Y no te vayas cuando el sol desaparece: a menudo el cielo sigue tiñéndose unos minutos después. El amanecer funciona igual, al revés: el color llega antes de que salga el sol."
+      "texto": "La pantalla Hoy te da la hora de la puesta. Llega 20 o 30 minutos antes, para buscar el sitio y preparar la cámara con calma. Y no te vayas cuando el sol desaparece: a menudo el cielo sigue tiñéndose unos minutos después. El amanecer va al revés: el color llega antes de que salga el sol."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué medir"
+      "texto": "Que el cielo no salga blanco"
     },
     {
       "tipo": "parrafo",
-      "texto": "Hay dos formas de no quemar el cielo. Elige una, no las dos a la vez:"
+      "texto": "En automático, la cámara mide la luz de toda la escena, y el suelo oscuro le hace aclarar la foto: el cielo sale blanco y pierde el color. Para evitarlo, baja la exposición con la [[compensacion|compensación]], el botón o la rueda con +/-:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Medición puntual: apunta a una zona del cielo junto al sol, no al sol. El sol en sí saldrá siempre quemado.",
-        "Medición evaluativa con [[compensacion|compensación]] negativa: empieza en -1 y baja hasta -2 si el disco del sol sale grande y blanco."
+        "Empieza en -1.",
+        "Si el disco del sol sigue saliendo grande y blanco, baja hasta -2.",
+        "El sol en sí siempre sale blanco: lo que tiene que conservar el color es el cielo de alrededor."
       ]
     },
     {
       "tipo": "parrafo",
-      "texto": "Mira siempre el [[histograma|histograma]]: si las luces se pegan al borde derecho, oscurece más (solo el sol puede tocarlo)."
+      "texto": "Hay otras formas de medir la luz para conseguir lo mismo: están en «Medir la luz y comprobarla»."
     },
     {
       "tipo": "subtitulo",
-      "texto": "El sol según tu objetivo"
+      "texto": "Pon algo delante"
     },
     {
       "tipo": "parrafo",
-      "texto": "El sol mide siempre lo mismo en el cielo, medio grado, pero lo que ocupa de la foto depende del objetivo. En una cámara APS-C:"
+      "texto": "Un cielo vacío aburre. Con el cielo bien expuesto, lo que está en el suelo, como un árbol, una barca o una persona, sale como una silueta, y suele quedar muy bien. Deja el horizonte en el tercio de abajo para que el cielo ocupe más foto. La brújula de Hoy te dice hacia dónde se pone el sol."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Lo que buscas cambia con el objetivo:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Gran angular (18 mm): el sol ocupa menos del 1 % del ancho de la foto, un simple punto. Busca un primer plano (rocas, una barandilla, una persona) y deja el horizonte en el tercio inferior (más en «Composición»). El móvil sin zoom se comporta igual.",
-        "Tele (200 mm): el sol ocupa alrededor del 8 % del ancho y se mueve deprisa por el encuadre. Busca detalles (siluetas, una barca, un pájaro, capas de monte o de islas) y reencuadra cada pocos minutos.",
-        "Con un tele el disco sale blanco con más facilidad: dispara un paso más rápido y baja hasta -2 EV si hace falta."
+        "Con un gran angular, o con el móvil sin zoom, el sol es un punto pequeño: busca un primer plano, como unas rocas, una barandilla o una persona.",
+        "Con un tele, el sol sale grande y se mueve deprisa por el encuadre: busca detalles, como una barca, un pájaro o capas de montes, y reencuadra cada pocos minutos."
       ]
     },
     {
       "tipo": "parrafo",
-      "texto": "Pon siempre algo delante: un cielo vacío aburre. Hoy te dice hacia dónde mirar con la brújula. Y nunca mires al sol por el visor, menos aún con un tele."
+      "texto": "Nunca mires al sol por el visor, y menos aún con un tele."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué velocidad poner"
+      "texto": "Los ajustes, en la receta de Hoy"
     },
     {
       "tipo": "parrafo",
-      "texto": "Si disparas en manual, con trípode e [[iso|ISO]] 100, esta escalera da valores de partida (manda el histograma):"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Con f/11 (gran angular): sol aún alto y fuerte, 1/250 s; cerca del horizonte, 1/125 s; tocándolo, 1/60 s. Después, un [[paso-de-luz|paso]] más lenta cada pocos minutos.",
-        "Con f/8 (tele): el doble de rápida, es decir, 1/500, 1/250 y 1/125 s.",
-        "En el amanecer la escalera va al revés: empieza lenta y se acelera.",
-        "Después de la puesta la luz cae de golpe y los tiempos pasan a segundos; los ejemplos que se encuentran varían tanto que no hay una cifra fiable, así que guíate por el histograma."
-      ]
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Sin trípode, no bajes de 1/(focal × 1,5 o 1,6, según la marca) en una cámara APS-C: a 200 mm, unos 1/300 s. Si no llegas, sube el ISO o abre el diafragma."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Suelo oscuro: una silueta"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Midiendo el cielo, lo que está en el suelo (un árbol, una barca, una persona) sale como una silueta. Es lo que suele quedar bien: deja que sea el primer plano. Si quieres ver también el suelo, espera a la hora azul."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Mañana, sal 20 minutos antes de la puesta. Haz una foto midiendo el cielo y otra midiendo el suelo, con el mismo encuadre, y compáralas en casa."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "La luna"
-    },
-    {
-      "tipo": "dibujo",
-      "id": "luna",
-      "alt": "Dos dibujos de la misma luna. En el primero (1), muy clara: un disco liso, sin cráteres. En el segundo (2), bien expuesta: el disco gris con sus cráteres a la vista.",
-      "pie": "1 Muy clara: un disco liso. 2 Bien expuesta: se ven los cráteres."
-    },
-    {
-      "tipo": "idea",
-      "texto": "La luna es muy brillante sobre un cielo muy oscuro: si la cámara mide el cielo, la quema. Hay que medir la luna."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "La luna: ajustes de partida"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Modo manual ([[modo-m|M]]), con la cámara apoyada.",
-        "[[iso|ISO]] 100, [[apertura|apertura]] f/11 y [[velocidad|tiempo]] de 1/125 s: sirve para una luna llena (equivale a f/8 y 1/250 s). Con menos luna, alarga un poco el tiempo.",
-        "Ajusta mirando el [[histograma|histograma]]: la luna debe quedar clara pero sin pegarse a la derecha."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Mide solo la luna"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Con la [[medicion|medición puntual]] sobre la luna, la cámara ignora el cielo negro. En manual no hace falta: los ajustes de arriba ya valen."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Cuanto más tele, mejor"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "La luna mide lo mismo que el sol, medio grado: con 200 mm sale pequeña (alrededor del 8 % del ancho de la foto en APS-C) y con 400 mm o más se ve con detalle. Si no llegas, recorta después: la luna aguanta bastante. Enfoca a mano, con la lupa de la pantalla (más en «Enfocar: automático y a mano»)."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Una luna fina"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Una luna creciente fina, al anochecer, queda bien dentro de un paisaje: ahí mide el cielo, no la luna. A veces se ve el resto del disco muy tenue: es la luz de la Tierra."
+      "texto": "Si ya usas Av, Tv o el modo manual, la receta de Hoy te da los ajustes para tu nivel y tu objetivo; en manual, también el tiempo para cada momento de la luz. Cuando el sol se pone, la luz baja deprisa: apoya la cámara en algo firme. Y si quieres seguir, la hora azul empieza enseguida."
     },
     {
       "tipo": "subtitulo",
@@ -152,15 +81,15 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Toca el cielo junto al sol, o sobre la luna, que suele quemarse, y baja el brillo con la barrita que aparece: con el sol, hasta que los colores no se laven; con la luna, hasta que se vean los cráteres. No uses el zoom con los dedos (más en «El móvil: tocar, luz baja y zoom»)."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Para seguir: «La luz: dura, suave, dorada y azul», «Medir la luz y comprobarla», «Paisaje y viajes» y «Noche y larga exposición» (para cuando ya no hay sol)."
+      "texto": "Toca el cielo junto al sol, no el sol, y baja el brillo hasta que los colores no se laven. Para acercarte al sol, usa los botones de zoom, no los dedos. Después de la puesta, el móvil activará el modo noche: déjalo apoyado y no lo muevas."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Cuando Hoy diga que la luna está alta, haz tres fotos: una con la exposición de la cámara, otra con medición puntual y otra en manual con 1/125 s, f/11 e ISO 100. Compáralas."
+      "texto": "Mañana, sal 20 minutos antes de la puesta. Con el mismo encuadre, haz una foto con la compensación en 0 y otra en -1 (con el móvil, una tocando el suelo y otra tocando el cielo junto al sol). Compáralas."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «La luna»."
     }
   ]
 }

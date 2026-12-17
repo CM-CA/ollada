@@ -1,39 +1,47 @@
 {
   "id": "luz-dura-y-luz-suave",
   "titulo": "La luz: dura, suave, dorada y azul",
-  "resumen": "Por qué unas sombras cortan y otras se funden, y las dos luces más bonitas del día.",
+  "resumen": "Por qué unas sombras cortan y otras se funden, cómo suavizar la luz y cuándo llegan las dos luces más bonitas del día.",
   "minutos": 5,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "luzdura",
-      "alt": "Dos dibujos de una pelota sobre una mesa con su sombra. A la izquierda, la luz viene de una fuente pequeña, como el sol: la sombra tiene el borde marcado: 1, luz dura. A la derecha, la luz viene de una fuente grande, como una ventana o un cielo nublado: la sombra es suave y se funde con la luz: 2, luz suave.",
-      "pie": "1 Luz dura: fuente pequeña, sombra marcada. 2 Luz suave: fuente grande, sombra que se funde."
+      "alt": "Dos dibujos de una pelota sobre una mesa con su sombra. A la izquierda, la luz viene de una fuente pequeña, como el sol: la sombra tiene el borde marcado: 1, luz dura. A la derecha, la luz viene de una fuente grande, como una ventana o un cielo nublado: la sombra es suave y se funde con la luz: 2, luz suave."
     },
     {
       "tipo": "idea",
-      "texto": "La luz se parece a su fuente: pequeña, es dura y deja sombras marcadas; grande, es suave y sus sombras se funden."
+      "texto": "Mira las sombras: si tienen el borde marcado, la luz es dura; si se funden, es suave. Y la luz más bonita del día llega con el sol bajo y dura poco."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué cambia"
+      "texto": "Luz dura y luz suave"
     },
     {
       "tipo": "parrafo",
-      "texto": "Con luz dura, la sombra tiene el borde marcado y hay mucho contraste. Con luz suave, la sombra se funde poco a poco con la luz y todo se ve más tranquilo."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "De qué depende"
+      "texto": "Con luz dura, la sombra tiene el borde marcado y hay mucho contraste. Con luz suave, la sombra se funde poco a poco con la luz y todo se ve más tranquilo. La diferencia está en la fuente de luz:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Del tamaño de la fuente respecto al sujeto: el sol alto, el flash de la cámara o una lámpara de interior sin difusor son fuentes pequeñas; un cielo nublado o una ventana son fuentes grandes.",
-        "De la distancia: cuanto más cerca está la luz, más suave.",
-        "De la hora: el sol del mediodía es duro, y con el sol bajo es más suave."
+        "Su tamaño, comparado con el sujeto: el sol alto, el flash o una bombilla sin pantalla son fuentes pequeñas y dan luz dura; un cielo nublado o una ventana son fuentes grandes y dan luz suave.",
+        "Su distancia: cuanto más cerca está la luz, más suave.",
+        "La hora: el sol del mediodía es duro; con el sol bajo, la luz se suaviza."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo suavizarla"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Busca sombra o espera a un día nublado: las nubes reparten la luz del sol.",
+        "Dentro de casa, usa una ventana: con el sol directo es dura; con una cortina fina, suave.",
+        "Acerca la luz al sujeto o rebótala en una pared blanca."
       ]
     },
     {
@@ -44,71 +52,58 @@
       "tipo": "lista",
       "items": [
         "Luz suave: favorece en un retrato y disimula las imperfecciones de la piel.",
-        "Luz dura: da drama y marca las texturas, y va bien en blanco y negro. Pero también resalta las imperfecciones de la piel."
+        "Luz dura: da drama, marca las texturas y va bien en blanco y negro. Pero también resalta las imperfecciones de la piel.",
+        "Un fallo típico: el flash de la cámara o del móvil, de frente, es una fuente pequeña y da luz dura."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Cómo suavizarla"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Busca sombra o un día nublado: las nubes reparten la luz del sol.",
-        "Dentro, usa una ventana: con el sol directo es dura, y con una cortina fina, suave.",
-        "Acerca la luz al sujeto o rebótala en una pared blanca.",
-        "El flash de la cámara o del móvil, de frente, es una fuente pequeña: da luz dura."
-      ]
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Haz una foto de una taza (o de una persona) a mediodía, con sol directo, y otra en la sombra o junto a una ventana. Compara los bordes de las sombras."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Hora dorada y hora azul"
+      "texto": "La hora dorada y la hora azul"
     },
     {
       "tipo": "dibujo",
       "id": "horas",
-      "alt": "Dos dibujos de un mismo lugar. En el primero (1), la hora dorada: un sol bajo, medio asomado al horizonte, con un árbol y su sombra larga. En el segundo (2), la hora azul: el sol ya se ha puesto, el cielo está oscuro y los edificios tienen ventanas encendidas.",
-      "pie": "1 Hora dorada: sol bajo y luz cálida. 2 Hora azul: sol puesto y cielo azul."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Las dos mejores luces del día duran poco: la hora dorada, con el sol bajo, y la hora azul, justo cuando se va."
+      "alt": "Dos dibujos de un mismo lugar, una casa y un árbol. En el primero (1), la hora dorada: el sol, bajo, da una luz cálida y dorada, y las sombras de la casa y del árbol son largas. En el segundo (2), la hora azul: el sol ya se ha puesto, el cielo es azul y las ventanas y la farola están encendidas."
     },
     {
       "tipo": "parrafo",
-      "texto": "La hora dorada es la hora después de la salida del sol y la hora antes de la puesta. La luz es cálida y suave, las sombras son largas y los colores se ven más ricos. Sirve para casi todo: paisaje, ciudad, retrato."
+      "texto": "La [[hora-dorada|hora dorada]] es la hora después de la salida del sol y la hora antes de la puesta. La luz es cálida y suave, las sombras son largas y los colores se ven más ricos. Sirve para casi todo: paisaje, ciudad, retrato."
     },
     {
       "tipo": "parrafo",
-      "texto": "La hora azul es el rato antes del amanecer y después de la puesta, cuando el sol ya está bajo el horizonte pero el cielo aún tiene luz. Todo se tiñe de azul, y las luces encendidas (farolas, ventanas) destacan mucho. Hay poca luz: usa un trípode."
+      "texto": "La [[hora-azul|hora azul]] es el rato antes del amanecer y después de la puesta, cuando el sol ya está bajo el horizonte pero el cielo aún tiene luz. Todo se tiñe de azul y las luces encendidas, como farolas y ventanas, destacan mucho."
     },
     {
       "tipo": "parrafo",
-      "texto": "Las dos duran entre unos minutos y una hora, según la época y el lugar. La pantalla Hoy te da la hora a la que empiezan: en Atardecer, «hora dorada desde las…» y «hora azul hasta las…»."
+      "texto": "Las dos duran entre unos minutos y una hora, según la época y el lugar. La pantalla Hoy te dice a qué hora empiezan: en Atardecer, «hora dorada desde las…» y «hora azul hasta las…»."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué ajustar en cada una"
+      "texto": "Qué tener en cuenta en cada una"
     },
     {
       "tipo": "lista",
       "items": [
-        "En la hora dorada, el sol suele estar de frente o de lado: mira «Luz difícil: contraluz, siluetas y flash» si te sale la cara oscura.",
-        "En la hora azul, el [[balance-de-blancos|balance de blancos]] automático puede apagar el azul para que todo parezca neutro. Prueba «luz de día» para conservarlo.",
-        "Si la luz baja, sube el [[iso|ISO]] o alarga el tiempo con la cámara apoyada."
+        "En la hora dorada el sol suele estar de frente o de lado: si la cara de alguien sale oscura, mira «Luz difícil: contraluz, siluetas y flash».",
+        "En la hora azul hay poca luz: apoya la cámara o el móvil en algo firme para que la foto no salga movida.",
+        "El [[balance-de-blancos|balance de blancos]] automático puede apagar el azul para que todo parezca neutro. Si tu cámara te deja cambiarlo, prueba «luz de día» para conservarlo."
       ]
     },
     {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Sol y luna»."
+      "texto": "La luz es la misma para el móvil que para la cámara. En la hora azul, muchos móviles activan solos el modo noche: quédate quieto hasta que termine, como en «El móvil: tocar, luz baja y zoom»."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Mira en Hoy a qué hora empieza la hora dorada y sal 20 minutos antes. Haz la misma foto cada 10 minutos hasta que el sol se ponga y compara cómo cambia el color."
+      "texto": "Mira en Hoy a qué hora empieza la hora dorada y sal 20 minutos antes. Haz la misma foto cada 10 minutos hasta que el sol se ponga y compara cómo cambian el color y las sombras."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Atardecer y amanecer»."
     }
   ]
 }

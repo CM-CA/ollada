@@ -96,6 +96,58 @@ prueba("lecciones: límites de palabras, minutos y público", () => {
   assert.ok(contiene(errores((c) => { c.lecciones.indice.etiquetas.noExiste = ""; }), "etiquetas.noExiste"));
 });
 
+// Una lección con la plantilla de la ruta (17 dic 2026): una idea clave antes del primer apartado, un solo «Pruébalo hoy» al final y, como mucho,
+// el párrafo de «Para seguir» detrás. Al ponerle su `nivel` (el del perfil: empiezo, defiendo o controlo), la validación vigila la plantilla.
+const conPlantilla = (c, cambiar) => {
+  const l = c.lecciones.porId[LECCION];
+  l.nivel = "empiezo";
+  l.bloques = [
+    { tipo: "dibujo", id: "modos", alt: "Un dibujo" },
+    { tipo: "idea", texto: "La idea clave." },
+    { tipo: "subtitulo", texto: "Qué es" }, { tipo: "parrafo", texto: "Un párrafo." },
+    { tipo: "subtitulo", texto: "Cómo se hace" }, { tipo: "lista", items: ["Un paso.", "Otro paso."] },
+    { tipo: "subtitulo", texto: "Con el móvil" }, { tipo: "parrafo", texto: "Otro párrafo." },
+    { tipo: "pruebalo", texto: "Haz una foto." },
+    { tipo: "parrafo", texto: "Para seguir: «Composición»." }
+  ];
+  if (cambiar) cambiar(l);
+};
+
+prueba("lecciones: el nivel es opcional y, si está, uno de los del perfil (empiezo, defiendo o controlo)", () => {
+  ["empiezo", "defiendo", "controlo"].forEach((n) => assert.deepEqual(errores((c) => conPlantilla(c, (l) => { l.nivel = n; })), [], n));
+  ["experto", "", 1, null].forEach((n) => assert.ok(contiene(errores((c) => conPlantilla(c, (l) => { l.nivel = n; })), ".nivel"), JSON.stringify(n)));
+  assert.deepEqual(errores((c) => conPlantilla(c, (l) => { delete l.nivel; })), [], "sin nivel también vale (las que aún no se han reescrito)");
+});
+
+prueba("lecciones: con nivel, la lección sigue la plantilla: una sola idea clave, antes del primer apartado", () => {
+  const otraIdea = (l) => { l.bloques.splice(4, 0, { tipo: "idea", texto: "Otra idea." }); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, otraIdea)), "una sola idea clave"));
+  const sinIdea = (l) => { l.bloques = l.bloques.filter((b) => b.tipo !== "idea"); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, sinIdea)), "una sola idea clave"));
+  const ideaTarde = (l) => { const [idea] = l.bloques.splice(1, 1); l.bloques.splice(3, 0, idea); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, ideaTarde)), "antes del primer apartado"));
+  // Sin nivel no se vigila (las lecciones que aún no se han reescrito tienen varias ideas)
+  assert.ok(!contiene(errores((c) => conPlantilla(c, (l) => { otraIdea(l); delete l.nivel; })), "idea clave"));
+});
+
+prueba("lecciones: con nivel, un solo «Pruébalo hoy», al final, y detrás como mucho el párrafo de «Para seguir»", () => {
+  const otroPruebalo = (l) => { l.bloques.splice(4, 0, { tipo: "pruebalo", texto: "Otra práctica." }); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, otroPruebalo)), "un solo «Pruébalo hoy»"));
+  const sinPruebalo = (l) => { l.bloques = l.bloques.filter((b) => b.tipo !== "pruebalo"); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, sinPruebalo)), "un solo «Pruébalo hoy»"));
+  const algoDetras = (l) => { l.bloques.push({ tipo: "lista", items: ["Algo más."] }); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, algoDetras)), "al final"));
+  const dosParrafosDetras = (l) => { l.bloques.push({ tipo: "parrafo", texto: "Y otro párrafo." }); };
+  assert.ok(contiene(errores((c) => conPlantilla(c, dosParrafosDetras)), "al final"));
+  assert.deepEqual(errores((c) => conPlantilla(c, (l) => { l.bloques.pop(); })), [], "sin «Para seguir», el «Pruébalo hoy» puede ser lo último");
+});
+
+prueba("lecciones: el pie de un dibujo es opcional (si el dibujo ya lo dice todo), pero si está lleva texto", () => {
+  const pie = (p) => (c) => { const d = c.lecciones.porId[LECCION].bloques.find((b) => b.tipo === "dibujo"); if (p === undefined) delete d.pie; else d.pie = p; };
+  assert.deepEqual(errores(pie(undefined)), []);
+  ["", "   ", 3].forEach((p) => assert.ok(contiene(errores(pie(p)), ".pie"), JSON.stringify(p)));
+});
+
 prueba("lecciones: la revisión es opcional y, si está, una fecha (con -N si hay dos el mismo día); las etiquetas de novedades son obligatorias", () => {
   const poner = (r) => (c) => { c.lecciones.porId[LECCION].revision = r; };
   ["2026-12-01", "2026-12-01-2"].forEach((r) => assert.deepEqual(errores(poner(r)), [], r));
@@ -183,10 +235,11 @@ prueba("lecciones: los grupos van en orden y «Para el móvil» va aparte, despu
   assert.ok(grupos[1].lecciones.includes("toca-para-enfocar-y-exponer"));
   // Las de móvil están en su grupo y ninguna de cámara se cuela entre ellas
   grupos[1].lecciones.forEach((id) => assert.equal(porId[id].para, "movil", id));
-  // Todas las lecciones están en un solo grupo (la validación lo exige) y son las 16
+  // Todas las lecciones están en un solo grupo (la validación lo exige) y son 17: las 16 de la unión del 14 dic y La luna, que se separó
+  // de «Sol y luna» el 17 dic (ruta de principiante a PRO; irán saliendo más al separar y escribir lecciones)
   const ids = grupos.flatMap((g) => g.lecciones);
-  assert.equal(ids.length, 16);
-  assert.equal(new Set(ids).size, 16);
+  assert.equal(ids.length, 17);
+  assert.equal(new Set(ids).size, 17);
 });
 
 // El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto

@@ -28,6 +28,34 @@ const unida = (l, titulo, dibujos, para = "camara", marcas = /\b(Canon|EOS|iPhon
 
 const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
 
+// Las lecciones reescritas con la plantilla de la ruta (17 dic 2026): su nivel (el del perfil), una sola idea clave antes del primer apartado,
+// un solo «Pruébalo hoy» al final y, detrás, como mucho «Para seguir» con una sola lección que existe; los dibujos sin pie (lo dice el dibujo),
+// pocas citas a otras lecciones dentro del texto y la revisión del día en todos los idiomas. Devuelve el texto para buscar en él.
+const REESCRITA = "2026-12-17";
+const titulosDeLecciones = () => Object.values(cargarDatos().lecciones.porId).map((x) => x.titulo);
+const citasDe = (texto) => titulosDeLecciones().filter((t) => texto.includes("«" + t + "»"));
+const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue }) => {
+  const texto = unida(l, titulo, dibujos, para, marcas);
+  assert.equal(l.nivel, nivel, "nivel");
+  const tipos = l.bloques.map((b) => b.tipo);
+  assert.equal(tipos.filter((t) => t === "idea").length, 1, "una sola idea clave");
+  assert.ok(tipos.indexOf("idea") < tipos.indexOf("subtitulo"), "la idea clave va antes del primer apartado");
+  assert.equal(tipos.filter((t) => t === "pruebalo").length, 1, "un solo «Pruébalo hoy»");
+  const detras = l.bloques.slice(tipos.indexOf("pruebalo") + 1);
+  assert.ok(detras.length <= 1, "el «Pruébalo hoy» va al final");
+  if (sigue) {
+    assert.equal(detras.length, 1, "termina con «Para seguir»");
+    assert.equal(detras[0].texto, "Para seguir: «" + sigue + "».", "«Para seguir» lleva una sola lección");
+    assert.ok(titulosDeLecciones().includes(sigue), "«" + sigue + "» es una lección que existe");
+  }
+  l.bloques.filter((b) => b.tipo === "dibujo").forEach((b) => assert.ok(!Object.hasOwn(b, "pie"), "el dibujo «" + b.id + "» no lleva un pie que repita lo que dice"));
+  assert.ok(citasDe(texto).length <= 3, "como mucho 3 citas a otras lecciones: " + citasDe(texto).join(", "));
+  SIN_CITARSE(texto, titulo);
+  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, l.id), REESCRITA, idioma);
+  return texto;
+};
+const veces = (texto, r) => (texto.match(new RegExp(r.source, r.flags.includes("g") ? r.flags : r.flags + "g")) || []).length;
+
 const revisionDe = (idioma, id) => JSON.parse(readFileSync("data/" + idioma + "/lecciones/" + id + ".json", "utf8")).revision;
 
 const MARCAS_SIN_IPHONE = /\b(Canon|Nikon|Sony|EOS|Samsung|Lightroom)\b/;
@@ -47,18 +75,20 @@ prueba("lecciones: Modos de disparo y manual (la rueda, el manual y el simulador
   assert.ok(!/\b(EOS|iPhone|Samsung|Lightroom)\b/.test(texto), "no ata la lección a una marca");
 });
 
-prueba("lecciones: Sol y luna (atardecer, amanecer y luna, en una sola, con el sol según el objetivo y la escalera de velocidades)", () => {
-  const texto = unida(cargarDatos().lecciones.porId["atardecer-y-amanecer"], "Sol y luna", ["sol", "luna"], "todos", MARCAS);
-  [/Hoy/, /antes/i, /medición puntual/i, /evaluativa/i, /compensación/i, /-2/, /histograma/i, /silueta/i, /hora azul/i, /brújula/i,
-    /medio grado/i, /menos del 1 %/, /8 %/, /gran angular/i, /tele/i, /primer plano/i, /tercio inferior/i, /nunca mires al sol/i,
-    /1\/250 s/, /1\/125 s/, /1\/60 s/, /1\/500/, /f\/11/, /f\/8/, /al revés/i, /segundos/i, /1\/300 s/,
-    /luna llena/i, /1\/125 s/, /cráteres/i, /400 mm/, /luna fina/i, /Composición/, /Medir la luz y comprobarla/, /Enfocar: automático y a mano/,
-    /El móvil: tocar, luz baja y zoom/, /La luz: dura, suave, dorada y azul/, /Paisaje y viajes/, /Noche y larga exposición/
+prueba("lecciones: Atardecer y amanecer (nivel principiante: llegar antes, que el cielo no salga blanco y algo delante; sin la luna)", () => {
+  const texto = conPlantilla(cargarDatos().lecciones.porId["atardecer-y-amanecer"], { titulo: "Atardecer y amanecer", nivel: "empiezo", dibujos: ["sol"], sigue: "La luna" });
+  [/Hoy/, /antes/i, /después/i, /al revés/i, /compensación/i, /-1/, /-2/, /toca el cielo/i, /baja el brillo/i, /silueta/i, /primer plano/i, /tercio/i,
+    /gran angular/i, /tele/i, /nunca mires al sol/i, /receta/i, /brújula/i, /hora azul/i, /apoya/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  // La medición puntual y la compensación son dos formas de lo mismo: no se suman
-  assert.ok(/no las dos a la vez/i.test(texto), "dice que se elige una forma, no las dos");
-  assert.ok(!/puntual[^.]*y además[^.]*compensación|compensación \(-1 o -2\) para que los colores/i.test(texto), "ya no pide puntual y además compensación");
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "atardecer-y-amanecer"), "2026-12-14", idioma);
+  // La luna tiene su propia lección, y las cifras de cada nivel están en las recetas de Hoy
+  assert.ok(!/cráteres|luna llena|400 mm|1\/250 s|1\/300 s|medio grado/i.test(texto), "la luna y las cifras de manual ya no van aquí");
+});
+
+prueba("lecciones: La luna (nivel medio, nueva: medir solo la luna, ajustes de partida, el tele y el móvil)", () => {
+  const texto = conPlantilla(cargarDatos().lecciones.porId["fotografiar-la-luna"], { titulo: "La luna", nivel: "defiendo", dibujos: ["luna"], sigue: "Noche y larga exposición" });
+  [/brillante/i, /cielo muy oscuro/i, /medición puntual/i, /elige una/i, /manual/i, /ISO 100/, /f\/11/, /1\/125 s/, /f\/8/, /1\/250 s/, /luna llena/i, /histograma/i, /cráteres/i,
+    /medio grado/i, /400 mm/, /recórtala|recorta/i, /enfoca a mano/i, /lupa/i, /luna creciente fina|luna fina/i, /luz de la Tierra/i, /toca la luna/i, /baja el brillo/i, /modo noche/i, /paisaje/i, /Hoy/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
 prueba("lecciones: Noche y larga exposición (fotografía nocturna, astrofotografía y larga exposición y filtros, en una sola)", () => {
@@ -70,22 +100,22 @@ prueba("lecciones: Noche y larga exposición (fotografía nocturna, astrofotogra
   // Estrellas
     /lejos de las luces/i, /despejad/i, /luna nueva/i, /gran angular/i, /f\/2,8/, /1600/, /6400/, /rayitas/i, /estrella más brillante/i, /zoom digital/i, /más pequeño/i, /no vuelvas a tocar/i, /RAW/, /balance de blancos/i, /luz roja/i,
   // Móvil y remisiones
-    /en muchos móviles/i, /modo noche/i, /modo astro/i, /El móvil: tocar, luz baja y zoom/, /Medir la luz y comprobarla/, /RAW, color y edición/, /Sol y luna/, /Enfocar: automático y a mano/, /Objetivos, parasol y filtro UV/
+    /en muchos móviles/i, /modo noche/i, /modo astro/i, /El móvil: tocar, luz baja y zoom/, /Medir la luz y comprobarla/, /RAW, color y edición/, /Atardecer y amanecer/, /Enfocar: automático y a mano/, /Objetivos, parasol y filtro UV/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/batería|vista nocturna/i.test(texto), "lo que tiene una sola fuente se queda fuera (batería, vista nocturna)");
   assert.ok(!/regla de los 500|regla de los 600|NPF|dos segundos|ojos se adaptan|adaptación/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista)");
   for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-nocturna"), "2026-12-14", idioma);
 });
 
-prueba("lecciones: «Sol y luna» y «Noche y larga exposición» son para todos, y las tres lecciones de origen ya no existen en ningún idioma", () => {
+prueba("lecciones: «Sol, luna y noche» reúne Atardecer y amanecer, La luna y Noche y larga exposición, para todos; la astrofotografía y la larga exposición siguen dentro de Noche", () => {
   const { indice, porId } = cargarDatos().lecciones;
   const g = (id) => indice.grupos.find((x) => x.id === id);
-  assert.deepEqual(g("cielo").lecciones, ["atardecer-y-amanecer", "fotografia-nocturna"]);
-  assert.equal(porId["atardecer-y-amanecer"].para, "todos");
-  assert.equal(porId["fotografia-nocturna"].para, "todos");
+  assert.deepEqual(g("cielo").lecciones, ["atardecer-y-amanecer", "fotografiar-la-luna", "fotografia-nocturna"]);
+  g("cielo").lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
   for (const idioma of ["es", "en"]) {
     const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
-    ["fotografiar-la-luna", "astrofotografia", "larga-exposicion-y-filtros"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " ya no existe"));
+    assert.ok(ids.includes("fotografiar-la-luna"), idioma + ": La luna existe");
+    ["astrofotografia", "larga-exposicion-y-filtros"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " aún no existe"));
   }
 });
 
@@ -112,26 +142,28 @@ prueba("lecciones: Objetivos, parasol y filtro UV (las distancias focales, el pa
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: El móvil: tocar, luz baja y zoom (tocar, modo noche y zoom, en una sola)", () => {
+prueba("lecciones: El móvil: tocar, luz baja y zoom (nivel principiante: tres partes claras, una idea y una práctica; la luna, a su lección)", () => {
   const l = cargarDatos().lecciones.porId["toca-para-enfocar-y-exponer"];
-  const texto = unida(l, "El móvil: tocar, luz baja y zoom", ["toca", "noche", "zoom"], "movil", /\b(Canon|EOS|Lightroom)\b/);
-  assert.equal(l.bloques.filter((b) => b.tipo === "idea").length, 3, "una idea clave para tocar, otra para la poca luz y otra para el zoom");
-  [/toca/i, /brillo/i, /bloque/i, /según tu móvil/i, /modo noche/i, /quiet/i, /apoy/i, /luna/i, /0,5x/, /zoom digital/i, /recorta/i, /pellizc/i].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(!/El móvil: tocar, luz baja y zoom/.test(texto), "no se cita a sí misma");
+  const texto = conPlantilla(l, { titulo: "El móvil: tocar, luz baja y zoom", nivel: "empiezo", para: "movil", dibujos: ["toca", "noche", "zoom"], marcas: /\b(Canon|EOS|Lightroom)\b/, sigue: "Atardecer y amanecer" });
+  [/toca/i, /brillo/i, /bloque/i, /según tu móvil/i, /modo noche/i, /quiet/i, /apoy/i, /temporizador/i, /flash/i, /0,5x/, /zoom digital/i, /recorta/i, /pellizc/i, /«La luna»/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(veces(texto, /pellizc/i) <= 2, "lo de no pellizcar se dice una vez, no tres");
 });
 
-prueba("lecciones: Composición (lo básico, el encuadre y las líneas y puntos de fuga, en una sola)", () => {
+prueba("lecciones: Composición (nivel principiante: el sujeto, los tercios, acercarse y mirar los bordes, las líneas y cuándo saltarse la regla)", () => {
   const l = cargarDatos().lecciones.porId["lo-basico-de-la-composicion"];
-  const texto = unida(l, "Composición", ["composicion", "encuadre", "fuga"], "todos");
-  [/sujeto/i, /tercios/i, /cuadrícula/i, /horizonte/i, /cruce/i, /ojos/i, /espacio libre/i, /fondo sencillo/i, /simétric/i, /a propósito/i, /acércate/i, /bordes/i, /articulaciones/i, /vertical/i, /marco natural/i, /margen/i, /punto de fuga/i, /líneas guía/i, /carreteras/i, /flechas/i, /gran angular/i, /baja la cámara/i, /0,5x/, /El móvil: tocar, luz baja y zoom/, /Ciudad y arquitectura/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(!/«Composición»/.test(texto), "no se cita a sí misma");
+  const texto = conPlantilla(l, { titulo: "Composición", nivel: "empiezo", dibujos: ["composicion", "encuadre", "fuga"], sigue: "La luz: dura, suave, dorada y azul" });
+  [/sujeto/i, /tercios/i, /cuadrícula/i, /horizonte/i, /cruce/i, /espacio libre/i, /fondo sencillo/i, /acércate/i, /bordes/i, /articulaciones/i, /vertical/i,
+    /líneas guía/i, /punto de fuga/i, /marco natural/i, /baja la cámara/i, /simétric/i, /a propósito/i, /0,5x/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(veces(texto, /activa la cuadrícula/i) <= 1, "lo de activar la cuadrícula se dice una vez");
 });
 
-prueba("lecciones: La luz: dura, suave, dorada y azul (luz dura y suave, hora dorada y hora azul, en una sola)", () => {
+prueba("lecciones: La luz: dura, suave, dorada y azul (nivel principiante: cómo es la luz, cómo suavizarla, cuándo usar cada una y las dos horas del día)", () => {
   const l = cargarDatos().lecciones.porId["luz-dura-y-luz-suave"];
-  const texto = unida(l, "La luz: dura, suave, dorada y azul", ["luzdura", "horas"], "todos");
-  [/sombra/i, /tamaño de la fuente/i, /mediodía/i, /nublado/i, /ventana/i, /cortina/i, /pared blanca/i, /retrato/i, /blanco y negro/i, /piel/i, /hora dorada/i, /hora azul/i, /trípode/i, /balance de blancos/i, /pantalla Hoy/, /Luz difícil: contraluz, siluetas y flash/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(!/«La luz: dura, suave, dorada y azul»/.test(texto), "no se cita a sí misma");
+  const texto = conPlantilla(l, { titulo: "La luz: dura, suave, dorada y azul", nivel: "empiezo", dibujos: ["luzdura", "horas"], sigue: "Atardecer y amanecer" });
+  [/sombra/i, /tamaño/i, /mediodía/i, /nublado/i, /ventana/i, /cortina/i, /pared blanca/i, /retrato/i, /blanco y negro/i, /piel/i, /flash/i,
+    /hora dorada/i, /hora azul/i, /Hoy/, /balance de blancos/i, /apoya/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
 prueba("lecciones: Luz difícil: contraluz, siluetas y flash (el contraluz y el flash, en una sola)", () => {
@@ -164,16 +196,13 @@ prueba("lecciones: «Para el móvil» y «Composición, luz y edición» tienen 
   ["composicion", "luz", "despues", "lugares", "personas", "cerca-noche"].forEach((id) => assert.equal(g(id), undefined, "el grupo «" + id + "» ya no existe"));
 });
 
-prueba("lecciones: Paisaje y viajes (paisaje y viajes, en una sola, con los tres planos, la luz de primera hora y el respeto a las personas)", () => {
+prueba("lecciones: Paisaje y viajes (nivel principiante: tres planos, el horizonte en un tercio, todo nítido, madrugar, otro punto de vista y respeto)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-paisaje"];
-  const texto = unida(l, "Paisaje y viajes", ["paisaje", "viajes"], "todos", MARCAS);
-  [/primer plano/i, /plano medio/i, /tercio/i, /f\/11/, /trípode/i, /cuadrícula/i, /0,5x/, /ISO/, /mediodía/i, /hora dorada/i, /menos gente/i, /sin nadie delante/i, /punto de vista/i, /sitio alto/i,
-    /detalle/i, /una persona/i, /tamaño/i, /pregunta antes/i, /saludar/i, /costumbres/i, /en el móvil, en los ajustes de la cámara/i, /pellizc/i,
-    /El móvil: tocar, luz baja y zoom/, /La luz: dura, suave, dorada y azul/, /Objetivos, parasol y filtro UV/, /Sol y luna/, /Noche y larga exposición/, /Ciudad y arquitectura/
+  const texto = conPlantilla(l, { titulo: "Paisaje y viajes", nivel: "empiezo", dibujos: ["paisaje", "viajes"], sigue: "Ciudad y arquitectura" });
+  [/primer plano/i, /plano medio/i, /fondo/i, /tercio/i, /cuadrícula/i, /modo paisaje/i, /f\/11/, /apoya/i, /mediodía/i, /hora dorada/i, /menos gente/i, /punto de vista/i,
+    /detalle/i, /una persona/i, /tamaño/i, /pregunta antes/i, /saludar/i, /costumbres/i, /0,5x/, /pellizc/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  SIN_CITARSE(texto, "Paisaje y viajes");
   assert.ok(!/vendedor|dron|serie de fotos|propina|textura/i.test(texto), "lo que tiene una sola fuente se queda fuera (comprar a quien fotografías, drones, series de fotos, texturas)");
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-de-paisaje"), "2026-12-14", idioma);
 });
 
 prueba("lecciones: Ciudad y arquitectura (urbana y arquitectura, en una sola, con las verticales rectas y las luces de noche)", () => {
@@ -191,18 +220,21 @@ prueba("lecciones: Ciudad y arquitectura (urbana y arquitectura, en una sola, co
   for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-urbana"), "2026-12-14", idioma);
 });
 
-prueba("lecciones: Retrato y familia (retrato y familia y niños, en una sola)", () => {
+prueba("lecciones: Retrato y familia (nivel principiante: luz suave, ojos nítidos, fondo, distancia y altura, hablar, y con niños a su altura y sin posar)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-retrato"];
-  const texto = unida(l, "Retrato y familia", ["retrato", "familia"], "todos", MARCAS);
-  [/ventana/i, /sombra/i, /nublado/i, /hora dorada/i, /sol fuerte/i, /enfoca el ojo/i, /apertura/i, /f\/2,8/, /borroso/i, /aleja a la persona del fondo/i, /gran angular/i, /nariz/i, /85 mm/, /zoom/i, /altura de sus ojos/i, /habla/i,
-    /modo retrato/i, /programa/i, /pelo/i, /2x o 3x/, /patata/i, /jugar/i, /1\/250 s/, /ISO/, /enfoque continuo/i, /detalles/i, /manos/i, /divertido/i, /guarda la cámara/i, /en muchos móviles/i,
-    /Mascotas, fauna y deporte/, /Enfocar: automático y a mano/, /Luz difícil: contraluz, siluetas y flash/, /El móvil: tocar, luz baja y zoom/, /Objetivos, parasol y filtro UV/
+  const texto = conPlantilla(l, { titulo: "Retrato y familia", nivel: "empiezo", dibujos: ["retrato", "familia"], sigue: "Luz difícil: contraluz, siluetas y flash" });
+  [/ventana/i, /sombra/i, /nublado/i, /hora dorada/i, /sol fuerte/i, /ojo/i, /fondo sencillo/i, /aleja a la persona del fondo/i, /borroso/i, /modo retrato/i, /gran angular/i, /nariz/i,
+    /zoom/i, /altura de sus ojos/i, /habla/i, /niños/i, /patata/i, /jugar/i, /detalles/i, /manos/i, /divertido/i, /guarda la cámara/i, /pelo/i, /2x o 3x/, /la luz es la de arriba/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  SIN_CITARSE(texto, "Retrato y familia");
-  assert.ok(!/ráfaga|1\/200|permiso de los padres|hambre|sueño/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (ráfaga, 1/200 s, permiso de los padres, hambre y sueño)");
-  // La luz y el desenfoque no se repiten al hablar de niños: la luz de los niños remite a la de arriba
-  assert.ok(/la luz es la de arriba/i.test(texto), "la luz de los niños remite a la del retrato");
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-de-retrato"), "2026-12-14", idioma);
+  assert.ok(!/ráfaga|1\/200|permiso de los padres|hambre|sueño/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera");
+  // El dibujo de los niños es de principiante: el niño juega, sin posar, y no pide un tiempo corto (es un ajuste del nivel medio)
+  const familia = { es: l.bloques.find((b) => b.id === "familia").alt, en: JSON.parse(readFileSync("data/en/lecciones/fotografia-de-retrato.json", "utf8")).bloques.find((b) => b.id === "familia").alt };
+  const textosFamilia = { es: JSON.stringify(cargarDatos().dibujos.familia), en: JSON.stringify(JSON.parse(readFileSync("data/en/dibujos.json", "utf8")).familia) };
+  for (const idioma of ["es", "en"]) {
+    assert.ok(!/tiempo corto|fast shutter/i.test(familia[idioma] + textosFamilia[idioma]), idioma + ": el dibujo de los niños no pide un tiempo corto");
+    assert.match(familia[idioma], idioma === "es" ? /juega/ : /plays|playing/, idioma + ": en el dibujo, el niño juega");
+    assert.match(textosFamilia[idioma], idioma === "es" ? /Jugando/ : /Playing/, idioma + ": el dibujo dice que juega");
+  }
 });
 
 prueba("lecciones: Mascotas, fauna y deporte (mascotas, fauna y aves y deportiva, en una sola, con una lista de tiempos de partida)", () => {

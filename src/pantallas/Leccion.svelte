@@ -61,7 +61,8 @@
       {:else if b.tipo === "dibujo"}
         <figure class="dibujo bloque-dibujo">
           <Dibujo id={b.id} alt={b.alt} />
-          <figcaption>{b.pie}</figcaption>
+          <!-- El pie es opcional: sobra cuando repite lo que ya pone el dibujo -->
+          {#if b.pie}<figcaption>{b.pie}</figcaption>{/if}
         </figure>
       {:else if b.tipo === "foto"}
         <figure class="foto bloque-foto">

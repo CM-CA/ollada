@@ -1,49 +1,49 @@
 {
   "id": "fotografia-de-retrato",
   "titulo": "Portrait and family",
-  "resumen": "Soft light, sharp eyes and a background that doesn't distract; and with kids, at their level, with a fast shutter speed and no posing.",
-  "minutos": 5,
+  "resumen": "Soft light, sharp eyes and a background that doesn't distract; and with kids, at their level and without posing.",
+  "minutos": 3,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "empiezo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "retrato",
-      "alt": "A portrait seen from the side. On the left, a window lets soft light fall on a person: 1, soft light. On the face, a focus square marks the eye: 2, eye in focus. Behind, at some distance, the background looks blurry: 3, background far away and blurry.",
-      "pie": "1 Soft light from a window. 2 Focus on the eye. 3 The background, far from the person: it comes out blurry."
+      "alt": "A portrait seen from the side. On the left, a window lets soft light fall on a person: 1, soft light. On the face, a focus square marks the eye: 2, eye in focus. Behind, at some distance, the background looks blurry: 3, background far away and blurry."
     },
     {
       "tipo": "idea",
-      "texto": "A good portrait comes from three things: soft light, sharp eyes and a background that doesn't compete with the face. With kids, get to their level and let them play: the best moments can't be posed."
+      "texto": "A good portrait needs soft light, sharp eyes and a background that doesn't compete with the face."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Soft light"
+      "texto": "The light: soft"
     },
     {
       "tipo": "parrafo",
-      "texto": "Look for the light from a window, shade without direct sun on the face, or an overcast day. The [[hora-dorada|golden hour]] works too. Avoid strong sun, which casts harsh shadows on the face."
+      "texto": "Look for the light from a window, shade with no direct sun on the face, or an overcast day. The [[hora-dorada|golden hour]] works too. Avoid strong sun, which leaves hard shadows on the face."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Eyes and background"
+      "texto": "The eyes and the background"
     },
     {
       "tipo": "lista",
       "items": [
-        "Focus on the eye: if it comes out soft, the portrait is lost. Many cameras detect eyes, and on many phones you can just tap them on the screen.",
-        "Open the [[apertura|aperture]], for example f/2.8 or wider, so the background comes out blurry.",
+        "Focus on the eye: if it comes out blurred, the portrait is lost. Many cameras detect eyes on their own.",
+        "Look for a simple background: a busy one distracts.",
         "Move the person away from the background: the farther they are from it, the blurrier it will be.",
-        "A busy background distracts: look for a simple one."
+        "If your camera has a portrait mode (an icon with a head), use it: it chooses a wide [[apertura|aperture]] to blur the background more. If you already use Av, open it yourself: more in “Shooting modes and manual”."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Lens and height"
+      "texto": "Distance and height"
     },
     {
       "tipo": "parrafo",
-      "texto": "A wide angle very close to the face enlarges the nose and isn't flattering. A short telephoto (for example, 85 mm on full-frame cameras) or the long end of the zoom is more flattering: step back a little and get closer with the zoom (more in “Lenses, hood and UV filter”). Get to their eye level: from very high or very low the portrait is less flattering."
+      "texto": "A wide angle very close to the face makes the nose look bigger and isn't flattering. Step back a little and get closer with the zoom: the face looks more natural. Get down to their eye level: from very high or very low, the portrait is less flattering."
     },
     {
       "tipo": "subtitulo",
@@ -55,57 +55,36 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "With kids: no posing"
+      "texto": "With kids"
     },
     {
       "tipo": "dibujo",
       "id": "familia",
-      "alt": "A child playing, seen from the side, with a window on their left and a camera on their right, at the height of their head, with a dotted line between them. 1, at their level: the camera is at the height of the child's head. 2, natural light: the light comes in through the window. 3, fast shutter: a few small lines beside the child show that they are moving.",
-      "pie": "1 At their level. 2 Natural light from a window. 3 Fast shutter: the child is moving."
+      "alt": "A small child sitting on the floor, seen from the side, playing at building a tower of blocks, with a window on their left and a camera on their right, at the height of their eyes, with a dotted line between them. 1, at their level: the camera is at the height of the child's eyes. 2, natural light: the light comes in through the window. 3, playing: the child plays with the blocks instead of posing."
     },
     {
       "tipo": "parrafo",
-      "texto": "Crouch down or sit on the floor so the camera is at the height of their eyes, as in “Pets, wildlife and sports”. Instead of asking them to say “cheese”, let them play and keep the camera ready: the best moments show up on their own."
+      "texto": "Crouch or sit on the floor so the camera is at their eye level. Instead of asking them to say “cheese”, let them play and keep the camera ready: the best moments happen on their own. Look out for details too, like small hands, and keep it fun and short: if they get tired, put the camera away."
     },
     {
       "tipo": "parrafo",
-      "texto": "Look for details too, like small hands. Keep it fun and don't drag it out: if they get tired or don't want to, put the camera away."
+      "texto": "The light is the one above: soft, next to a window or outside on an overcast day. Kids move a lot, and in low light they come out blurred: take them where there is more light."
     },
     {
       "tipo": "subtitulo",
-      "texto": "With kids: light and settings"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "The light is the one above: soft, next to a window or on an overcast day. To keep them from coming out blurry:"
+      "texto": "In portrait mode, the background blur is done by the phone's software, not the lens, and it can fail on hair, glasses and edges. On many phones, the 2x or 3x lens is more flattering than the main one, which distorts faces up close. Tap the screen on their eyes to focus on them."
     },
     {
-      "tipo": "lista",
-      "items": [
-        "A [[velocidad|shutter speed]] of 1/250 s or faster if they move (more in “Pets, wildlife and sports”).",
-        "Indoors there's less light: raise the [[iso|ISO]]; some grain is better than a blurry photo.",
-        "[[enfoque-continuo|Continuous focus]], so the camera follows the child while they run (more in “Focusing: auto and manual”)."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "With a phone"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "In portrait mode, the blur is made by the phone's software, not the lens, and it can fail on hair, glasses and edges. On many phones, the 2x or 3x lens is more flattering than the regular one, which distorts faces up close. Tap the screen on their face or eyes to focus, as in “The phone: tap, low light and zoom”. In low light, movement comes out blurry: find a window or go out into daylight."
+      "tipo": "pruebalo",
+      "texto": "Put someone next to a window. Take a photo with the person right against the wall behind them and another with them a few steps from the wall; in both, focus on their eyes. Compare the background."
     },
     {
       "tipo": "parrafo",
       "texto": "Related: “Difficult light: backlight, silhouettes and flash”."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Put someone next to a window. Take one photo with the person right against the wall behind them and another with them a few steps away; in both, focus on their eyes. Compare the background."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Photograph a child playing next to a window or on an overcast day: once from your adult height and once crouching, at theirs. Compare which one puts you more in their world."
     }
   ]
 }

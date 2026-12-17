@@ -1,0 +1,79 @@
+{
+  "id": "fotografiar-la-luna",
+  "titulo": "The moon",
+  "resumen": "Why the moon comes out as a white blob and how to get its craters to show, with a camera and with a phone.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "luna",
+      "alt": "Two drawings of the same moon. In the first (1), too bright: a plain disc with no craters. In the second (2), well exposed: the grey disc with its craters in view."
+    },
+    {
+      "tipo": "idea",
+      "texto": "The moon is very bright in a very dark sky: if the camera measures the whole sky, it burns it out. Measure only the moon."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Why it comes out white"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The camera measures the light of the whole scene and aims for a middle tone. At night almost everything is black sky, so it brightens the photo, and the moon, which is lit by the sun, comes out as a smooth white disk, with no craters."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "How to expose it"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "There are two ways. Choose one, not both at once:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "With [[medicion|spot metering]] on the moon, in Av, Tv or P: the camera measures only the moon and ignores the black sky (more in “Metering and checking the light”).",
+        "In manual mode, with some starting settings: for a full moon, ISO 100, f/11 and 1/125 s, which is the same as f/8 and 1/250 s. With less moon, lengthen the time a little."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Either way, rest the camera on something and check the [[histograma|histogram]]: the moon should be bright, but without touching the right edge. If the craters show, it's right."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The longer the lens, the better"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The moon measures the same in the sky as the sun, half a degree. At 200 mm it comes out small, about 8% of the width of the photo on an APS-C camera, and at 400 mm or more it shows detail. If your lens doesn't reach, crop it later: the moon holds up well. Focus manually, with the screen magnifier (more in “Focusing: auto and manual”)."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "A thin moon"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A thin crescent moon, at dusk, looks great inside a landscape. There, measure the sky, not the moon: what matters is the landscape with the moon in it. Sometimes the rest of the disk shows very faintly: it is earthshine, light from the Earth."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Tap the moon on the screen and lower the brightness until its markings show. If it still comes out too bright, try turning night mode off. With a phone the moon comes out small: it works better inside a landscape, with buildings or trees. To get closer, use the zoom buttons, not your fingers."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "When Today says the moon is high, take three photos: one with the camera's exposure, another with spot metering on the moon and another in manual at 1/125 s, f/11 and ISO 100. Compare them. With a phone, take one without touching anything and another tapping the moon and lowering the brightness."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Night and long exposure”."
+    }
+  ]
+}
