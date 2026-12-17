@@ -12,7 +12,7 @@ const idsCitados = (c) => [...new Set(Object.values(c.lecciones.porId).flatMap((
 const lineas = (v) => (Array.isArray(v) ? v : [v]);
 // Los dibujos que son fotos: la escena se pinta con colores fijos, iguales en claro y oscuro (un cielo quemado es blanco en los dos temas);
 // el marco y los textos sí usan los del tema
-const FOTOS = ["toca", "luces", "contraluz", "blancos", "horas", "sol"];
+const FOTOS = ["toca", "luces", "contraluz", "blancos", "horas", "sol", "nocturna", "astro"];
 // Las escenas de un dibujo: lo que hay dentro de cada <g clip-path="…"> (con los <g> que lleve dentro)
 const escenasDe = (svg) => {
   const escenas = [];
@@ -78,6 +78,19 @@ prueba("la hora dorada y la azul, y el atardecer medido de dos maneras, son foto
   }
   // Las fotos que ya lo eran siguen igual
   for (const id of ["toca", "contraluz"]) escenasDe(DIBUJOS[id].pintar(ES.dibujos[id])).forEach((e) => assert.ok(!e.includes("var(--dibujo-"), id + ": usa colores del tema"));
+});
+
+prueba("la calle de noche (prueba y foto final) y el cielo con estrellas son fotos de noche en los dos temas: cielo oscuro, luces claras", () => {
+  // En el tema claro, el cielo de noche salía blanco, con las ventanas apagadas, la estela del coche negra y las estrellas como puntos negros:
+  // parecía de día. Las escenas tienen colores fijos, como las de «luces», y el cielo de cada una es un degradado (17 dic 2026)
+  for (const id of ["nocturna", "astro"]) {
+    const escenas = escenasDe(DIBUJOS[id].pintar(ES.dibujos[id]));
+    assert.equal(escenas.length, 2, id + ": dos escenas");
+    escenas.forEach((e, k) => {
+      assert.ok(!e.includes("var(--dibujo-"), id + ", escena " + (k + 1) + ": usa colores del tema");
+      assert.match(e, /fill="url\(#dib-[a-z]+-cielo-[ab]\)"/, id + ", escena " + (k + 1) + ": el cielo es un degradado");
+    });
+  }
 });
 
 prueba("el charco de luz de la calle es luz en los dos temas: no usa el color del fondo, que en el tema oscuro es oscuro", () => {

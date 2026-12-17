@@ -1,20 +1,20 @@
 {
   "id": "fotografia-nocturna",
   "titulo": "Night and long exposure",
-  "resumen": "A tripod, long exposures, manual focus and ND filters so that what moves turns into a veil and the stars show.",
-  "minutos": 9,
+  "resumen": "Make water look like a veil and lights leave trails: at night, with the camera supported, and by day, with an ND filter.",
+  "minutos": 5,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "largaexp",
-      "alt": "Two drawings of a waterfall. On the left, with a short time, the water freezes and you can see every drop: 1, short time. On the right, with a long time and the camera on a tripod, the water comes out like a silky veil and the rocks stay sharp: 2, long time.",
-      "pie": "1 Short time: the water freezes. 2 Long time, with a tripod: the water comes out silky."
+      "alt": "Two drawings of a waterfall. On the left, with a short time, the water freezes and you can see every drop: 1, short time. On the right, with a long time and the camera on a tripod, the water comes out like a silky veil and the rocks stay sharp: 2, long time."
     },
     {
       "tipo": "idea",
-      "texto": "With a long time, what moves blurs and what is still stays sharp. By day you have to hold the light back and at night give the camera time to see; either way, your job is to keep it from moving."
+      "texto": "With a long shutter speed, what moves blurs and what is still stays sharp. Your job is to keep the camera from moving."
     },
     {
       "tipo": "subtitulo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "With a long [[velocidad|shutter]] time, several seconds, for example, water comes out like a silky veil, clouds stretch and car lights leave trails. What doesn't move stays sharp. At night it is the same: anything that moves comes out as a trail or a veil, and anyone who walks past can disappear."
+      "texto": "With a long [[velocidad|shutter]] time, several seconds, for example, water comes out like a silky veil, clouds stretch and car lights leave trails. What doesn't move stays sharp, and anyone who walks past can disappear."
     },
     {
       "tipo": "foto",
@@ -45,9 +45,9 @@
       "items": [
         "A tripod, or a very firm support (a wall, a rock): with several seconds, any shake moves the whole photo.",
         "A remote release or the [[disparador|timer]], so you don't touch the camera when you shoot.",
-        "The lowest [[iso|ISO]] possible, for example 100: the photo comes out clean, and with the camera supported you can pay for it with time (with stars, which don't allow long times, the ISO goes up: see below).",
+        "The lowest [[iso|ISO]] possible, for example 100: the photo comes out clean, and with the camera supported you pay for it with time.",
         "A middle or closed [[apertura|aperture]], for example f/8 or f/11: less light comes in and the time can be longer without blowing out the photo. If you close it a lot, strong lights turn into little stars.",
-        "Manual mode: you choose the time, several seconds depending on the light. Beyond about 30 seconds, many cameras ask for Bulb mode."
+        "Manual mode: you choose the time. Beyond about 30 seconds, many cameras ask for Bulb mode."
       ]
     },
     {
@@ -57,104 +57,55 @@
     {
       "tipo": "dibujo",
       "id": "nocturna",
-      "alt": "Two photos of the same street at night. The first is the test (1): high ISO and a short exposure; it comes out grainy, but it shows you the framing. The second is the final photo (2): low ISO and a long exposure; it comes out clean and a car's lights leave a trail.",
-      "pie": "1 Test: high ISO and short exposure. 2 Final: low ISO and long exposure, with the camera supported."
+      "alt": "Two photos of the same street at night. The first is the test (1): high ISO and a short exposure; it comes out grainy, but it shows you the framing. The second is the final photo (2): low ISO and a long exposure; it comes out clean and a car's lights leave a trail."
     },
     {
       "tipo": "parrafo",
-      "texto": "A long photo takes a while to come out and, if it fails, you've lost another stretch of time. First take a test with a high ISO and a short shutter speed: it comes out grainy, but it shows you the framing, the light and whether it focused well. Then lower the ISO, lengthen the shutter speed (if you halve the ISO, the time must double) and take the final photo. Don't forget to lower the ISO: with a high ISO and a long shutter speed it would come out overexposed."
+      "texto": "A long photo takes a while to come out and, if it fails, you've lost another stretch of time. First take a test with a high ISO and a short shutter speed: it comes out grainy, but it shows you the framing, the light and whether it focused well. Then lower the ISO, lengthen the shutter speed (if you halve the ISO, the time must double) and take the final photo."
     },
     {
-      "tipo": "pruebalo",
-      "texto": "Rest the camera on a wall or a tripod, facing a street at night, and use the timer. Take a test with a high ISO and a short shutter speed, and the final photo with a low ISO and several seconds. Compare them."
+      "tipo": "parrafo",
+      "texto": "At night, autofocus usually fails. Focus by hand on a distant light, magnified with the screen magnifier. Or autofocus on a bright light at the distance of your scene and switch to manual to lock it. How to focus by hand, in “Focusing: auto and manual”."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Focus by hand"
+      "texto": "By day: ND filters"
     },
     {
       "tipo": "parrafo",
-      "texto": "At night [[enfoque-manual|manual focus]] usually works better, because autofocus fails. With lights in the scene, zoom in on the image on the screen and turn the ring until a distant light looks sharp; or autofocus on a bright light at the distance of your scene and switch to manual to lock it. For a starry sky, use a star as your guide:"
+      "texto": "In daytime there is so much light that, even with a low ISO and a closed aperture, a long time blows out the photo. An [[filtro-nd|ND filter]] is a dark, neutral glass that goes in front of the lens and lets less light through. Without a filter, make the most of an overcast day or of sunset, when there is less light."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Its strength is measured in [[paso-de-luz|stops]]: each stop halves the light, so it doubles the time. With a 6-stop filter, 1/8 s becomes 8 s. The more light, the stronger the filter: 3 to 6 stops in the soft light of dawn or dusk, and 10 or more in full sun. If it still comes out too bright, close the aperture more or use a stronger filter."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it goes wrong"
     },
     {
       "tipo": "lista",
       "items": [
-        "Switch to [[enfoque-manual|manual focus]] and point at the brightest star you can see (a planet or the moon works too).",
-        "With the live image on the screen, use digital zoom: magnify the image on the star until you see it nice and big. It is only to see better; the photo doesn't come out zoomed in.",
-        "Turn the focus ring slowly until the star is the smallest, sharpest point of light you can get. If you go past it, turn back.",
-        "Take the zoom off and frame the sky you want. Don't touch the focus ring again: that way the photo comes out in focus."
+        "The whole photo is blurred: the camera moved. Support it better and shoot with the timer.",
+        "Blown out: you didn't lower the ISO after the test, and with a high ISO and a long time too much light gets in.",
+        "Darker than it looked: at night the screen looks brighter than the photo really is. Lower its brightness and look at the [[histograma|histogram]]: if everything is pushed against the left, there isn't enough light."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "ND filters: long times by day"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "In daytime there is so much light that, even with low ISO and a closed aperture, a long time blows out the photo. An [[filtro-nd|ND filter]] is a dark, neutral glass that goes in front of the lens and lets less light through."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Its strength is measured in [[paso-de-luz|stops]]: each stop halves the light, so it doubles the time. With a 6-stop filter, 1/8 s becomes 8 s. The more light, the stronger the filter: for example, 3 to 6 stops in the soft light of dawn or dusk and 10 or more in full sun."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Put the camera on the tripod, with low ISO, a closed aperture and manual mode. Try a time of a few seconds and look at the result: if it comes out too bright, close the aperture more or use a stronger filter."
+      "texto": "At night, on many phones night mode gathers the light of a few seconds: rest the phone or put it on a tripod and don't touch it while it captures. More in “The phone: tap, low light and zoom”."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Find a fountain, a waterfall or a street with cars, ideally on an overcast day or at sunset. With a tripod, take a photo at 1/250 s and another with a time of several seconds. Compare."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "The stars"
-    },
-    {
-      "tipo": "dibujo",
-      "id": "astro",
-      "alt": "Two drawings of the same starry sky over a hill. On the left, with a short shutter speed, the stars come out as dots: 1, short time. On the right, with a long shutter speed, the stars come out as streaks: 2, long time.",
-      "pie": "1 Short time: stars are dots. 2 Long time: they come out as streaks."
-    },
-    {
-      "tipo": "idea",
-      "texto": "To photograph the stars you need three things: a dark sky, a camera that doesn't move and a shutter speed that doesn't turn them into streaks."
+      "texto": "One night, rest the camera on a wall or a tripod facing a street with cars and use the timer. Take a test with a high ISO and a short shutter speed, then the final photo with a low ISO and several seconds. Compare them: in the final one, the cars leave trails."
     },
     {
       "tipo": "parrafo",
-      "texto": "Find a place far from the city lights and a clear night: check the forecast before you go out. It's best near the new moon, when there is no moonlight. Under a very dark sky you can even capture the Milky Way. Bring a flashlight with red light, which is easier on the eyes."
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "A wide angle and the [[apertura|aperture]] as wide open as possible, for example f/2.8 or wider: more light gets in and more sky fits.",
-        "High [[iso|ISO]]: start around 1600 and go up to about 3200 or 6400 if you need to.",
-        "A [[velocidad|shutter speed]] of about 10 to 20 seconds. Longer, and the stars come out as streaks, sooner still with a less wide lens.",
-        "[[raw|RAW]], to adjust the [[balance-de-blancos|white balance]] afterwards (more in “RAW and color”)."
-      ]
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "On a clear night, far from the lights, put the camera on a tripod with a wide angle and ISO 3200, focus by hand on the brightest star using the zoom, and take a photo of about 15 seconds. Zoom in: are the stars dots or streaks? If they're streaks, shorten the time. With your phone, use night mode, rested on something."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Don't trust the screen"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "In the dark the screen looks brighter than the photo really is. Lower its brightness and look at the [[histograma|histogram]]: if everything is pushed against the left, there isn't enough light. More in “Metering and checking the light”."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "With a phone"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "On many phones, night mode works as a long exposure (and some have an astro mode for the starry sky): rest the phone or use a tripod, find a dark place and don't touch it while it captures, as in “The phone: tap, low light and zoom”."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Related: “Sunset and sunrise”, “Focusing: auto and manual” and “Lenses, hood and UV filter”."
+      "texto": "Related: “Stars”."
     }
   ]
 }

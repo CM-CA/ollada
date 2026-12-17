@@ -221,31 +221,47 @@ prueba("lecciones: La luna (nivel medio, nueva: medir solo la luna, ajustes de p
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: Noche y larga exposición (fotografía nocturna, astrofotografía y larga exposición y filtros, en una sola)", () => {
-  const texto = unida(cargarDatos().lecciones.porId["fotografia-nocturna"], "Noche y larga exposición", ["largaexp", "nocturna", "astro"], "todos", MARCAS);
-  // Larga exposición y filtros ND
-  [/trípode/i, /temporizador/i, /disparador remoto/i, /ISO/, /apertura/i, /modo manual/i, /Bulb/, /30 segundos/i, /filtro ND/i, /pasos/i, /1\/8 s/, /8 s/, /sedoso/i, /estelas?/i,
-  // De noche
-    /ISO alto/, /ISO lo más bajo posible/i, /f\/8/, /f\/11/, /duplicarse/i, /prueba/i, /histograma/i, /brillo/i, /autoenfoque/i, /enfoque manual/i, /amplía/i,
-  // Estrellas
-    /lejos de las luces/i, /despejad/i, /luna nueva/i, /gran angular/i, /f\/2,8/, /1600/, /6400/, /rayitas/i, /estrella más brillante/i, /zoom digital/i, /más pequeño/i, /no vuelvas a tocar/i, /RAW/, /balance de blancos/i, /luz roja/i,
-  // Móvil y remisiones
-    /en muchos móviles/i, /modo noche/i, /modo astro/i, /El móvil: tocar, luz baja y zoom/, /Medir la luz y comprobarla/, /RAW y color/, /Atardecer y amanecer/, /Enfocar: automático y a mano/, /Objetivos, parasol y filtro UV/
+// Tanda 4 de la ruta (17 dic 2026): el nivel experto, primera parte. «Noche y larga exposición» se parte en Noche (el tiempo largo, de noche y de día)
+// y «Estrellas» (`astrofotografia`, que vuelve como lección propia)
+prueba("lecciones: Noche y larga exposición (nivel experto: lo que se mueve se difumina, lo imprescindible, la prueba rápida y la final, los filtros ND de día y los fallos; las estrellas, a su lección)", () => {
+  const l = cargarDatos().lecciones.porId["fotografia-nocturna"];
+  const texto = conPlantilla(l, { titulo: "Noche y larga exposición", nivel: "controlo", dibujos: ["largaexp", "nocturna"], sigue: "Estrellas" });
+  [/sedoso/i, /estelas/i, /desaparecer/i, /nítido/i, /trípode/i, /temblor/i, /disparador remoto/i, /temporizador/i, /ISO lo más bajo posible/i, /f\/8/, /f\/11/, /luces fuertes se convierten en estrellas/i,
+    /modo manual/i, /Bulb/, /30 segundos/i,
+    /ISO alto/, /grano/i, /encuadre/i, /duplicarse/i, /autoenfoque/i, /a mano/i, /lupa/i, /luz lejana/i, /pasa a manual/i,
+    /filtro ND/i, /pasos/i, /1\/8 s/, /8 s/, /de 3 a 6/, /10 o más/, /pleno sol/i, /nublado/i, /atardecer/i, /filtro más fuerte/i,
+    /movida/i, /quemada/i, /no bajaste el ISO/i, /brillo/i, /histograma/i, /izquierda/i,
+    /en muchos móviles/i, /modo noche/i, /«Enfocar: automático y a mano»/, /«El móvil: tocar, luz baja y zoom»/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(!/batería|vista nocturna/i.test(texto), "lo que tiene una sola fuente se queda fuera (batería, vista nocturna)");
-  assert.ok(!/regla de los 500|regla de los 600|NPF|dos segundos|ojos se adaptan|adaptación/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista)");
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, "fotografia-nocturna"), "2026-12-14", idioma);
+  assert.ok(!/Vía Láctea|luna nueva|f\/2,8|rayitas|luz roja|modo astro|estrella más brillante/i.test(texto), "las estrellas tienen su lección (solo se citan, para seguir)");
+  assert.ok(!/batería|vista nocturna|regla de los|NPF|difracción|polarizador/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (batería, vista nocturna, difracción)");
+  assert.equal(veces(texto, /histograma/i), 1, "el histograma sale una sola vez");
 });
 
-prueba("lecciones: «Sol, luna y noche» reúne Atardecer y amanecer, La luna y Noche y larga exposición, para todos; la astrofotografía y la larga exposición siguen dentro de Noche", () => {
+prueba("lecciones: Estrellas (nivel experto, nueva: un cielo oscuro, la cámara quieta y enfocada en una estrella, los ajustes y qué hacer si sale mal; con el móvil)", () => {
+  const l = cargarDatos().lecciones.porId["astrofotografia"];
+  const texto = conPlantilla(l, { titulo: "Estrellas", nivel: "controlo", dibujos: ["astro"] });
+  [/cielo oscuro/i, /lejos de las luces/i, /despejada/i, /pronóstico/i, /luna nueva/i, /Hoy/, /Vía Láctea/, /luz roja/i,
+    /trípode/i, /disparador remoto/i, /temporizador/i, /autoenfoque/i, /a mano/i, /estrella más brillante/i, /planeta/i, /lupa/i, /más pequeño/i, /sin tocar el aro/i,
+    /gran angular/i, /f\/2,8/, /1600/, /3200/, /6400/, /modo manual/i, /10 a 20 segundos/i, /rayitas/i, /menos ancho/i, /RAW/, /balance de blancos/i,
+    /ampliada/i, /acorta el tiempo/i, /manchas/i, /sube el ISO/i,
+    /en muchos móviles/i, /modo noche/i, /modo astro/i, /apoya el móvil/i, /«Enfocar: automático y a mano»/, /«RAW y color»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/regla de los|NPF|dos segundos|se adapta|adaptación|hiperfocal|microfibra|batería|momento del año/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista, hiperfocal)");
+  assert.ok(!/filtro ND|Bulb|sedoso/i.test(texto), "la larga exposición tiene su lección");
+  // La lección que la sigue en la ruta, «El encuadre: distancia, altura y formato», llega en la tanda 5: hasta entonces termina en su «Pruébalo hoy»
+  assert.equal(l.bloques.at(-1).tipo, "pruebalo", "sin «Para seguir» hasta que exista la siguiente lección de la ruta");
+});
+
+prueba("lecciones: «Sol, luna y noche» lleva Noche y Estrellas por separado, todas para todos, y Estrellas existe en todos los idiomas", () => {
   const { indice, porId } = cargarDatos().lecciones;
-  const g = (id) => indice.grupos.find((x) => x.id === id);
-  assert.deepEqual(g("cielo").lecciones, ["atardecer-y-amanecer", "fotografiar-la-luna", "fotografia-nocturna"]);
-  g("cielo").lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
+  const g = indice.grupos.find((x) => x.id === "cielo");
+  assert.deepEqual(g.lecciones, ["atardecer-y-amanecer", "fotografiar-la-luna", "fotografia-nocturna", "astrofotografia"]);
+  g.lecciones.forEach((id) => assert.equal(porId[id].para, "todos", id));
   for (const idioma of ["es", "en"]) {
     const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
-    assert.ok(ids.includes("fotografiar-la-luna"), idioma + ": La luna existe");
-    ["astrofotografia", "larga-exposicion-y-filtros"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " aún no existe"));
+    assert.ok(ids.includes("astrofotografia"), idioma + ": Estrellas existe");
+    assert.ok(!ids.includes("larga-exposicion-y-filtros"), idioma + ": la larga exposición sigue dentro de Noche");
   }
 });
 

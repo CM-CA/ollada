@@ -1,0 +1,69 @@
+{
+  "id": "astrofotografia",
+  "titulo": "Stars",
+  "resumen": "Where and when to go, how to focus on a star and which settings make them come out as dots, with a camera and with a phone.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "astro",
+      "alt": "Two drawings of the same starry sky over a hill. On the left, with a short shutter speed, the stars come out as dots: 1, short time. On the right, with a long shutter speed, the stars come out as streaks: 2, long time."
+    },
+    {
+      "tipo": "idea",
+      "texto": "To photograph the stars you need three things: a dark sky, a camera that doesn't move and a shutter speed that doesn't turn them into streaks."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "A dark sky"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Find a place far from the city lights and a clear night: check the forecast before you go out. It's best near the new moon, when there is no moonlight; Today tells you when the moon is barely visible. Under a very dark sky you can even capture the Milky Way. Bring a flashlight with red light, which is easier on the eyes."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The camera, still and in focus"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Put the camera on a tripod and shoot with a remote release or the [[disparador|timer]], so you don't touch it. With stars, autofocus gets lost, so switch to [[enfoque-manual|manual focus]]: point at the brightest star you can see (a planet or the moon works too), magnify it with the screen magnifier and turn the ring until it is the smallest point of light you can get. Then frame without touching the ring. How to focus by hand, in “Focusing: auto and manual”."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The settings"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "A wide angle and the [[apertura|aperture]] as wide open as possible, for example f/2.8 or wider: more light gets in and more sky fits.",
+        "Manual mode and a [[velocidad|shutter speed]] of about 10 to 20 seconds. Longer, and the stars come out as streaks, sooner still with a less wide lens.",
+        "High [[iso|ISO]], because the time can't get any longer: start around 1600 and go up to about 3200 or 6400 if you need to.",
+        "[[raw|RAW]], to adjust the [[balance-de-blancos|white balance]] afterwards (more in “RAW and color”)."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it goes wrong"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Look at the photo magnified on the screen. If the stars are streaks, shorten the time or use a wider lens. If they are blobs instead of dots, the focus is off: do it again on the brightest star. If it comes out almost black, raise the ISO."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Many phones have a night mode, and some an astro mode, that capture the starry sky. Rest the phone or put it on a tripod, in a dark place, and don't touch it while it captures."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "On a clear night, far from the lights, put the camera on a tripod with the wide angle, the aperture wide open and ISO 3200. Focus by hand on the brightest star and take a photo of about 15 seconds. Zoom in: are the stars dots or streaks? If they're streaks, shorten the time. With your phone, use night mode, rested on something."
+    }
+  ]
+}

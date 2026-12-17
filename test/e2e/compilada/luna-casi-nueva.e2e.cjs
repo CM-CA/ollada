@@ -48,11 +48,11 @@ ejecutar("luna-casi-nueva", async ({ b, base }) => {
     ok(!(await hay(p, "#receta")) && !(await hay(p, "details.receta")), "no hay receta");
     ok(!(await hay(p, "#panel .consejo")), "no hay consejo de fase («buena para una luna fina…»)");
     ok(await hay(p, "#sinLuna"), "hay un enlace a una lección");
-    ok((await p.locator("#sinLuna").getAttribute("href")) === "#/aprender/fotografia-nocturna", "el enlace va a Noche y larga exposición: " + await p.locator("#sinLuna").getAttribute("href"));
-    ok(/Esta noche, mejor las estrellas/.test(await texto(p, "#sinLuna")) && /Noche y larga exposición/.test(await texto(p, "#sinLuna")), "el enlace dice qué es: " + await texto(p, "#sinLuna"));
+    ok((await p.locator("#sinLuna").getAttribute("href")) === "#/aprender/astrofotografia", "el enlace va a la lección de las estrellas: " + await p.locator("#sinLuna").getAttribute("href"));
+    ok(/Esta noche, mejor las estrellas/.test(await texto(p, "#sinLuna")) && /Estrellas · \d+ min/.test(await texto(p, "#sinLuna")), "el enlace dice qué es: " + await texto(p, "#sinLuna"));
     ok(/Sale/.test(await texto(p, "dl.sale")), "la hora de salida y de puesta se siguen viendo");
     await p.click("#sinLuna"); await p.waitForSelector("h1, h2");
-    ok(/#\/aprender\/fotografia-nocturna$/.test(p.url()), "al pulsarlo se abre la lección: " + p.url());
+    ok(/#\/aprender\/astrofotografia$/.test(p.url()) && /^Estrellas$/.test((await texto(p, "h1")).trim()), "al pulsarlo se abre «Estrellas»: " + p.url());
     ok(p.errores.length === 0, "sin errores en consola: " + p.errores.join(" | "));
     await ctx.close();
   }
