@@ -1,87 +1,91 @@
 {
   "id": "modos-de-medicion",
   "titulo": "Metering and checking the light",
-  "resumen": "Which part of the photo the camera measures and how to check with the histogram that the light is what you want.",
+  "resumen": "Which part of the photo the camera measures, how to correct it with exposure compensation and how to check with the histogram that the light is what you want.",
   "minutos": 6,
   "para": "camara",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "medicion",
-      "alt": "Three photos of the same scene, a backlit person, with the area the camera measures marked. On the left, evaluative metering measures the whole scene: 1, evaluative. In the middle, center-weighted metering gives more weight to the center of the image: 2, center. On the right, spot metering measures just one small point, on the face: 3, spot.",
-      "pie": "1 Evaluative: the whole scene. 2 Center: the center counts more. 3 Spot: one small point."
+      "alt": "Three photos of the same scene, a backlit person, with the area the camera measures marked. On the left, evaluative metering measures the whole scene: 1, evaluative. In the middle, center-weighted metering gives more weight to the center of the image: 2, center. On the right, spot metering measures just one small point, on the face: 3, spot."
     },
     {
       "tipo": "idea",
-      "texto": "Metering decides which part of the photo drives the exposure calculation. Evaluative is fine almost always; change it when the subject and the background have very different light."
+      "texto": "The camera meters the light so that everything comes out as a middle tone. With very bright or very dark scenes it gets it wrong: correct it with [[compensacion|exposure compensation]] and check it with the [[histograma|histogram]]."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Which part of the photo it measures"
+      "texto": "What the meter does"
     },
     {
       "tipo": "parrafo",
-      "texto": "The camera measures the light and tries to make the scene come out a middle gray. The [[medicion|metering]] mode tells it which part of the frame to measure and how much each part counts. Each brand names them its own way."
+      "texto": "The camera measures the light in the scene and chooses the exposure so that it comes out as a middle gray. It's almost always right, but it doesn't know what you're photographing: snow looks too bright to it, so it darkens it and makes it gray; something very dark looks short of light to it, so it brightens it too much."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Which part it measures: metering modes"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The [[medicion|metering]] mode says which part of the frame the camera measures and how much each part counts. Each brand names them its own way:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Evaluative (or matrix): it measures the whole scene at once and is usually the default. It works for almost everything, but gets fooled by very bright or very dark scenes.",
-        "Center-weighted: it gives more weight to the center of the image. It suits a centered subject, like a portrait.",
-        "Spot: it measures just one small point, which on many cameras follows the focus point. It is the most precise: use it when the subject and the background have very different light, like the moon in a dark sky or a backlit face. But everything else can come out very bright or very dark.",
-        "Partial: like spot, but with a somewhat bigger area. Not every camera has it."
+        "Evaluative (or matrix): measures the whole scene at once and is usually the default. It works for almost everything.",
+        "Center-weighted: gives more weight to the center. It works well with a centered subject, like a portrait.",
+        "Spot: measures only a small point, which on many cameras follows the focus point. It's useful when the subject and the background have very different light, like a backlit face or the moon in a dark sky. Put the point on what you want well exposed, lock the exposure with [[bloqueo-ae-af|AE/AF Lock]] and frame.",
+        "Partial: like spot, but with a slightly larger area. Not every camera has it."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "How to use spot"
+      "texto": "Correcting it: exposure compensation"
     },
     {
       "tipo": "parrafo",
-      "texto": "Put the point on what you want well exposed, lock the exposure with the [[bloqueo-ae-af|AE/AF lock]] and frame as you like."
+      "texto": "Exposure compensation asks the camera for a brighter or darker photo than the one it measures. You change it with the button or dial marked +/-, in stops of light and thirds of a stop. It works in Av, Tv and P; in M it does nothing, except with auto ISO."
     },
     {
-      "tipo": "subtitulo",
-      "texto": "When it gets it wrong"
+      "tipo": "lista",
+      "items": [
+        "Snow, sand or a white wall: +1, or up to +2.",
+        "A dark subject on a dark background: -1.",
+        "A sunset: -1, or down to -2 if the sun's disk comes out big and white."
+      ]
     },
     {
       "tipo": "parrafo",
-      "texto": "The meter wants a middle gray: snow comes out gray and something very dark comes out too bright. Fix it with [[compensacion|compensation]]: raise the exposure with snow and lower it with dark things. Metering only decides where the calculation comes from; compensation corrects it."
+      "texto": "When you're done, go back to 0: the compensation stays set and spoils the next photos."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Check it with the histogram"
+      "texto": "Checking it with the histogram"
     },
     {
       "tipo": "dibujo",
       "id": "histograma",
-      "alt": "Three histograms side by side. 1, dark: the bars pile up against the left and the first one is cut off at the edge. 2, balanced: the bars form a hill in the middle without touching the edges. 3, bright: the bars pile up against the right and the last one is cut off at the edge. Under each graph, shadows on the left and lights on the right.",
-      "pie": "1 Pushed left: dark photo. 2 Spread out, no cut-offs. 3 Pushed right: bright photo. On the left, the shadows; on the right, the lights (highlights)."
-    },
-    {
-      "tipo": "idea",
-      "texto": "The [[histograma|histogram]] tells you whether a photo has too little or too much light, and neither the screen's brightness nor the light around you can fool it."
+      "alt": "Three histograms side by side. 1, dark: the bars pile up against the left and the first one is cut off at the edge. 2, balanced: the bars form a hill in the middle without touching the edges. 3, bright: the bars pile up against the right and the last one is cut off at the edge. Under each graph, shadows on the left and lights on the right."
     },
     {
       "tipo": "parrafo",
-      "texto": "Press the info button several times (Info, Display or DISP, depending on the camera) until it appears. You'll see it when you review a photo and, on many cameras, in live view before you shoot; if you can't find it, check your camera's manual. It is a graph of hills: from left to right it goes from the darkest tones (the shadows) to the lightest (the highlights), with the midtones in the middle. Where the hill is taller, more of the photo has that tone."
+      "texto": "The histogram tells you whether the photo is short of light or has too much, and neither the screen brightness nor the light around you fools it. Press the info button (Info, Display or DISP, depending on the camera) several times until it appears: you'll see it when reviewing the photo and, on many cameras, also in live view. If you can't find it, check your camera's manual."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "It's a graph of mountains: from left to right it goes from darkest, the shadows, to brightest, the highlights. Where the mountain is highest, there is more of the photo in that tone."
     },
     {
       "tipo": "lista",
       "items": [
-        "Pushed to the left: the photo is dark and lacks light. Pushed to the right: it is bright and has too much.",
-        "Cut off at an edge: detail has been lost. On the right, blown highlights: white areas with no detail; on the left, shadows that turn solid black.",
-        "There is no one correct shape: a night scene leans left and a sunny beach leans right, and both can be fine. What matters is not losing detail where you want it."
+        "Pushed to the left: the photo is dark. Pushed to the right: it's bright.",
+        "Cut off against an edge: detail has been lost. On the right, blown-out highlights, white areas with no detail; on the left, shadows that turn black.",
+        "There is no correct shape: a night scene leans left and a sunny beach, right. What matters is not losing detail where you want it.",
+        "To correct it, move the compensation: toward - if it's cut off on the right and toward + if it's cut off on the left. Take another photo and watch how the graph moves."
       ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "How to fix it"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "If it is cut off on the right, there is too much light: use negative [[compensacion|exposure compensation]], a faster shutter speed, a smaller aperture (a higher f-number) or a lower ISO. If it is cut off on the left, do the opposite: positive compensation, a slower shutter speed, a wider aperture or a higher ISO. Each has its price, as in “Shooting modes and manual”. Change one setting, take another photo and watch how the graph moves."
     },
     {
       "tipo": "subtitulo",
@@ -89,19 +93,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The screen changes with its brightness and the light around you: in the sun a well-exposed photo looks dark and, at night, bright. The histogram doesn't change with any of that, so trust it to decide whether there is too little or too much light. Use the screen to compose and focus."
+      "texto": "The screen changes with its brightness and with the light around it: in the sun, a well-exposed photo looks dark and, at night, bright. The histogram doesn't change with that, so trust it to decide whether light is missing or left over, and trust the screen to frame and focus."
     },
     {
       "tipo": "subtitulo",
-      "texto": "On a phone"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "Tapping the screen measures at that point: see “The phone: tap, low light and zoom”. On some phones the histogram shows in the camera itself, and there are manual camera apps that include it."
+      "texto": "Tapping the screen meters at that point, and the brightness slider that appears is exposure compensation. On some phones, the histogram shows up in the camera's Pro mode. More in “The phone: tap, low light and zoom”."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Put someone in backlight and turn the histogram on. Take one photo with evaluative and another with spot on their face, and compare the photo and where the graph goes in each. Then, in the same scene, try compensation at 0 and at −1 and watch how it shifts."
+      "texto": "Put someone in backlight and turn on the histogram. Take one photo with evaluative metering and another with spot metering on their face, and compare the photo and which way the graph moves."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Focusing: auto and manual”."
     }
   ]
 }

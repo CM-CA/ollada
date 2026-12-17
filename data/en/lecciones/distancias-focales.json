@@ -4,65 +4,53 @@
   "resumen": "What the millimeters on a lens mean, which one to use, and when a lens hood and a UV filter are worth it.",
   "minutos": 5,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "focales",
-      "alt": "Three photos of the same scene, taken from the same spot with different focal lengths. On the left, 24 mm, wide angle: you see lots of the scene and the person is small: 1, wide angle. In the middle, 50 mm, standard: you see it as the eye does: 2, standard. On the right, 200 mm, telephoto: you see only part of the scene, bigger: 3, telephoto.",
-      "pie": "1 24 mm, wide angle: lots of scene. 2 50 mm, standard: like the eye. 3 200 mm, telephoto: far things, closer."
+      "alt": "Three photos of the same scene, taken from the same spot with different focal lengths. On the left, 24 mm, wide angle: you see lots of the scene and the person is small: 1, wide angle. In the middle, 50 mm, standard: you see it as the eye does: 2, standard. On the right, 200 mm, telephoto: you see only part of the scene, bigger: 3, telephoto."
     },
     {
       "tipo": "idea",
-      "texto": "The [[distancia-focal|focal length]], in millimeters, decides how much of the scene fits: the smaller the number, the wider the view; the bigger, the closer everything looks."
+      "texto": "The millimeters of a lens decide how much of the scene goes into the photo; where you stand decides the perspective."
     },
     {
       "tipo": "subtitulo",
-      "texto": "The numbers"
+      "texto": "What the millimeters mean"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The [[distancia-focal|focal length]], in millimeters, tells you how much of the scene the lens takes in: the lower the number, the wider the view; the higher, the closer everything looks."
     },
     {
       "tipo": "lista",
       "items": [
-        "Wide angle (for example, 24 mm): it takes in lots of scene. It suits landscapes, buildings, interiors and groups.",
-        "Standard (around 50 mm): it looks like what the eye sees. It works for almost everything.",
-        "Telephoto (from about 70 or 85 mm up, for example 200 mm): it brings far things closer. It suits portraits (85 mm), sports and wildlife."
+        "Wide angle (for example, 24 mm): takes in a lot of the scene. Good for landscapes, buildings, interiors and groups.",
+        "Standard (around 50 mm): similar to what the eye sees. Works for almost everything.",
+        "Telephoto (from about 70 or 85 mm up, for example 200 mm): brings distant things closer. Good for portraits (85 mm), sports and animals."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "What changes and what doesn't"
+      "texto": "You set the perspective"
     },
     {
       "tipo": "parrafo",
-      "texto": "Perspective depends on where you stand, not on the lens. With a wide angle you get close to the subject and perspective gets exaggerated: faces up close look distorted. With a telephoto you step back, and the background looks bigger and closer to the subject, and it comes out blurrier with the same aperture."
+      "texto": "Perspective depends on where you stand, not on the lens. With a wide angle you get close to the subject and the perspective is exaggerated: what's near comes out huge and faces up close get distorted. With a telephoto you step back, and the background looks bigger and closer to the subject, and comes out blurrier at the same aperture."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Zoom or prime"
+      "texto": "Zoom or prime, and sensor size"
     },
     {
       "tipo": "parrafo",
-      "texto": "A zoom (for example, 24 to 105 mm) changes focal length without changing lenses. A prime has only one, is usually lighter and faster, and makes you move to frame."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Your sensor counts"
+      "texto": "A zoom, for example 24 to 105 mm, changes focal length without changing lenses. A prime has only one: it's usually lighter and brighter, and it makes you move to frame."
     },
     {
       "tipo": "parrafo",
-      "texto": "The numbers above are for full frame (the big sensor). With a smaller sensor, the same lens takes in less: a 50 mm looks like a 75 or 80 mm. That is the crop factor; look for the “full-frame equivalent”."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "On a phone"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "The 0.5x, 1x, 2x or 3x numbers on a phone are lenses with different focal lengths. On many phones they change from one model to another: see “The phone: tap, low light and zoom”."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Pick a spot and don't move. Take one photo with the wide end of the zoom and another with the long end. Then take the wide one again, moving closer until the subject is the same size, and compare the background."
+      "texto": "The numbers above are for full frame, the large sensor. With a smaller sensor, the same lens takes in less: a 50 mm looks like a 75 or 80 mm. That's the crop factor; look for the “full-frame equivalent”."
     },
     {
       "tipo": "subtitulo",
@@ -71,20 +59,15 @@
     {
       "tipo": "dibujo",
       "id": "parasol",
-      "alt": "Two lenses seen from the side, with an arrow of light arriving from above and from the side. Without a hood, that light reaches the front glass and gets inside the lens. With a hood, the side light is cut off before it reaches the glass, and only the light coming from the front gets in.",
-      "pie": "Without a hood, side light reaches the glass. With a hood, it is cut off sooner."
-    },
-    {
-      "tipo": "idea",
-      "texto": "A lens hood is usually a good idea. A UV filter is only worth it if the place is hard on your lens, and at night, with lights or the moon, it's best to try without it."
+      "alt": "Two lenses seen from the side, with an arrow of light arriving from above and from the side. Without a hood, that light reaches the front glass and gets inside the lens. With a hood, the side light is cut off before it reaches the glass, and only the light coming from the front gets in."
     },
     {
       "tipo": "parrafo",
-      "texto": "The [[parasol|lens hood]] cuts the light that arrives from the side, from outside the frame, like the sun's when it is low. With less stray light inside the lens there are fewer reflections and the photo comes out with more contrast, less washed out. It can also cushion a knock and protects the glass from drops and fingers."
+      "texto": "The [[parasol|lens hood]] blocks light coming from the side, from outside the frame, like the sun when it's low. With less stray light inside the lens there are fewer reflections, and the photo comes out with more contrast, less washed out. It also cushions a knock and protects the glass from drops and fingers."
     },
     {
       "tipo": "parrafo",
-      "texto": "What it doesn't do: if the sun is inside the photo, the hood can't cut it off. And if you want the sun's reflection as an effect, take it off."
+      "texto": "What it doesn't do: if the sun is inside the photo, it can't block it. And if you want the sun's flare as an effect, take it off."
     },
     {
       "tipo": "subtitulo",
@@ -92,27 +75,27 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "With film, the [[filtro-uv|UV filter]] was used to filter ultraviolet light; on a digital camera it's no longer needed. Today it is mostly protection for the glass against scratches, dust, sand and splashes; against a hard knock it helps little."
+      "texto": "With film, the [[filtro-uv|UV filter]] filtered out ultraviolet light; on a digital camera it's no longer needed. Today it's mainly protection for the glass against scratches, dust, sand and splashes; against a hard knock it doesn't help much."
     },
     {
       "tipo": "parrafo",
-      "texto": "And it has a price: an extra piece of glass in front of the lens can add “ghost” reflections when there is a very bright light in the frame, like a street lamp or the moon in a dark sky. Cheap filters do it more."
+      "texto": "And it has a price: one more piece of glass in front of the lens can add “ghost” reflections when there's a very bright light in the frame, like a street lamp or the moon in a dark sky. So put it on at the beach, in the desert or wherever there's dust or splashes, and at night, with lights or the moon in the frame, try without it."
     },
     {
       "tipo": "subtitulo",
-      "texto": "When they're worth it"
+      "texto": "With your phone"
     },
     {
-      "tipo": "lista",
-      "items": [
-        "Lens hood: almost always, if it's the one for your lens.",
-        "UV filter: at the beach, in the desert or wherever there is sand, dust or splashes.",
-        "At night, with the moon, a planet or lights in the frame: try without the filter."
-      ]
+      "tipo": "parrafo",
+      "texto": "On many phones, the numbers 0.5x, 1x, 2x or 3x are lenses with different focal lengths: 0.5x is a wide angle and 2x or 3x, a short telephoto. Which ones you have changes from model to model: more in “The phone: tap, low light and zoom”."
     },
     {
       "tipo": "pruebalo",
-      "texto": "If you have a UV filter and there is a moon tonight, take two photos of it: one with the filter and one without. See whether any strange reflection appears near the moon."
+      "texto": "Pick a spot and don't move. Take one photo at the wide end of the zoom and another at the long end. Then get closer with the wide end until the subject is the same size as with the long end, and compare the background."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Difficult light: backlight, silhouettes and flash”."
     }
   ]
 }

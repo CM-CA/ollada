@@ -1,0 +1,96 @@
+{
+  "id": "edicion-basica",
+  "titulo": "Editar tus fotos",
+  "resumen": "Qué tocar al editar y en qué orden, cuándo parar y un ejemplo: un retrato en Snapseed, en el móvil.",
+  "minutos": 5,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "edicion",
+      "alt": "Dos dibujos de la misma foto. En el primero (1), antes: el horizonte torcido y mucho aire alrededor. En el segundo (2), después: el horizonte recto y el encuadre cerrado, con las marcas del recorte en las esquinas."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Editar es acabar el trabajo que empezó la cámara, no arreglar una foto mala: pocos ajustes, de uno en uno y con poca fuerza."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Antes de empezar"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Edita siempre una copia, para no perder la original. Y si disparaste en [[raw|RAW]], tienes mucho más margen para recuperar luces y sombras: más en «RAW y color»."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un orden que funciona"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Recorta y endereza el horizonte.",
+        "Ajusta la exposición general mirando el [[histograma|histograma]].",
+        "Baja las luces si hay zonas quemadas y sube las sombras si hay zonas muy oscuras.",
+        "Contraste y color: un poco de contraste, y el [[balance-de-blancos|balance de blancos]] si la foto sale azul o naranja. Con la saturación, poco.",
+        "La nitidez, al final y solo un poco."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo parar"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si ves halos alrededor de los bordes, colores que no existen o la piel naranja, retrocede. Compara con la original y quédate con lo que se vea natural; mírala también en otra pantalla."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Cuando una foto te quede como quieres, guarda esos ajustes como preajuste («preset») y úsalo en las demás: tus fotos tendrán un aspecto coherente."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "En el móvil: Snapseed"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Snapseed es una app de edición de Google, gratuita, para Android y iPhone. Abre JPG y RAW, y su edición no es destructiva: guarda los pasos y puedes volver a cambiarlos. Los nombres de las herramientas y de los menús cambian según el móvil y la versión: si no encuentras una, búscala por lo que hace."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Dentro de una herramienta, desliza el dedo hacia arriba o hacia abajo para elegir el ajuste, y hacia los lados para cambiar su valor."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un ejemplo: editar un retrato"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Es un orden de trabajo, no una receta: cuánto tocar depende de tu foto, y en un retrato lo que más se nota es la piel y los ojos. Abre la foto en Snapseed y ve a las herramientas:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Recortar y girar: endereza la foto (una cabeza o un horizonte torcidos sin querer se notan mucho) y recorta para que la cara quede donde quieres.",
+        "Ajustar (en otras versiones, «Ajustar imagen» o «Mejorar foto»): lo primero es la luz de la cara. Sube un poco las sombras si queda oscura y baja las luces si hay zonas quemadas. Si la piel sale naranja o azulada, mueve la calidez poco a poco hasta que parezca la de verdad.",
+        "Selectivo: pon un punto en las ojeras, o en la parte de la cara que haya quedado oscura, y sube el brillo muy poco, solo ahí. Si te pasas, la mirada queda rara.",
+        "Retrato (en algunas versiones, «Mejora de caras»): «Suavizar piel» uniforma la textura, «Aclarar ojos» los aclara y les da nitidez, y «Destacar rostro» ilumina la cara y oscurece lo de alrededor. Quédate corto: pasarse deja la piel como de porcelana y un brillo artificial en los ojos. Deja «Destacar rostro» a cero si la cara ya estaba bien iluminada.",
+        "Compara con la original antes de guardar: ¿se sigue viendo la textura de la piel y la persona se reconoce? Guarda una copia en vez de sobrescribirla."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si abres un RAW, empieza por «Revelado RAW»: ahí están los ajustes básicos, como la exposición, el contraste, las luces, las sombras y la temperatura de color."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Coge un retrato tuyo, o de otra persona con su permiso, ábrelo en Snapseed o en tu editor y sigue el orden con poca fuerza. Antes de guardar, compáralo con la original: si la piel parece de plástico o los ojos brillan de más, retrocede."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «RAW y color»."
+    }
+  ]
+}

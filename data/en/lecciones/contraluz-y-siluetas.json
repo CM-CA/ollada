@@ -1,28 +1,28 @@
 {
   "id": "contraluz-y-siluetas",
   "titulo": "Difficult light: backlight, silhouettes and flash",
-  "resumen": "What to do when the light comes from behind, and when (and how) to use flash.",
+  "resumen": "What to do when the light comes from behind, see the subject or make a silhouette, and when (and how) to use fill flash.",
   "minutos": 4,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "contraluz",
-      "alt": "Two photos of a person with the sun behind them. On the left, the light is measured for the subject: the person looks fine, but the sky turns white, blown out: 1, for the subject. On the right, it is measured for the sky: the sky keeps its colors and the person becomes a dark silhouette: 2, for the sky.",
-      "pie": "1 Measured for the subject: visible, but the sky blows out. 2 Measured for the sky: dark silhouette and colorful sky."
+      "alt": "Two photos of a person with the sun behind them. On the left, the light is measured for the subject: the person looks fine, but the sky turns white, blown out: 1, for the subject. On the right, it is measured for the sky: the sky keeps its colors and the person becomes a dark silhouette: 2, for the sky."
     },
     {
       "tipo": "idea",
-      "texto": "With the light behind the subject, the camera gets confused: you decide whether you want to see the subject or the sky."
+      "texto": "With the light behind the subject, the camera can't save both the subject and the sky: you decide which one you want to see, or give the subject some light."
     },
     {
       "tipo": "subtitulo",
-      "texto": "What happens"
+      "texto": "What happens in backlight"
     },
     {
       "tipo": "parrafo",
-      "texto": "When the light comes from behind, the camera measures the bright background and the subject comes out much darker. You have two paths: expose for the subject (the sky goes white, blown out) or expose for the sky (the subject becomes a silhouette)."
+      "texto": "When the light comes from behind, the background is much brighter than the subject, and the camera, which meters the whole scene, leaves the subject much darker. With the sun low, at sunrise or sunset, backlight is stronger and more dramatic. You have two paths: expose for the subject, and the sky turns white, or expose for the sky, and the subject becomes a silhouette."
     },
     {
       "tipo": "subtitulo",
@@ -31,10 +31,9 @@
     {
       "tipo": "lista",
       "items": [
-        "Measure on their face with spot [[medicion|metering]]; on many phones, tap their face on the screen.",
-        "Or raise the exposure [[compensacion|compensation]], for example +1 or +2: the subject gets brighter, but so does the background.",
-        "Bounce light onto the subject with a reflector (or something white that works as one) or add a gentle flash: it fills their shadows.",
-        "Put on the [[parasol|lens hood]] so the sun doesn't add haze or light spots to the photo."
+        "Meter on their face with spot [[medicion|metering]].",
+        "Or raise [[compensacion|exposure compensation]], for example +1 or +2: the subject gets brighter, but so does the background.",
+        "Or give them light back with a reflector, with something white that works as one or with fill flash: then you don't have to blow out the sky."
       ]
     },
     {
@@ -45,55 +44,31 @@
       "tipo": "lista",
       "items": [
         "Put the subject in front of something very bright, like a sunset sky.",
-        "Measure on the sky; on many phones, tap the sky and lower the brightness.",
-        "Pick a clear shape and keep figures apart so they don't merge. A simple background, like a clear sky, leaves the shape alone.",
-        "If it isn't black enough, lower the exposure a little more."
+        "Meter on the sky, or lower the compensation until the sky has color.",
+        "Choose a clear shape and separate the figures so they don't merge. A simple background, like a clear sky, leaves the shape on its own.",
+        "If it isn't black enough, darken it a little more."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "When it shows most"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "With a low sun, at sunrise or sunset, backlight is stronger and more dramatic. With a high sun it is less noticeable."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "At sunset, put someone (or an object) with the sun behind them. Take one photo measuring on their face and another measuring on the sky. Compare."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Flash: when yes"
+      "texto": "Fill flash"
     },
     {
       "tipo": "dibujo",
       "id": "flash",
-      "alt": "Two drawings of a person with flash. In the first (1), direct flash: the light goes straight at the person, looks flat and the shadow falls hard behind. In the second (2), bounced flash: the light goes to the ceiling and comes back soft, with a diffuse shadow.",
-      "pie": "1 Direct: flat light and hard shadow. 2 Bounced: soft light."
+      "alt": "Two drawings of a person with flash. In the first (1), direct flash: the light goes straight at the person, looks flat and the shadow falls hard behind. In the second (2), bounced flash: the light goes to the ceiling and comes back soft, with a diffuse shadow."
     },
     {
-      "tipo": "idea",
-      "texto": "Flash is not only for when you can't see anything: it fills shadows, and it almost always looks better if it doesn't point straight at the face."
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Backlight: with someone in front of a window, a soft flash brightens the face without changing the background.",
-        "At night and up close, with a person: it looks better with a shutter speed that isn't too short, so some of the background shows too.",
-        "In a dark room, if you have no other light."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "When no"
+      "tipo": "parrafo",
+      "texto": "Flash isn't only for when you can't see anything: it fills in shadows, and it almost always looks better if it doesn't point straight at the face."
     },
     {
       "tipo": "lista",
       "items": [
-        "From far away: the built-in flash or a phone's only reaches a few metres.",
-        "In museums, at concerts and wherever it is forbidden.",
-        "Against glass or a mirror: the reflection spoils it."
+        "Yes: with someone in backlight, in front of a window or the sun. A soft flash brightens their face without changing the background.",
+        "Yes: at night and up close with a person, better with a shutter speed that isn't too fast, so that some of the background shows too.",
+        "No: from far away, because the flash on a camera or a phone only reaches a few meters.",
+        "No: in museums, at concerts and wherever it's not allowed, or against glass or a mirror, because the reflection ruins it."
       ]
     },
     {
@@ -102,26 +77,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "If the flash tilts, point it at the ceiling or a white wall: the light spreads and softens. If not, a paper tissue in front softens it a little."
+      "texto": "If the flash can tilt, point it at the ceiling or a white wall: the light spreads out and softens. If not, a tissue in front of it softens it a little. And with flash there's a maximum shutter speed, usually around 1/200 s: any faster and a black band appears."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Two settings"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "With flash there is a maximum shutter speed (usually around 1/200 s): faster and a black band appears.",
-        "On a phone, “auto” is better than “always”; night mode often gives a more natural result (see “The phone: tap, low light and zoom”)."
-      ]
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "Related: “Metering and checking the light”."
+      "texto": "Tap the face to see it, or tap the sky and lower the brightness for the silhouette. With the flash, “auto” is better than “on”; in low light, night mode often gives a more natural result."
     },
     {
       "tipo": "pruebalo",
-      "texto": "In a room with a window, take a photo of someone backlit without flash and another with fill flash at low power or bounced. Compare the faces."
+      "texto": "At sunset, put someone with the sun behind them. Take one photo metering on their face and another metering on the sky; if you have a flash, repeat the first one with fill flash. Compare."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Editing your photos”."
     }
   ]
 }

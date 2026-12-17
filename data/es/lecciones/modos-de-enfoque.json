@@ -2,19 +2,19 @@
   "id": "modos-de-enfoque",
   "titulo": "Enfocar: automático y a mano",
   "resumen": "Cuándo se mueve el enfoque, dónde mira la cámara y qué hacer cuando el autoenfoque falla.",
-  "minutos": 5,
+  "minutos": 4,
   "para": "camara",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "enfoque",
-      "alt": "Dos dibujos del enfoque. A la izquierda, el enfoque simple: un sujeto quieto con un cuadrado de enfoque que se queda fijo sobre él: 1, simple, fija el enfoque. A la derecha, el enfoque continuo: un sujeto que se mueve de izquierda a derecha, con el cuadrado de enfoque siguiéndolo: 2, continuo, sigue al sujeto.",
-      "pie": "1 Simple: el enfoque se fija en un sujeto quieto. 2 Continuo: el enfoque sigue a un sujeto que se mueve."
+      "alt": "Dos dibujos del enfoque. A la izquierda, el enfoque simple: un sujeto quieto con un cuadrado de enfoque que se queda fijo sobre él: 1, simple, fija el enfoque. A la derecha, el enfoque continuo: un sujeto que se mueve de izquierda a derecha, con el cuadrado de enfoque siguiéndolo: 2, continuo, sigue al sujeto."
     },
     {
       "tipo": "idea",
-      "texto": "Para enfocar bien, decide dos cosas: cuándo enfoca la cámara (el modo) y dónde mira (la zona). Y cuando el autoenfoque no sabe dónde mirar, enfoca tú."
+      "texto": "Para enfocar bien, decide dos cosas: cuándo enfoca la cámara y dónde mira. Y cuando el autoenfoque no sabe dónde mirar, enfoca tú."
     },
     {
       "tipo": "subtitulo",
@@ -23,8 +23,8 @@
     {
       "tipo": "lista",
       "items": [
-        "Simple ([[enfoque-simple|AF-S, One Shot]]): al pulsar el disparador a medias, el enfoque se fija y no se mueve. Es para sujetos quietos: paisajes, objetos, retratos posados. Puedes encuadrar de nuevo sin perderlo.",
-        "Continuo ([[enfoque-continuo|AF-C, AI Servo]]): mientras mantienes el disparador a medias, la cámara sigue enfocando. Es para sujetos que se mueven: deporte, niños, fauna. Si lo fijas y recompones, puede enfocar otra cosa.",
+        "Simple ([[enfoque-simple|AF-S, One Shot]]): al pulsar el disparador a medias, el enfoque se fija y no se mueve. Es para lo que está quieto: paisajes, objetos, retratos posados. Puedes reencuadrar sin perderlo.",
+        "Continuo ([[enfoque-continuo|AF-C, AI Servo]]): mientras mantienes el disparador a medias, la cámara sigue enfocando. Es para lo que se mueve: deporte, niños, animales. Si reencuadras, puede enfocar otra cosa.",
         "Automático (AF-A, AI Focus): elige solo entre los dos, pero es menos predecible. Mejor elegir tú."
       ]
     },
@@ -36,7 +36,7 @@
       "tipo": "lista",
       "items": [
         "Un punto: eliges dónde. Es lo más preciso, para retratos u objetos.",
-        "Zona o grupo: un grupo de puntos, para un sujeto que se mueve por un sitio previsible.",
+        "Zona o grupo: unos cuantos puntos, para un sujeto que se mueve por un sitio previsible.",
         "Amplia o automática: la cámara elige los puntos, y no sabes cuáles elegirá.",
         "Seguimiento: eliges un sujeto y la cámara lo sigue por el encuadre. Sirve con aves o con niños."
       ]
@@ -47,15 +47,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Muchas cámaras reconocen caras y ojos, y algunas también animales, aves y vehículos. Activarlo ayuda sobre todo en retratos y con fauna."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Algunas cámaras tienen un botón trasero (AF-ON) que enfoca sin usar el disparador. Así enfocas con el pulgar y el disparador solo dispara."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Pon el enfoque simple y haz una foto a alguien parado. Luego pon el continuo y fotografía a alguien que camina hacia ti. Revisa cuál sale nítida."
+      "texto": "Muchas cámaras reconocen caras y ojos, y algunas también animales, aves y vehículos: actívalo en retratos y con animales. Algunas tienen además un botón trasero (AF-ON) que enfoca sin usar el disparador: enfocas con el pulgar y el disparador solo dispara."
     },
     {
       "tipo": "subtitulo",
@@ -64,50 +56,49 @@
     {
       "tipo": "lista",
       "items": [
-        "De noche: estrellas, luna y luces lejanas. Hay poca luz y poco contraste, y el autoenfoque se pierde.",
-        "De muy cerca, en [[macro|macro]]: a pocos centímetros la cámara duda y es mejor que muevas tú el enfoque.",
-        "Detrás de un cristal o una reja: el autoenfoque suele enfocar lo que está delante.",
-        "Cuando la cámara se pasa la vida adelante y atrás sin fijarse."
+        "De noche, con estrellas, luna o luces lejanas: hay poca luz y poco contraste, y el autoenfoque se pierde.",
+        "Muy de cerca, en [[macro|macro]]: a pocos centímetros la cámara duda.",
+        "Detrás de un cristal o de una reja: suele enfocar lo que está delante.",
+        "Cuando la cámara va adelante y atrás sin fijarse."
       ]
-    },
-    {
-      "tipo": "dibujo",
-      "id": "manual",
-      "alt": "Dos dibujos de la misma luz lejana sobre un fondo oscuro. En el primero (1), desenfocada, la luz es un círculo grande y difuso. En el segundo (2), enfocada, es un punto pequeño y nítido.",
-      "pie": "1 Desenfocada: un círculo grande. 2 Enfocada: el punto más pequeño."
     },
     {
       "tipo": "subtitulo",
       "texto": "Enfocar a mano"
     },
     {
+      "tipo": "dibujo",
+      "id": "manual",
+      "alt": "Dos dibujos de la misma luz lejana sobre un fondo oscuro. En el primero (1), desenfocada, la luz es un círculo grande y difuso. En el segundo (2), enfocada, es un punto pequeño y nítido."
+    },
+    {
       "tipo": "lista",
       "items": [
         "Pasa a [[enfoque-manual|enfoque manual]]: suele ser un interruptor AF/MF en el objetivo o un ajuste de la cámara.",
-        "Activa la lupa de la pantalla (en muchas cámaras, un botón con una lupa) y amplía la imagen sobre lo que quieres nítido. Solo sirve para ver mejor: la foto no sale ampliada, aunque se parezca al [[zoom-digital|zoom digital]].",
-        "Gira el aro despacio. Pásate y vuelve: has llegado cuando lo enfocado es lo más pequeño y nítido.",
+        "Activa la lupa de la pantalla (en muchas cámaras, un botón con una lupa) y amplía la imagen sobre lo que quieres nítido. Solo sirve para ver mejor: la foto no sale ampliada.",
+        "Gira el aro despacio. Pásate y vuelve: has llegado cuando lo enfocado se ve lo más pequeño y nítido posible.",
         "Quita la lupa, encuadra y no vuelvas a tocar el aro."
       ]
     },
     {
-      "tipo": "idea",
-      "texto": "Cuando el autoenfoque no sabe dónde enfocar, enfoca tú: algo está enfocado cuando se ve lo más pequeño y nítido que puede verse."
-    },
-    {
       "tipo": "parrafo",
-      "texto": "Algunas cámaras ayudan: pintan de color los bordes que están nítidos («focus peaking» o resalte del enfoque), y cuando lo que te importa se colorea, está enfocado. Otras confirman con un punto verde en el visor."
+      "texto": "Algunas cámaras ayudan: pintan de color los bordes que están nítidos («focus peaking» o resalte del enfoque), y cuando lo que te importa se colorea, está enfocado. Otras lo confirman con un punto verde en el visor."
     },
     {
       "tipo": "subtitulo",
-      "texto": "En el móvil"
+      "texto": "Con el móvil"
     },
     {
       "tipo": "parrafo",
-      "texto": "Tocar la pantalla enfoca en ese punto: mira «El móvil: tocar, luz baja y zoom»."
+      "texto": "En el móvil, tocar la pantalla enfoca en ese punto, y si mantienes el dedo, el enfoque se queda fijo. En el modo Pro de algunos móviles también puedes enfocar a mano con una barra. Más en «El móvil: tocar, luz baja y zoom»."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Esta noche, pon la cámara en manual, apunta a la luz más lejana que veas, amplía con la lupa y gira el aro despacio hasta que sea un punto pequeño. Haz una foto y mírala ampliada para comprobarlo."
+      "texto": "Esta noche, pon el enfoque manual, apunta a la luz más lejana que veas, amplía con la lupa y gira el aro despacio hasta que sea un punto pequeño. Haz una foto y mírala ampliada para comprobarlo."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Objetivos, parasol y filtro UV»."
     }
   ]
 }

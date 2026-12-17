@@ -1,0 +1,101 @@
+{
+  "id": "el-manual-de-verdad",
+  "titulo": "El modo manual",
+  "resumen": "Cuándo compensa elegir tú los tres ajustes, cómo hacerlo paso a paso con el indicador y cómo corregir una foto oscura o clara.",
+  "minutos": 5,
+  "para": "camara",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "medidor",
+      "alt": "El indicador de exposición del modo manual: una escala de −2 a +2, como la del visor, con la marca en −1, porque a la foto le falta un paso de luz. Debajo, tres formas de darle ese paso, con su precio: el tiempo, de 1 s a 2 s, con más movimiento; la apertura, de f/5,6 a f/4, con menos zona nítida; y el ISO, de 400 a 800, con más grano."
+    },
+    {
+      "tipo": "idea",
+      "texto": "En manual eliges tú los tres ajustes, y la exposición no cambia aunque reencuadres: es lo mejor cuando la luz no cambia y tienes tiempo."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo compensa"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "En [[modo-m|M]] la cámara no decide nada: tú pones la [[apertura|apertura]], el [[velocidad|tiempo]] y el [[iso|ISO]]. Es más lento, pero la foto sale igual de clara aunque cambies el encuadre, y un fondo muy claro o muy oscuro no engaña a la cámara."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Sí: cuando la luz no cambia y la cámara está sobre un trípode, como con la luna, una calle de noche o un interior con luz fija.",
+        "Sí: cuando haces varias fotos para unirlas en una panorámica, para que todas salgan iguales.",
+        "Con cuidado: cuando la luz cambia deprisa, como en un atardecer, tendrás que retocar los ajustes cada pocos minutos; la receta de Hoy te da los tiempos de cada momento. Si no te da tiempo, vuelve a Av con la [[compensacion|compensación]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Paso a paso"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pon el ISO más bajo que te permita la luz: 100, con la cámara sobre un trípode.",
+        "Elige primero el ajuste que más te importa: la apertura, si mandas sobre el fondo, o el tiempo, si mandas sobre el movimiento.",
+        "Mueve el otro hasta que el indicador de exposición del visor o de la pantalla marque 0.",
+        "Haz la foto y mira el [[histograma|histograma]]: el indicador mide como la cámara y también se equivoca con lo muy claro o muy oscuro.",
+        "Corrige un paso cada vez, con el ajuste que menos te cueste."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Un ejemplo: la luna con Venus"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Imagina una luna creciente muy fina con Venus cerca, al anochecer, y la cámara sobre un trípode. Estos ajustes son un ejemplo, no una receta: según tu objetivo y la luz que quede en el cielo, los tuyos serán otros. Se leen así:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "f/5,6: una apertura intermedia, ni muy abierta ni muy cerrada.",
+        "ISO 400: bajo para ser de noche, así que el grano suele ser poco.",
+        "1 s: un tiempo largo. Solo sale nítido con la cámara quieta; por eso el trípode."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si sale oscura o clara"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Sale oscura: dale un paso más de luz con el ajuste que menos te cueste. Alarga el tiempo a 2 s, o sube el ISO a 800 (más grano), o abre a f/4 si tu objetivo llega (menos zona nítida).",
+        "Sale clara o quemada: quítale un paso. Acorta el tiempo a 1/2 s, baja el ISO a 200 o cierra a f/8."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Manual con ISO automático"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Muchas cámaras dejan usar M con el ISO automático: tú fijas la apertura y el tiempo, y la cámara sube o baja el ISO para que la foto salga bien expuesta. Así controlas el fondo y el movimiento a la vez, y la compensación vuelve a funcionar. Ponle un tope al ISO para que el grano no se dispare."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Muchos móviles tienen un modo Pro o manual. Ahí eliges el tiempo y el ISO; la apertura suele ser fija. Sirve sobre todo con el móvil apoyado, por ejemplo para las estelas de los coches de noche."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pon la cámara en M sobre algo firme y ajusta hasta que el indicador marque 0. Haz una foto, otra con el tiempo doble y otra con la mitad. Compara cuánto cambia la claridad: eso es un paso de luz."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «RAW y color»."
+    }
+  ]
+}

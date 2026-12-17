@@ -2,19 +2,19 @@
   "id": "modos-de-enfoque",
   "titulo": "Focusing: auto and manual",
   "resumen": "When focus moves, where the camera looks and what to do when autofocus fails.",
-  "minutos": 5,
+  "minutos": 4,
   "para": "camara",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "enfoque",
-      "alt": "Two drawings of focusing. On the left, single focus: a still subject with a focus square that stays fixed on it: 1, single, locks focus. On the right, continuous focus: a subject moving from left to right, with the focus square following it: 2, continuous, follows the subject.",
-      "pie": "1 Single: focus locks on a still subject. 2 Continuous: focus follows a moving subject."
+      "alt": "Two drawings of focusing. On the left, single focus: a still subject with a focus square that stays fixed on it: 1, single, locks focus. On the right, continuous focus: a subject moving from left to right, with the focus square following it: 2, continuous, follows the subject."
     },
     {
       "tipo": "idea",
-      "texto": "To focus well, decide two things: when the camera focuses (the mode) and where it looks (the area). And when autofocus doesn't know where to look, focus yourself."
+      "texto": "To focus well, decide two things: when the camera focuses and where it looks. And when autofocus doesn't know where to look, focus yourself."
     },
     {
       "tipo": "subtitulo",
@@ -23,9 +23,9 @@
     {
       "tipo": "lista",
       "items": [
-        "Single ([[enfoque-simple|AF-S, One Shot]]): when you half-press the shutter button, focus locks and stays put. It is for still subjects: landscapes, objects, posed portraits. You can reframe without losing it.",
-        "Continuous ([[enfoque-continuo|AF-C, AI Servo]]): while you hold the shutter button half-pressed, the camera keeps focusing. It is for moving subjects: sports, kids, wildlife. If you lock it and recompose, it may focus on something else.",
-        "Automatic (AF-A, AI Focus): it chooses between the two by itself, but it is less predictable. Better to choose yourself."
+        "Single ([[enfoque-simple|AF-S, One Shot]]): when you half-press the shutter button, the focus locks and doesn't move. It's for things that are still: landscapes, objects, posed portraits. You can reframe without losing it.",
+        "Continuous ([[enfoque-continuo|AF-C, AI Servo]]): while you hold the shutter button half-pressed, the camera keeps focusing. It's for things that move: sports, kids, animals. If you reframe, it may focus on something else.",
+        "Automatic (AF-A, AI Focus): it chooses between the two by itself, but it's less predictable. Better to choose yourself."
       ]
     },
     {
@@ -35,10 +35,10 @@
     {
       "tipo": "lista",
       "items": [
-        "One point: you choose where. It is the most precise, for portraits or objects.",
-        "Zone or group: a cluster of points, for a subject that moves around a predictable place.",
-        "Wide or automatic: the camera picks the points, and you don't know which ones it will pick.",
-        "Tracking: you pick a subject and the camera follows it across the frame. It works with birds or with kids."
+        "One point: you choose where. It's the most precise, for portraits or objects.",
+        "Zone or group: a few points, for a subject moving through a predictable place.",
+        "Wide or automatic: the camera chooses the points, and you don't know which ones it will choose.",
+        "Tracking: you choose a subject and the camera follows it around the frame. It's useful with birds or kids."
       ]
     },
     {
@@ -47,15 +47,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Many cameras recognize faces and eyes, and some also animals, birds and vehicles. Turning it on helps most in portraits and with wildlife."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Some cameras have a back button (AF-ON) that focuses without using the shutter button. That way you focus with your thumb and the shutter button only takes the photo."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Set single focus and take a photo of someone standing still. Then set continuous and photograph someone walking toward you. Check which one comes out sharp."
+      "texto": "Many cameras recognize faces and eyes, and some also animals, birds and vehicles: turn it on for portraits and animals. Some also have a back button (AF-ON) that focuses without using the shutter button: you focus with your thumb and the shutter button only takes the picture."
     },
     {
       "tipo": "subtitulo",
@@ -64,50 +56,49 @@
     {
       "tipo": "lista",
       "items": [
-        "At night: stars, the moon and distant lights. There is little light and little contrast, and autofocus gets lost.",
-        "Very close up, in [[macro|macro]]: a few centimetres away the camera hesitates and it is better to move the focus yourself.",
-        "Behind glass or a fence: autofocus tends to pick whatever is in front.",
-        "When the camera keeps hunting back and forth without settling."
+        "At night, with stars, the moon or distant lights: there is little light and little contrast, and autofocus gets lost.",
+        "Very close up, in [[macro|macro]]: a few centimeters away, the camera hesitates.",
+        "Behind glass or a fence: it tends to focus on what's in front.",
+        "When the camera hunts back and forth without locking."
       ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Focusing manually"
     },
     {
       "tipo": "dibujo",
       "id": "manual",
-      "alt": "Two drawings of the same distant light on a dark background. In the first (1), out of focus, the light is a big, soft circle. In the second (2), in focus, it is a small, sharp point.",
-      "pie": "1 Out of focus: a big circle. 2 In focus: the smallest point."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Focusing by hand"
+      "alt": "Two drawings of the same distant light on a dark background. In the first (1), out of focus, the light is a big, soft circle. In the second (2), in focus, it is a small, sharp point."
     },
     {
       "tipo": "lista",
       "items": [
-        "Switch to [[enfoque-manual|manual focus]]: usually an AF/MF switch on the lens or a setting on the camera.",
-        "Turn on the screen magnifier (on many cameras, a button with a magnifying glass) and zoom in on what you want sharp. It is only to see better: the photo does not come out enlarged, even though it looks like [[zoom-digital|digital zoom]].",
-        "Turn the ring slowly. Go past it and come back: you have arrived when what is in focus looks smallest and sharpest.",
-        "Take the magnifier off, frame the shot and don't touch the ring again."
+        "Switch to [[enfoque-manual|manual focus]]: it's usually an AF/MF switch on the lens or a camera setting.",
+        "Turn on the screen magnifier (on many cameras, a button with a magnifying glass) and zoom in on what you want sharp. It's only for seeing better: the photo doesn't come out magnified.",
+        "Turn the ring slowly. Go past it and come back: you're there when what you're focusing on looks as small and sharp as possible.",
+        "Turn off the magnifier, frame and don't touch the ring again."
       ]
     },
     {
-      "tipo": "idea",
-      "texto": "When autofocus doesn't know where to focus, focus yourself: something is in focus when it looks as small and sharp as it can look."
-    },
-    {
       "tipo": "parrafo",
-      "texto": "Some cameras help: they paint the sharp edges in colour (“focus peaking”), and when what matters turns colour, it is in focus. Others confirm with a green dot in the viewfinder."
+      "texto": "Some cameras help: they color the edges that are sharp (“focus peaking”), and when what matters to you gets colored, it's in focus. Others confirm it with a green dot in the viewfinder."
     },
     {
       "tipo": "subtitulo",
-      "texto": "On a phone"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "Tapping the screen focuses at that point: see “The phone: tap, low light and zoom”."
+      "texto": "On a phone, tapping the screen focuses at that point, and if you hold your finger down, the focus stays locked. In the Pro mode of some phones you can also focus manually with a slider. More in “The phone: tap, low light and zoom”."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Tonight, put the camera in manual, point at the farthest light you can see, zoom in with the magnifier and turn the ring slowly until it is a small point. Take a photo and zoom in on it to check."
+      "texto": "Tonight, set manual focus, point at the most distant light you can see, zoom in with the magnifier and turn the ring slowly until it becomes a small point. Take a photo and look at it zoomed in to check."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Lenses, hood and UV filter”."
     }
   ]
 }

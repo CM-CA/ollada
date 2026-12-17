@@ -1,80 +1,36 @@
 {
   "id": "la-rueda-de-modos",
-  "titulo": "Shooting modes and manual",
-  "resumen": "Which mode to use, and what each setting gives and costs, with a simulator to try it.",
-  "minutos": 7,
+  "titulo": "Modes: aperture, shutter speed and ISO",
+  "resumen": "What each setting gives and what it costs, and how to choose the background yourself with Av and the movement with Tv, with a simulator to try it.",
+  "minutos": 6,
   "para": "camara",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
-      "id": "modos",
-      "alt": "What you choose in each mode: in Auto, nothing; in P, the ISO; in Tv, the shutter speed and the ISO; in Av, the aperture and the ISO; in M, all three.",
-      "pie": "Filled box: you choose it. Empty: the camera chooses it."
-    },
-    {
-      "tipo": "idea",
-      "texto": "Av if you care about the background. Tv if you care about movement. M when the light doesn't change and you have time."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "The dial on your camera decides how much work you do and how much the camera does. There are always three settings that change the photo: [[apertura|aperture]], [[velocidad|shutter speed]] and [[iso|ISO]]. The only thing that changes from one mode to another is which ones you choose and which ones the camera chooses."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "What each mode chooses"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Auto: the camera decides everything. You don't have to think, but you don't control anything either.",
-        "P: the camera chooses the aperture and the shutter speed; you choose the ISO.",
-        "[[modo-av|Av]] (A on Nikon and Sony): you choose the aperture, that is, how blurry the background comes out; the camera chooses the shutter speed.",
-        "[[modo-tv|Tv]] (S on Nikon and Sony): you choose the shutter speed, that is, whether movement comes out frozen or blurred; the camera chooses the aperture.",
-        "[[modo-m|M]]: you choose all three. It is the slowest mode to use."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Where to start"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Start with Av. It's the easiest mode to learn on: with a single setting you control the background and the camera makes sure the photo comes out neither too dark nor blown out. Take three photos of the same spot with the lowest f-number, a middle one and the highest, and compare how much the background changes. If what you want is to freeze a movement, like a bird or a wave, switch to Tv and raise the shutter speed."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Move to M when the light doesn't change and you have time: the moon at night with the camera on a tripod, for example. At sunset the light changes fast and M makes you adjust the settings often; even so, people who master it prefer it, because the exposure doesn't shift every time you reframe. If you can't keep up, go back to Av with -1 compensation."
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Auto is fine too. If there's no time to think or the light changes in seconds, a photo taken is better than a photo missed."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "What each setting gives and what it costs"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "All three settings control the same thing: how much light reaches the sensor. But each one also changes something else in the photo, and that is its price."
-    },
-    {
-      "tipo": "dibujo",
       "id": "exposicion",
-      "alt": "Three columns: aperture, shutter speed and ISO. At f/2.8 the background comes out blurry and at f/11 everything comes out sharp. At 1/500 s movement is frozen and at 1 s everything moves, so you need a tripod. At ISO 100 the photo comes out clean and at ISO 3200 it comes out grainy.",
-      "pie": "Aperture: f/2.8, blurry background; f/11, all sharp. Shutter speed: 1/500 s, freezes; 1 s, everything moves (with a tripod). ISO: 100, clean; 3200, grainy."
+      "alt": "Three columns: aperture, shutter speed and ISO. At f/2.8 the background comes out blurry and at f/11 everything comes out sharp. At 1/500 s movement is frozen and at 1 s everything moves, so you need a tripod. At ISO 100 the photo comes out clean and at ISO 3200 it comes out grainy."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Every setting that lets light in also changes something else in the photo: aperture, the background; shutter speed, the movement; and ISO, the grain. Choose what you want to control and leave the rest to the camera."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Three settings and what they cost"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The dial on your camera decides who chooses three settings: [[apertura|aperture]], [[velocidad|shutter speed]] and [[iso|ISO]]. All three control how much light reaches the sensor, but each one also changes something else in the photo, and that is its price:"
     },
     {
       "tipo": "lista",
       "items": [
-        "[[apertura|Aperture]] (f/): how wide the lens opens. Wide open (f/2.8), a lot of light comes in and the background comes out blurry; closed down (f/11), little comes in and everything comes out sharp. Price: the background and the sharpness.",
-        "[[velocidad|Shutter speed]] (exposure time): how long the sensor receives light. Fast (1/500 s) freezes movement; slow (1 s) blurs everything that moves and, handheld, the camera too. Price: movement and camera shake.",
-        "[[iso|ISO]]: the sensitivity of the sensor. Low (100), the photo comes out clean; high (3200), it sees more in the dark, but it usually comes out grainy. Price: grain."
+        "Aperture (f/): how wide the lens opens. Wide open, like f/2.8, a lot of light comes in and the background comes out blurry; closed down, like f/11, little comes in and everything comes out sharp. Price: the background.",
+        "Shutter speed: how long the sensor receives light. Fast, like 1/500 s, freezes movement; slow, like 1 s, blurs everything and, handheld, moves the camera too. Price: the movement.",
+        "ISO: the sensitivity of the sensor. Low, like 100, the photo comes out clean; high, like 3200, it sees more in the dark, but it comes out grainy. Price: the grain."
       ]
-    },
-    {
-      "tipo": "idea",
-      "texto": "The light you need always has a price: in background, in movement or in grain. Manual means choosing for yourself what you pay."
     },
     {
       "tipo": "subtitulo",
@@ -82,7 +38,52 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "A [[paso-de-luz|stop]] of light is double or half the light. Each setting has its own scale: from f/4 to f/2.8, from 1/60 s to 1/30 s or from ISO 200 to ISO 400 is one stop more. That is why they can be traded for each other: if you open the aperture one stop and cut the shutter time in half, the photo comes out just as bright."
+      "texto": "A [[paso-de-luz|stop]] of light is double or half the light. Each setting has its own scale: from f/4 to f/2.8, from 1/60 s to 1/30 s or from ISO 200 to ISO 400 is one stop more. That is why they can be traded for each other: if you open the aperture one stop and cut the shutter time in half, the photo stays just as bright."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What each mode chooses"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "modos",
+      "alt": "What you choose in each mode: in Auto, nothing; in P, the ISO; in Tv, the shutter speed and the ISO; in Av, the aperture and the ISO; in M, all three.",
+      "pie": "Filled box: you choose it. Empty: the camera chooses it."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Auto: the camera decides everything.",
+        "P: the camera chooses the aperture and the shutter speed; you choose the ISO.",
+        "[[modo-av|Av]] (A on some cameras): you choose the aperture, and with it the background; the camera chooses the shutter speed.",
+        "[[modo-tv|Tv]] (S on some cameras): you choose the shutter speed, and with it the movement; the camera chooses the aperture.",
+        "[[modo-m|M]]: you choose all three. It has its own lesson, “Manual mode”."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Av for the background, Tv for movement"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Start with Av: with a single setting you control the background, and the camera makes sure the photo comes out neither dark nor blown out. For a portrait, open the aperture as wide as your lens allows, for example f/2.8 or f/4, and the background will come out blurry. For a landscape, close it down to f/8 or f/11 and it will come out sharp from near to far."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Switch to Tv when movement is what matters. At 1/500 s or faster you freeze a person running or a wave; with a slow shutter speed, like 1/15 s with the camera resting on something, water or cars come out blurred."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Common mistakes and auto ISO"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "In Av in low light, the camera lengthens the shutter time and the photo comes out blurred. Handheld, don't go slower than 1/(focal length × 1.5 or 1.6, depending on the brand) on an APS-C camera, or 1/focal length on full frame: at 50 mm on APS-C, about 1/80 s. If you can't get there, raise the ISO or rest the camera on something.",
+        "In Tv in low light, if you ask for a very fast shutter speed, the camera can't open any wider and the photo comes out dark. Use a slower shutter speed or raise the ISO.",
+        "Auto ISO with a limit (for example, 3200) solves it almost every time: the camera raises it only when light is short and never goes past it.",
+        "If the photo comes out bright or dark even though the settings look right, the camera has metered wrong: fix it with [[compensacion|exposure compensation]]."
+      ]
     },
     {
       "tipo": "subtitulo",
@@ -90,7 +91,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Move the aperture, the shutter speed and the ISO and watch what changes: the light that comes in, the blurred background, the movement and the grain. Each notch of a slider is a [[paso-de-luz|stop]] of light."
+      "texto": "Move the aperture, the shutter speed and the ISO and watch what changes: the light that comes in, the background, the movement and the grain. Each notch of a slider is a stop of light."
     },
     {
       "tipo": "simulador",
@@ -134,38 +135,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Try this: set the light to “Indoors” and find a well-exposed photo with the movement frozen, without going above ISO 1600. There is only one combination: what do you pay, background, movement or grain? Then try the same with your camera in a lit room."
+      "texto": "A challenge: set the light to “Indoors” and find a well-exposed photo with the movement frozen, without going above ISO 1600. What do you have to pay: background, movement or grain?"
     },
     {
       "tipo": "subtitulo",
-      "texto": "An example: the moon with Venus"
+      "texto": "With your phone"
     },
     {
       "tipo": "parrafo",
-      "texto": "Imagine a very thin crescent moon with Venus nearby, at dusk, and the camera on a tripod. These settings are an example, not a recipe: depending on your lens and the light left in the sky, yours will be different. In [[modo-m|M mode]], they read like this:"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "f/5.6: a middle aperture, neither very wide nor very closed.",
-        "ISO 400: low for a night shot, so there is usually little grain.",
-        "1 s: a long time. It only comes out sharp with the camera still; that's why the tripod."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "If it comes out dark or bright"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Comes out dark: give it one more stop of light with the setting that costs you least. With a tripod, lengthen the time to 2 s; or raise the ISO to 800 (more grain), or open to f/4 if your lens goes that far (less of the background sharp).",
-        "Comes out bright or blown out: take away one stop. Shorten the time to 1/2 s, lower the ISO to 200 or close down to f/8."
-      ]
+      "texto": "On a phone, the aperture is usually fixed and the camera decides the rest. In the Pro or manual mode of many phones you can choose the shutter speed and the ISO yourself. And portrait mode imitates a wide aperture: it blurs the background with software, not with the lens."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Put the camera in M on something firm. Take one photo, another with twice the shutter time and another with half. Compare how much the brightness changes: that is a stop of light."
+      "texto": "Put the camera in Av and take three photos of something close with the background far away: with the widest aperture, a middle one and the narrowest. Compare the background and look at which shutter speed the camera chose for each one."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Metering and checking the light”."
     }
   ]
 }

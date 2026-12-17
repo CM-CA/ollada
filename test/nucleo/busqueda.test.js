@@ -38,10 +38,10 @@ prueba("busqueda: textoPlano deja la etiqueta de los términos y nada más", () 
   [undefined, null, 5].forEach((x) => assert.equal(textoPlano(x), ""));
 });
 
-prueba("busqueda: el índice trae todas las lecciones (17) con su idea clave sin marcas, y los términos del glosario", () => {
+prueba("busqueda: el índice trae todas las lecciones (19) con su idea clave sin marcas, y los términos del glosario", () => {
   const c = cargarDatos();
   const ix = crearIndice(c);
-  assert.equal(ix.lecciones.length, 17);
+  assert.equal(ix.lecciones.length, 19);
   assert.equal(ix.terminos.length, Object.keys(c.glosario).length);
   ix.lecciones.forEach((l) => {
     assert.ok(l.idea.length > 10, l.id + " sin idea clave");
@@ -108,7 +108,7 @@ prueba("busqueda: cada resultado lleva lo que hace falta para su fila, con la id
   const l = buscar(crearIndice(cargarDatos()), "rueda").lecciones.find((x) => x.id === "la-rueda-de-modos");
   assert.ok(l);
   assert.deepEqual(Object.keys(l).sort(), ["id", "idea", "minutos", "para", "resumen", "revision", "titulo"]);
-  assert.equal(l.titulo, "Modos de disparo y manual");
+  assert.equal(l.titulo, "Modos: apertura, tiempo e ISO");
   assert.ok(!l.idea.includes("[["));
 });
 

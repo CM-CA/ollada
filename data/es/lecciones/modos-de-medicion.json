@@ -1,53 +1,65 @@
 {
   "id": "modos-de-medicion",
   "titulo": "Medir la luz y comprobarla",
-  "resumen": "Qué parte de la foto mide la cámara y cómo comprobar con el histograma que la luz es la que quieres.",
+  "resumen": "Qué parte de la foto mide la cámara, cómo corregirla con la compensación y cómo comprobar con el histograma que la luz es la que quieres.",
   "minutos": 6,
   "para": "camara",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "medicion",
-      "alt": "Tres fotos de la misma escena, una persona a contraluz, con la zona que mide la cámara marcada. A la izquierda, la medición evaluativa mide toda la escena: 1, evaluativa. En el centro, la medición ponderada al centro da más peso al centro de la imagen: 2, al centro. A la derecha, la medición puntual mide solo un punto pequeño, sobre la cara: 3, puntual.",
-      "pie": "1 Evaluativa: toda la escena. 2 Al centro: pesa más el centro. 3 Puntual: un punto pequeño."
+      "alt": "Tres fotos de la misma escena, una persona a contraluz, con la zona que mide la cámara marcada. A la izquierda, la medición evaluativa mide toda la escena: 1, evaluativa. En el centro, la medición ponderada al centro da más peso al centro de la imagen: 2, al centro. A la derecha, la medición puntual mide solo un punto pequeño, sobre la cara: 3, puntual."
     },
     {
       "tipo": "idea",
-      "texto": "La medición decide qué parte de la foto manda al calcular la exposición. Casi siempre vale la evaluativa; cambia cuando el sujeto y el fondo tienen una luz muy distinta."
+      "texto": "La cámara mide la luz para que todo salga en un tono medio. Con escenas muy claras o muy oscuras se equivoca: corrígela con la [[compensacion|compensación]] y compruébalo con el [[histograma|histograma]]."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Qué parte de la foto mide"
+      "texto": "Qué hace el medidor"
     },
     {
       "tipo": "parrafo",
-      "texto": "La cámara mide la luz y busca que la escena salga en un gris medio. El modo de [[medicion|medición]] dice qué parte del encuadre mide y cuánto pesa cada una. Cada marca los llama a su manera."
+      "texto": "La cámara mide la luz de la escena y elige la exposición para que salga en un gris medio. Casi siempre acierta, pero no sabe qué estás fotografiando: la nieve le parece demasiado clara, así que la oscurece y la saca gris; algo muy oscuro le parece falto de luz, así que lo aclara de más."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué parte mide: los modos de medición"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El modo de [[medicion|medición]] dice qué parte del encuadre mide la cámara y cuánto pesa cada una. Cada marca los llama a su manera:"
     },
     {
       "tipo": "lista",
       "items": [
-        "Evaluativa (o matricial): mide toda la escena a la vez y suele ser la de fábrica. Vale para casi todo, pero se equivoca con escenas muy claras o muy oscuras.",
-        "Ponderada al centro: da más peso al centro de la imagen. Va bien con un sujeto centrado, como un retrato.",
-        "Puntual: mide solo un punto pequeño, que en muchas cámaras sigue al punto de enfoque. Es la más precisa: sirve cuando el sujeto y el fondo tienen luces muy distintas, como la luna en un cielo oscuro o una cara a contraluz. Pero lo demás puede salir muy claro o muy oscuro.",
+        "Evaluativa (o matricial): mide toda la escena a la vez y suele ser la de fábrica. Vale para casi todo.",
+        "Ponderada al centro: da más peso al centro. Va bien con un sujeto centrado, como un retrato.",
+        "Puntual: mide solo un punto pequeño, que en muchas cámaras sigue al punto de enfoque. Sirve cuando el sujeto y el fondo tienen luces muy distintas, como una cara a contraluz o la luna en un cielo oscuro. Pon el punto sobre lo que quieres bien expuesto, fija la exposición con el [[bloqueo-ae-af|bloqueo AE/AF]] y encuadra.",
         "Parcial: como la puntual, pero con un área algo mayor. No todas las cámaras la tienen."
       ]
     },
     {
       "tipo": "subtitulo",
-      "texto": "Cómo usar la puntual"
+      "texto": "Corregir: la compensación"
     },
     {
       "tipo": "parrafo",
-      "texto": "Pon el punto sobre lo que quieres bien expuesto, bloquea la exposición con el [[bloqueo-ae-af|bloqueo AE/AF]] y encuadra como quieras."
+      "texto": "La compensación de exposición le pide a la cámara una foto más clara o más oscura que la que ella mide. Se cambia con el botón o la rueda marcados con +/-, en pasos de luz y sus tercios. Funciona en Av, Tv y P; en M no hace nada, salvo con el ISO automático."
     },
     {
-      "tipo": "subtitulo",
-      "texto": "Cuando se equivoca"
+      "tipo": "lista",
+      "items": [
+        "Nieve, arena o una pared blanca: +1, o hasta +2.",
+        "Un sujeto oscuro sobre un fondo oscuro: -1.",
+        "Un atardecer: -1, o hasta -2 si el disco del sol sale grande y blanco."
+      ]
     },
     {
       "tipo": "parrafo",
-      "texto": "El medidor quiere un gris medio: la nieve sale gris y algo muy oscuro sale demasiado claro. Corrígelo con la [[compensacion|compensación]]: sube la exposición con la nieve y bájala con lo oscuro. La medición solo decide de dónde sale el cálculo; la compensación lo corrige."
+      "texto": "Cuando termines, vuelve a 0: la compensación se queda puesta y estropea las fotos siguientes."
     },
     {
       "tipo": "subtitulo",
@@ -56,32 +68,24 @@
     {
       "tipo": "dibujo",
       "id": "histograma",
-      "alt": "Tres histogramas, uno al lado del otro. 1, oscura: las barras se amontonan pegadas a la izquierda y la primera se corta contra el borde. 2, repartida: las barras forman una montaña en el centro, sin tocar los bordes. 3, clara: las barras se amontonan pegadas a la derecha y la última se corta contra el borde. Debajo de cada gráfico, sombras a la izquierda y luces a la derecha.",
-      "pie": "1 Pegado a la izquierda: foto oscura. 2 Repartido, sin cortes. 3 Pegado a la derecha: foto clara. A la izquierda, las sombras; a la derecha, las luces."
-    },
-    {
-      "tipo": "idea",
-      "texto": "El [[histograma|histograma]] te dice si a la foto le falta o le sobra luz, y a él no lo engañan ni el brillo de la pantalla ni la luz de la calle."
+      "alt": "Tres histogramas, uno al lado del otro. 1, oscura: las barras se amontonan pegadas a la izquierda y la primera se corta contra el borde. 2, repartida: las barras forman una montaña en el centro, sin tocar los bordes. 3, clara: las barras se amontonan pegadas a la derecha y la última se corta contra el borde. Debajo de cada gráfico, sombras a la izquierda y luces a la derecha."
     },
     {
       "tipo": "parrafo",
-      "texto": "Pulsa varias veces el botón de información (Info, Display o DISP, según la cámara) hasta que aparezca. Lo verás al revisar la foto y, en muchas cámaras, también en la vista en directo, antes de disparar; si no lo encuentras, mira el manual de tu cámara. Es un gráfico de montañas: de izquierda a derecha va de lo más oscuro (las sombras) a lo más claro (las luces), con los tonos medios en el centro. Donde la montaña es más alta, hay más foto con ese tono."
+      "texto": "El histograma dice si a la foto le falta o le sobra luz, y a él no lo engañan ni el brillo de la pantalla ni la luz de la calle. Pulsa varias veces el botón de información (Info, Display o DISP, según la cámara) hasta que aparezca: lo verás al revisar la foto y, en muchas cámaras, también en la vista en directo. Si no lo encuentras, mira el manual de tu cámara."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Es un gráfico de montañas: de izquierda a derecha va de lo más oscuro, las sombras, a lo más claro, las luces. Donde la montaña es más alta, hay más foto con ese tono."
     },
     {
       "tipo": "lista",
       "items": [
-        "Pegado a la izquierda: la foto está oscura y le falta luz. Pegado a la derecha: está clara y le sobra.",
-        "Cortado contra un borde: se ha perdido detalle. En la derecha son luces quemadas, zonas blancas sin detalle; en la izquierda, sombras que se quedan en negro.",
-        "No hay una forma correcta: una escena de noche tira a la izquierda y una playa con sol, a la derecha, y puede estar bien. Lo que importa es que no se pierda detalle donde lo quieres."
+        "Pegado a la izquierda: la foto está oscura. Pegado a la derecha: está clara.",
+        "Cortado contra un borde: se ha perdido detalle. A la derecha son luces quemadas, zonas blancas sin detalle; a la izquierda, sombras que se quedan en negro.",
+        "No hay una forma correcta: una escena de noche tira a la izquierda y una playa con sol, a la derecha. Lo que importa es que no se pierda detalle donde lo quieres.",
+        "Para corregirlo, mueve la compensación: hacia el - si se corta por la derecha y hacia el + si se corta por la izquierda. Haz otra foto y mira cómo se mueve el gráfico."
       ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Cómo corregirlo"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Si se corta por la derecha, sobra luz: usa una [[compensacion|compensación]] negativa, un tiempo más corto, una apertura más cerrada o un ISO más bajo. Si se corta por la izquierda, haz lo contrario: compensación positiva, tiempo más largo, apertura más abierta o ISO más alto. Cada uno tiene su precio, como en «Modos de disparo y manual». Cambia un ajuste, haz otra foto y mira cómo se mueve el gráfico."
     },
     {
       "tipo": "subtitulo",
@@ -89,19 +93,23 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La pantalla cambia con su brillo y con la luz de alrededor: con sol, una foto bien expuesta parece oscura y, de noche, clara. El histograma no cambia con eso, así que fíate de él para decidir si falta o sobra luz. La pantalla sirve para componer y enfocar."
+      "texto": "La pantalla cambia con su brillo y con la luz de alrededor: al sol, una foto bien expuesta parece oscura y, de noche, clara. El histograma no cambia con eso, así que fíate de él para decidir si falta o sobra luz, y de la pantalla, para componer y enfocar."
     },
     {
       "tipo": "subtitulo",
-      "texto": "En el móvil"
+      "texto": "Con el móvil"
     },
     {
       "tipo": "parrafo",
-      "texto": "Tocar la pantalla mide en ese punto: mira «El móvil: tocar, luz baja y zoom». En algunos móviles el histograma sale en la propia cámara, y hay apps de cámara manual que lo traen."
+      "texto": "Tocar la pantalla mide en ese punto, y la barrita de brillo que aparece es la compensación. En algunos móviles, el histograma sale en el modo Pro de la cámara. Más en «El móvil: tocar, luz baja y zoom»."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pon a alguien a contraluz y activa el histograma. Haz una foto con la evaluativa y otra con la puntual sobre su cara, y compara la foto y hacia dónde va el gráfico en cada una. Después, con la misma escena, prueba la compensación en 0 y en −1 y fíjate en cómo se desplaza."
+      "texto": "Pon a alguien a contraluz y activa el histograma. Haz una foto con la medición evaluativa y otra con la puntual sobre su cara, y compara la foto y hacia dónde se mueve el gráfico."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para seguir: «Enfocar: automático y a mano»."
     }
   ]
 }

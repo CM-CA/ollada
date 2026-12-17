@@ -34,7 +34,7 @@ const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
 const REESCRITA = "2026-12-17";
 const titulosDeLecciones = () => Object.values(cargarDatos().lecciones.porId).map((x) => x.titulo);
 const citasDe = (texto) => titulosDeLecciones().filter((t) => texto.includes("«" + t + "»"));
-const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue }) => {
+const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue, pies = [] }) => {
   const texto = unida(l, titulo, dibujos, para, marcas);
   assert.equal(l.nivel, nivel, "nivel");
   const tipos = l.bloques.map((b) => b.tipo);
@@ -48,7 +48,8 @@ const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARC
     assert.equal(detras[0].texto, "Para seguir: «" + sigue + "».", "«Para seguir» lleva una sola lección");
     assert.ok(titulosDeLecciones().includes(sigue), "«" + sigue + "» es una lección que existe");
   }
-  l.bloques.filter((b) => b.tipo === "dibujo").forEach((b) => assert.ok(!Object.hasOwn(b, "pie"), "el dibujo «" + b.id + "» no lleva un pie que repita lo que dice"));
+  // Sin pie, salvo los dibujos de `pies`, cuyo pie dice lo que el dibujo no (como la leyenda de «modos»)
+  l.bloques.filter((b) => b.tipo === "dibujo").forEach((b) => assert.equal(Object.hasOwn(b, "pie"), pies.includes(b.id), "el dibujo «" + b.id + "» " + (pies.includes(b.id) ? "lleva su pie" : "no lleva un pie que repita lo que dice")));
   assert.ok(citasDe(texto).length <= 3, "como mucho 3 citas a otras lecciones: " + citasDe(texto).join(", "));
   SIN_CITARSE(texto, titulo);
   for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, l.id), REESCRITA, idioma);
@@ -62,17 +63,96 @@ const MARCAS_SIN_IPHONE = /\b(Canon|Nikon|Sony|EOS|Samsung|Lightroom)\b/;
 
 const SIN_CITARSE = (texto, titulo) => assert.ok(!texto.includes("«" + titulo + "»"), "no se cita a sí misma");
 
-prueba("lecciones: Modos de disparo y manual (la rueda, el manual y el simulador, en una sola)", () => {
+// Tanda 2 de la ruta (17 dic 2026): el nivel medio, con la plantilla. Modos se parte en «Modos: apertura, tiempo e ISO» (Av y Tv) y «El modo manual»
+// (nivel experto), y «RAW, color y edición» en «Editar tus fotos» y «RAW y color» (nivel experto)
+prueba("lecciones: Modos: apertura, tiempo e ISO (nivel medio: lo que da y cuesta cada ajuste, el paso de luz, qué elige cada modo, Av y Tv, y el simulador)", () => {
   const l = cargarDatos().lecciones.porId["la-rueda-de-modos"];
-  const texto = unida(l, "Modos de disparo y manual", ["modos", "exposicion"]);
+  const texto = conPlantilla(l, { titulo: "Modos: apertura, tiempo e ISO", nivel: "defiendo", para: "camara", dibujos: ["exposicion", "modos"], pies: ["modos"], sigue: "Medir la luz y comprobarla" });
   assert.equal(l.bloques.filter((b) => b.tipo === "simulador").length, 1, "un simulador");
-  assert.equal(l.bloques.filter((b) => b.tipo === "idea").length, 2, "una idea clave para los modos y otra para lo que cuesta cada ajuste");
-  ["f/5,6", "ISO 400", "1 s", "trípode", "paso"].forEach((t) => assert.ok(texto.includes(t), "no menciona «" + t + "»"));
-  [/Av/, /Tv/, /\bM\b/, /apertura/i, /tiempo/i, /ISO/, /grano/i, /fondo/i, /movi/i, /Interior/, /compensación/i].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  // El ejemplo vale para cualquier cámara: ni un modelo, ni una distancia focal concreta
+  [/apertura/i, /tiempo/i, /ISO/, /fondo/i, /movimiento/i, /grano/i, /precio/i, /paso/i, /doble o la mitad/i, /rueda/i, /Auto/, /\bP\b/, /Av/, /Tv/, /\bM\b/, /«El modo manual»/,
+    /retrato/i, /paisaje/i, /congela/i, /1\/500 s/, /ISO automático/i, /tope/i, /a pulso/i, /distancia focal × 1,5 o 1,6/, /movida/i, /Interior/, /compensación/i, /modo Pro/i, /modo retrato/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  // El manual y su ejemplo van a su lección
+  assert.ok(!/Venus|f\/5,6|Si sale oscura o clara/.test(texto), "el ejemplo del manual va a «El modo manual»");
+});
+
+prueba("lecciones: El modo manual (nivel experto, nueva: cuándo compensa, paso a paso con el indicador, un ejemplo y cómo corregirlo)", () => {
+  const l = cargarDatos().lecciones.porId["el-manual-de-verdad"];
+  const texto = conPlantilla(l, { titulo: "El modo manual", nivel: "controlo", para: "camara", dibujos: ["medidor"], sigue: "RAW y color" });
+  [/los tres/i, /la luz no cambia/i, /luna/i, /trípode/i, /reencuadr/i, /indicador/i, /marque 0/i, /histograma/i, /un paso/i, /un ejemplo, no una receta/i, /Venus/,
+    /f\/5,6/, /ISO 400/, /1 s/, /2 s/, /ISO a 800/, /f\/4/, /1\/2 s/, /ISO a 200/, /f\/8/, /ISO automático/i, /compensación/i, /modo Pro/i, /el tiempo doble/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   ["Canon EOS", "600D", "55 mm", "8°"].forEach((t) => assert.ok(!texto.includes(t), "el ejemplo no debe llevar «" + t + "»"));
-  assert.ok(/un ejemplo, no una receta/i.test(texto), "dice que son ajustes de ejemplo, no una receta");
-  assert.ok(!/\b(EOS|iPhone|Samsung|Lightroom)\b/.test(texto), "no ata la lección a una marca");
+});
+
+prueba("lecciones: Medir la luz y comprobarla (nivel medio: el tono medio, los modos de medición, la compensación y el histograma)", () => {
+  const l = cargarDatos().lecciones.porId["modos-de-medicion"];
+  const texto = conPlantilla(l, { titulo: "Medir la luz y comprobarla", nivel: "defiendo", para: "camara", dibujos: ["medicion", "histograma"], sigue: "Enfocar: automático y a mano" });
+  [/gris medio|tono medio/i, /nieve/i, /evaluativa/i, /ponderada al centro/i, /puntual/i, /parcial/i, /punto de enfoque/i, /contraluz/i, /bloqueo AE\/AF/i, /compensación/i, /\+1/, /-1/,
+    /vuelve a 0/i, /en M/, /Info/, /Display/, /manual de tu cámara/i, /vista en directo/i, /sombras/i, /luces/i, /izquierda/i, /derecha/i, /quemadas/i, /negro/i, /no hay una forma correcta/i,
+    /pantalla/i, /histograma/i, /toca/i, /brillo/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/blinkies|zebra|aviso de altas luces/i.test(texto), "los avisos de altas luces solo tienen una fuente");
+});
+
+prueba("lecciones: Enfocar: automático y a mano (nivel medio: cuándo enfoca, dónde mira, cuándo falla y cómo enfocar a mano)", () => {
+  const l = cargarDatos().lecciones.porId["modos-de-enfoque"];
+  const texto = conPlantilla(l, { titulo: "Enfocar: automático y a mano", nivel: "defiendo", para: "camara", dibujos: ["enfoque", "manual"], sigue: "Objetivos, parasol y filtro UV" });
+  [/simple/i, /AF-S/, /One Shot/, /continuo/i, /AF-C/, /AI Servo/, /AF-A/, /a medias/i, /un punto/i, /zona/i, /seguimiento/i, /ojos/i, /AF-ON/, /estrellas/i, /macro/i, /cristal/i,
+    /enfoque manual/i, /AF\/MF/, /lupa/i, /aro/i, /más pequeño y nítido/i, /focus peaking/i, /punto verde/i, /toca/i, /luz más lejana/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(veces(texto, /enfoca tú/i) <= 1, "«enfoca tú» se dice una vez");
+});
+
+prueba("lecciones: Objetivos, parasol y filtro UV (nivel medio: los milímetros, la perspectiva, zoom o fijo, el sensor, el parasol y el filtro)", () => {
+  const l = cargarDatos().lecciones.porId["distancias-focales"];
+  const texto = conPlantilla(l, { titulo: "Objetivos, parasol y filtro UV", nivel: "defiendo", dibujos: ["focales", "parasol"], sigue: "Luz difícil: contraluz, siluetas y flash" });
+  [/milímetros/i, /gran angular/i, /24 mm/, /50 mm/, /85 mm/, /200 mm/, /perspectiva/i, /dónde te pones/i, /fondo/i, /zoom/i, /fijo/i, /formato completo/i, /factor de recorte/i,
+    /parasol/i, /reflejos/i, /filtro UV/i, /arena/i, /luna/i, /en muchos móviles/i, /0,5x/, /«El móvil: tocar, luz baja y zoom»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(veces(texto, /sin (él|filtro)/i) <= 1, "lo de quitar el filtro de noche se dice una vez");
+});
+
+prueba("lecciones: Luz difícil: contraluz, siluetas y flash (nivel medio: ver al sujeto o la silueta, y el flash de relleno)", () => {
+  const l = cargarDatos().lecciones.porId["contraluz-y-siluetas"];
+  const texto = conPlantilla(l, { titulo: "Luz difícil: contraluz, siluetas y flash", nivel: "defiendo", dibujos: ["contraluz", "flash"], sigue: "Editar tus fotos" });
+  [/mucho más oscuro/i, /medición/i, /puntual/i, /compensación/i, /\+1/, /reflector/i, /silueta/i, /cielo/i, /forma clara/i, /sol bajo/i, /flash/i, /relleno/i, /techo/i, /1\/200/,
+    /museos/i, /cristal/i, /pañuelo/i, /toca/i, /baja el brillo/i, /automático/i, /modo noche/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  // El parasol tiene su casa en «Objetivos, parasol y filtro UV», y ya no hay un cajón de sastre
+  assert.ok(!/parasol|Dos ajustes/i.test(texto), "el parasol va en Objetivos y no hay «Dos ajustes»");
+});
+
+prueba("lecciones: Editar tus fotos (nivel medio, nueva: un orden, cuándo parar, preajustes y un retrato en Snapseed)", () => {
+  const l = cargarDatos().lecciones.porId["edicion-basica"];
+  const texto = conPlantilla(l, { titulo: "Editar tus fotos", nivel: "defiendo", dibujos: ["edicion"], marcas: MARCAS_SIN_IPHONE, sigue: "RAW y color" });
+  [/copia/i, /RAW/, /recorta/i, /endereza/i, /histograma/i, /luces/i, /sombras/i, /contraste/i, /balance de blancos/i, /saturación/i, /nitidez/i, /halos/i, /naranja/i, /preajuste/i,
+    /Snapseed/, /gratuita/i, /no es destructiva/i, /cambian según/i, /Recortar y girar/, /Ajustar/, /Selectivo/, /Retrato/, /Suavizar piel/, /Aclarar ojos/, /Destacar rostro/, /Revelado RAW/,
+    /porcelana/i, /se reconoce/i, /permiso/i, /Un ejemplo: editar un retrato/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  // Nada que caduque: ni la versión de la app ni los valores de un solo tutorial
+  assert.ok(!/4\.0|mayo de 2026|15 y 17|en torno a 30|en torno a 35/i.test(texto), "nada que caduque ni valores de un solo tutorial");
+});
+
+prueba("lecciones: RAW y color (nivel experto: qué son, qué ganas con cada uno, cuál elegir y el balance de blancos)", () => {
+  const l = cargarDatos().lecciones.porId["raw-y-jpeg"];
+  const texto = conPlantilla(l, { titulo: "RAW y color", nivel: "controlo", dibujos: ["rawjpeg", "blancos"], sigue: "Noche y larga exposición" });
+  [/JPEG/, /RAW/, /sensor/i, /comprim/i, /negativo digital/i, /margen/i, /bandas/i, /ráfagas/i, /RAW\+JPEG/, /luz difícil/i, /balance de blancos/i, /bombilla/i, /sombra/i, /Kelvin/,
+    /luces mezcladas/i, /a propósito/i, /vuelve a automático|volver a automático/i, /al editar/i, /sin perder calidad/i, /modo Pro/i, /pesan/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  // La edición tiene su propia lección
+  assert.ok(!/Snapseed|Un ejemplo: editar un retrato/.test(texto), "la edición va en «Editar tus fotos»");
+});
+
+prueba("lecciones: «Ajustes y equipo» y «Composición, luz y edición» llevan las lecciones partidas en su sitio, y El modo manual y Editar tus fotos existen en todos los idiomas", () => {
+  const { indice } = cargarDatos().lecciones;
+  const g = (id) => indice.grupos.find((x) => x.id === id);
+  assert.deepEqual(g("ajustes").lecciones, ["la-rueda-de-modos", "el-manual-de-verdad", "modos-de-medicion", "modos-de-enfoque", "distancias-focales"]);
+  assert.deepEqual(g("composicion-y-luz").lecciones, ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "contraluz-y-siluetas", "edicion-basica", "raw-y-jpeg"]);
+  for (const idioma of ["es", "en"]) {
+    const ids = Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId);
+    ["el-manual-de-verdad", "edicion-basica"].forEach((id) => assert.ok(ids.includes(id), idioma + ": " + id + " existe"));
+  }
 });
 
 prueba("lecciones: Atardecer y amanecer (nivel principiante: llegar antes, que el cielo no salga blanco y algo delante; sin la luna)", () => {
@@ -100,7 +180,7 @@ prueba("lecciones: Noche y larga exposición (fotografía nocturna, astrofotogra
   // Estrellas
     /lejos de las luces/i, /despejad/i, /luna nueva/i, /gran angular/i, /f\/2,8/, /1600/, /6400/, /rayitas/i, /estrella más brillante/i, /zoom digital/i, /más pequeño/i, /no vuelvas a tocar/i, /RAW/, /balance de blancos/i, /luz roja/i,
   // Móvil y remisiones
-    /en muchos móviles/i, /modo noche/i, /modo astro/i, /El móvil: tocar, luz baja y zoom/, /Medir la luz y comprobarla/, /RAW, color y edición/, /Atardecer y amanecer/, /Enfocar: automático y a mano/, /Objetivos, parasol y filtro UV/
+    /en muchos móviles/i, /modo noche/i, /modo astro/i, /El móvil: tocar, luz baja y zoom/, /Medir la luz y comprobarla/, /RAW y color/, /Atardecer y amanecer/, /Enfocar: automático y a mano/, /Objetivos, parasol y filtro UV/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/batería|vista nocturna/i.test(texto), "lo que tiene una sola fuente se queda fuera (batería, vista nocturna)");
   assert.ok(!/regla de los 500|regla de los 600|NPF|dos segundos|ojos se adaptan|adaptación/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista)");
@@ -117,29 +197,6 @@ prueba("lecciones: «Sol, luna y noche» reúne Atardecer y amanecer, La luna y 
     assert.ok(ids.includes("fotografiar-la-luna"), idioma + ": La luna existe");
     ["astrofotografia", "larga-exposicion-y-filtros"].forEach((id) => assert.ok(!ids.includes(id), idioma + ": " + id + " aún no existe"));
   }
-});
-
-prueba("lecciones: Medir la luz y comprobarla (los modos de medición y el histograma, en una sola)", () => {
-  const texto = unida(cargarDatos().lecciones.porId["modos-de-medicion"], "Medir la luz y comprobarla", ["medicion", "histograma"]);
-  [/gris medio/i, /evaluativa/i, /ponderada al centro/i, /puntual/i, /parcial/i, /punto de enfoque/i, /contraluz/i, /bloqueo AE\/AF/i, /nieve/i, /compensación/i, /El móvil: tocar, luz baja y zoom/,
-    /Info/, /Display/, /manual de tu cámara/i, /vista en directo/i, /sombras/i, /luces/i, /izquierda/i, /derecha/i, /oscura/i, /clara/i, /borde/i, /quemadas/i, /negro/i, /no hay una forma correcta/i, /tiempo más corto/i, /apertura más cerrada/i, /ISO más bajo/, /contrario/i, /otra foto/i, /pantalla/i, /histograma/i, /Modos de disparo y manual/
-  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(!/blinkies|zebra|aviso de altas luces/i.test(texto), "los avisos de altas luces solo tienen una fuente");
-});
-
-prueba("lecciones: Enfocar: automático y a mano (los modos de enfoque y el enfoque manual, en una sola)", () => {
-  const texto = unida(cargarDatos().lecciones.porId["modos-de-enfoque"], "Enfocar: automático y a mano", ["enfoque", "manual"]);
-  [/simple/i, /AF-S/, /continuo/i, /AF-C/, /AI Servo/, /automático/i, /a medias/i, /un punto/i, /zona/i, /seguimiento/i, /ojos/i, /AF-ON/, /El móvil: tocar, luz baja y zoom/,
-    /estrellas/i, /macro/i, /cristal/i, /enfoque manual/i, /lupa/i, /más pequeño y nítido/i, /focus peaking/i, /punto verde/i
-  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-});
-
-prueba("lecciones: Objetivos, parasol y filtro UV (las distancias focales, el parasol y el filtro, en una sola)", () => {
-  const l = cargarDatos().lecciones.porId["distancias-focales"];
-  const texto = unida(l, "Objetivos, parasol y filtro UV", ["focales", "parasol"], "todos");
-  [/milímetros/i, /gran angular/i, /24 mm/, /50 mm/, /85 mm/, /200 mm/, /dónde te pones/i, /fondo/i, /zoom/i, /formato completo/i, /factor de recorte/i, /en muchos móviles/i, /El móvil: tocar, luz baja y zoom/,
-    /parasol/i, /UV/, /reflejos/i, /arena/i, /luna/i
-  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
 prueba("lecciones: El móvil: tocar, luz baja y zoom (nivel principiante: tres partes claras, una idea y una práctica; la luna, a su lección)", () => {
@@ -166,32 +223,12 @@ prueba("lecciones: La luz: dura, suave, dorada y azul (nivel principiante: cómo
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: Luz difícil: contraluz, siluetas y flash (el contraluz y el flash, en una sola)", () => {
-  const l = cargarDatos().lecciones.porId["contraluz-y-siluetas"];
-  const texto = unida(l, "Luz difícil: contraluz, siluetas y flash", ["contraluz", "flash"], "todos");
-  [/mucho más oscuro/i, /medición/i, /compensación/i, /reflector/i, /parasol/i, /silueta/i, /cielo/i, /forma clara/i, /sol bajo/i, /baja el brillo/i, /flash/i, /techo/i, /1\/200/, /museos/i, /cristal/i, /pañuelo/i, /en muchos móviles|en el móvil/i, /Medir la luz y comprobarla/, /El móvil: tocar, luz baja y zoom/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(!/«Luz difícil: contraluz, siluetas y flash»/.test(texto), "no se cita a sí misma");
-});
-
-prueba("lecciones: RAW, color y edición (RAW y JPEG, balance de blancos y edición básica, con Snapseed para el móvil)", () => {
-  const l = cargarDatos().lecciones.porId["raw-y-jpeg"];
-  const texto = unida(l, "RAW, color y edición", ["rawjpeg", "blancos", "edicion"], "todos", /\b(Canon|EOS|Samsung|Lightroom)\b/);
-  [/sensor/i, /comprim/i, /negativo digital/i, /bandas/i, /RAW\+JPEG/, /luz difícil/i, /bombilla/i, /Kelvin/, /luces mezcladas/i, /modo Pro/i, /histograma/i, /halos/i, /preajuste/i, /Composición/, /La luz: dura, suave, dorada y azul/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  // Snapseed: los nombres de las herramientas, el ejemplo de editar un retrato y el aviso de que los nombres cambian
-  [/Snapseed/, /gratuita/i, /no es destructiva/i, /cambian según el móvil/i, /Recortar y girar/, /Ajustar/, /Selectivo/, /Retrato/, /Suavizar piel/, /Aclarar ojos/, /Destacar rostro/, /Revelado RAW/, /guarda una copia/i, /Retrato y familia/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  const bloques = JSON.stringify(l.bloques);
-  assert.ok(/Un ejemplo: editar un retrato/.test(bloques), "lleva el ejemplo de editar un retrato");
-  assert.ok(!/foto de hora dorada/i.test(bloques), "el ejemplo ya no es una foto de hora dorada");
-  assert.ok(/porcelana/i.test(bloques) && /se reconoce/i.test(bloques), "avisa de no pasarse con la piel y de que la persona se reconozca");
-  assert.ok(!/«RAW, color y edición»/.test(texto), "no se cita a sí misma");
-});
-
 prueba("lecciones: «Para el móvil» y «Composición, luz y edición» tienen las lecciones unidas, y las de composición, luz y edición son para todos", () => {
   const { indice, porId } = cargarDatos().lecciones;
   const g = (id) => indice.grupos.find((x) => x.id === id);
   assert.deepEqual(g("movil").lecciones, ["toca-para-enfocar-y-exponer"]);
   assert.equal(g("composicion-y-luz").titulo, "Composición, luz y edición");
-  assert.deepEqual(g("composicion-y-luz").lecciones, ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "contraluz-y-siluetas", "raw-y-jpeg"]);
+  assert.deepEqual(g("composicion-y-luz").lecciones, ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "contraluz-y-siluetas", "edicion-basica", "raw-y-jpeg"]);
   g("composicion-y-luz").lecciones.forEach((l) => assert.equal(porId[l].para, "todos", l));
   ["composicion", "luz", "despues", "lugares", "personas", "cerca-noche"].forEach((id) => assert.equal(g(id), undefined, "el grupo «" + id + "» ya no existe"));
 });
@@ -259,7 +296,7 @@ prueba("lecciones: De cerca: macro y comida (macro y comida, en una sola)", () =
   [/macro/i, /1:1/, /1:2/, /franja/i, /apertura/i, /enfoque manual/i, /amplía/i, /aleja/i, /trípode/i, /temporizador/i, /insecto/i, /brisa/i, /nublado/i, /distancia mínima de enfoque/i, /filtros de aproximación/i, /tubos de extensión/i,
     /en muchos móviles/i, /modo macro/i, /sombra/i,
     /la natural y suave/i, /ventana/i, /de lado/i, /sombras duras/i, /cartón/i, /desde arriba/i, /pizza/i, /45°/, /hamburguesa/i, /tarta/i, /enseguida/i, /fondo sencillo/i, /apaga el flash/i, /bombillas/i, /balance de blancos/i,
-    /El móvil: tocar, luz baja y zoom/, /Enfocar: automático y a mano/, /RAW, color y edición/
+    /El móvil: tocar, luz baja y zoom/, /Enfocar: automático y a mano/, /Editar tus fotos/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   SIN_CITARSE(texto, "De cerca: macro y comida");
   assert.ok(!/tubo|hielo|nevera|frío|f\/22|difracción|zoom digital/i.test(texto.replace(/tubos de extensión/gi, "")), "lo que tiene una sola fuente se queda fuera (enfriar insectos, difracción, zoom digital)");

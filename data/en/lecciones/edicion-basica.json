@@ -1,0 +1,96 @@
+{
+  "id": "edicion-basica",
+  "titulo": "Editing your photos",
+  "resumen": "What to adjust when editing and in what order, when to stop, and an example: a portrait in Snapseed, on a phone.",
+  "minutos": 5,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "edicion",
+      "alt": "Two drawings of the same photo. In the first (1), before: a tilted horizon and lots of air around. In the second (2), after: a straight horizon and a tighter frame, with the crop marks in the corners."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Editing is finishing the work the camera started, not fixing a bad photo: few adjustments, one at a time and gently."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Before you start"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Always edit a copy, so you don't lose the original. And if you shot in [[raw|RAW]], you have much more room to recover highlights and shadows: more in “RAW and color”."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "An order that works"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Crop and straighten the horizon.",
+        "Adjust the overall exposure while watching the [[histograma|histogram]].",
+        "Lower the highlights if there are blown-out areas and raise the shadows if there are very dark ones.",
+        "Contrast and color: a little contrast, and the [[balance-de-blancos|white balance]] if the photo looks blue or orange. Go easy on saturation.",
+        "Sharpening last, and only a little."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When to stop"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If you see halos around edges, colors that don't exist or orange skin, step back. Compare with the original and keep what looks natural; look at it on another screen too."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "When a photo turns out the way you want, save those settings as a preset and use it on the others: your photos will have a consistent look."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "On your phone: Snapseed"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Snapseed is a free photo editor from Google, for Android and iPhone. It opens JPG and RAW files, and its editing is non-destructive: it saves the steps and you can change them again. The names of the tools and menus change depending on the phone and the version: if you can't find one, look for it by what it does."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Inside a tool, swipe up or down to choose the setting, and sideways to change its value."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "An example: editing a portrait"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "This is a working order, not a recipe: how much to adjust depends on your photo, and in a portrait what shows most is the skin and the eyes. Open the photo in Snapseed and go to the tools:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Crop and rotate: straighten the photo (a head or a horizon tilted by accident really shows) and crop so the face sits where you want it.",
+        "Tune Image (in other versions, “Adjust image” or “Enhance photo”): first, the light on the face. Raise the shadows a little if it's dark and lower the highlights if there are blown-out areas. If the skin comes out orange or bluish, move the warmth little by little until it looks real.",
+        "Selective: put a point on the dark circles under the eyes, or on any part of the face that came out dark, and raise the brightness very little, only there. If you overdo it, the eyes look odd.",
+        "Portrait (in some versions, “Face”): “Skin Smoothing” evens out the texture, “Eye Clarity” brightens the eyes and sharpens them, and “Face Spotlight” brightens the face and darkens its surroundings. Keep them low: overdoing it leaves the skin looking like porcelain and gives the eyes an artificial shine. Leave “Face Spotlight” at zero if the face was already well lit.",
+        "Compare with the original before saving: can you still see the texture of the skin, and does the person still look like themselves? Save a copy instead of overwriting it."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If you open a RAW file, start with “RAW Develop”: that's where the basic settings are, like exposure, contrast, highlights, shadows and color temperature."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Take a portrait of yourself, or of someone else with their permission, open it in Snapseed or your editor and follow the order gently. Before saving, compare it with the original: if the skin looks like plastic or the eyes shine too much, step back."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “RAW and color”."
+    }
+  ]
+}
