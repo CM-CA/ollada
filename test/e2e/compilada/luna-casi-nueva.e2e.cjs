@@ -51,8 +51,11 @@ ejecutar("luna-casi-nueva", async ({ b, base }) => {
     ok((await p.locator("#sinLuna").getAttribute("href")) === "#/aprender/astrofotografia", "el enlace va a la lección de las estrellas: " + await p.locator("#sinLuna").getAttribute("href"));
     ok(/Esta noche, mejor las estrellas/.test(await texto(p, "#sinLuna")) && /Estrellas · \d+ min/.test(await texto(p, "#sinLuna")), "el enlace dice qué es: " + await texto(p, "#sinLuna"));
     ok(/Sale/.test(await texto(p, "dl.sale")), "la hora de salida y de puesta se siguen viendo");
-    await p.click("#sinLuna"); await p.waitForSelector("h1, h2");
-    ok(/#\/aprender\/astrofotografia$/.test(p.url()) && /^Estrellas$/.test((await texto(p, "h1")).trim()), "al pulsarlo se abre «Estrellas»: " + p.url());
+    await p.click("#sinLuna");
+    // Se espera a que el título sea el de la lección: Hoy ya tiene los suyos («Ollada», «Sin luna esta noche») y, justo tras el clic, la página
+    // de Hoy aún puede estar mientras entra la lección, así que esperar a «h1, h2» o a la lección no basta (en Actions se leyó el título de Hoy)
+    const abierta = await p.waitForFunction(() => { const h = document.querySelector("h1"); return !!h && h.textContent.trim() === "Estrellas"; }, null, { timeout: 10000 }).then(() => true, () => false);
+    ok(/#\/aprender\/astrofotografia$/.test(p.url()) && abierta, "al pulsarlo se abre «Estrellas»: " + p.url() + " · título: " + await texto(p, "h1"));
     ok(p.errores.length === 0, "sin errores en consola: " + p.errores.join(" | "));
     await ctx.close();
   }
