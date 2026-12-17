@@ -7,13 +7,12 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, VIGO, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, VIGO, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos } = require("../ayudas.cjs");
 
 if (!fs.existsSync(path.join(RAIZ, "dist", "sw.js"))) {
   console.log("FALLA: no hay dist/. Compila antes con: npm run build");
   process.exit(1);
 }
-const leer = (...ruta) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", ...ruta), "utf8"));
 const IDIOMAS = fs.readdirSync(path.join(RAIZ, "data"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
 const LOCALE = { es: "es-ES", en: "en-US" };
 const PREFIJO = "/ollada/";
@@ -23,8 +22,8 @@ if (CAPTURAS) fs.mkdirSync(CAPTURAS, { recursive: true });
 // Las medidas de cada foto salen de src/fotos/index.js (un módulo ES: se lee como texto para no mezclar formatos)
 const FOTOS = Function("return {" + fs.readFileSync(path.join(RAIZ, "src", "fotos", "index.js"), "utf8").split("export const FOTOS = {")[1].split("};")[0] + "}")();
 // Las lecciones de un idioma que llevan fotos: [id de la lección, bloques «foto» en orden]
-const conFotos = (idioma) => leer(idioma, "lecciones.json").grupos.flatMap((g) => g.lecciones)
-  .map((id) => [id, leer(idioma, "lecciones", id + ".json").bloques.filter((b) => b.tipo === "foto")]).filter(([, f]) => f.length);
+const conFotos = (idioma) => leerDatos(idioma, "lecciones.json").grupos.flatMap((g) => g.lecciones)
+  .map((id) => [id, leerDatos(idioma, "lecciones", id + ".json").bloques.filter((b) => b.tipo === "foto")]).filter(([, f]) => f.length);
 
 // Espera a que cada foto de la lección esté descargada (son lazy: se lleva cada una a la pantalla)
 async function cargarFotos(p, n) {

@@ -15,7 +15,7 @@ import { escucharConexion } from "./hoy/prevision.svelte.js";
 import { fijarLugar, refrescarGps, usarGps } from "./hoy/lugar.svelte.js";
 import { abrirAsistente } from "./hoy/equipo.svelte.js";
 
-export { hoy, generoActual, listaActual, indiceActual, itemActual, resultadoActual, elegirPestana, elegirDia } from "./hoy/estado.svelte.js";
+export { hoy, generoActual, listaActual, indiceActual, itemActual, resultadoDe, resultadoActual, hmLugar, elegirPestana, elegirDia } from "./hoy/estado.svelte.js";
 export { reintentar } from "./hoy/prevision.svelte.js";
 export { escribirCiudad, alternarSelector, usarGps, buscar, elegirResultado } from "./hoy/lugar.svelte.js";
 export { resumenEquipo, abrirAsistente, elegirOpcion, accionAsistente, elegirTripode, elegirObjetivo } from "./hoy/equipo.svelte.js";

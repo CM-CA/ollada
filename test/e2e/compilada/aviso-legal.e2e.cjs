@@ -6,7 +6,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
 const dist = path.join(RAIZ, "dist");
 if (!fs.existsSync(path.join(dist, "index.html"))) {
@@ -16,7 +16,6 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
 
 const VERSION = JSON.parse(fs.readFileSync(path.join(RAIZ, "package.json"), "utf8")).version;
 const EN_GIT = fs.existsSync(path.join(RAIZ, ".git"));
-const PERFIL = { equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const LETRA_ANCHA = "* { font-family: 'DejaVu Sans', sans-serif !important; }";
 const hash = (p) => p.evaluate(() => location.hash);
 const enlaces = (p) => p.evaluate(() => [...document.querySelectorAll(".aviso a")].map((a) => a.textContent.trim() + " → " + a.getAttribute("href")));

@@ -7,9 +7,8 @@
 //
 // Ejecutar: node test/e2e/compilada/lector-y-teclado.e2e.cjs   (antes: npm run build)
 "use strict";
-const { LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
-const PERFIL = { equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const LECCION = "la-rueda-de-modos";
 
 const aviso = (p) => p.evaluate(() => { const a = document.getElementById("aviso-panel"); return a ? a.textContent.trim() : ""; });

@@ -1,7 +1,6 @@
 <script>
-  import { S } from "../estado/datos.js";
-  import { hoy, generoActual, listaActual, indiceActual, elegirDia } from "../estado/hoy.svelte.js";
-  import { etiquetaDia, evaluarDia, numeroDia } from "../nucleo/dias.js";
+  import { hoy, generoActual, listaActual, indiceActual, elegirDia, resultadoDe } from "../estado/hoy.svelte.js";
+  import { etiquetaDia, numeroDia } from "../nucleo/dias.js";
   import { SIMBOLO } from "../nucleo/niveles.js";
   import { t } from "../idioma/index.js";
 
@@ -10,7 +9,7 @@
   // Cada botón lleva el semáforo de su día: un símbolo con el color del nivel (verde ●, ámbar ▲, rojo ■, sin datos ○).
   // El color va en el texto del símbolo, no en el fondo, porque hay navegadores que oscurecen los fondos por su cuenta.
   const dias = $derived(g && hoy.listas ? listaActual().map((x) => {
-    const r = evaluarDia({ S, g, prev: hoy.prev, item: x, lat: hoy.lat, lon: hoy.lon, ahora: hoy.ahora });
+    const r = resultadoDe(g, x);
     return { etiqueta: etiquetaDia(g, x, hoy.prev, hoy.ahora), numero: numeroDia(x), nivel: r ? r.nivel : "ninguno", titulo: r ? r.titulo : t("dias.sinPrevision") };
   }) : []);
 </script>

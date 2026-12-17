@@ -19,6 +19,9 @@ const VIGO = { latitude: 42.2328, longitude: -8.7226 };
 const PONTE = { latitude: 42.4338, longitude: -8.6476 };
 // El lugar guardado que usan casi todas las pruebas para no pasar por el buscador: Vigo (con las mismas coordenadas que VIGO, el GPS simulado)
 const LUGAR = Object.freeze({ lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" });
+// El equipo con el que se abre la app en casi todas las pruebas: cámara Canon con teleobjetivo, trípode a veces y nivel medio,
+// con todas las preguntas del asistente ya respondidas (así no sale el asistente)
+const PERFIL = Object.freeze({ equipo: "camara", marca: "canon", objetivos: ["tele"], tripode: "aveces", nivel: "defiendo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] });
 const FECHA = "2026-11-19T15:00:00+01:00";
 
 const TIPOS = {
@@ -62,6 +65,8 @@ const urlHoy = (base) => process.env.E2E_HOY_URL || base + "#/hoy";
 
 // Respuesta de Open-Meteo simulada: del 17 al 21 de noviembre de 2026, con nubes reales de Vigo
 // y una noche despejada (la del 20 al 21) para que haya un semáforo verde.
+// Un JSON de los datos del proyecto: leerDatos("es", "generos", "luna.json")
+const leerDatos = (...ruta) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", ...ruta), "utf8"));
 const simulada = () => JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "open-meteo-simulada.json"), "utf8"));
 
 // La previsión simulada con otros valores durante todo un día (por defecto el 20 de noviembre, el primer amanecer de la lista a las
@@ -149,4 +154,4 @@ async function ejecutar(nombre, cuerpo, opcionesServidor) {
   process.exit(fallos ? 1 : 0);
 }
 
-module.exports = { RAIZ, VIGO, PONTE, LUGAR, playwright, servir, urlHoy, simulada, previsionConCambios, nuevaPagina, ok, titulo, ejecutar };
+module.exports = { RAIZ, VIGO, PONTE, LUGAR, PERFIL, leerDatos, playwright, servir, urlHoy, simulada, previsionConCambios, nuevaPagina, ok, titulo, ejecutar };

@@ -7,16 +7,15 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos } = require("../ayudas.cjs");
 
 if (!fs.existsSync(path.join(RAIZ, "dist", "index.html"))) {
   console.log("FALLA: no hay dist/. Compila antes con: npm run build");
   process.exit(1);
 }
 
-const leer = (idioma, ...ruta) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", idioma, ...ruta), "utf8"));
-const INDICE = leer("es", "lecciones.json");
-const LECCION = (id) => leer("es", "lecciones", id + ".json");
+const INDICE = leerDatos("es", "lecciones.json");
+const LECCION = (id) => leerDatos("es", "lecciones", id + ".json");
 const PERFIL_CAMARA = { equipo: "camara", marca: "canon", objetivos: [], tripode: "no", nivel: "empiezo", respondidas: ["equipo", "marca", "objetivos", "tripode", "nivel"] };
 const PERFIL_MOVIL = { equipo: "movil", marca: "desconocida", objetivos: [], tripode: "no", nivel: "empiezo", respondidas: ["equipo", "tripode", "nivel"] };
 // Respondió otras cosas pero no el equipo (o se saltó todo): no se sabe, salen todas
