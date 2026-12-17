@@ -5,12 +5,12 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-17-2",
   "bloques": [
     {
       "tipo": "dibujo",
       "id": "macro",
-      "alt": "Two drawings of three flowers in a row, seen from the side, with the camera on the left. On the left, with the aperture open, only the middle flower falls inside the very thin sharp slice, and the other two come out blurry: 1, open. On the right, with the aperture closed, the slice is wider and all three flowers come out sharp, but more light is needed: 2, closed."
+      "alt": "Two drawings of three daisies in a row, seen from the side, with the camera on the left. On the left, with the aperture open, only the middle flower falls inside the very thin sharp slice, and the other two come out blurry: 1, open. On the right, with the aperture closed, the slice is wider and all three flowers come out sharp, but more light is needed: 2, closed."
     },
     {
       "tipo": "idea",
@@ -31,6 +31,12 @@
     {
       "tipo": "parrafo",
       "texto": "Up close, what's sharp is a very thin slice: if you focus on an insect's head, its body already comes out blurry. Closing the [[apertura|aperture]] widens the slice, but less light comes in and you need a slower shutter speed."
+    },
+    {
+      "tipo": "foto",
+      "id": "flor-franja-nitida",
+      "alt": "A yellow flower with many petals, seen face-on and very close, sharp from edge to edge, with its stem running down and to the right. The background, dry grass with a little green, is just a soft blur.",
+      "pie": "No macro lens, just an ordinary zoom at 55 mm (f/5.6): the flower faces the camera, so all of it fits in the sharp slice, and the background melts into a soft blur."
     },
     {
       "tipo": "parrafo",

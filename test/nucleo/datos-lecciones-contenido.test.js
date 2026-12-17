@@ -33,9 +33,11 @@ const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
 // párrafo «Para seguir»); los dibujos sin pie (lo dice el dibujo), pocas citas a otras lecciones dentro del texto y la revisión del día en todos
 // los idiomas. Devuelve el texto para buscar en él.
 const REESCRITA = "2026-12-17";
+// La segunda revisión del día, la de la tanda 7: dibujos nuevos en Mascotas (la mascota y la fauna) y en Macro, que además lleva una foto del autor
+const TANDA_7 = "2026-12-17-2";
 const titulosDeLecciones = () => Object.values(cargarDatos().lecciones.porId).map((x) => x.titulo);
 const citasDe = (texto) => titulosDeLecciones().filter((t) => texto.includes("«" + t + "»"));
-const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue, pies = [] }) => {
+const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue, pies = [], revision = REESCRITA }) => {
   const texto = unida(l, titulo, dibujos, para, marcas);
   assert.equal(l.nivel, nivel, "nivel");
   const tipos = l.bloques.map((b) => b.tipo);
@@ -51,7 +53,7 @@ const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARC
   l.bloques.filter((b) => b.tipo === "dibujo").forEach((b) => assert.equal(Object.hasOwn(b, "pie"), pies.includes(b.id), "el dibujo «" + b.id + "» " + (pies.includes(b.id) ? "lleva su pie" : "no lleva un pie que repita lo que dice")));
   assert.ok(citasDe(texto).length <= 3, "como mucho 3 citas a otras lecciones: " + citasDe(texto).join(", "));
   SIN_CITARSE(texto, titulo);
-  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, l.id), REESCRITA, idioma);
+  for (const idioma of ["es", "en"]) assert.equal(revisionDe(idioma, l.id), revision, idioma);
   return texto;
 };
 const veces = (texto, r) => (texto.match(new RegExp(r.source, r.flags.includes("g") ? r.flags : r.flags + "g")) || []).length;
@@ -167,7 +169,7 @@ prueba("lecciones: Ciudad y arquitectura (nivel medio: componer con lo que hay, 
 
 prueba("lecciones: Mascotas, fauna y deporte (nivel medio: más rápido que el sujeto, el enfoque que lo sigue, la mascota a su altura y la fauna a distancia)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-mascotas"];
-  const texto = conPlantilla(l, { titulo: "Mascotas, fauna y deporte", nivel: "defiendo", dibujos: ["deporte", "mascotas", "fauna"], marcas: MARCAS_SIN_IPHONE, sigue: "Macro" });
+  const texto = conPlantilla(l, { titulo: "Mascotas, fauna y deporte", nivel: "defiendo", dibujos: ["deporte", "mascotas", "fauna"], marcas: MARCAS_SIN_IPHONE, sigue: "Macro", revision: TANDA_7 });
   [/altura/i, /ojos/i, /nublado/i, /primera y última hora/i, /flash directo/i, /oscuro/i, /juguete/i, /premio/i, /ruido/i, /paciencia/i, /acostumbr/i, /fondo/i, /apertura/i,
     /tiempos de partida/i, /1\/500 s/, /1\/1000 s/, /balón o una moto/i, /Tv o S/, /ISO/, /grano/i, /enfoque continuo/i, /AF-C/, /ráfaga/i, /anticípa/i, /memoria se llena/i, /teleobjetivo/i,
     /distancia/i, /despacio/i, /bruscos/i, /nido/i, /amanecer/i, /atardecer/i, /hora dorada/i, /altura de sus ojos/i, /iPhone/, /pellizc/i, /espera a que se acerque/i, /«Objetivos, parasol y filtro UV»/
@@ -178,7 +180,12 @@ prueba("lecciones: Mascotas, fauna y deporte (nivel medio: más rápido que el s
 
 prueba("lecciones: Macro (nivel medio: qué es, la franja nítida, que no se mueva nada y cómo acercarte sin objetivo macro)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-macro"];
-  const texto = conPlantilla(l, { titulo: "Macro", nivel: "defiendo", dibujos: ["macro"], sigue: "Comida" });
+  const texto = conPlantilla(l, { titulo: "Macro", nivel: "defiendo", dibujos: ["macro"], sigue: "Comida", revision: TANDA_7 });
+  // Una foto del autor, justo detrás de la franja finísima: la flor, de frente, cabe entera en la franja y el fondo se deshace (tanda 7)
+  assert.deepEqual(fotosDe(l), ["flor-franja-nitida"], "la foto de la flor");
+  const i = l.bloques.findIndex((b) => b.tipo === "foto");
+  assert.match(l.bloques[i - 1].texto, /franja finísima/, "la foto va detrás del párrafo de la franja finísima");
+  assert.match(l.bloques[i].pie, /sin objetivo macro/i, "el pie dice que se hizo sin objetivo macro");
   [/macro/i, /1:1/, /1:2/, /franja/i, /apertura/i, /enfoque manual/i, /amplía/i, /aleja/i, /trípode/i, /temporizador/i, /insecto/i, /brisa/i, /nublado/i, /distancia mínima de enfoque/i,
     /filtros de aproximación/i, /tubos de extensión/i, /pierde/i, /en muchos móviles/i, /modo macro/i, /lente de clip/i, /sombra/i, /«Enfocar: automático y a mano»/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));

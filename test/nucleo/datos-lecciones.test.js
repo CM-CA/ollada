@@ -19,11 +19,12 @@ const meter = (c, b) => { const bl = bloquesDe(c); bl.splice(bl.findIndex((x) =>
 
 const FOTO = Object.keys(FOTOS)[0];
 
-// Las fotos de las lecciones, todas del autor: los dos pares de una misma fuente de Vigo, de noche, con el mismo encuadre (se comparan a simple vista), y las de
-// las cuatro lecciones de PRO (17 dic 2026)
+// Las fotos de las lecciones, todas del autor: los dos pares de una misma fuente de Vigo, de noche, con el mismo encuadre (se comparan a simple vista), las de
+// las cuatro lecciones de PRO y la flor de Macro (17 dic 2026)
 const FOTOS_DE_LECCION = {
   "fotografia-urbana": ["fuente-quemada", "fuente-protegida"], // «Si te sale así»: +1 y -1, mismo tiempo e ISO
   "fotografia-nocturna": ["fuente-agua-congelada", "fuente-agua-en-velo"], // 1/125 s y 1 s
+  "fotografia-macro": ["flor-franja-nitida"], // «Muy poca zona nítida»: la flor, de frente, cabe entera en la franja
   "distancia-altura-y-formato": ["gaviota-horizontal", "gaviota-vertical"],
   "composicion-avanzada": ["ria-capas", "isla-espacio"],
   "la-luz-como-herramienta": ["muralla-luz-lateral", "mirador-contraluz"],

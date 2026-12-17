@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-17-2",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,7 +56,7 @@
     {
       "tipo": "dibujo",
       "id": "mascotas",
-      "alt": "Dos dibujos de un perro de lado y una cámara. A la izquierda, la cámara está arriba y apunta hacia abajo: la foto mira al perro desde arriba y parece lejana: 1, desde arriba. A la derecha, la cámara está a la altura de la cabeza del perro: la foto entra en su mundo y es más cercana: 2, a su altura."
+      "alt": "Dos fotos del mismo perro. En la primera, hecha desde arriba, todo es suelo y el perro, pequeño, levanta la cabeza hacia la cámara; parece lejano y pequeño: 1, desde arriba. En la segunda, hecha a su altura, el perro está sentado y de frente y llena la foto, con el horizonte y un árbol detrás; se siente cercano y ves su mundo: 2, a su altura."
     },
     {
       "tipo": "parrafo",
@@ -81,7 +81,7 @@
     {
       "tipo": "dibujo",
       "id": "fauna",
-      "alt": "Un pájaro posado en una rama, visto de lado. A la izquierda, una cámara a la misma altura que el ojo del pájaro, con una línea de puntos entre los dos. Un cuadrado de enfoque marca el ojo: 1, ojo enfocado. La cámara está a la altura del animal: 2, a su altura. Detrás, el fondo sale borroso y limpio: 3, fondo limpio."
+      "alt": "Un pájaro posado en una rama, visto de lado y mirando hacia la cámara. A la izquierda, la cámara está a la misma altura que el ojo del pájaro, con una línea de puntos entre los dos. Las cuatro esquinas de un recuadro de enfoque rodean el ojo: 1, ojo enfocado. La cámara está a la altura del animal: 2, a su altura. Detrás, el fondo sale borroso y limpio: 3, fondo limpio."
     },
     {
       "tipo": "parrafo",

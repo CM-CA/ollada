@@ -99,6 +99,38 @@ prueba("el charco de luz de la calle es luz en los dos temas: no usa el color de
   assert.ok(!charcos[0].includes("var(--dibujo-"), "el charco no usa los colores del tema: " + charcos[0]);
 });
 
+// La cámara de los dibujos: un cuerpo de 22 × 16 con el objetivo delante
+const camarasDe = (svg) => (svg.match(/<rect\b[^>]*width="22" height="16"/g) || []).length;
+
+prueba("la mascota sale en las dos fotos que haces, desde arriba y a su altura: dos escenas recortadas y ninguna cámara dibujada", () => {
+  // Antes eran dos dibujos del perro de lado, con la cámara arriba o a su altura: se veía cómo se hace la foto, y no la foto. Ahora son las dos
+  // fotos del mismo perro: pequeño y con el suelo de fondo, o sentado de frente y con su mundo detrás (tanda 7, 17 dic 2026)
+  const svg = DIBUJOS.mascotas.pintar(ES.dibujos.mascotas);
+  assert.equal(escenasDe(svg).length, 2, "dos fotos");
+  assert.equal(camarasDe(svg), 0, "no sale la cámara: las escenas son las fotos");
+});
+
+prueba("el pájaro de fauna se dibuja alrededor de su ojo, y el recuadro de enfoque, cuatro esquinas como en la pantalla de la cámara, está centrado en él", () => {
+  // Antes eran un círculo y una elipse, con un cuadrado sobre el ojo (tanda 7, 17 dic 2026)
+  const svg = DIBUJOS.fauna.pintar(ES.dibujos.fauna);
+  const esquinas = [...svg.matchAll(/<path d="((?:M[\d.]+ [\d.]+V[\d.]+H[\d.]+){4})"/g)];
+  assert.equal(esquinas.length, 1, "un recuadro de enfoque de cuatro esquinas");
+  const ojo = /<g transform="translate\(([\d.]+) ([\d.]+)\) scale\([\d.]+\)">/.exec(svg);
+  assert.ok(ojo, "el pájaro se dibuja alrededor de su ojo");
+  // Cada esquina es «M x y V y2 H x2»: las x van en las posiciones 0 y 3 de cada grupo de cuatro números, y las y en la 1 y la 2
+  const n = esquinas[0][1].match(/[\d.]+/g).map(Number);
+  const xs = n.filter((_, i) => i % 4 === 0 || i % 4 === 3), ys = n.filter((_, i) => i % 4 === 1 || i % 4 === 2);
+  assert.equal((Math.min(...xs) + Math.max(...xs)) / 2, +ojo[1], "centrado en el ojo, en horizontal");
+  assert.equal((Math.min(...ys) + Math.max(...ys)) / 2, +ojo[2], "centrado en el ojo, en vertical");
+});
+
+prueba("las flores de la macro son margaritas: tres en cada escena, cada una con ocho pétalos", () => {
+  // Antes eran círculos con un palo, como piruletas (tanda 7, 17 dic 2026)
+  const escenas = escenasDe(DIBUJOS.macro.pintar(ES.dibujos.macro));
+  assert.equal(escenas.length, 2, "abierta y cerrada");
+  escenas.forEach((e, k) => assert.equal((e.match(/<ellipse\b[^>]*rx="3.2" ry="6"/g) || []).length, 24, "escena " + (k + 1) + ": tres margaritas de ocho pétalos"));
+});
+
 prueba("un texto con & o < no rompe el dibujo", () => {
   for (const [id, d] of Object.entries(DIBUJOS)) {
     const raro = Object.fromEntries(Object.entries(ES.dibujos[id]).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => x + " & <b>") : v + " & <b>"]));

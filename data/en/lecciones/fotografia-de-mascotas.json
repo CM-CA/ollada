@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-17-2",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,7 +56,7 @@
     {
       "tipo": "dibujo",
       "id": "mascotas",
-      "alt": "Two drawings of a dog seen from the side and a camera. On the left, the camera is high up and points down: the photo looks at the dog from above and feels distant: 1, from above. On the right, the camera is at the height of the dog's head: the photo enters its world and feels closer: 2, at its level."
+      "alt": "Two photos of the same dog. In the first, taken from above, it's all floor and the dog, small, lifts its head toward the camera; it feels far away and looks small: 1, from above. In the second, taken at its level, the dog sits facing the camera and fills the photo, with the horizon and a tree behind it; it feels close and you see its world: 2, eye level."
     },
     {
       "tipo": "parrafo",
@@ -81,7 +81,7 @@
     {
       "tipo": "dibujo",
       "id": "fauna",
-      "alt": "A bird perched on a branch, seen from the side. On the left, a camera at the same height as the bird's eye, with a dotted line between them. A focus square marks the eye: 1, eye in focus. The camera is at the animal's level: 2, at its level. Behind, the background is blurry and clean: 3, clean background."
+      "alt": "A bird perched on a branch, seen from the side and looking toward the camera. On the left, the camera is at the same height as the bird's eye, with a dotted line between them. The four corners of a focus box surround the eye: 1, eye in focus. The camera is at the animal's level: 2, at its level. Behind, the background is blurry and clean: 3, clean background."
     },
     {
       "tipo": "parrafo",
