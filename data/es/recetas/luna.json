@@ -46,7 +46,7 @@
         "lente": "tele",
         "tripode": "si"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "fotografiar-la-luna",
       "pasos": [
         {
           "titulo": "Modo",
@@ -103,7 +103,7 @@
         "equipo": "camara",
         "lente": "tele"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "fotografiar-la-luna",
       "nota": "Con teleobjetivo cualquier temblor se nota mucho. Busca un apoyo firme y dispara varias veces: alguna saldrá nítida.",
       "pasos": [
         {
@@ -154,7 +154,7 @@
       "si": {
         "equipo": "camara"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "fotografiar-la-luna",
       "nota": "Con el objetivo normal (por ejemplo 18-55) la luna será un punto pequeño. Funciona mejor incluida en un paisaje.",
       "pasos": [
         {

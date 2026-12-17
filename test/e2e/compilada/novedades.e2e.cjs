@@ -67,7 +67,7 @@ ejecutar("novedades", async ({ b, base }) => {
     const textos = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".lec-etq")].map((e) => [e.dataset.etiqueta, e.textContent.replace(/\s+/g, " ").trim()])));
     ok(textos.nueva === "Nueva" && textos.actualizada === "Actualizada" && textos.vista === "✓Vista", "con sus textos: " + JSON.stringify(textos));
     const fila = await p.locator("a[href='#/aprender/" + NUEVA + "'] .lec-t").innerText();
-    ok(fila === "De cerca: macro y comida", "el título de la fila no lleva la etiqueta dentro: «" + fila + "»");
+    ok(fila === "Macro", "el título de la fila no lleva la etiqueta dentro: «" + fila + "»");
 
     titulo("B2: abrir una lección nueva o actualizada quita su etiqueta; con la última, desaparece el punto");
     await p.click("a[href='#/aprender/" + ACTUALIZADA + "']"); await p.waitForSelector("[data-accion=marcar-vista]");

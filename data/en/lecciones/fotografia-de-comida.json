@@ -1,0 +1,73 @@
+{
+  "id": "fotografia-de-comida",
+  "titulo": "Food",
+  "resumen": "The light that suits a dish best, the angle that fits its shape and how to take the photo before the food changes.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "comida",
+      "alt": "Three drawings of a dish seen from different angles. 1, overhead: a round pizza seen from above, with its toppings spread out, for flat dishes. 2, at 45 degrees: a bowl seen in perspective, a good place to start. 3, side-on: a burger seen from the side, with the top bun, the patty and the bottom bun, for tall dishes."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Food looks best in soft natural light coming from the side, and from the angle the dish asks for: from above if it's flat, from the side if it's tall."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The light"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The best light is soft and natural, from a big window, with the light coming in from the side. Direct sun gives hard shadows: look for an overcast day. A white card or piece of paper next to the dish bounces light back into the shadows."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Indoor bulbs tint food orange: if your camera lets you, adjust the [[balance-de-blancos|white balance]]."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "The angle"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Overhead, for flat dishes, like a pizza or a table with several dishes.",
+        "At about 45°, a good starting point: it works for many dishes.",
+        "Side-on, at the height of the dish, for tall ones, like a burger or a cake."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Quick and simple"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Food changes quickly, because it melts or dries out: take the photo soon.",
+        "A simple background and few objects around: nothing should compete with the dish.",
+        "In low light, use a tripod: it lets you use a slower [[velocidad|shutter speed]].",
+        "Turn off the flash, especially on a phone or in a restaurant."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Tap the screen on the dish: it focuses there and lets you adjust the brightness. In a restaurant, look for the spot with the best light inside, next to a window if possible."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Put a dish next to a window, with the light coming in from the side, and photograph it from above, at 45° and side-on. Which one suits it best? Also try with a white card next to the dish."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Manual mode”."
+    }
+  ]
+}

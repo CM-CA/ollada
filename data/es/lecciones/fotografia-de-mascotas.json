@@ -1,52 +1,24 @@
 {
   "id": "fotografia-de-mascotas",
   "titulo": "Mascotas, fauna y deporte",
-  "resumen": "Ponerte a su altura, luz suave, tiempo rápido, enfoque continuo y ráfaga para fotografiar mascotas, animales salvajes y deporte.",
-  "minutos": 6,
+  "resumen": "Un tiempo corto, un enfoque que siga al sujeto y la ráfaga para mascotas, animales salvajes y deporte; y con los animales, a su altura y a distancia.",
+  "minutos": 5,
   "para": "todos",
-  "revision": "2026-12-14",
+  "nivel": "defiendo",
+  "revision": "2026-12-17",
   "bloques": [
     {
       "tipo": "dibujo",
-      "id": "mascotas",
-      "alt": "Dos dibujos de un perro de lado y una cámara. A la izquierda, la cámara está arriba y apunta hacia abajo: la foto mira al perro desde arriba y parece lejana: 1, desde arriba. A la derecha, la cámara está a la altura de la cabeza del perro: la foto entra en su mundo y es más cercana: 2, a su altura.",
-      "pie": "1 Desde arriba: la foto queda lejos de él. 2 A su altura: la foto se acerca a su mundo."
+      "id": "deporte",
+      "alt": "Dos formas de fotografiar un movimiento y una ráfaga. Con un tiempo lento, 1/60 s, la pelota sale movida, con estela. Con un tiempo rápido, 1/1000 s, sale congelada. Debajo, cinco fotos seguidas de una ráfaga y una de ellas marcada como la mejor."
     },
     {
       "tipo": "idea",
-      "texto": "Con animales y deporte, la cámara tiene que ser más rápida que el sujeto: tiempo corto, enfoque que lo siga y varias fotos seguidas. Con los animales, ponte a su altura y, si son salvajes, mantén la distancia."
+      "texto": "Con animales y deporte, la cámara tiene que ser más rápida que el sujeto: un tiempo corto, un enfoque que lo siga y varias fotos seguidas."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Con tu mascota: a su altura"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Agáchate o siéntate en el suelo: desde su altura la foto es más cercana y enseña su mundo, en vez de verlo desde arriba. Enfoca los ojos: si salen nítidos, la foto funciona."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Con tu mascota: luz suave"
-    },
-    {
-      "tipo": "parrafo",
-      "texto": "Elige un día nublado o la primera y última hora del día (más en «La luz: dura, suave, dorada y azul»). El sol fuerte da sombras duras, y en los pelajes oscuros crea brillos. Evita el flash directo a la cara."
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Con tu mascota: paciencia"
-    },
-    {
-      "tipo": "lista",
-      "items": [
-        "Para que mire a la cámara, usa un juguete, un premio pequeño o un ruido.",
-        "Paciencia: deja que se acostumbre a la cámara y muévete despacio.",
-        "Un fondo sencillo. Si lo desenfocas con la [[apertura|apertura]] abierta, el desorden desaparece."
-      ]
-    },
-    {
-      "tipo": "subtitulo",
-      "texto": "Tiempo rápido"
+      "texto": "Más rápido que el sujeto"
     },
     {
       "tipo": "parrafo",
@@ -61,26 +33,41 @@
       ]
     },
     {
-      "tipo": "dibujo",
-      "id": "deporte",
-      "alt": "Dos formas de fotografiar un movimiento y una ráfaga. Con un tiempo lento, 1/60 s, la pelota sale movida, con estela. Con un tiempo rápido, 1/1000 s, sale congelada. Debajo, cinco fotos seguidas de una ráfaga y una de ellas marcada como la mejor.",
-      "pie": "1/60 s: sale movido. 1/1000 s: se congela. Ráfaga: varias fotos seguidas y te quedas con la mejor."
-    },
-    {
       "tipo": "parrafo",
-      "texto": "Pon la cámara en [[modo-tv|Tv o S]]: eliges el tiempo y la cámara ajusta el resto. Un tiempo corto deja entrar poca luz: abre la [[apertura|apertura]] al máximo (el fondo, además, saldrá más borroso) y, si aun así sale oscura, sube el [[iso|ISO]]: es mejor una foto con algo de grano que una movida."
+      "texto": "Pon la cámara en [[modo-tv|Tv o S]]: eliges el tiempo y la cámara ajusta el resto. Un tiempo corto deja entrar poca luz: abre la [[apertura|apertura]] al máximo, y el fondo saldrá además más borroso. Si aun así sale oscura, sube el [[iso|ISO]]: es mejor una foto con algo de grano que una movida."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Enfoque, ráfaga y anticipación"
+      "texto": "Un enfoque que lo siga"
     },
     {
       "tipo": "lista",
       "items": [
         "[[enfoque-continuo|Enfoque continuo]] (AF-C o Servo, según la marca): la cámara sigue enfocando al sujeto mientras se mueve, si mantienes el disparador a medias.",
         "[[rafaga|Ráfaga]]: mantén pulsado el disparador y la cámara hace muchas fotos seguidas. Hazla en tandas de uno o dos segundos, porque la memoria se llena.",
-        "Anticípate: fíjate dónde va a pasar la jugada (la portería, la meta) y espera allí con el enfoque preparado.",
+        "Anticípate: fíjate dónde va a pasar la jugada, como la portería o la meta, y espera allí con el enfoque preparado.",
         "Si no puedes acercarte, usa un zoom o un teleobjetivo."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Tu mascota: a su altura y con luz suave"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "mascotas",
+      "alt": "Dos dibujos de un perro de lado y una cámara. A la izquierda, la cámara está arriba y apunta hacia abajo: la foto mira al perro desde arriba y parece lejana: 1, desde arriba. A la derecha, la cámara está a la altura de la cabeza del perro: la foto entra en su mundo y es más cercana: 2, a su altura."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Agáchate o siéntate en el suelo: desde su altura la foto es más cercana y enseña su mundo, en vez de verlo desde arriba. Enfoca los ojos: si salen nítidos, la foto funciona. Elige un día nublado o la primera y última hora del día: el sol fuerte da sombras duras y, en los pelajes oscuros, brillos. Evita el flash directo a la cara."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Para que mire a la cámara, usa un juguete, un premio pequeño o un ruido.",
+        "Paciencia: deja que se acostumbre a la cámara y muévete despacio.",
+        "Un fondo sencillo. Si lo desenfocas con la apertura abierta, el desorden desaparece."
       ]
     },
     {
@@ -92,14 +79,13 @@
       "texto": "Un animal asustado se va o cambia de comportamiento, y acercarte demasiado puede molestarlo, sobre todo si hay un nido. Usa un teleobjetivo o un zoom largo (más en «Objetivos, parasol y filtro UV»), muévete despacio y sin gestos bruscos, y si el animal se inquieta, retrocede. Quédate quieto y espera a que se tranquilice."
     },
     {
-      "tipo": "parrafo",
-      "texto": "Con los animales salvajes, ponte también a la altura de sus ojos, aunque tengas que agacharte o tumbarte, y enfoca el ojo. Mira el fondo: uno limpio hace destacar al animal. Muchos están más activos al amanecer y al atardecer, con la luz suave y cálida de la [[hora-dorada|hora dorada]]."
-    },
-    {
       "tipo": "dibujo",
       "id": "fauna",
-      "alt": "Un pájaro posado en una rama, visto de lado. A la izquierda, una cámara a la misma altura que el ojo del pájaro, con una línea de puntos entre los dos. Un cuadrado de enfoque marca el ojo: 1, ojo enfocado. La cámara está a la altura del animal: 2, a su altura. Detrás, el fondo sale borroso y limpio: 3, fondo limpio.",
-      "pie": "1 Enfoca el ojo. 2 Ponte a la altura del animal. 3 Un fondo limpio y borroso."
+      "alt": "Un pájaro posado en una rama, visto de lado. A la izquierda, una cámara a la misma altura que el ojo del pájaro, con una línea de puntos entre los dos. Un cuadrado de enfoque marca el ojo: 1, ojo enfocado. La cámara está a la altura del animal: 2, a su altura. Detrás, el fondo sale borroso y limpio: 3, fondo limpio."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Ponte también a la altura de sus ojos, aunque tengas que agacharte o tumbarte, y enfoca el ojo. Mira el fondo: uno limpio hace destacar al animal. Muchos están más activos al amanecer y al atardecer, con la luz suave y cálida de la [[hora-dorada|hora dorada]]."
     },
     {
       "tipo": "subtitulo",
@@ -107,23 +93,15 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Agáchate y toca la pantalla sobre los ojos del animal para enfocar, como en «El móvil: tocar, luz baja y zoom». En muchos móviles la ráfaga se hace manteniendo pulsado el botón de disparo; en el iPhone, deslizándolo hacia la izquierda. Funciona mejor con buena luz: con poca, el movimiento sale borroso. El zoom del móvil llega mucho menos lejos que un teleobjetivo: con la fauna, espera a que se acerque el animal; en el deporte, usa los botones de zoom (2x, 3x) en vez de pellizcar, o acércate tú."
+      "texto": "Agáchate y toca la pantalla sobre los ojos del animal para enfocar. En muchos móviles la ráfaga se hace manteniendo pulsado el botón de disparo; en el iPhone, deslizándolo hacia la izquierda. Funciona mejor con buena luz: con poca, el movimiento sale borroso. El zoom del móvil llega mucho menos lejos que un teleobjetivo: con la fauna, espera a que se acerque el animal; en el deporte, usa los botones de zoom (2x, 3x) en vez de pellizcar, o acércate tú."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Fotografía a tu perro o a tu gato mientras juega, desde su altura y con luz suave. En cámara, ponla en Tv a 1/500 s, con el enfoque continuo, y haz una ráfaga; con el móvil, haz una ráfaga con buena luz. Cuenta cuántas de diez salen nítidas."
     },
     {
       "tipo": "parrafo",
-      "texto": "Para seguir: «Retrato y familia»."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Fotografía a tu perro o a tu gato desde su altura, con luz suave, y otra vez desde arriba. Compara cuál te acerca más a él."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Busca un sitio con aves, como el borde de un estanque o un árbol con pájaros, y siéntate quieto un rato. Cuando se muevan, haz una ráfaga con un tiempo rápido y cuenta cuántas salen nítidas."
-    },
-    {
-      "tipo": "pruebalo",
-      "texto": "Fotografía a alguien que corre o a un balón en movimiento, con luz de día. Haz una ráfaga (en cámara, en Tv a 1/500 s o más) y elige la mejor foto. Cuenta cuántas salen nítidas de diez."
+      "texto": "Para seguir: «Macro»."
     }
   ]
 }

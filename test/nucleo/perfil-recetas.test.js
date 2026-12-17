@@ -331,11 +331,12 @@ prueba("todas las combinaciones de perfil dan receta sin llaves {} ni corchetes 
   assert.ok(n > 1000);
 });
 
-prueba("recetas: la de cámara enlaza a su lección (la luna en manual, a «Modos: apertura, tiempo e ISO») y la de móvil a las suyas", () => {
-  ["amanecer", "atardecer"].forEach((g) => ["si", "no"].forEach((t) => assert.equal(receta(g, camara({ tripode: t })).leccion, "la-rueda-de-modos", g + " con trípode " + t)));
-  assert.equal(receta("luna", camara({ objetivos: ["tele"], tripode: "no" })).leccion, "la-rueda-de-modos", "luna con tele sin trípode");
-  assert.equal(receta("luna", camara({ objetivos: ["kit"], tripode: "si" })).leccion, "la-rueda-de-modos", "luna sin tele");
-  assert.equal(receta("luna", camara({ objetivos: ["tele"], tripode: "si" })).leccion, "la-rueda-de-modos", "luna con tele y trípode (modo M)");
+prueba("recetas: la de cámara enlaza a la lección de su escena (amanecer y atardecer, a «Atardecer y amanecer»; la luna, también en manual, a «La luna») y la de móvil a las suyas", () => {
+  ["amanecer", "atardecer"].forEach((g) => ["si", "no"].forEach((t) => assert.equal(receta(g, camara({ tripode: t })).leccion, "atardecer-y-amanecer", g + " con trípode " + t)));
+  ["amanecer", "atardecer"].forEach((g) => assert.equal(receta(g, camara({ objetivos: ["tele"], tripode: "si" })).leccion, "atardecer-y-amanecer", g + " con tele"));
+  assert.equal(receta("luna", camara({ objetivos: ["tele"], tripode: "no" })).leccion, "fotografiar-la-luna", "luna con tele sin trípode");
+  assert.equal(receta("luna", camara({ objetivos: ["kit"], tripode: "si" })).leccion, "fotografiar-la-luna", "luna sin tele");
+  assert.equal(receta("luna", camara({ objetivos: ["tele"], tripode: "si" })).leccion, "fotografiar-la-luna", "luna con tele y trípode (modo M)");
   // Con móvil: la receta enlaza a la lección que más explica sus pasos (tocar y brillo; con la luna, además, la poca luz y el modo noche)
   ["amanecer", "atardecer"].forEach((g) => assert.equal(receta(g, Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", g + " con móvil"));
   assert.equal(receta("luna", Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", "luna con móvil");

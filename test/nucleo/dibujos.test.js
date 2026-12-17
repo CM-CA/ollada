@@ -80,6 +80,12 @@ prueba("la hora dorada y la azul, y el atardecer medido de dos maneras, son foto
   for (const id of ["toca", "contraluz"]) escenasDe(DIBUJOS[id].pintar(ES.dibujos[id])).forEach((e) => assert.ok(!e.includes("var(--dibujo-"), id + ": usa colores del tema"));
 });
 
+prueba("el charco de luz de la calle es luz en los dos temas: no usa el color del fondo, que en el tema oscuro es oscuro", () => {
+  const charcos = DIBUJOS.urbana.pintar(ES.dibujos.urbana).match(/<ellipse\b[^>]*>/g) || [];
+  assert.equal(charcos.length, 1, "un charco de luz");
+  assert.ok(!charcos[0].includes("var(--dibujo-"), "el charco no usa los colores del tema: " + charcos[0]);
+});
+
 prueba("un texto con & o < no rompe el dibujo", () => {
   for (const [id, d] of Object.entries(DIBUJOS)) {
     const raro = Object.fromEntries(Object.entries(ES.dibujos[id]).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => x + " & <b>") : v + " & <b>"]));

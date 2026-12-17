@@ -46,7 +46,7 @@
         "lente": "tele",
         "tripode": "si"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "fotografiar-la-luna",
       "pasos": [
         {
           "titulo": "Mode",
@@ -103,7 +103,7 @@
         "equipo": "camara",
         "lente": "tele"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "fotografiar-la-luna",
       "nota": "With a telephoto lens any shake shows a lot. Look for a firm support and shoot several times: some will come out sharp.",
       "pasos": [
         {
@@ -154,7 +154,7 @@
       "si": {
         "equipo": "camara"
       },
-      "leccion": "la-rueda-de-modos",
+      "leccion": "fotografiar-la-luna",
       "nota": "With the normal lens (for example 18-55) the moon will be a small dot. It works better included in a landscape.",
       "pasos": [
         {

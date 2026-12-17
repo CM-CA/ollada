@@ -86,7 +86,7 @@ prueba("recetas: la lección de una variante tiene que existir", () => {
     assert.ok(c.lecciones.porId[v.leccion], "la variante «" + v.id + "» enlaza a «" + v.leccion + "», que no existe");
   }));
   assert.ok(con >= 7, "enlazan las variantes de cámara (" + con + ")");
-  assert.equal(c.recetas.luna.variantes.find((v) => v.id === "camara-tele-tripode").leccion, "la-rueda-de-modos");
+  assert.equal(c.recetas.luna.variantes.find((v) => v.id === "camara-tele-tripode").leccion, "fotografiar-la-luna");
   [["amanecer", "toca-para-enfocar-y-exponer"], ["atardecer", "toca-para-enfocar-y-exponer"], ["luna", "toca-para-enfocar-y-exponer"]].forEach(([g, id]) =>
     assert.equal(c.recetas[g].variantes.find((v) => v.id === "movil").leccion, id, "la de móvil de " + g));
 });
