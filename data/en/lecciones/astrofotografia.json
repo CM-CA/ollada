@@ -64,6 +64,10 @@
     {
       "tipo": "pruebalo",
       "texto": "On a clear night, far from the lights, put the camera on a tripod with the wide angle, the aperture wide open and ISO 3200. Focus by hand on the brightest star and take a photo of about 15 seconds. Zoom in: are the stars dots or streaks? If they're streaks, shorten the time. With your phone, use night mode, rested on something."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Framing: distance, height and format”."
     }
   ]
 }

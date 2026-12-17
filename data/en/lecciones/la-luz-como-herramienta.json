@@ -1,0 +1,82 @@
+{
+  "id": "la-luz-como-herramienta",
+  "titulo": "Light as a tool: direction and shadows",
+  "resumen": "Where the light comes from changes the photo: from the front, from the side or against the light, and what to do so the shadows work for you.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "muralla-luz-lateral",
+      "alt": "A stone wall and a big tree in a park, with the low afternoon sun coming in from the side. The stone looks golden and full of relief, and the long shadows of the trees cross the grass.",
+      "pie": "With a low sun from the side, the stone shows its relief and the shadows of the trees cross the grass."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Light doesn't just illuminate: depending on where it comes from, it changes the photo. From the front, everything looks flat; from the side, relief and shadows appear; against the light, you get silhouettes."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Where the light comes from"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "From the front, with the sun behind you: colors look vivid and details clear, but the shadows fall behind the subject and the photo looks flat, without relief.",
+        "From the side: the shadows fall to one side of the subject and draw its volume and texture, like the stone of a wall or the bark of a tree.",
+        "Against the light, with the sun in front: the subject darkens into a silhouette and the shadows come toward you. How to expose it, in “Difficult light: backlight, silhouettes and flash”."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "How to choose it"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "You can't move the sun, but you can move: walk around the subject and watch how the light changes as you go. With a low sun, at the start and end of the day, the light comes from the side and the shadows grow long; at midday, the sun comes from above and the shadows are short and hard, right under things. With an overcast sky, the light is soft and the direction shows less."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Shadows compose too"
+    },
+    {
+      "tipo": "foto",
+      "id": "mirador-contraluz",
+      "alt": "A terrace at sunset, with the sun in front. A person, against the light and in silhouette, takes a photo leaning on the glass railing; behind, the sea and some islands. The shadows of the person and the posts stretch across the floor toward the camera.",
+      "pie": "Against the light, the person becomes a silhouette and the long shadows cross the floor toward you, like lines."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A shadow can guide the eye like a line, repeat a shape or be the subject. For it to show, look for a sunny day, early or late in the day. And watch the exposure: the camera tends to brighten what is dark, so if the shadows come out gray, lower the exposure so they become shadows again."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Common mistakes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Always shooting with the sun at your back: everything comes out correct, but flat.",
+        "Against the light, letting the sun hit the lens: the flare washes out the photo. Use the [[parasol|lens hood]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The same goes for a phone: walk around the subject before you shoot. If against the light the phone brightens so much that you lose the silhouette, tap the bright part of the screen and lower the brightness."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "With a low sun, find something with texture (a wall, a tree trunk, a sculpture) and take three photos of it as you walk around it: with the sun behind you, from the side and in front. Compare the relief and the shadows."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Your eye: series and personal style”."
+    }
+  ]
+}

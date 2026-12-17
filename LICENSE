@@ -13,6 +13,8 @@ Qué cubre / What it covers
   The texts and documentation (folders data/ and docs/, and README.md) are under CC BY-NC-SA 4.0: see LICENSE-CONTENIDO.
 - Lo de terceros (SunCalc, Svelte, Vite y las fuentes Figtree y Young Serif) conserva sus propias licencias: ver licencias/ y src/fuentes/. /
   Third-party parts (SunCalc, Svelte, Vite and the Figtree and Young Serif fonts) keep their own licenses: see licencias/ and src/fuentes/.
+- Las fotos de las lecciones (carpeta src/fotos/) son © 2026 Camilo Manuel Couselo Alonso (@un.vigues.con.camara), con todos los derechos reservados: no se concede ninguna licencia sobre ellas. /
+  The photos in the lessons (folder src/fotos/) are © 2026 Camilo Manuel Couselo Alonso (@un.vigues.con.camara), all rights reserved: no license is granted to them.
 - Marca: no se concede ninguna licencia sobre el nombre «Ollada» ni sobre su icono. Una copia o una versión modificada debe usar otro nombre y otro icono. /
   Trademark: no license is granted to the name "Ollada" or to its icon. A copy or a modified version must use another name and another icon.
 

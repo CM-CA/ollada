@@ -93,6 +93,17 @@
         "fotografia-macro",
         "fotografia-de-comida"
       ]
+    },
+    {
+      "id": "mirada",
+      "titulo": "Master photography",
+      "subtitulo": "Framing, composition, light and your own eye.",
+      "lecciones": [
+        "distancia-altura-y-formato",
+        "composicion-avanzada",
+        "la-luz-como-herramienta",
+        "tu-mirada"
+      ]
     }
   ]
 }

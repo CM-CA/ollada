@@ -1,0 +1,75 @@
+{
+  "id": "tu-mirada",
+  "titulo": "Tu mirada: series y estilo propio",
+  "resumen": "Cómo pasar de fotos sueltas a una serie con un tema y unas reglas, y cómo encontrar en tus mejores fotos lo que ya es tu estilo.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "ria-serie",
+      "alt": "Tres fotos de atardeceres en la misma ría, una encima de otra. Arriba, el sol sobre unas islas, con árboles oscuros delante; en medio, rocas con gaviotas y una torre al fondo; abajo, la torre en una isla y el mar en calma. Las tres comparten los naranjas del atardecer.",
+      "pie": "Una serie: el mismo tema (las islas al atardecer), la misma luz y la misma gama de color, con un primer plano distinto en cada foto."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Una buena foto suelta puede salir por suerte; una serie enseña una mirada. Elige un tema, ponle unas reglas (la luz, el color, el encuadre) y repítelas hasta que se reconozcan."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué es una serie"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Una serie son varias fotos de un mismo tema que se entienden mejor juntas. Lo que las une se ve sin explicarlo: el mismo tema, la misma luz, una gama de color parecida, una forma de encuadrar. Dentro de eso, cada foto aporta algo distinto: un plano general, un detalle, otro momento."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo hacerla"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Elige un tema que tengas cerca y al que puedas volver: tu barrio, una playa, un árbol a lo largo del año.",
+        "Decide las reglas antes de salir: la hora, el formato, el color o el blanco y negro.",
+        "Vuelve varias veces y haz muchas fotos.",
+        "Revélalas todas igual, con el mismo preajuste, para que se vean de la misma familia (más en «Editar tus fotos»).",
+        "Elige pocas y buenas: quita sin pena las que no encajan, aunque te gusten, y ordénalas, porque el orden también cuenta."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Tu estilo"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El estilo no se elige en un menú: es la suma de tus decisiones repetidas. Qué fotografías, desde dónde, con qué luz y cómo lo revelas. Para verlo, junta tus mejores fotos y busca qué tienen en común: ahí está lo que ya es tuyo. Mira el trabajo de otros fotógrafos para aprender, pero no copies sus preajustes: un efecto no es un estilo."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Fallos típicos"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Mezclar revelados distintos en la misma serie.",
+        "Meter fotos flojas para que sean más.",
+        "Cambiar de tema cada día: la mirada se forma repitiendo."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Con el móvil, haz un álbum para cada serie y edita todas sus fotos con el mismo filtro o preajuste. Así ves enseguida cuál no encaja."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Elige un tema que tengas cerca y haz una serie de cinco fotos en una semana, con la misma luz o la misma gama de color. Ponlas juntas y quita la que no encaje."
+    }
+  ]
+}

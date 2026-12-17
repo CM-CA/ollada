@@ -1,0 +1,95 @@
+{
+  "id": "distancia-altura-y-formato",
+  "titulo": "Framing: distance, height and format",
+  "resumen": "Where you stand, how high you hold the camera and whether the photo is horizontal or vertical: three decisions that change what the photo says.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-17",
+  "bloques": [
+    {
+      "tipo": "foto",
+      "id": "gaviota-horizontal",
+      "alt": "A gull standing on the wet sand of a beach at sunset, with its reflection below; behind it, the waves and some islands on the horizon. The photo is horizontal and the gull takes up little space.",
+      "pie": "In horizontal, the beach rules: the gull is a dot in the middle of the sand and the horizon."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Before you shoot, decide three things: how far away you stand, how high you hold the camera and whether the photo is horizontal or vertical. Each one changes what the photo says."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What you decide when you frame"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Framing is choosing what goes into the photo and what stays out. The zoom only crops what you see from where you stand. If you move, the scene itself changes: what hides what, how big the subject looks against the background and what is behind it."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Distance: move before you zoom"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "First choose where you stand: distance decides how much the subject weighs against the background. Then adjust the zoom to fill the frame (wide angle and telephoto, in “Lenses, hood and UV filter”). Getting closer on foot leaves out what you don't need; stepping back and zooming in with the telephoto brings the background closer to the subject."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Height: lower or raise the camera"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "At your eye level is how everyone sees it: the most natural, but also the most seen.",
+        "From below, the subject looks bigger and the background becomes the sky, which cleans up the photo.",
+        "From above, the subject looks smaller and the background becomes the ground."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Format: horizontal or vertical"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Wide things call for horizontal: a horizon, a beach, a landscape that stretches out. Tall things call for vertical: a person, a tree, a building, a waterfall. Vertical also fills a phone screen and is the one that looks best on social media."
+    },
+    {
+      "tipo": "foto",
+      "id": "gaviota-vertical",
+      "alt": "The same gull in a vertical photo: it takes up more space, with its reflection below and footprints in the sand; at the top, the waves, some rocks and the islands.",
+      "pie": "In vertical, the gull rules: the gull, its reflection and the footprints fill the photo."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If in doubt, take both: turning the camera takes a second, and cropping later leaves you with less photo."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Common mistakes"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Shooting everything standing up, at eye level.",
+        "Using the zoom to avoid taking two steps: the photo gets cropped, but whatever is in the way is still there.",
+        "Always shooting horizontally, even what is tall."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A phone turns with one hand and gets down to the ground with no effort: make the most of it. Instead of pinching the screen to get closer, take a few steps (more in “The phone: tap, low light and zoom”)."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pick something near home (a tree, a lamppost, a statue) and take one photo of it each way: from far and from close, from below and from above, horizontal and vertical. Compare them and keep the one that best tells what you saw."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Related: “Advanced composition: layers, space, color and shapes”."
+    }
+  ]
+}

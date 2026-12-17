@@ -19,9 +19,10 @@ const lang = (p) => p.evaluate(() => document.documentElement.lang);
 const descripcion = (p) => p.evaluate(() => document.querySelector('meta[name="description"]').getAttribute("content"));
 const pulsado = (p) => p.evaluate(() => [...document.querySelectorAll(".selector-idioma button")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.idioma));
 
-// Lo que no es de la app y por tanto no se traduce: el nombre de la app («Ollada», también en el nombre de su caché) y los nombres de lugar que
-// devuelven los servicios (Open-Meteo y Nominatim, simulados aquí con nombres españoles).
-const AJENO = /Ollada|luz-y-foto-CACHE|Vigo|Galicia|Pontevedra|España|Estados Unidos|California/g;
+// Lo que no es de la app y por tanto no se traduce: el nombre de la app («Ollada», también en el nombre de su caché), la firma del autor de las
+// fotos («@un.vigues.con.camara», que sale en el aviso legal) y los nombres de lugar que devuelven los servicios (Open-Meteo y Nominatim,
+// simulados aquí con nombres españoles).
+const AJENO = /Ollada|luz-y-foto-CACHE|@un\.vigues\.con\.camara|Vigo|Galicia|Pontevedra|España|Estados Unidos|California/g;
 // Palabras vacías del español (no existen como palabra suelta en inglés), signos de apertura y letras con tilde
 const VACIAS = /(?<![\p{L}'’-])(el|la|los|las|de|del|que|para|con|por|una|un|y|o)(?![\p{L}'’-])/giu;
 const SIGNOS = /[¿¡áéíóúñü]/i;
