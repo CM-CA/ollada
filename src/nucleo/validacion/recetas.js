@@ -70,6 +70,18 @@ export function validarRecetas(config, errores) {
       if (v.leccion !== undefined && !(esTexto(v.leccion) && leccionesDelIndice.includes(v.leccion))) {
         errores.push(a + ".leccion: «" + v.leccion + "» no es una lección de lecciones.json (la receta enlaza a una lección con su id)");
       }
+      // En algunos niveles, la receta enlaza a otra lección: { nivel: id }. La lección tiene que servir al equipo de la variante
+      // (en experto, la de cámara de atardecer y amanecer va a «El modo manual», que es solo para cámara)
+      if (v.leccionPorNivel !== undefined) {
+        if (!esObjeto(v.leccionPorNivel)) errores.push(a + ".leccionPorNivel: debe ser un objeto { nivel: id de lección }");
+        else Object.entries(v.leccionPorNivel).forEach(([n, id]) => {
+          const donde = a + ".leccionPorNivel." + n;
+          if (!NIVELES_USUARIO.includes(n)) return errores.push(donde + ": no es un nivel (debe ser uno de estos: " + NIVELES_USUARIO.join(", ") + ")");
+          if (!(esTexto(id) && leccionesDelIndice.includes(id))) return errores.push(donde + ": «" + id + "» no es una lección de lecciones.json");
+          const para = (((config.lecciones || {}).porId || {})[id] || {}).para, movil = esObjeto(v.si) && v.si.equipo === "movil";
+          if ((movil && para === "camara") || (!movil && para === "movil")) errores.push(donde + ": «" + id + "» no es para " + (movil ? "móvil" : "cámara") + ", el equipo de esta variante");
+        });
+      }
     });
     // Las variantes se prueban en orden: la última debe valer para una cámara o un móvil cualquiera
     if (esObjeto(ultima) && esObjeto(ultima.si) && ultima.si.equipo !== "camara") {

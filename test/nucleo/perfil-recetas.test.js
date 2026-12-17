@@ -341,3 +341,20 @@ prueba("recetas: la de cámara enlaza a la lección de su escena (amanecer y ata
   ["amanecer", "atardecer"].forEach((g) => assert.equal(receta(g, Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", g + " con móvil"));
   assert.equal(receta("luna", Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", "luna con móvil");
 });
+
+prueba("recetas: en nivel experto, la de cámara de amanecer y atardecer enlaza a «El modo manual»; la luna y el móvil, no", () => {
+  // La receta de experto va en M: «Aprende por qué estos ajustes» lleva al manual. La luna sigue en «La luna», que ya explica sus ajustes en
+  // manual, y el móvil en la suya (tanda 8, 18 dic 2026)
+  ["amanecer", "atardecer"].forEach((g) => {
+    ["si", "no"].forEach((tripode) => [["tele"], ["kit"]].forEach((objetivos) =>
+      assert.equal(receta(g, camara({ nivel: "controlo", tripode, objetivos })).leccion, "el-manual-de-verdad", g + ", experto, trípode " + tripode + ", " + objetivos)));
+    assert.equal(receta(g, camara({ nivel: "defiendo" })).leccion, "atardecer-y-amanecer", g + ", medio");
+    assert.equal(receta(g, camara({ nivel: "empiezo" })).leccion, "atardecer-y-amanecer", g + ", principiante");
+    assert.equal(receta(g, camara()).leccion, "atardecer-y-amanecer", g + ", sin nivel respondido");
+    // Con trípode «a veces», el de hoy cambia la variante, pero no el enlace
+    ["si", "no"].forEach((hoy) => assert.equal(receta(g, camara({ nivel: "controlo", tripode: "aveces" }), hoy).leccion, "el-manual-de-verdad", g + ", experto, trípode hoy " + hoy));
+    assert.equal(receta(g, Perfil.responder(def, Perfil.nuevo(def), "nivel", "controlo")).leccion, "toca-para-enfocar-y-exponer", g + ", experto con móvil");
+  });
+  assert.equal(receta("luna", camara({ nivel: "controlo", objetivos: ["tele"], tripode: "si" })).leccion, "fotografiar-la-luna", "luna, experto, en M");
+  assert.equal(receta("luna", camara({ nivel: "controlo" })).leccion, "fotografiar-la-luna", "luna, experto");
+});

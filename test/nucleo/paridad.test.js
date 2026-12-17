@@ -65,6 +65,7 @@ it("la comparación detecta un umbral, un id, una lista o una clave distintos, y
     assert.match(dif((o) => { o.generos.atardecer.factores[0].max = 45; }).join("\n"), /factores\[\]\.max/);
     assert.match(dif((o) => { o.indice.orden = ["atardecer", "amanecer", "luna"]; }).join("\n"), /indice\.orden/);
     assert.match(dif((o) => { o.recetas.atardecer.variantes[0].leccion = "otra"; }).join("\n"), /variantes\[\]\.leccion/);
+    assert.match(dif((o) => { o.recetas.atardecer.variantes[1].leccionPorNivel.controlo = "otra"; }).join("\n"), /variantes\[\]\.leccionPorNivel\.controlo/);
     assert.match(dif((o) => { o.recetas.atardecer.variantes[0].solo = { equipo: "camara" }; }).join("\n"), /claves distintas/);
     assert.match(dif((o) => { o.perfil.marcas.canon.Av = "Aperture"; }).join("\n"), /perfil\.marcas\.canon\.Av/);
     assert.match(dif((o) => { o.lecciones.porId["la-rueda-de-modos"].minutos = 9; }).join("\n"), /minutos/);

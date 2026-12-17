@@ -53,6 +53,9 @@
         "tripode": "si"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "buscar": "Hoy toca paisaje. Pon algo en primer plano (rocas, una barandilla, una persona) y deja el horizonte en el tercio inferior. A 18 mm el sol ocupa menos del 1 % del ancho de la foto: es solo un punto, que no sea lo único que mires.",
       "pasos": [
         {
@@ -137,6 +140,9 @@
         "tripode": "si"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "Con teleobjetivo el sol se mueve deprisa por el encuadre: afloja el cabezal del trípode y reencuadra cada pocos minutos.",
       "buscar": "Hoy toca buscar detalles. Con teleobjetivo el sol sale grande (a 200 mm ocupa alrededor del 8 % del ancho de la foto en una cámara APS-C): busca siluetas, una barca, un pájaro o capas de monte o de islas.",
       "pasos": [
@@ -221,6 +227,9 @@
         "lente": "tele"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
       "buscar": "Hoy toca buscar detalles. Con teleobjetivo el sol sale grande (a 200 mm ocupa alrededor del 8 % del ancho de la foto en una cámara APS-C): busca siluetas, una barca, un pájaro o capas de monte o de islas.",
       "pasos": [
@@ -299,6 +308,9 @@
         "equipo": "camara"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
       "buscar": "Hoy toca paisaje. Pon algo en primer plano (rocas, una barandilla, una persona) y deja el horizonte en el tercio inferior. A 18 mm el sol ocupa menos del 1 % del ancho de la foto: es solo un punto, que no sea lo único que mires.",
       "pasos": [

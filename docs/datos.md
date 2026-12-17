@@ -46,6 +46,7 @@ Cada receta tiene una lista de **variantes**. Se prueban en orden y gana la prim
 - `segunSemaforo` es el consejo de «verde», «ámbar» y «rojo».
 - Con trípode «a veces», la pantalla ofrece un interruptor «¿Llevas el trípode hoy?».
 - `leccion` (opcional) es el id de una lección de `data/es/lecciones/`: la receta enseña, tras los pasos, «Aprende por qué estos ajustes» con un enlace a ella. Lo llevan las variantes de cámara y las de móvil (una lección por variante); la validación avisa si el id no está en `data/es/lecciones.json`.
+- `leccionPorNivel` (opcional): `{ "<nivel>": "<id de lección>" }`, la lección a la que enlaza la receta en ese nivel en vez de `leccion`. Lo llevan las variantes de cámara de atardecer y amanecer, con `{ "controlo": "el-manual-de-verdad" }`: en nivel experto la receta va en M y «Aprende por qué estos ajustes» lleva a «El modo manual» (la luna sigue en «La luna», que ya explica sus ajustes en manual). La validación comprueba que cada nivel exista, que cada lección esté en el índice y que sirva al equipo de la variante (una lección solo para cámara no vale en la variante de móvil, ni al revés). Como no es prosa, es igual en todos los idiomas.
 
 Para añadir una pregunta o una variante basta con editar estos archivos; para añadir una receta a un género nuevo, crea `data/es/recetas/<id>.json` con el mismo id del género. La validación avisa si falta algo, si un término no existe en el glosario o si un texto está mal escrito.
 
