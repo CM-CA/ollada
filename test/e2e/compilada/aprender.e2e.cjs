@@ -74,8 +74,8 @@ ejecutar("aprender", async ({ b, base }) => {
     ok(l.niveles.map((n) => n.abierto).join() === "false,true,false", "solo va abierto el nivel del perfil, Medio (" + l.niveles.map((n) => n.abierto).join() + ")");
     ok(l.niveles.filter((n) => n.tuyo).map((n) => n.id).join() === "defiendo", "«Tu nivel» solo en el suyo");
     // Con cámara no salen las del móvil (El móvil y El modo Pro del móvil): 5, 11 y 10 lecciones, y cada contador empieza en 0
-    ok(l.niveles.map((n) => n.filas).join() === "5,11,10", "con cámara, 5, 11 y 10 lecciones (" + l.niveles.map((n) => n.filas).join() + ")");
-    ok(l.niveles.map((n) => n.progreso).join("|") === "0 de 5 vistas|0 de 11 vistas|0 de 10 vistas", "los contadores: " + l.niveles.map((n) => n.progreso).join(" | "));
+    ok(l.niveles.map((n) => n.filas).join() === "5,11,12", "con cámara, 5, 11 y 12 lecciones (" + l.niveles.map((n) => n.filas).join() + ")");
+    ok(l.niveles.map((n) => n.progreso).join("|") === "0 de 5 vistas|0 de 11 vistas|0 de 12 vistas", "los contadores: " + l.niveles.map((n) => n.progreso).join(" | "));
     ok(l.visibles.join() === INDICE.niveles[1].lecciones.join(), "solo se ven las del nivel abierto (" + l.visibles.length + ")");
     ok(l.primera.href === "#/aprender/la-rueda-de-modos" && l.primera.t === TITULOS["la-rueda-de-modos"] && l.primera.min === LECCIONES["la-rueda-de-modos"].minutos + " min" && l.primera.r.length > 0, "la primera fila del nivel abierto: " + JSON.stringify(l.primera));
     ok(l.sinGrupos, "ya no hay «Empieza aquí» ni grupos por temas");

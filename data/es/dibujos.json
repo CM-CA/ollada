@@ -564,5 +564,59 @@
       "Casi nada"
     ],
     "angulo": "90°"
+  },
+  "hiperfocal": {
+    "rotulos": [
+      "Enfocado al infinito",
+      "Enfocado a la hiperfocal"
+    ],
+    "lineas": [
+      "Nítido de 2 m al horizonte",
+      "Nítido de 1 m al horizonte"
+    ],
+    "distancias": [
+      "1 m",
+      "2 m"
+    ]
+  },
+  "apilado": {
+    "pasos": [
+      "Cerca",
+      "En medio",
+      "Lejos"
+    ],
+    "notas": [
+      "La flor",
+      "El árbol",
+      "Los montes"
+    ],
+    "rotulo": "Unidas",
+    "lineas": [
+      "Todo nítido,",
+      "de la flor",
+      "a los montes"
+    ]
+  },
+  "flashfuera": {
+    "rotulos": [
+      "En la cámara",
+      "Fuera, a 45°"
+    ],
+    "lineas": [
+      "Plana: la sombra",
+      "cae detrás",
+      "Sombras que",
+      "dan relieve"
+    ]
+  },
+  "dosmandos": {
+    "rotulos": [
+      "El tiempo: de 1/50 s a 1/200 s",
+      "La potencia: de 1/16 a 1/4"
+    ],
+    "lineas": [
+      "El fondo se oscurece; el sujeto, igual",
+      "El sujeto se aclara; el fondo, igual"
+    ]
   }
 }

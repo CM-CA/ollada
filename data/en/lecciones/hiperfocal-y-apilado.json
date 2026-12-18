@@ -1,0 +1,101 @@
+{
+  "id": "hiperfocal-y-apilado",
+  "titulo": "Hyperfocal focusing and focus stacking",
+  "resumen": "Where to focus so a landscape is sharp from up close to the horizon, and what to do when it doesn't fit in one photo: several, focused at different distances, merged into one.",
+  "minutos": 5,
+  "para": "camara",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "hiperfocal",
+      "alt": "The same landscape seen from the side, twice: the camera on the left, a flower a little over 1 m away, a tree and some mountains in the distance, with a scale underneath: 1 m, 2 m and infinity. 1, focused at infinity: the sharp zone starts at 2 m and the flower comes out blurry. 2, focused at the hyperfocal distance, 2 m: the sharp zone starts at 1 m and the flower, the tree and the mountains are all sharp."
+    },
+    {
+      "tipo": "idea",
+      "texto": "If you focus at infinity, you waste sharp zone. Focus a little closer, at the hyperfocal distance, and everything from half that distance to the horizon will be sharp."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What the hyperfocal distance is"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "In front of and behind the point you focus on there's a zone that also comes out sharp: the depth of field. If you focus at infinity, that zone starts at a specific distance, the hyperfocal distance, and anything closer to you comes out blurry. If you focus right at the hyperfocal distance, the sharp zone runs from half that distance to the horizon."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "An example with the kit lens of an APS-C camera: at 18 mm and f/8, the hyperfocal distance is about 2 m. Focusing at infinity, it's sharp from 2 m; focusing at 2 m, from 1 m. With more zoom or a wider [[apertura|aperture]], the hyperfocal distance moves farther away."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "How to do it"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Put the camera in [[modo-av|Av]] at f/8. Stopping down further widens the sharp zone, but from f/11 on APS-C, or f/16 on full frame, the whole photo starts to lose sharpness: that's diffraction.",
+        "Look up your hyperfocal distance in a depth of field calculator; there are free apps.",
+        "Autofocus on something at that distance and switch to [[enfoque-manual|manual focus]], so it doesn't change when you shoot.",
+        "Shoot without touching the ring and zoom into the photo to check the closest thing and the horizon."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Without a calculator, focus at twice the distance of the closest thing: if a rock is 1 m away, focus at 2 m. If the horizon comes out soft, stop down a little."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When it isn't enough: stack"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "apilado",
+      "alt": "The same landscape in three photos and in their merge. At the top, the three in the series, with the camera still: focused near, the flower is sharp and the tree and the mountains are blurry; in the middle, the tree; far, the mountains, and the flower is very blurry. Below, the three merged: everything sharp, from the flower to the mountains."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "If the closest thing is just a few centimeters away, no aperture covers everything. Then take several photos, each focused at a different distance, and merge them: that's focus stacking. It also works for [[macro|macro]], where the sharp band is razor-thin."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Put the camera on a tripod and shoot with the [[disparador|2-second timer]] or a remote: the photos have to line up.",
+        "Use [[modo-m|M]] mode and manual focus, so that only the focus changes from one photo to the next.",
+        "Focus on the closest thing first and move the focus farther away with each photo, up to the horizon. Each photo's sharp zone should overlap the next one's a little.",
+        "In a landscape, two or three photos are usually enough; up close, you need many more.",
+        "Merge them with your editor's focus stacking option: it takes the sharp parts of each photo."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Some cameras have focus bracketing that shoots the series by itself, and a few also merge it."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it goes wrong"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "The foreground comes out soft: you focused too far.",
+        "The horizon comes out soft: you focused too close. Calculators give just-acceptable sharpness, meant for a small print: if you're going to enlarge it, focus a little farther.",
+        "Everything a little soft, even though the focus is right: you stopped down too much. Go back to f/8.",
+        "Doubled or haloed edges in the stack: something moved between one photo and the next, like leaves or water. Wait for the wind to drop."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Your phone hardly needs it: with such a small sensor, almost everything is sharp from near to far. Where it shows is up close: tap what matters most to focus on it, or use macro mode."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Find a landscape with something about a meter away, like a rock or a flower. With the camera at 18 mm and f/8, take one photo focused at infinity and another focused at 2 m. Zoom in on them: in which one is the foreground sharp? And the horizon?"
+    }
+  ]
+}

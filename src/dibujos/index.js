@@ -44,5 +44,9 @@ import modopro from "./modopro.js";
 import hdr from "./hdr.js";
 import polarizador from "./polarizador.js";
 import angulosol from "./angulosol.js";
+import hiperfocal from "./hiperfocal.js";
+import apilado from "./apilado.js";
+import flashfuera from "./flashfuera.js";
+import dosmandos from "./dosmandos.js";
 
-export const DIBUJOS = { modos, exposicion, parasol, toca, noche, zoom, paisaje, deporte, urbana, luces, nocturna, retrato, arquitectura, histograma, composicion, encuadre, fuga, luzdura, contraluz, blancos, rawjpeg, medicion, enfoque, largaexp, focales, macro, astro, fauna, mascotas, viajes, comida, familia, manual, horas, sol, luna, flash, edicion, medidor, modopro, hdr, polarizador, angulosol };
+export const DIBUJOS = { modos, exposicion, parasol, toca, noche, zoom, paisaje, deporte, urbana, luces, nocturna, retrato, arquitectura, histograma, composicion, encuadre, fuga, luzdura, contraluz, blancos, rawjpeg, medicion, enfoque, largaexp, focales, macro, astro, fauna, mascotas, viajes, comida, familia, manual, horas, sol, luna, flash, edicion, medidor, modopro, hdr, polarizador, angulosol, hiperfocal, apilado, flashfuera, dosmandos };

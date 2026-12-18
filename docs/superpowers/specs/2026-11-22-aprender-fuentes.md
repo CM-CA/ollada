@@ -570,3 +570,48 @@ Páginas leídas el 2026-12-17 y el 2026-12-18.
 - Hay polarizadores de pinza para el móvil: Fstoppers (una reseña); B&H (un kit); Sandmarc.
 - Unas gafas de sol polarizadas hacen de polarizador improvisado: O'Reilly («Digital Photography Hacks»); Photofocus («A polarizer in a pinch», con el móvil); Popular Photography (girarlas delante del móvil; avisa de que no son un filtro de verdad, y por eso la lección dice «improvisado»).
 - **Dejado fuera**: los arcoíris, que el filtro realza o borra (solo Wikipedia); la bruma (solo Photography Life); que el objetivo principal del móvil es un angular y también saca la banda (no se buscó su focal con dos fuentes); los polarizadores lineales, más allá de pedir uno circular.
+
+## Técnica: Hiperfocal y apilado de enfoque
+Páginas leídas el 2026-12-18.
+- Enfocando al infinito, lo nítido empieza en la hiperfocal; enfocando en la hiperfocal, va desde la mitad de esa distancia hasta el infinito: Wikipedia («Hyperfocal distance», sus dos definiciones); B&H Explora; Photography Life; Cambridge in Colour; Fstoppers; TechRadar; DIY Photography.
+- A 18 mm y f/8 en APS-C, unos 2 m: la tabla de hiperfocales de Fujifilm para sus cámaras APS-C (2,04 m) y la fórmula de Canon Europa con el círculo de confusión de sus APS-C, 0,019 mm (2,1 m). Del mismo orden, N-Photo: a 18 mm y f/11 en APS-C, 1,5 m, nítido desde 75 cm.
+- Con más zoom o la apertura más abierta, la hiperfocal se aleja: PhotoPills; TechRadar (los angulares y las aperturas cerradas dan más profundidad de campo).
+- Desde f/11 en APS-C, o f/16 en formato completo, la difracción empieza a restar nitidez a toda la foto: Photography Life (f/16 en formato completo; en APS-C, dividir entre 1,5); Fstoppers (de f/16 en adelante); Light Stalking; Photofocus; KEH; B&H Explora.
+- Calculadoras y apps de profundidad de campo: Photography Life; Digital Camera World; PhotoPills.
+- Enfocar con el autoenfoque algo que está a esa distancia y pasar a manual, para que no cambie: TechRadar; Fingal; la comunidad de Canon; Unique Photo.
+- El atajo del doble de la distancia de lo más cercano: Photography Life (dos artículos); PetaPixel; DIY Photography; Photography News.
+- Las tablas buscan una nitidez justa, para una copia pequeña (un círculo de confusión de unos 0,03 mm en formato completo), y para ampliar conviene enfocar algo más allá: Fstoppers; PhotoPills; Wikipedia («Depth of field»: las ampliaciones grandes piden enfocar más allá de la hiperfocal); Luminous Landscape; Photography Life.
+- Si lo más cercano está muy cerca, ninguna apertura lo cubre todo, y se apila: Fstoppers; DIY Photography; Capture the Atlas; Photography Life; Cambridge in Colour.
+- Trípode y disparador: B&H Explora; PetaPixel; DPReview; Digital Photography School. Modo M y enfoque manual: CreativeLive; DPReview; Digital Photography School; Adorama.
+- Que la zona nítida de cada foto pise la de la siguiente: Cambridge in Colour; Expert Photography; TechRadar; Luminous Landscape; N-Photo.
+- En un paisaje bastan dos o tres fotos: Cambridge in Colour; Photography Life (tres: cerca, en medio y lejos); Adobe (tres). De muy cerca hacen falta muchas más, porque la franja nítida es finísima: la lección «Macro».
+- Se unen en el ordenador con la opción de apilado de enfoque: Photography Life; PetaPixel; Adorama; Capture the Atlas.
+- Algunas cámaras hacen la serie solas (horquillado de enfoque), y alguna también la une: Fstoppers (tres artículos); Capture the Atlas; Digital Trends.
+- Lo que se mueve entre una foto y otra sale doble: Capture the Atlas; Photography Life; Shotkit.
+- En el móvil, con su sensor pequeño, casi todo sale nítido, y se nota de cerca: Popular Science; Digitec; How-To Geek; Unique Photo.
+- **Dejado fuera**: «enfoca a un tercio de la escena», que no da una distancia; la fórmula y el círculo de confusión, que ya aplica la calculadora; y los nombres de los programas que apilan.
+
+## Técnica: Flash fuera de la cámara
+Páginas leídas el 2026-12-18.
+- El flash de la cámara da de frente: aplana, con las sombras detrás; a un lado, las sombras dibujan la forma: Daily Photo Tips; glass.photo; Photography Icon; Digital Photography School.
+- En manual, la potencia va de 1/1 hacia abajo, y cada paso es la mitad de luz: Digital Photography School; la ayuda de Sony (un nivel menos de potencia es un paso menos).
+- Algo que lo sostenga (un pie de luz o un trípode): glass.photo; TechRadar.
+- Por radio: un emisor en la zapata y un receptor en el flash, sin necesidad de verse y con más alcance: B&H Explora; Amateur Photographer; Tuts+; Fstoppers; Photography Icon.
+- Con el flash de la cámara como maestro (por destello): el manual de Canon; Digital Camera World; Digital Photography School. Las cámaras más básicas no lo traen: la comunidad de Canon. El sensor del flash tiene que ver la cámara, y a pleno sol puede fallar: el manual de Canon; B&H Explora; Tuts+.
+- Por cable, lo más barato y con el alcance del cable: Expert Photography; Amateur Photographer; Fstoppers.
+- A unos 45° a un lado y algo más alto que la cabeza: Fstoppers; Tuts+; B&H Explora; Scott Kelby; TechRadar; Nikon.
+- Más cerca, más suave; un paraguas o una caja de luz la suavizan más: SLR Lounge; Daily Photo Tips; Digital Camera World; y la lección «La luz: dura, suave, dorada y azul».
+- Un cartón o reflector blanco al otro lado devuelve luz a la sombra: Digital Photography School; Digital Camera World; TechRadar; PPA; Cambridge in Colour.
+- Dos luces, la del sitio y la del flash; por debajo del tope, el tiempo no cambia la del flash: ScanTips; DIY Photography; Ken Rockwell; Neil van Niekerk; SLR Lounge.
+- La apertura y el ISO cambian las dos a la vez: Ken Rockwell; Ulanzi; Neil van Niekerk; The Phoblographer.
+- Al doble de distancia, la cuarta parte de luz: dos pasos: glass.photo; DIY Photography; PetaPixel; ScanTips.
+- El tope del tiempo con flash, sobre 1/200 s: Tuts+ (de 1/200 a 1/300 s); Henry's; y la lección «Luz difícil: contraluz, siluetas y flash».
+- De día, en el tope, cerrar la apertura para oscurecer el fondo y subir la potencia: Digital Photography School; Neil van Niekerk; Ulanzi; SLR Lounge.
+- La sincronización de alta velocidad (HSS) pasa del tope a cambio de mucha potencia: Tuts+; Ulanzi; Fujifilm; SLR Lounge.
+- Paso a paso: modo M, ISO bajo, el fondo sin flash y el flash a 1/16 para empezar: Improve Photography (1/200 s, f/8, ISO 200 y 1/16); Digital Photography School (empezar con poca potencia, 1/16 o 1/8); Ulanzi (primero una foto sin flash); SLR Lounge (con el fondo más oscuro, más potencia y más dramatismo). Manual para aprender, porque la luz no cambia de una foto a otra: Fstoppers; SLR Lounge; CreativeLive; Scott Kelby.
+- La banda negra si el tiempo pasa del tope: Tuts+; Henry's.
+- El emisor y el flash, en el mismo canal: Expert Photography; Canon Europa; SLR Lounge; el manual del disparador de Promaster.
+- El destello de prueba de la cámara adelanta al flash, y el modo S2 lo ignora: dos hilos de la comunidad de Canon; el manual de un disparador de Kolari.
+- Demasiado de lado, media cara se queda negra: Scott Kelby; Neil van Niekerk.
+- El flash del móvil está pegado a la lente y aplana; mejor una ventana o una luz a un lado: Expert Photography; O'Reilly («The iPhone Photography Book»); LinkedIn Learning; Dummies; Creative Bloq.
+- **Dejado fuera**: el TTL a fondo y varios flashes a la vez; los geles y la cortinilla trasera; y los nombres de las marcas de disparadores.

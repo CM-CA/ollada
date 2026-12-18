@@ -1,0 +1,115 @@
+{
+  "id": "flash-fuera-de-la-camara",
+  "titulo": "Flash fuera de la cámara",
+  "resumen": "Por qué el flash fuera de la cámara da relieve, cómo dispararlo a distancia y cómo ajustar por separado la luz del fondo y la del sujeto.",
+  "minutos": 6,
+  "para": "camara",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "flashfuera",
+      "alt": "La misma manzana en una mesa, junto a una pared, en dos fotos. 1, con el flash en la cámara: la luz llega de frente, desde donde estás tú; la manzana se ve casi del mismo rojo de lado a lado, plana, y su sombra queda escondida debajo. 2, con el flash fuera, arriba a la izquierda, a 45°: la manzana brilla por la izquierda y se oscurece por la derecha, y su sombra cae a la derecha, en la mesa y en la pared."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Fuera de la cámara, a un lado y algo más alto, el flash dibuja sombras que dan forma. Y en manual ajustas por separado el fondo, con el tiempo, y el sujeto, con la potencia."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Por qué sacarlo"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El flash de la cámara sale casi de donde mira el objetivo: la luz llega de frente y las sombras caen justo detrás, donde no se ven, así que la foto queda plana. Con el flash a un lado, las sombras caen sobre el sujeto y dibujan su forma, como con la luz de una ventana."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué necesitas"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Un flash externo con modo manual, en el que eliges tú la potencia: 1/1 es la máxima, y cada paso, 1/2, 1/4, 1/8…, da la mitad de luz. Algo que lo sostenga, como un pie de luz o un trípode. Y una forma de dispararlo a distancia:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Por radio: un emisor en la zapata de la cámara y un receptor en el flash, si no lo lleva dentro. No hace falta que se vean y llega lejos: es lo más cómodo.",
+        "Con el flash de la cámara, que da la orden con un destello: búscalo en su menú como «inalámbrico» o «maestro» (las cámaras más básicas no lo tienen). El flash externo tiene que ver la cámara, y a pleno sol puede fallar.",
+        "Por cable: lo más barato, pero no llega más lejos que el cable."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Dónde ponerlo"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Empieza con el flash a unos 45° a un lado y algo por encima de la cabeza, apuntando al sujeto. Cuanto más cerca, más suave la luz, y un paraguas o una caja de luz (softbox) la suaviza más: más en «La luz: dura, suave, dorada y azul». Si el otro lado queda muy negro, un cartón blanco allí le devuelve algo de luz."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Dos mandos: el fondo y el sujeto"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "dosmandos",
+      "alt": "Una persona al atardecer, delante del cielo, con el flash a la izquierda, en cuatro fotos. Arriba, solo cambia el tiempo, de 1/50 s a 1/200 s: el cielo se oscurece y la persona queda igual. Abajo, solo cambia la potencia del flash, de 1/16 a 1/4: la persona se aclara y el cielo queda igual."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Una foto con flash junta dos luces: la del sitio, que ilumina sobre todo el fondo, y la del flash, que ilumina el sujeto. El destello es tan corto que el tiempo de obturación no le afecta:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "El [[velocidad|tiempo]] cambia el fondo: más rápido, más oscuro. El sujeto queda igual.",
+        "La potencia y la distancia del flash cambian el sujeto, y el fondo queda igual. Con el flash al doble de distancia llega la cuarta parte de luz: dos pasos menos.",
+        "La [[apertura|apertura]] y el [[iso|ISO]] cambian las dos luces a la vez."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Con flash, el tiempo tiene un tope, que suele rondar 1/200 s (más en «Luz difícil: contraluz, siluetas y flash»). De día, para oscurecer el cielo, ponte en ese tope, cierra la apertura hasta que el fondo quede como quieres y sube la potencia. Algunos flashes pasan del tope con la sincronización de alta velocidad (HSS), a cambio de mucha potencia."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Paso a paso"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pon la cámara en [[modo-m|M]], con el ISO a 100 o 200, y el flash en manual.",
+        "Sin flash, ajusta el tiempo y la apertura para el fondo, y déjalo algo más oscuro de lo normal: así el flash destaca.",
+        "Enciende el flash a 1/16, a 45° y algo más alto, y dispara.",
+        "Si el sujeto sale oscuro, sube la potencia o acerca el flash; si sale quemado, bájala o aléjalo. Si no te gusta el fondo, cambia solo el tiempo."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si sale mal"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Una banda negra en un lado: el tiempo pasa del tope. Ponlo en 1/200 s o más lento.",
+        "No salta: el emisor y el flash tienen que estar en el mismo canal y, si va por destello, el sensor del flash tiene que ver la cámara.",
+        "Salta, pero la foto sale sin su luz: se adelantó con el destello de prueba de la cámara. Ponlo en el modo que lo ignora (en muchos, S2), o el flash de la cámara en manual.",
+        "Media cara negra: el flash está demasiado de lado. Llévalo hacia la cámara o pon el cartón blanco."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El flash del móvil va pegado a la lente: es la luz de frente que aplana. Para luz de lado, apágalo y usa una lámpara o una ventana a un lado: se aprende lo mismo."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Pon una manzana en una mesa. Haz una foto con el flash en la cámara y otra con el flash fuera, a 45° y algo más alto, a 1/16. Compara el relieve. Después aleja el flash al doble de distancia: ¿cuánto más oscura sale?"
+    }
+  ]
+}
