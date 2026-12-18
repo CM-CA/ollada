@@ -1,0 +1,91 @@
+{
+  "id": "polarizador",
+  "titulo": "The polarizer",
+  "resumen": "What a polarizing filter does, where to stand relative to the sun for it to work, how to turn it, and when it's better to take it off.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "polarizador",
+      "alt": "The same lake, twice. 1, no filter: the water reflects a pale sky, with glints, and you can't see the bottom. 2, polarized: the reflection disappears, you can see the stones under the water, the sky is a deeper blue and the clouds stand out. Between the two photos, the filter, with an arrow showing that it turns."
+    },
+    {
+      "tipo": "idea",
+      "texto": "A polarizer removes reflections from water and glass and darkens a blue sky. It works with the sun to one side: turn it while watching the screen until you see the effect."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What it does"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Light that bounces off water, glass or leaves, and the light from a blue sky, vibrate mostly in one direction. A polarizer is a filter that screws onto the front of the lens and, depending on how you turn it, lets that light through or holds it back. When it holds it back:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Reflections go away or soften: you can see the bottom of a river or what's behind a shop window.",
+        "The blue sky darkens and the clouds stand out.",
+        "Leaves and wet rocks shine less, and their color gets stronger."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "It does this as you shoot: a reflection that hides the bottom can't be removed later, when editing."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Where to stand: the sun to one side"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "angulosol",
+      "alt": "Three diagrams seen from above, always with the sun on the left. 1, if you point toward the sun, the polarizer does almost nothing. 2, if you point to one side, at a right angle to the sun, the effect is strongest. 3, if you turn your back to the sun, almost nothing."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The effect is strongest at a right angle to the sun. If you point toward the sun or turn your back on it, it does almost nothing; that's why it doesn't help at sunset with the sun in the photo. A trick: point at the sun with your index finger and stick out your thumb. Wherever your thumb points as you turn your hand, the sky darkens the most."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "How to use it"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Make it a circular one, so focus and metering work properly, and the right size for your lens: it's next to the ⌀ symbol on the lens or on its cap, for example 58 mm.",
+        "Turn the ring while watching the screen or the viewfinder until the reflection goes away or the sky has the blue you want.",
+        "Don't overdo it: if the sky comes out almost black, turn it back a little.",
+        "It takes away 1 to 2 [[paso-de-luz|stops of light]]. In [[modo-av|Av]] the camera lengthens the shutter speed: watch out for blur."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When to take it off"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "When you want the reflection: a lake like a mirror or puddles with the city lights.",
+        "In low light: it takes away light you need.",
+        "With a wide angle, the sky can come out uneven, with a darker band.",
+        "On top of another filter, with a wide angle, it darkens the corners: take the [[filtro-uv|UV filter]] off first."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With the phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "There are clip-on polarizers for phones, and they turn the same way. Without a filter, a pair of polarized sunglasses in front of the lens makes a makeshift polarizer; it works with the camera too."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Find water or a shop window with the sun to one side. Take a photo without the filter and another turning the polarizer, or a pair of polarized sunglasses, until the reflection goes away. Compare."
+    }
+  ]
+}

@@ -12,7 +12,7 @@ const idsCitados = (c) => [...new Set(Object.values(c.lecciones.porId).flatMap((
 const lineas = (v) => (Array.isArray(v) ? v : [v]);
 // Los dibujos que son fotos: la escena se pinta con colores fijos, iguales en claro y oscuro (un cielo quemado es blanco en los dos temas);
 // el marco y los textos sí usan los del tema
-const FOTOS = ["toca", "luces", "contraluz", "blancos", "horas", "sol", "nocturna", "astro"];
+const FOTOS = ["toca", "luces", "contraluz", "blancos", "horas", "sol", "nocturna", "astro", "modopro", "hdr", "polarizador"];
 // Las escenas de un dibujo: lo que hay dentro de cada <g clip-path="…"> (con los <g> que lleve dentro)
 const escenasDe = (svg) => {
   const escenas = [];
@@ -29,7 +29,7 @@ const escenasDe = (svg) => {
 
 prueba("cada dibujo citado en una lección tiene su función y sus textos", () => {
   const citados = idsCitados(ES);
-  assert.equal(citados.length, 39, "los treinta y nueve dibujos de las lecciones: " + citados.join(", "));
+  assert.equal(citados.length, 43, "los cuarenta y tres dibujos de las lecciones: " + citados.join(", "));
   for (const id of citados) {
     assert.ok(DIBUJOS[id], "falta src/dibujos/ para el dibujo «" + id + "»");
     assert.ok(ES.dibujos && ES.dibujos[id], "faltan los textos de «" + id + "» en data/es/dibujos.json");
@@ -129,6 +129,25 @@ prueba("las flores de la macro son margaritas: tres en cada escena, cada una con
   const escenas = escenasDe(DIBUJOS.macro.pintar(ES.dibujos.macro));
   assert.equal(escenas.length, 2, "abierta y cerrada");
   escenas.forEach((e, k) => assert.equal((e.match(/<ellipse\b[^>]*rx="3.2" ry="6"/g) || []).length, 24, "escena " + (k + 1) + ": tres margaritas de ocho pétalos"));
+});
+
+prueba("tanda 9: el modo Pro es la pantalla con sus mandos y la apertura fija; el HDR, cuatro escenas; el polarizador, dos; y dónde ponerse, un esquema del tema", () => {
+  // El modo Pro: la pantalla del móvil (una foto, de colores fijos) con los cuatro mandos y la apertura, que no se toca; ya no repite la calle de
+  // «nocturna». El HDR: la misma habitación a −2, 0 y +2 y unidas. El polarizador: el mismo lago sin filtro y polarizado. Y dónde ponerse
+  // respecto al sol: tres esquemas, que no son fotos (tanda 9, 18 dic 2026)
+  const pintado = (id) => DIBUJOS[id].pintar(ES.dibujos[id]);
+  const fijas = (id, n) => {
+    const escenas = escenasDe(pintado(id));
+    assert.equal(escenas.length, n, id + ": " + n + " escenas");
+    escenas.forEach((e, k) => assert.ok(!e.includes("var(--dibujo-"), id + ", escena " + (k + 1) + ": usa colores del tema"));
+  };
+  fijas("modopro", 1);
+  ["4 s", "ISO 50", "MF", "4300 K", "f/1,8"].forEach((t) => assert.ok(pintado("modopro").includes(">" + t + "</text>"), "modopro: el mando «" + t + "»"));
+  fijas("hdr", 4);
+  fijas("polarizador", 2);
+  const esquema = pintado("angulosol");
+  assert.equal(escenasDe(esquema).length, 0, "angulosol: es un esquema, sin escenas");
+  ["var(--dibujo-tinta)", "var(--dibujo-suave)"].forEach((v) => assert.ok(esquema.includes(v), "angulosol: usa " + v));
 });
 
 prueba("un texto con & o < no rompe el dibujo", () => {

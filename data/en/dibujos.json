@@ -505,5 +505,64 @@
       "less in focus",
       "more grain"
     ]
+  },
+  "modopro": {
+    "modo": "PRO",
+    "mandos": [
+      "4 s",
+      "ISO 50",
+      "MF",
+      "4300 K"
+    ],
+    "apertura": "f/1.8",
+    "leyenda": [
+      "Time: motion",
+      "ISO: grain",
+      "Manual focus",
+      "Light color"
+    ],
+    "fija": "Fixed aperture"
+  },
+  "hdr": {
+    "pasos": [
+      "−2",
+      "0",
+      "+2"
+    ],
+    "notas": [
+      "Outside shows",
+      "Normal",
+      "Inside shows"
+    ],
+    "rotulo": "Merged: HDR",
+    "lineas": [
+      "Inside and out,",
+      "both in detail"
+    ]
+  },
+  "polarizador": {
+    "rotulos": [
+      "No filter",
+      "Polarized"
+    ],
+    "lineas": [
+      "The water mirrors",
+      "a pale sky",
+      "You see the bottom",
+      "and a bluer sky"
+    ]
+  },
+  "angulosol": {
+    "rotulos": [
+      "Into the sun",
+      "To one side",
+      "Sun behind"
+    ],
+    "lineas": [
+      "Almost none",
+      "Strongest",
+      "Almost none"
+    ],
+    "angulo": "90°"
   }
 }

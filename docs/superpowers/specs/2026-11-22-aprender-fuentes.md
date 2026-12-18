@@ -515,3 +515,58 @@ Páginas leídas el 2026-12-17.
 - El estilo es la suma de decisiones repetidas (qué, desde dónde, con qué luz y cómo se revela); se ve juntando las mejores fotos; mirar a otros sirve para aprender, pero copiar sus preajustes no da un estilo: Full Frame (en Medium); PetaPixel; Digital Photography School; Expert Photography; DIYPhotography; Photography Life; Luminous Landscape; Format.
 - En el móvil, un álbum por serie y el mismo filtro para todas: consejo de la lección a partir de lo anterior.
 - Sin marcas de apps ni de redes: la lección dice «preajuste» y «filtro».
+
+## Técnica: El modo Pro del móvil
+Páginas leídas el 2026-12-17 y el 2026-12-18, para la tanda 9 de lo opcional. Se apuntan el sitio y lo que dice. Dos o más fuentes por afirmación.
+- Se llama Pro o Manual, y en él se eligen con una barra el ISO, el tiempo, el enfoque, el balance de blancos y la compensación: DIY Photography; Samsung Support (dos páginas de su modo Pro); Android Central; Android Authority. Que «Pro o manual» es su nombre ya lo decían «El modo manual» y «Modos».
+- La apertura de los móviles suele ser fija: Tidbits; AnandTech; el blog de Lumia. Algunos modelos recientes la dejan cambiar (el iPhone 18 Pro, de f/1,48 a f/4: MacRumors; MacObserver; Fstoppers); por eso la lección dice «suele».
+- Según el móvil, el tiempo llega hasta unos 30 s: Samsung (30 s; su ayuda pone 8 s a ISO 50 de ejemplo); Xiaomi (30 s); Sony (30 s); OnePlus (32 s).
+- El ISO bajo da menos grano: DIY Photography; Tidbits; Android Central; Xiaomi. El doble de tiempo con la mitad de ISO da la misma claridad: las de «El manual de verdad» (el paso de luz) y «Técnica: Larga exposición y filtros».
+- Para estelas de coches, 4 s con el ISO bajo: la comunidad de Samsung (ISO 50, 4 s); el blog de Lumia (ISO 100, 4 s). Que con más tiempo las estelas salen más largas: Expert Photography y la definición de tiempo largo de «Noche».
+- El enfoque a mano, con una barra: Samsung; DIY Photography.
+- Con menos kelvin la foto sale más fría (más azul), y con más, más cálida: Tuts+ («Better White Balance With the Kelvin System»: los números bajos añaden azul); 500px (bajar el número enfría la foto); SLR Lounge (un ajuste por debajo de la luz de la escena da una foto más fría).
+- En muchos se puede guardar en RAW desde el modo Pro: las de «Técnica: RAW y JPEG» (PopSci, Digital Photography School, Amateur Photographer) y PhoneArena.
+- De día, con la apertura fija, un tiempo largo necesita un filtro ND de pinza: el blog de Lumia (ND8); Sandmarc (filtro híbrido para el móvil).
+- El temporizador para no mover el móvil; el modo noche junta varias fotos de unos segundos: las de «Móvil: Toca para enfocar y exponer» y «Técnica: Larga exposición y filtros».
+- Muchos iPhone no traen controles manuales y hace falta una app de cámara: iPhone Photography School; MacPaw. El iPhone 18 Pro los trae por primera vez en su app Cámara (tiempo, apertura y balance de blancos, sin ISO): MacRumors; Fstoppers; MacObserver (el ISO no está); Tom's Guide (el ISO sigue sin control manual); Digital Trends; Macworld. Por eso la lección dice «muchos iPhone».
+- El efecto Larga exposición de las Live Photos junta los fotogramas de los unos 3 s que dura una Live Photo: iPhone Photography School (3 s); iPhone Life (1,5 s antes y después); Tom's Guide; MacPaw.
+- **Dejado fuera**: el nombre del modo en cada marca (el autor lo descartó para el modo automático, y la lección dice «Pro o Manual»); que hacen falta al menos 6 s para unas buenas estelas (solo Expert Photography; la lección da 4 s, con dos fuentes, y dice que se alargue si salen cortas); comparar el modo noche y el Pro a pulso más allá de lo que ya dice «El móvil».
+
+## Técnica: Horquillado y HDR
+Páginas leídas el 2026-12-17 y el 2026-12-18.
+- Una foto guarda un margen de luces, y lo que pasa de ahí sale negro o blanco: B&H Explora («How to Read Your Camera's Histogram»: el rango dinámico del sensor es limitado); Adorama («Dynamic Range Photography Explained»); O'Reilly (la cámara solo recoge una parte en un disparo).
+- Hace falta con un interior con ventana o un cielo brillante sobre un primer plano oscuro: Digital Photo Mentor; PHLEARN; Adorama.
+- El histograma: si toca los dos bordes, horquillar y unir; si no toca ninguno, basta un RAW: Digital Photo Mentor; DIY Photography; Photo Cascadia; Nature TTL. Si toca uno, corregir la exposición lo mueve: TechRadar («The A to Z of Photography: Dynamic range»); Adorama.
+- Con un RAW se bajan las luces y se suben las sombras al editar: Adorama; PHLEARN; Digital Photo Mentor.
+- Trípode: Adorama; Digital Camera World; PHLEARN.
+- En Av la apertura no cambia de una foto a otra, por ejemplo a f/8 e ISO 100: Digital Camera World (Av, f/8 e ISO 100); PHLEARN; TechRadar.
+- El horquillado automático (AEB) hace tres fotos, normal, más oscura y más clara: los manuales de Canon (hasta ±3 pasos, de tercio en tercio); −2, 0 y +2 como valores habituales: Fstoppers.
+- Disparar sin tocar la cámara: Digital Camera World; PetaPixel (tocar el disparador la mueve, también en el trípode).
+- Unir las fotos en el editor: Digital Camera World; PHLEARN; Tuts+.
+- Algunas cámaras tienen un modo HDR que hace las tres fotos y las une, en JPEG: los manuales de Canon (también avisan de que lo que se mueve deja imágenes repetidas); TechRadar («Canon's built-in HDR feature»); Dummies (EOS 80D); Amateur Photographer.
+- Lo que se mueve sale repetido o transparente (fantasmas): SLR Lounge; PHLEARN; O'Reilly; los manuales de Canon.
+- Los halos y el aspecto de dibujo salen de forzar el efecto: O'Reilly; DIY Photography; Digital Photo Mentor. Que el objetivo suele ser una foto natural: Adorama.
+- El móvil hace HDR solo, juntando varias fotos en cada disparo: el blog de Google sobre HDR+; Gizmodo; el libro de fotografía computacional del MIT; Qualcomm.
+- Tocar el cielo y bajar el brillo: las de «Móvil: Toca para enfocar y exponer».
+- **Dejado fuera**: que con el temporizador la cámara hace las tres fotos seguidas (solo los manuales de Canon); disparar en RAW para el HDR (solo PHLEARN; la lección manda a «RAW y color»); los avisos de luces quemadas (fuera también en «Medir la luz», con una sola fuente).
+
+## Técnica: El polarizador
+Páginas leídas el 2026-12-17 y el 2026-12-18.
+- La luz que se refleja y la del cielo azul están en parte polarizadas (vibran sobre todo en una dirección), y el filtro, según se gire, la deja pasar o la frena: Wikipedia («Polarizing filter (photography)»); Luminous Landscape (la «valla de lamas»); Shutterstock (la luz reflejada oscila en una dirección); Cambridge in Colour (lo que se filtra depende de cómo se gira).
+- Quita o rebaja los reflejos de lo que no es metal (agua, cristal): B&H Explora; PetaPixel; Wikipedia; Luminous Landscape.
+- Oscurece el cielo azul y resaltan las nubes: Wikipedia; Digital Camera World; Luminous Landscape; Wex.
+- Las hojas brillan menos y el color gana fuerza: Luminous Landscape («Understanding Polarizers»: el follaje brilla menos y la saturación sube); Photography Life (más saturación); Wikipedia (los reflejos de la vegetación).
+- No se puede hacer después, al editar: ASC; Have Camera Will Travel; Luminous Landscape.
+- El efecto es máximo en ángulo recto con el sol, y hacia el sol o de espaldas casi no hace nada: B&H Explora; PetaPixel; Digital Camera World; Photography Life; ASC; Wex; Cambridge in Colour; Luminous Landscape (a 180°, casi nada); Have Camera Will Travel. Poco o nada con el sol poniente en la foto: Improve Photography; Have Camera Will Travel.
+- El truco de la mano (el índice al sol; donde señala el pulgar al girar la mano, el máximo): Cambridge in Colour; Photography Life; Luminous Landscape (dos artículos); Nikon USA; Tuts+; Photofocus.
+- Circular, para que el enfoque y la medición funcionen bien: Wikipedia; ASC.
+- El diámetro va junto al símbolo ⌀, en el objetivo o en su tapa: Freewell; KF Concept; Kentfaith; Lensespro.
+- Se gira mirando la pantalla o el visor: Luminous Landscape; PetaPixel.
+- No pasarse, porque un cielo demasiado oscuro queda falso: B&H Explora; Photography Life («Handling of Unnaturally Dark Sky»); Improve Photography.
+- Quita de 1 a 2 pasos de luz: SLR Lounge; Outdoor Photographer; Fstoppers; Luminous Landscape; Have Camera Will Travel (B&H dice de 1 a 3); la cámara lo compensa: Cruising World.
+- Fuera cuando quieres el reflejo o con poca luz: PetaPixel; Park Cameras; Luminous Landscape.
+- Con un angular (más de unos 24 a 28 mm equivalentes), el cielo sale desigual: Luminous Landscape; SLR Lounge; Photography Life; PetaPixel; B&H Explora; Have Camera Will Travel.
+- Encima de otro filtro, en un angular, oscurece las esquinas: Have Camera Will Travel; Tuts+; Luminous Landscape.
+- Hay polarizadores de pinza para el móvil: Fstoppers (una reseña); B&H (un kit); Sandmarc.
+- Unas gafas de sol polarizadas hacen de polarizador improvisado: O'Reilly («Digital Photography Hacks»); Photofocus («A polarizer in a pinch», con el móvil); Popular Photography (girarlas delante del móvil; avisa de que no son un filtro de verdad, y por eso la lección dice «improvisado»).
+- **Dejado fuera**: los arcoíris, que el filtro realza o borra (solo Wikipedia); la bruma (solo Photography Life); que el objetivo principal del móvil es un angular y también saca la banda (no se buscó su focal con dos fuentes); los polarizadores lineales, más allá de pedir uno circular.

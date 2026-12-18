@@ -1,0 +1,74 @@
+{
+  "id": "horquillado-y-hdr",
+  "titulo": "Bracketing and HDR",
+  "resumen": "What to do when a scene has more contrast than fits in one photo: how to take three photos at different exposures and merge them, and what the phone does on its own.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "hdr",
+      "alt": "The same room with a sunny window, in three photos and merged. At −2 you can see the landscape through the window, but the room comes out black. At 0, neither one nor the other: the window almost white and the room dark. At +2 you can see the room, with the sofa, the picture and the plant, but the window comes out white. Below, the three merged in HDR: the landscape and the room show at the same time, with detail."
+    },
+    {
+      "tipo": "idea",
+      "texto": "If exposing for the sky turns the shadows black, and exposing for the shadows turns the sky white, take three photos at different exposures and merge them: HDR keeps both."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When you need it"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A photo only holds a range of light: anything beyond it comes out white or black. If the scene has more contrast, like a room with a sunny window or a bright sky over a shaded foreground, it doesn't fit in a single photo."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "To find out, check the [[histograma|histogram]]. If it touches both edges at once, there are black shadows and blown highlights: you need HDR. If it touches only one, correct the exposure. And if it touches neither, one photo in [[raw|RAW]] is enough: when editing you lower the highlights and lift the shadows. More in “RAW and color”."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "How to do it with the camera"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Put the camera on a tripod: the three photos have to line up.",
+        "Use [[modo-av|Av]], for example at f/8 and ISO 100: that way only the shutter speed changes and the aperture stays the same from one photo to the next.",
+        "In the menu, turn on auto exposure bracketing (AEB) with three photos: −2, 0 and +2.",
+        "Shoot with the [[disparador|2-second timer]] or a remote, so you don't move the camera.",
+        "Merge the three in your editor, with its HDR option."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Some cameras also have an HDR mode: they take the three photos and merge them on their own, as a JPEG."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it goes wrong"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Ghosts: whatever moves between one photo and the next, like people, leaves or waves, comes out doubled or see-through. It works best with still scenes.",
+        "Halos and a cartoonish look: the effect is overdone. Aim for it to look like what you saw.",
+        "The photos don't line up: the camera moved between them. Tripod and timer."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With the phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The phone does it on its own: with each shot it combines several photos (automatic HDR), and that's why the sky and the shadows often already show at the same time. If the sky still blows out, tap the sky and lower the brightness. More in “The phone: tap, low light and zoom”."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Find a room with a sunny window. With the camera on the tripod, take the three photos, merge them and compare the result with the one at 0. With the phone, take the same photo and see whether the window and the room both show."
+    }
+  ]
+}

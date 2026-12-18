@@ -40,5 +40,9 @@ import toca from "./toca.js";
 import urbana from "./urbana.js";
 import viajes from "./viajes.js";
 import zoom from "./zoom.js";
+import modopro from "./modopro.js";
+import hdr from "./hdr.js";
+import polarizador from "./polarizador.js";
+import angulosol from "./angulosol.js";
 
-export const DIBUJOS = { modos, exposicion, parasol, toca, noche, zoom, paisaje, deporte, urbana, luces, nocturna, retrato, arquitectura, histograma, composicion, encuadre, fuga, luzdura, contraluz, blancos, rawjpeg, medicion, enfoque, largaexp, focales, macro, astro, fauna, mascotas, viajes, comida, familia, manual, horas, sol, luna, flash, edicion, medidor };
+export const DIBUJOS = { modos, exposicion, parasol, toca, noche, zoom, paisaje, deporte, urbana, luces, nocturna, retrato, arquitectura, histograma, composicion, encuadre, fuga, luzdura, contraluz, blancos, rawjpeg, medicion, enfoque, largaexp, focales, macro, astro, fauna, mascotas, viajes, comida, familia, manual, horas, sol, luna, flash, edicion, medidor, modopro, hdr, polarizador, angulosol };

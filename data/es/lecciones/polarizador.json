@@ -1,0 +1,91 @@
+{
+  "id": "polarizador",
+  "titulo": "El polarizador",
+  "resumen": "Qué hace el filtro polarizador, dónde ponerte respecto al sol para que funcione, cómo girarlo y cuándo es mejor quitarlo.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "polarizador",
+      "alt": "El mismo lago, dos veces. 1, sin filtro: el agua refleja un cielo pálido, con brillos, y no deja ver el fondo. 2, polarizado: el reflejo desaparece, se ven las piedras bajo el agua, el cielo es de un azul más intenso y las nubes resaltan. Entre las dos fotos, el filtro, con una flecha que indica que se gira."
+    },
+    {
+      "tipo": "idea",
+      "texto": "El polarizador quita reflejos del agua y del cristal y oscurece el cielo azul. Funciona con el sol a un lado: gíralo mirando la pantalla hasta ver el efecto."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué hace"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La luz que rebota en el agua, en un cristal o en las hojas, y la del cielo azul vibran sobre todo en una dirección. El polarizador es un filtro que se enrosca delante del objetivo y, según lo gires, deja pasar esa luz o la frena. Al frenarla:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Los reflejos se van o se suavizan: se ve el fondo de un río o lo que hay tras un escaparate.",
+        "El cielo azul se oscurece y las nubes resaltan.",
+        "Las hojas y las rocas mojadas brillan menos, y su color gana fuerza."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Lo hace al disparar: un reflejo que tapa el fondo no se puede quitar después, al editar."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Dónde ponerte: el sol a un lado"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "angulosol",
+      "alt": "Tres esquemas vistos desde arriba, siempre con el sol a la izquierda. 1, si apuntas hacia el sol, el polarizador casi no hace nada. 2, si apuntas a un lado, en ángulo recto con el sol, el efecto es máximo. 3, si das la espalda al sol, casi nada."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El efecto es máximo en ángulo recto con el sol. Si apuntas hacia el sol o le das la espalda, casi no hace nada; por eso no ayuda en un atardecer con el sol en la foto. Un truco: apunta al sol con el índice y estira el pulgar. Hacia donde señala el pulgar al girar la mano, el cielo se oscurece más."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo se usa"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Que sea circular, para que el enfoque y la medición funcionen bien, y del diámetro de tu objetivo: viene junto al símbolo ⌀ en el objetivo o en su tapa, por ejemplo 58 mm.",
+        "Gira el aro mirando la pantalla o el visor hasta que se vaya el reflejo o el cielo tenga el azul que quieres.",
+        "No te pases: si el cielo sale casi negro, gíralo un poco hacia atrás.",
+        "Te quita de 1 a 2 [[paso-de-luz|pasos de luz]]. En [[modo-av|Av]] la cámara alarga el tiempo: vigila que no salga movida."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo quitarlo"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Cuando quieres el reflejo: un lago como un espejo o los charcos con las luces de la ciudad.",
+        "Con poca luz: te quita la que necesitas.",
+        "Con un gran angular, el cielo puede salir desigual, con una banda más oscura.",
+        "Encima de otro filtro, en un angular, oscurece las esquinas: quita antes el [[filtro-uv|filtro UV]]."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Hay polarizadores de pinza para el móvil, y se giran igual. Sin filtro, unas gafas de sol polarizadas delante del objetivo hacen de polarizador improvisado; con la cámara también sirven."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Busca agua o un escaparate con el sol a un lado. Haz una foto sin filtro y otra girando el polarizador, o unas gafas de sol polarizadas, hasta que se vaya el reflejo. Compara."
+    }
+  ]
+}

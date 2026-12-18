@@ -1,0 +1,90 @@
+{
+  "id": "modo-pro-del-movil",
+  "titulo": "Pro mode on your phone",
+  "resumen": "What you choose in Pro mode, how to shoot car light trails with the phone supported, and what to do if the photo comes out blurred, blown out or grainy.",
+  "minutos": 5,
+  "para": "movil",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "modopro",
+      "alt": "The phone's screen in Pro mode, pointed at a road at night where the car lights leave trails. At the bottom, the control bar: 1, shutter speed, 4 seconds, the one selected, with its scale above; 2, ISO, 50; 3, manual focus; and 4, the color of the light, 4300 kelvin. At the top, the aperture, f/1.8, with a padlock: it's fixed. Below the phone, what each control decides: shutter speed, motion; ISO, grain; focus, by hand; and the color of the light."
+    },
+    {
+      "tipo": "idea",
+      "texto": "In Pro mode you choose the shutter speed, the ISO, the focus and the color. The aperture is usually fixed, so the light comes down to shutter speed and ISO."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What you can choose"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "It's called Pro or Manual and it's among the camera's modes. You tap a control and adjust it with a slider:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "The [[velocidad|shutter speed]]: how long the light gets in. A long one, of several seconds, turns car lights into trails and water into a veil. Depending on the phone, it goes up to about 30 seconds.",
+        "The [[iso|ISO]]: how much the phone brightens the photo. The higher it is, the more grain.",
+        "Focus: with the slider, from near to far. It helps when the phone doesn't get it right on its own, as at night.",
+        "The [[balance-de-blancos|white balance]], in kelvin: with fewer kelvin the photo comes out cooler, bluer; with more, warmer.",
+        "On many phones, also [[compensacion|exposure compensation]] and saving in [[raw|RAW]]."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "With a fixed aperture, the light is split between shutter speed and ISO: if you make the shutter speed twice as long, you can halve the ISO and the photo comes out just as bright, with less grain. And that's why, in daylight, a long shutter speed blows out the photo."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Step by step: car light trails"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Rest the phone on a tripod with a clamp or on a wall, and set the timer: with a long shutter speed, even the tap on the screen moves it.",
+        "Set the ISO to the minimum: 50 or 100, depending on the phone.",
+        "Choose the shutter speed: start with 4 s.",
+        "Focus with the slider until the streetlights look sharp.",
+        "If you don't like the color, change the white balance.",
+        "Shoot and check the photo. If it's too bright, halve the time; if it's too dark, double it. If the trails come out short, make the shutter speed longer."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it goes wrong"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Blurred all over, not just the cars: the phone moved. Support it better and use the timer.",
+        "Blown out: too much light gets in and the aperture can't be closed. At night, shorten the shutter speed; by day, you need a clip-on [[filtro-nd|ND filter]], or to wait until there's less light.",
+        "Very grainy: the ISO was high. Lower it and lengthen the shutter speed.",
+        "Soft even with the phone still: the focus missed. Focus with the slider and zoom into the photo to check."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "When not to use it"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "For a quick photo, the normal mode is easier: it decides for you. And at night, handheld, night mode is better: it combines several short photos instead of taking one long one. More in “The phone: tap, low light and zoom”."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If your phone doesn't have it"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Many iPhones don't have a Pro mode: you need a manual camera app. For trails there's another way: take a Live Photo with the phone still and, in Photos, choose the Long Exposure effect, which combines the roughly three seconds it lasts."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "One night, rest your phone facing a street with cars and set the timer. In Pro mode, ISO at the minimum and 4 s. Repeat with 1 s and compare the trails."
+    }
+  ]
+}

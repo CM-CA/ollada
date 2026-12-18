@@ -1,0 +1,90 @@
+{
+  "id": "modo-pro-del-movil",
+  "titulo": "El modo Pro del móvil",
+  "resumen": "Qué eliges tú en el modo Pro, cómo hacer estelas de coches con el móvil apoyado y qué hacer si sale movida, quemada o con grano.",
+  "minutos": 5,
+  "para": "movil",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "modopro",
+      "alt": "La pantalla del móvil en el modo Pro, apuntando a una carretera de noche en la que las luces de los coches dejan estelas. Abajo, la barra de mandos: 1, el tiempo, 4 segundos, el elegido, con su regla encima; 2, el ISO, 50; 3, el enfoque a mano; y 4, el color de la luz, 4300 kelvin. Arriba, la apertura, f/1,8, con un candado: es fija. Debajo del móvil, qué decide cada mando: el tiempo, el movimiento; el ISO, el grano; el enfoque, a mano; y el color de la luz."
+    },
+    {
+      "tipo": "idea",
+      "texto": "En el modo Pro eliges tú el tiempo, el ISO, el enfoque y el color. La apertura suele ser fija, así que la luz la reparten el tiempo y el ISO."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué puedes elegir"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Se llama Pro o Manual y está entre los modos de la cámara. Tocas un mando y lo ajustas con una barra:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "El [[velocidad|tiempo]]: cuánto rato entra la luz. Uno largo, de varios segundos, convierte las luces de los coches en estelas y el agua en un velo. Según el móvil, llega hasta unos 30 segundos.",
+        "El [[iso|ISO]]: cuánto aclara el móvil la foto. Cuanto más alto, más grano.",
+        "El enfoque: con la barra, de cerca a lejos. Sirve cuando el móvil no acierta solo, como de noche.",
+        "El [[balance-de-blancos|balance de blancos]], en kelvin: con menos kelvin la foto sale más fría, más azul; con más, más cálida.",
+        "En muchos, también la [[compensacion|compensación]] y guardar en [[raw|RAW]]."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Con la apertura fija, la luz se reparte entre el tiempo y el ISO: si alargas el tiempo al doble, puedes bajar el ISO a la mitad y la foto sale igual de clara, con menos grano. Y por eso, de día, un tiempo largo quema la foto."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Paso a paso: estelas de coches"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Apoya el móvil en un trípode con pinza o en un muro, y pon el temporizador: con un tiempo largo, el toque en la pantalla ya lo mueve.",
+        "Pon el ISO al mínimo: 50 o 100, según el móvil.",
+        "Elige el tiempo: empieza por 4 s.",
+        "Enfoca con la barra hasta que las farolas se vean nítidas.",
+        "Si el color no te convence, cambia el balance de blancos.",
+        "Dispara y mira la foto. Si sale clara, la mitad de tiempo; si sale oscura, el doble. Si las estelas se quedan cortas, alarga el tiempo."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si sale mal"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Movida entera, no solo los coches: se movió el móvil. Apóyalo mejor y usa el temporizador.",
+        "Quemada: entra demasiada luz y la apertura no se puede cerrar. De noche, acorta el tiempo; de día, hace falta un [[filtro-nd|filtro ND]] de pinza, o esperar a que haya menos luz.",
+        "Con mucho grano: el ISO estaba alto. Bájalo y alarga el tiempo.",
+        "Borrosa con el móvil quieto: falló el enfoque. Enfoca con la barra y amplía la foto para comprobarlo."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo no usarlo"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para una foto rápida, el modo normal es más cómodo: decide él. Y de noche y a pulso, mejor el modo noche, que junta varias fotos cortas en vez de hacer una larga. Más en «El móvil: tocar, luz baja y zoom»."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si tu móvil no lo tiene"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Muchos iPhone no traen modo Pro: hace falta una app de cámara manual. Para las estelas hay otro camino: haz una Live Photo con el móvil quieto y, en Fotos, elige el efecto Larga exposición, que junta los unos tres segundos que dura."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Una noche, apoya el móvil frente a una calle con coches y pon el temporizador. En el modo Pro, ISO al mínimo y 4 s. Repite con 1 s y compara las estelas."
+    }
+  ]
+}

@@ -38,16 +38,23 @@ prueba("busqueda: textoPlano deja la etiqueta de los términos y nada más", () 
   [undefined, null, 5].forEach((x) => assert.equal(textoPlano(x), ""));
 });
 
-prueba("busqueda: el índice trae todas las lecciones (25) con su idea clave sin marcas, y los términos del glosario", () => {
+prueba("busqueda: el índice trae todas las lecciones (28) con su idea clave sin marcas, y los términos del glosario", () => {
   const c = cargarDatos();
   const ix = crearIndice(c);
-  assert.equal(ix.lecciones.length, 25);
+  assert.equal(ix.lecciones.length, 28);
   assert.equal(ix.terminos.length, Object.keys(c.glosario).length);
   ix.lecciones.forEach((l) => {
     assert.ok(l.idea.length > 10, l.id + " sin idea clave");
     assert.ok(!l.idea.includes("[["), l.id + ": la idea clave lleva marcas de términos");
   });
   assert.deepEqual(ix.lecciones.map((l) => l.id), c.lecciones.indice.niveles.flatMap((n) => n.lecciones), "en el orden de la ruta");
+});
+
+prueba("busqueda: encuentra las tres lecciones de la tanda 9 por sus palabras («HDR», «polarizador», «modo Pro»)", () => {
+  const ix = crearIndice(cargarDatos());
+  assert.ok(ids(buscar(ix, "HDR")).includes("horquillado-y-hdr"), "HDR");
+  assert.ok(ids(buscar(ix, "polarizador")).includes("polarizador"), "polarizador");
+  assert.ok(ids(buscar(ix, "modo Pro")).includes("modo-pro-del-movil"), "modo Pro");
 });
 
 prueba("busqueda: con menos de dos letras (o solo signos) no hay búsqueda", () => {

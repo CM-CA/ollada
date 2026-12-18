@@ -35,6 +35,8 @@ const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
 const REESCRITA = "2026-12-17";
 // La segunda revisión del día, la de la tanda 7: dibujos nuevos en Mascotas (la mascota y la fauna) y en Macro, que además lleva una foto del autor
 const TANDA_7 = "2026-12-17-2";
+// Las tres lecciones nuevas de la tanda 9 (lo opcional tras la 1.7.0): el modo Pro del móvil, el HDR y el polarizador
+const TANDA_9 = "2026-12-18";
 const titulosDeLecciones = () => Object.values(cargarDatos().lecciones.porId).map((x) => x.titulo);
 const citasDe = (texto) => titulosDeLecciones().filter((t) => texto.includes("«" + t + "»"));
 const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue, pies = [], revision = REESCRITA }) => {
@@ -79,7 +81,7 @@ prueba("lecciones: Modos: apertura, tiempo e ISO (nivel medio: lo que da y cuest
 
 prueba("lecciones: El modo manual (nivel experto, nueva: cuándo compensa, paso a paso con el indicador, un ejemplo y cómo corregirlo)", () => {
   const l = cargarDatos().lecciones.porId["el-manual-de-verdad"];
-  const texto = conPlantilla(l, { titulo: "El modo manual", nivel: "controlo", para: "camara", dibujos: ["medidor"], sigue: "RAW y color" });
+  const texto = conPlantilla(l, { titulo: "El modo manual", nivel: "controlo", para: "camara", dibujos: ["medidor"], sigue: "El modo Pro del móvil" });
   [/los tres/i, /la luz no cambia/i, /luna/i, /trípode/i, /reencuadr/i, /indicador/i, /marque 0/i, /histograma/i, /un paso/i, /un ejemplo, no una receta/i, /Venus/,
     /f\/5,6/, /ISO 400/, /1 s/, /2 s/, /ISO a 800/, /f\/4/, /1\/2 s/, /ISO a 200/, /f\/8/, /ISO automático/i, /compensación/i, /modo Pro/i, /el tiempo doble/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -137,7 +139,7 @@ prueba("lecciones: Editar tus fotos (nivel medio, nueva: un orden, cuándo parar
 
 prueba("lecciones: RAW y color (nivel experto: qué son, qué ganas con cada uno, cuál elegir y el balance de blancos)", () => {
   const l = cargarDatos().lecciones.porId["raw-y-jpeg"];
-  const texto = conPlantilla(l, { titulo: "RAW y color", nivel: "controlo", dibujos: ["rawjpeg", "blancos"], sigue: "Noche y larga exposición" });
+  const texto = conPlantilla(l, { titulo: "RAW y color", nivel: "controlo", dibujos: ["rawjpeg", "blancos"], sigue: "Horquillado y HDR" });
   [/JPEG/, /RAW/, /sensor/i, /comprim/i, /negativo digital/i, /margen/i, /bandas/i, /ráfagas/i, /RAW\+JPEG/, /luz difícil/i, /balance de blancos/i, /bombilla/i, /sombra/i, /Kelvin/,
     /luces mezcladas/i, /a propósito/i, /vuelve a automático|volver a automático/i, /al editar/i, /sin perder calidad/i, /modo Pro/i, /pesan/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -326,6 +328,46 @@ prueba("lecciones: las cuatro de PRO cierran el nivel experto, en el orden de la
   }
 });
 
+// Tanda 9 (18 dic 2026): tres lecciones nuevas de nivel experto, antes de Noche. El texto es el de la propuesta que aprobó el autor (la versión 2)
+prueba("lecciones: El modo Pro del móvil (nivel experto, solo móvil: qué eliges, la apertura fija, estelas paso a paso, si sale mal, cuándo no y sin modo Pro)", () => {
+  const l = cargarDatos().lecciones.porId["modo-pro-del-movil"];
+  const texto = conPlantilla(l, { titulo: "El modo Pro del móvil", nivel: "controlo", para: "movil", dibujos: ["modopro"], marcas: MARCAS_SIN_IPHONE, sigue: "RAW y color", revision: TANDA_9 });
+  [/modo Pro/, /Manual/, /barra/i, /30 segundos/, /grano/i, /kelvin/i, /más fría/i, /más cálida/i, /compensación/i, /RAW/, /suele ser fija/i, /la mitad/i, /el doble/i, /quema/i,
+    /trípode con pinza/i, /temporizador/i, /ISO al mínimo/i, /50 o 100/, /4 s/, /farolas/i, /estelas/i, /Movida entera/i, /filtro ND/, /de pinza/i, /grano/i, /enfoque/i, /modo noche/i,
+    /«El móvil: tocar, luz baja y zoom»/, /iPhone/, /app de cámara manual/i, /Live Photo/, /Larga exposición/, /tres segundos/i, /1 s/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+});
+
+prueba("lecciones: Horquillado y HDR (nivel experto: cuándo hace falta y el histograma, cómo se hace con la cámara, el modo HDR, fallos y el móvil)", () => {
+  const l = cargarDatos().lecciones.porId["horquillado-y-hdr"];
+  const texto = conPlantilla(l, { titulo: "Horquillado y HDR", nivel: "controlo", dibujos: ["hdr"], sigue: "El polarizador", revision: TANDA_9 });
+  [/margen de luces/i, /blanco o negro/i, /ventana al sol/i, /histograma/i, /los dos bordes/i, /corrige la exposición/i, /RAW/, /bajas las luces/i, /subes las sombras/i, /«RAW y color»/,
+    /trípode/i, /Av/, /f\/8/, /ISO 100/, /AEB/, /−2, 0 y \+2/, /disparador a 2 segundos/i, /editor/i, /modo HDR/, /JPEG/, /Fantasmas/, /escenas quietas/i, /Halos/,
+    /lo que viste/i, /no encajan/i, /HDR automático/i, /toca el cielo/i, /baja el brillo/i, /«El móvil: tocar, luz baja y zoom»/
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+});
+
+prueba("lecciones: El polarizador (nivel experto: qué hace, dónde ponerse respecto al sol, cómo se usa, cuándo quitarlo y el móvil)", () => {
+  const l = cargarDatos().lecciones.porId["polarizador"];
+  const texto = conPlantilla(l, { titulo: "El polarizador", nivel: "controlo", dibujos: ["polarizador", "angulosol"], sigue: "Noche y larga exposición", revision: TANDA_9 });
+  [/una dirección/i, /se enrosca/i, /reflejos/i, /escaparate/i, /cielo azul se oscurece/i, /nubes resaltan/i, /color gana fuerza/i, /no se puede quitar después/i, /ángulo recto/i,
+    /atardecer/i, /índice/i, /pulgar/i, /circular/i, /enfoque y la medición/i, /⌀/, /58 mm/, /No te pases/i, /de 1 a 2 pasos/i, /movida/i, /espejo/i, /poca luz/i, /gran angular/i,
+    /banda más oscura/i, /esquinas/i, /filtro UV/, /de pinza/i, /gafas de sol polarizadas/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+});
+
+prueba("lecciones: las tres de la tanda 9 van en Experto antes de Noche, en su orden, y existen en todos los idiomas", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const nuevas = ["modo-pro-del-movil", "horquillado-y-hdr", "polarizador"];
+  assert.deepEqual(indice.niveles[2].lecciones.slice(0, 6), ["el-manual-de-verdad", "modo-pro-del-movil", "raw-y-jpeg", "horquillado-y-hdr", "polarizador", "fotografia-nocturna"]);
+  assert.deepEqual(nuevas.map((id) => porId[id].para), ["movil", "todos", "todos"]);
+  for (const idioma of ["es", "en"]) {
+    const c = cargarDatos(carpetaDeIdioma(idioma));
+    nuevas.forEach((id) => assert.ok(c.lecciones.porId[id], idioma + ": " + id + " existe"));
+    assert.deepEqual(c.lecciones.indice.niveles[2].lecciones, indice.niveles[2].lecciones, idioma + ": el mismo orden");
+  }
+});
+
 prueba("lecciones: El móvil: tocar, luz baja y zoom (nivel principiante: tres partes claras, una idea y una práctica; la luna, a su lección)", () => {
   const l = cargarDatos().lecciones.porId["toca-para-enfocar-y-exponer"];
   const texto = conPlantilla(l, { titulo: "El móvil: tocar, luz baja y zoom", nivel: "empiezo", para: "movil", dibujos: ["toca", "noche", "zoom"], marcas: /\b(Canon|EOS|Lightroom)\b/, sigue: "Atardecer y amanecer" });
@@ -350,7 +392,7 @@ prueba("lecciones: La luz: dura, suave, dorada y azul (nivel principiante: cómo
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: el nivel principiante empieza por Composición y La luz, para todos, y lleva El móvil, la única para móvil", () => {
+prueba("lecciones: el nivel principiante empieza por Composición y La luz, para todos, y lleva El móvil, la única para móvil de su nivel", () => {
   const { indice, porId } = cargarDatos().lecciones;
   const principiante = indice.niveles[0].lecciones;
   assert.deepEqual(principiante.slice(0, 3), ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "toca-para-enfocar-y-exponer"]);
