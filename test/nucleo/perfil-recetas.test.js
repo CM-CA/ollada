@@ -2,7 +2,7 @@
 // Mismas comprobaciones que test/perfil-recetas.test.cjs, pero sobre la lógica nueva (src/).
 import assert from "node:assert/strict";
 import { it } from "vitest";
-import { cargarDeDisco as cargarDatos, carpetaDeIdioma } from "../../scripts/datos-de-disco.mjs";
+import { cargarDeDisco as cargarDatos, carpetaDeIdioma, IDIOMAS_DE_DATOS } from "../../scripts/datos-de-disco.mjs";
 import * as Perfil from "../../src/nucleo/perfil.js";
 import * as Recetas from "../../src/nucleo/recetas.js";
 
@@ -308,6 +308,44 @@ prueba("partes(): separa texto y términos del glosario", () => {
   assert.deepEqual(Recetas.partes("Pon el [[iso|ISO]] en 100."), [{ texto: "Pon el " }, { id: "iso", etiqueta: "ISO" }, { texto: " en 100." }]);
   assert.deepEqual(Recetas.partes("Sin términos"), [{ texto: "Sin términos" }]);
   assert.deepEqual(Recetas.terminosDe("[[a|A]] y [[b-c|B]]"), ["a", "b-c"]);
+});
+
+// Un término es un botón, y al lado de un botón el navegador puede partir la línea aunque haya un signo pegado: el punto de «RAW.»
+// bajaba solo a la línea siguiente. Por eso la pantalla recibe lo que va pegado a cada término, delante y detrás, para ponerlo con él.
+prueba("partesConPegado(): lo que va pegado a un término, sin espacio (el punto, la coma, un paréntesis…), va con él", () => {
+  const termino = (id, etiqueta, antes, despues) => ({ id, etiqueta, antes, despues });
+  assert.deepEqual(Recetas.partesConPegado("Guarda en [[raw|RAW]]. Sube el [[iso|ISO]], y mira el [[histograma|histograma]]):"), [
+    { texto: "Guarda en " }, termino("raw", "RAW", "", "."), { texto: " Sube el " }, termino("iso", "ISO", "", ","),
+    { texto: " y mira el " }, termino("histograma", "histograma", "", "):")
+  ]);
+  assert.deepEqual(Recetas.partesConPegado("Cierra un paso ([[apertura|más sobre la apertura]])."), [
+    { texto: "Cierra un paso " }, termino("apertura", "más sobre la apertura", "(", ").")
+  ]);
+  // Con espacios alrededor no hay nada pegado; sin términos, el texto sigue entero
+  assert.deepEqual(Recetas.partesConPegado("Pon el [[iso|ISO]] en 100"), [{ texto: "Pon el " }, termino("iso", "ISO", "", ""), { texto: " en 100" }]);
+  assert.deepEqual(Recetas.partesConPegado("Sin términos."), [{ texto: "Sin términos." }]);
+  // Entre dos términos, lo pegado va con el primero
+  assert.deepEqual(Recetas.partesConPegado("[[a|A]]/[[b|B]]"), [termino("a", "A", "", "/"), termino("b", "B", "", "")]);
+});
+
+prueba("partesConPegado(): en los textos con términos, en cada idioma, no se pierde ni se repite nada y no queda nada pegado fuera del término", () => {
+  const visible = (ps) => ps.map((p) => (p.id ? (p.antes || "") + p.etiqueta + (p.despues || "") : p.texto)).join("");
+  for (const idioma of IDIOMAS_DE_DATOS) {
+    const textos = [];
+    const recoger = (o) => { if (typeof o === "string") { if (o.includes("[[")) textos.push(o); } else if (o && typeof o === "object") Object.values(o).forEach(recoger); };
+    recoger(cargarDatos(carpetaDeIdioma(idioma)));
+    assert.ok(textos.length > 100, idioma + ": solo " + textos.length + " textos con términos");
+    for (const t of textos) {
+      const ps = Recetas.partesConPegado(t);
+      assert.equal(visible(ps), visible(Recetas.partes(t)), t);
+      ps.forEach((p, i) => {
+        if (!p.id) return;
+        const previo = ps[i - 1], siguiente = ps[i + 1];
+        assert.ok(!previo || previo.id || /\s$/.test(previo.texto), "queda algo pegado delante de «" + p.etiqueta + "» en: " + t);
+        assert.ok(!siguiente || siguiente.id || /^\s/.test(siguiente.texto), "queda algo pegado detrás de «" + p.etiqueta + "» en: " + t);
+      });
+    }
+  }
 });
 
 prueba("todas las combinaciones de perfil dan receta sin llaves {} ni corchetes sin resolver", () => {
