@@ -12,7 +12,7 @@ const idsCitados = (c) => [...new Set(Object.values(c.lecciones.porId).flatMap((
 const lineas = (v) => (Array.isArray(v) ? v : [v]);
 // Los dibujos que son fotos: la escena se pinta con colores fijos, iguales en claro y oscuro (un cielo quemado es blanco en los dos temas);
 // el marco y los textos sí usan los del tema
-const FOTOS = ["toca", "luces", "contraluz", "blancos", "horas", "sol", "nocturna", "astro", "modopro", "hdr", "polarizador"];
+const FOTOS = ["toca", "luces", "contraluz", "blancos", "horas", "sol", "nocturna", "astro", "modopro", "hdr", "polarizador", "apilado", "flashfuera", "dosmandos"];
 // Las escenas de un dibujo: lo que hay dentro de cada <g clip-path="…"> (con los <g> que lleve dentro)
 const escenasDe = (svg) => {
   const escenas = [];
@@ -29,7 +29,7 @@ const escenasDe = (svg) => {
 
 prueba("cada dibujo citado en una lección tiene su función y sus textos", () => {
   const citados = idsCitados(ES);
-  assert.equal(citados.length, 43, "los cuarenta y tres dibujos de las lecciones: " + citados.join(", "));
+  assert.equal(citados.length, 47, "los cuarenta y siete dibujos de las lecciones: " + citados.join(", "));
   for (const id of citados) {
     assert.ok(DIBUJOS[id], "falta src/dibujos/ para el dibujo «" + id + "»");
     assert.ok(ES.dibujos && ES.dibujos[id], "faltan los textos de «" + id + "» en data/es/dibujos.json");
@@ -148,6 +148,40 @@ prueba("tanda 9: el modo Pro es la pantalla con sus mandos y la apertura fija; e
   const esquema = pintado("angulosol");
   assert.equal(escenasDe(esquema).length, 0, "angulosol: es un esquema, sin escenas");
   ["var(--dibujo-tinta)", "var(--dibujo-suave)"].forEach((v) => assert.ok(esquema.includes(v), "angulosol: usa " + v));
+});
+
+prueba("tanda 10: la hiperfocal es un esquema del tema; el apilado, tres fotos con desenfoque y su unión nítida; el flash, dos fotos; y los dos mandos, cuatro", () => {
+  // La hiperfocal: el mismo paisaje de lado, enfocado al infinito y a la hiperfocal, en dos paneles de esquema. El apilado: tres fotos enfocadas
+  // cerca, en medio y lejos, con lo demás desenfocado, y su unión, nítida de cerca a lejos. El flash: la misma manzana con el flash en la cámara
+  // y fuera. Los dos mandos: el tiempo cambia el cielo y la potencia, la persona (tanda 10, 18 dic 2026)
+  const pintado = (id) => DIBUJOS[id].pintar(ES.dibujos[id]);
+  const fijas = (id, n) => {
+    const escenas = escenasDe(pintado(id));
+    assert.equal(escenas.length, n, id + ": " + n + " escenas");
+    escenas.forEach((e, k) => assert.ok(!e.includes("var(--dibujo-"), id + ", escena " + (k + 1) + ": usa colores del tema"));
+    return escenas;
+  };
+  const hiperfocal = pintado("hiperfocal");
+  assert.equal(escenasDe(hiperfocal).length, 2, "hiperfocal: dos paneles, al infinito y a la hiperfocal");
+  ["var(--dibujo-tinta)", "var(--dibujo-suave)"].forEach((v) => assert.ok(hiperfocal.includes(v), "hiperfocal: usa " + v));
+  ["1 m", "2 m"].forEach((t) => assert.ok(hiperfocal.includes(">" + t + "</text>"), "hiperfocal: la distancia «" + t + "»"));
+  assert.ok(!hiperfocal.includes("∞"), "hiperfocal: el infinito va dibujado, porque la letra de la app no lo tiene");
+  const apilado = fijas("apilado", 4);
+  assert.equal((pintado("apilado").match(/<feGaussianBlur\b/g) || []).length, 6, "apilado: seis desenfoques, dos por foto de la serie");
+  apilado.slice(0, 3).forEach((e, k) => assert.equal((e.match(/filter="url\(#/g) || []).length, 2, "apilado, foto " + (k + 1) + ": dos planos desenfocados"));
+  assert.ok(!apilado[3].includes("filter="), "apilado: la unión es nítida entera");
+  fijas("flashfuera", 2);
+  assert.match(pintado("flashfuera"), /stroke="#1f2740"[^>]*stroke-dasharray/, "flashfuera: el rayo de luz va con la tinta fija, para verse sobre la pared clara en los dos temas");
+  fijas("dosmandos", 4);
+  const colores = (que, k) => {
+    const m = new RegExp('id="dib-dosmandos-' + que + "-" + k + '"[^>]*>(.*?)</linearGradient>').exec(pintado("dosmandos"));
+    assert.ok(m, "dosmandos: el degradado " + que + "-" + k);
+    return [...m[1].matchAll(/stop-color="(#[0-9a-f]+)"/g)].map((x) => x[1]).join(" ");
+  };
+  assert.notEqual(colores("cielo", "a"), colores("cielo", "b"), "dosmandos: con el tiempo cambia el cielo");
+  assert.equal(colores("cara", "a"), colores("cara", "b"), "dosmandos: con el tiempo no cambia la persona");
+  assert.equal(colores("cielo", "c"), colores("cielo", "d"), "dosmandos: con la potencia no cambia el cielo");
+  assert.notEqual(colores("cara", "c"), colores("cara", "d"), "dosmandos: con la potencia cambia la persona");
 });
 
 prueba("un texto con & o < no rompe el dibujo", () => {

@@ -564,5 +564,59 @@
       "Almost none"
     ],
     "angulo": "90°"
+  },
+  "hiperfocal": {
+    "rotulos": [
+      "Focused at infinity",
+      "Focused at the hyperfocal"
+    ],
+    "lineas": [
+      "Sharp from 2 m to the horizon",
+      "Sharp from 1 m to the horizon"
+    ],
+    "distancias": [
+      "1 m",
+      "2 m"
+    ]
+  },
+  "apilado": {
+    "pasos": [
+      "Near",
+      "Middle",
+      "Far"
+    ],
+    "notas": [
+      "The flower",
+      "The tree",
+      "The mountains"
+    ],
+    "rotulo": "Merged",
+    "lineas": [
+      "All sharp,",
+      "flower to",
+      "mountains"
+    ]
+  },
+  "flashfuera": {
+    "rotulos": [
+      "On the camera",
+      "Off, at 45°"
+    ],
+    "lineas": [
+      "Flat: the shadow",
+      "falls behind",
+      "Shadows that",
+      "show shape"
+    ]
+  },
+  "dosmandos": {
+    "rotulos": [
+      "Shutter: 1/50 s to 1/200 s",
+      "Power: 1/16 to 1/4"
+    ],
+    "lineas": [
+      "Background darker, subject the same",
+      "Subject brighter, background the same"
+    ]
   }
 }
