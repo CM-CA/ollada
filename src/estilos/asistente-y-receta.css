@@ -38,5 +38,9 @@ details.receta li { margin-bottom: 10px; }
 .idiomas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }   /* Español pegado a la izquierda, English a la derecha y el centro vacío */
 .idiomas button { flex: none; white-space: nowrap; }
 button.termino { padding: 0 2px; border: none; border-bottom: 2px dotted var(--suave); border-radius: 0; background: none; font: inherit; color: inherit; }
+/* Un término con lo que lleva pegado («RAW.», «(more about aperture).»), en una caja que pasa entera a la línea siguiente si no cabe: al lado
+   de un botón el navegador puede partir la línea aunque haya un signo, que se quedaba solo. Es una caja y no un `nowrap` para que, con la letra
+   muy grande, un término más ancho que la línea se parta dentro de ella en vez de salirse del párrafo. */
+.termino-junto { display: inline-block; }
 .def { display: block; margin: 6px 0 2px; padding: 8px 12px; border-radius: 8px; background: var(--gris-fondo); font-size: .95rem; font-weight: 400; }
 .suave { color: var(--suave); font-size: .95rem; }

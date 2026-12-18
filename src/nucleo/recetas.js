@@ -38,6 +38,27 @@ function partes(texto) {
   return salida;
 }
 
+// Para la pantalla: como partes(), pero lo que va pegado a un término, sin espacio en medio, pasa al término: delante, en «antes» (un
+// paréntesis que abre…), y detrás, en «despues» (el punto, la coma, los dos puntos, el paréntesis que cierra…). El término es un botón,
+// y al lado de un botón el navegador puede partir la línea aunque haya un signo pegado, que se quedaría solo; así la pantalla los pone
+// juntos. Entre dos términos, lo pegado va con el primero.
+function partesConPegado(texto) {
+  const salida = partes(texto).map((p) => (p.id ? { ...p, antes: "", despues: "" } : { ...p }));
+  salida.forEach((p, i) => {
+    if (!p.id) return;
+    const previo = salida[i - 1], siguiente = salida[i + 1];
+    if (previo && !previo.id) {
+      p.antes = previo.texto.match(/\S*$/)[0];
+      previo.texto = previo.texto.slice(0, previo.texto.length - p.antes.length);
+    }
+    if (siguiente && !siguiente.id) {
+      p.despues = siguiente.texto.match(/^\S*/)[0];
+      siguiente.texto = siguiente.texto.slice(p.despues.length);
+    }
+  });
+  return salida.filter((p) => p.id || p.texto);
+}
+
 function terminosDe(texto) {
   const ids = [];
   let m;
@@ -76,4 +97,4 @@ function construir(config, generoId, perfil, semaforo) {
   };
 }
 
-export { cumple, partes, terminosDe, construir };
+export { cumple, partes, partesConPegado, terminosDe, construir };
