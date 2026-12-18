@@ -67,7 +67,8 @@ function construir(config, generoId, perfil, semaforo) {
       .map((p) => ({ titulo: p.titulo, texto: poner(p[perfil.nivel] || p.empiezo) })),
     buscar: variante.buscar ? poner(variante.buscar) : null,
     nota: variante.nota ? poner(variante.nota) : null,
-    leccion: variante.leccion || null, // la lección a la que enlaza la receta («Aprende por qué estos ajustes»)
+    // La lección a la que enlaza la receta («Aprende por qué estos ajustes»): la de su nivel, si la variante tiene una (leccionPorNivel), o la suya
+    leccion: (variante.leccionPorNivel && variante.leccionPorNivel[perfil.nivel]) || variante.leccion || null,
     avisos: (receta.avisos || [])
       .filter((id) => perfil.equipo === "camara" || !soloCamara.includes(id))
       .map((id) => poner(comun.avisos[id])),

@@ -54,6 +54,9 @@
         "tripode": "si"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "Con el frío y la humedad la lente se empaña: lleva un paño suave y límpiala antes de empezar.",
       "buscar": "Hoy toca paisaje. Pon algo en primer plano (rocas, una barandilla, una persona) y deja el horizonte en el tercio inferior. A 18 mm el sol ocupa menos del 1 % del ancho de la foto: es solo un punto, que no sea lo único que mires.",
       "pasos": [
@@ -93,7 +96,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Con f/11 e ISO 100, escalera según el sol: tocando el horizonte, 1/60 s; recién salido, 1/125 s; ya alto y fuerte, 1/250 s. Antes de que salga, más lenta. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+          "controlo": "Con f/11 e ISO 100, escalera según el sol: tocando el horizonte, 1/60 s; recién salido, 1/125 s; ya alto y fuerte, 1/250 s. Antes de que salga, con f/8: unos veinte minutos antes, de 15 a 30 s; a diez minutos, de 1 a 3 s. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
         },
         {
           "titulo": "Enfoque",
@@ -139,6 +142,9 @@
         "tripode": "si"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "Con el frío y la humedad la lente se empaña: lleva un paño suave y límpiala antes de empezar. Con teleobjetivo el sol se mueve deprisa por el encuadre: afloja el cabezal del trípode y reencuadra cada pocos minutos.",
       "buscar": "Hoy toca buscar detalles. Con teleobjetivo el sol sale grande (a 200 mm ocupa alrededor del 8 % del ancho de la foto en una cámara APS-C): busca siluetas, una barca, un pájaro o capas de monte o de islas.",
       "pasos": [
@@ -178,7 +184,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "Con f/8 e ISO 100, escalera según el sol: tocando el horizonte, 1/125 s; recién salido, 1/250 s; ya alto y fuerte, 1/500 s. Antes de que salga, más lenta. Si el disco del sol sale grande y blanco, un paso más rápida. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
+          "controlo": "Con f/8 e ISO 100, escalera según el sol: tocando el horizonte, 1/125 s; recién salido, 1/250 s; ya alto y fuerte, 1/500 s. Antes de que salga: unos veinte minutos antes, de 15 a 30 s; a diez minutos, de 1 a 3 s. Si el disco del sol sale grande y blanco, un paso más rápida. Ajusta con el [[histograma|histograma]]: las luces cerca del borde derecho, sin tocarlo (el sol sí se quema)."
         },
         {
           "titulo": "Enfoque",
@@ -223,6 +229,9 @@
         "lente": "tele"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
       "buscar": "Hoy toca buscar detalles. Con teleobjetivo el sol sale grande (a 200 mm ocupa alrededor del 8 % del ancho de la foto en una cámara APS-C): busca siluetas, una barca, un pájaro o capas de monte o de islas.",
       "pasos": [
@@ -301,6 +310,9 @@
         "equipo": "camara"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "Si la velocidad baja de 1/(distancia focal × 1,5 o 1,6, según la marca) segundos (en una cámara de sensor APS-C; en formato completo, 1/distancia focal), la foto saldrá movida: sube el ISO o abre más el diafragma (un número f/ menor).",
       "buscar": "Hoy toca paisaje. Pon algo en primer plano (rocas, una barandilla, una persona) y deja el horizonte en el tercio inferior. A 18 mm el sol ocupa menos del 1 % del ancho de la foto: es solo un punto, que no sea lo único que mires.",
       "pasos": [

@@ -2,7 +2,7 @@
 // Mismas comprobaciones que test/perfil-recetas.test.cjs, pero sobre la lógica nueva (src/).
 import assert from "node:assert/strict";
 import { it } from "vitest";
-import { cargarDeDisco as cargarDatos } from "../../scripts/datos-de-disco.mjs";
+import { cargarDeDisco as cargarDatos, carpetaDeIdioma } from "../../scripts/datos-de-disco.mjs";
 import * as Perfil from "../../src/nucleo/perfil.js";
 import * as Recetas from "../../src/nucleo/recetas.js";
 
@@ -340,4 +340,37 @@ prueba("recetas: la de cámara enlaza a la lección de su escena (amanecer y ata
   // Con móvil: la receta enlaza a la lección que más explica sus pasos (tocar y brillo; con la luna, además, la poca luz y el modo noche)
   ["amanecer", "atardecer"].forEach((g) => assert.equal(receta(g, Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", g + " con móvil"));
   assert.equal(receta("luna", Perfil.nuevo(def)).leccion, "toca-para-enfocar-y-exponer", "luna con móvil");
+});
+
+prueba("recetas: en nivel experto, la de cámara de amanecer y atardecer enlaza a «El modo manual»; la luna y el móvil, no", () => {
+  // La receta de experto va en M: «Aprende por qué estos ajustes» lleva al manual. La luna sigue en «La luna», que ya explica sus ajustes en
+  // manual, y el móvil en la suya (tanda 8, 18 dic 2026)
+  ["amanecer", "atardecer"].forEach((g) => {
+    ["si", "no"].forEach((tripode) => [["tele"], ["kit"]].forEach((objetivos) =>
+      assert.equal(receta(g, camara({ nivel: "controlo", tripode, objetivos })).leccion, "el-manual-de-verdad", g + ", experto, trípode " + tripode + ", " + objetivos)));
+    assert.equal(receta(g, camara({ nivel: "defiendo" })).leccion, "atardecer-y-amanecer", g + ", medio");
+    assert.equal(receta(g, camara({ nivel: "empiezo" })).leccion, "atardecer-y-amanecer", g + ", principiante");
+    assert.equal(receta(g, camara()).leccion, "atardecer-y-amanecer", g + ", sin nivel respondido");
+    // Con trípode «a veces», el de hoy cambia la variante, pero no el enlace
+    ["si", "no"].forEach((hoy) => assert.equal(receta(g, camara({ nivel: "controlo", tripode: "aveces" }), hoy).leccion, "el-manual-de-verdad", g + ", experto, trípode hoy " + hoy));
+    assert.equal(receta(g, Perfil.responder(def, Perfil.nuevo(def), "nivel", "controlo")).leccion, "toca-para-enfocar-y-exponer", g + ", experto con móvil");
+  });
+  assert.equal(receta("luna", camara({ nivel: "controlo", objetivos: ["tele"], tripode: "si" })).leccion, "fotografiar-la-luna", "luna, experto, en M");
+  assert.equal(receta("luna", camara({ nivel: "controlo" })).leccion, "fotografiar-la-luna", "luna, experto");
+});
+
+prueba("recetas: en experto con trípode, la velocidad da cifras después de la puesta (atardecer) y antes de la salida (amanecer), a f/8", () => {
+  // Digital Photography School y Contrastly coinciden: a f/8 e ISO 100, unos diez minutos después de la puesta, de 1 a 3 s; hacia los veinte,
+  // de 15 a 30 s. Al amanecer, lo mismo al revés. El angular abre de f/11 a f/8: a f/11, a los veinte minutos se pasaría de 30 s (tanda 8)
+  const EN = cargarDatos(carpetaDeIdioma("en"));
+  const velocidad = (c, g, objetivos) => Recetas.construir(c, g, Perfil.efectivo(camara({ nivel: "controlo", tripode: "si", objetivos })), null)
+    .pasos.find((p) => p.titulo === "Velocidad" || p.titulo === "Shutter speed").texto;
+  for (const objetivos of [["kit"], ["tele"]]) {
+    const angular = objetivos[0] === "kit";
+    const tarde = velocidad(cfg, "atardecer", objetivos), manana = velocidad(cfg, "amanecer", objetivos);
+    ["Después de la puesta", "diez minutos después", "de 1 a 3 s", "de 15 a 30 s"].forEach((t) => assert.ok(tarde.includes(t), objetivos + ", atardecer: falta «" + t + "» en «" + tarde + "»"));
+    ["Antes de que salga", "veinte minutos antes", "de 15 a 30 s", "de 1 a 3 s"].forEach((t) => assert.ok(manana.includes(t), objetivos + ", amanecer: falta «" + t + "» en «" + manana + "»"));
+    if (angular) { assert.ok(tarde.includes("abre a f/8"), "el angular abre a f/8 tras la puesta"); assert.ok(manana.includes("con f/8"), "y antes de la salida"); }
+    ["atardecer", "amanecer"].forEach((g) => { const en = velocidad(EN, g, objetivos); ["1 to 3 s", "15 to 30 s"].forEach((t) => assert.ok(en.includes(t), objetivos + ", " + g + " en inglés: falta «" + t + "» en «" + en + "»")); });
+  }
 });

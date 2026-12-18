@@ -300,6 +300,23 @@ ejecutar("aprender", async ({ b, base }) => {
       await ctx.close();
     }
     {
+      // En nivel experto, la receta de cámara va en M: el atardecer y el amanecer enlazan a «El modo manual»; la luna sigue en «La luna» (tanda 8)
+      const MANUAL = "el-manual-de-verdad";
+      const { ctx, p } = await nuevaPagina(b, { perfil: { ...PERFIL, nivel: "controlo" }, lugar: LUGAR });
+      await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+      for (const pestana of ["atardecer", "amanecer"]) {
+        const a = await enlaceDe(p, pestana);
+        ok(a && a.href === "#/aprender/" + MANUAL && a.texto.includes(TITULOS[MANUAL] + " · " + LECCIONES[MANUAL].minutos + " min"), pestana + ", experto con cámara: el enlace a «" + TITULOS[MANUAL] + "» (" + JSON.stringify(a) + ")");
+      }
+      const luna = await enlaceDe(p, "luna");
+      ok(luna && luna.href === "#/aprender/fotografiar-la-luna", "la luna, experto con cámara: el enlace sigue en «" + TITULOS["fotografiar-la-luna"] + "» (" + JSON.stringify(luna) + ")");
+      await enlaceDe(p, "atardecer");
+      await p.click("#receta a.aprende-por-que"); await p.waitForSelector(".leccion-meta");
+      ok(await hash(p) === "#/aprender/" + MANUAL && await p.locator("h1").innerText() === TITULOS[MANUAL], "al pulsarlo se abre «" + TITULOS[MANUAL] + "» (" + await hash(p) + ")");
+      ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
+      await ctx.close();
+    }
+    {
       const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL_MOVIL, lugar: LUGAR });
       await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
       // Los minutos, los de la lección en sus datos (cambian si se reescribe)

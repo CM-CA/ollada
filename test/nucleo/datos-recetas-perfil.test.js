@@ -54,6 +54,16 @@ prueba("validar: las condiciones «lente» y «nivel» de una variante solo admi
   assert.ok(contiene(e, ".si.nivel"), e.join("\n"));
 });
 
+prueba("validar: «leccionPorNivel» solo admite niveles que existen, lecciones del índice y lecciones para el equipo de la variante", () => {
+  // El enlace de la receta por nivel (tanda 8): en experto, la de cámara de atardecer y amanecer va a «El modo manual»
+  assert.deepEqual(errores((c) => { variante(c, "atardecer", "camara-tele-tripode").leccionPorNivel = { controlo: "el-manual-de-verdad" }; }), []);
+  for (const [donde, malo] of [["camara-tele-tripode", { maestro: "el-manual-de-verdad" }], ["camara-tele-tripode", { controlo: "no-existe" }], ["camara-tele-tripode", "el-manual-de-verdad"],
+    ["movil", { controlo: "el-manual-de-verdad" }]]) {
+    const e = errores((c) => { variante(c, "atardecer", donde).leccionPorNivel = malo; });
+    assert.ok(contiene(e, ".leccionPorNivel"), donde + " " + JSON.stringify(malo) + ": " + e.join("\n"));
+  }
+});
+
 prueba("validar: las marcas necesitan el nombre del modo automático y comun.json el texto de «¿qué objetivo llevas hoy?»", () => {
   assert.ok(contiene(errores((c) => { delete c.perfil.marcas.canon.Auto; }), "perfil.marcas.canon.Auto"));
   assert.ok(contiene(errores((c) => { delete c.perfil.marcas.desconocida.Auto; }), "perfil.marcas.desconocida.Auto"));

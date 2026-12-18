@@ -53,6 +53,9 @@
         "tripode": "si"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "buscar": "Today is for landscapes. Put something in the foreground (rocks, a railing, a person) and keep the horizon in the lower third. At 18 mm the sun takes up less than 1% of the photo's width: it's just a dot, so don't make it the only thing you look at.",
       "pasos": [
         {
@@ -91,7 +94,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "With f/11 and ISO 100, a ladder by the sun: still high and strong, 1/250 s; near the horizon, 1/125 s; touching it, 1/60 s; after that, one step slower every few minutes. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+          "controlo": "With f/11 and ISO 100, a ladder by the sun: still high and strong, 1/250 s; near the horizon, 1/125 s; touching it, 1/60 s. After sunset, open up to f/8: about ten minutes later, 1 to 3 s; at twenty minutes, 15 to 30 s. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
         },
         {
           "titulo": "Focus",
@@ -137,6 +140,9 @@
         "tripode": "si"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "With a telephoto lens the sun moves quickly across the frame: loosen the tripod head and reframe every few minutes.",
       "buscar": "Today is for details. With a telephoto lens the sun comes out big (at 200 mm it takes up about 8% of the photo's width on an APS-C camera): look for silhouettes, a boat, a bird or layers of hills or islands.",
       "pasos": [
@@ -176,7 +182,7 @@
           "niveles": [
             "controlo"
           ],
-          "controlo": "With f/8 and ISO 100, a ladder by the sun: still high and strong, 1/500 s; near the horizon, 1/250 s; touching it, 1/125 s; after that, one step slower every few minutes. If the sun's disc comes out big and white, one step faster. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
+          "controlo": "With f/8 and ISO 100, a ladder by the sun: still high and strong, 1/500 s; near the horizon, 1/250 s; touching it, 1/125 s. After sunset: about ten minutes later, 1 to 3 s; at twenty minutes, 15 to 30 s. If the sun's disc comes out big and white, one step faster. Adjust with the [[histograma|histogram]]: highlights near the right edge, without touching it (the sun will blow out anyway)."
         },
         {
           "titulo": "Focus",
@@ -221,6 +227,9 @@
         "lente": "tele"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
       "buscar": "Today is for details. With a telephoto lens the sun comes out big (at 200 mm it takes up about 8% of the photo's width on an APS-C camera): look for silhouettes, a boat, a bird or layers of hills or islands.",
       "pasos": [
@@ -299,6 +308,9 @@
         "equipo": "camara"
       },
       "leccion": "atardecer-y-amanecer",
+      "leccionPorNivel": {
+        "controlo": "el-manual-de-verdad"
+      },
       "nota": "If the shutter speed drops below 1/(focal length × 1.5 or 1.6, depending on the brand) seconds (on an APS-C sensor camera; on full frame, 1/focal length), the photo will come out blurred: raise the ISO or open the aperture more (a smaller f-number).",
       "buscar": "Today is for landscapes. Put something in the foreground (rocks, a railing, a person) and keep the horizon in the lower third. At 18 mm the sun takes up less than 1% of the photo's width: it's just a dot, so don't make it the only thing you look at.",
       "pasos": [
