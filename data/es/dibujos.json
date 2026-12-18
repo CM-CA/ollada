@@ -505,5 +505,64 @@
       "menos zona nítida",
       "más grano"
     ]
+  },
+  "modopro": {
+    "modo": "PRO",
+    "mandos": [
+      "4 s",
+      "ISO 50",
+      "MF",
+      "4300 K"
+    ],
+    "apertura": "f/1,8",
+    "leyenda": [
+      "Tiempo: movimiento",
+      "ISO: grano",
+      "Enfoque a mano",
+      "Color de la luz"
+    ],
+    "fija": "Apertura fija"
+  },
+  "hdr": {
+    "pasos": [
+      "−2",
+      "0",
+      "+2"
+    ],
+    "notas": [
+      "Se ve fuera",
+      "Normal",
+      "Se ve dentro"
+    ],
+    "rotulo": "Unidas: HDR",
+    "lineas": [
+      "Fuera y dentro,",
+      "con detalle"
+    ]
+  },
+  "polarizador": {
+    "rotulos": [
+      "Sin filtro",
+      "Polarizado"
+    ],
+    "lineas": [
+      "El agua refleja",
+      "un cielo pálido",
+      "Se ve el fondo",
+      "y el cielo, azul"
+    ]
+  },
+  "angulosol": {
+    "rotulos": [
+      "Hacia el sol",
+      "A un lado",
+      "De espaldas"
+    ],
+    "lineas": [
+      "Casi nada",
+      "Máximo",
+      "Casi nada"
+    ],
+    "angulo": "90°"
   }
 }
