@@ -17,7 +17,7 @@ export default {
   claves: { modo: null, mandos: 4, apertura: null, leyenda: 4, fija: null },
   pintar({ modo, mandos, apertura, leyenda, fija }) {
     // El móvil y su pantalla: a la izquierda, el visor; a la derecha, la columna del botón de disparo
-    const px = 16, py = 16, pw = 326, ph = 148, vw = 270, x0 = px, y0 = py, hz = py + 62, fx = px + 162;
+    const px = 16, py = 16, pw = 326, ph = 148, vw = 270, x0 = px, hz = py + 62, fx = px + 162;
     const estela = (xa, xb, xc, xd, color, curva) => `<path d="M${xa} ${py + ph}Q${xa + curva} ${hz + 40} ${xc} ${hz + 2}L${xd} ${hz + 2}Q${xb + curva} ${hz + 40} ${xb} ${py + ph}Z" fill="${color}"/>`;
     const farola = (x, y, alto, brazo, r) => `<path d="M${x} ${y + alto}V${y}h${brazo}" fill="none" stroke="${C.ciudad}" stroke-width="${r / 4}"/>
     <circle cx="${x + brazo}" cy="${y + 1}" r="${r}" fill="url(#dib-modopro-farola)"/><circle cx="${x + brazo}" cy="${y + 1}" r="${r / 4}" fill="${C.farola}"/>`;
