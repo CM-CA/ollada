@@ -35,8 +35,10 @@ const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
 const REESCRITA = "2026-12-17";
 // La segunda revisión del día, la de la tanda 7: dibujos nuevos en Mascotas (la mascota y la fauna) y en Macro, que además lleva una foto del autor
 const TANDA_7 = "2026-12-17-2";
-// Las tres lecciones nuevas de la tanda 9 (lo opcional tras la 1.7.0): el modo Pro del móvil, el HDR y el polarizador
+// Las tres lecciones nuevas de la tanda 9 (lo opcional tras la 1.7.0): el modo Pro del móvil, el HDR y el polarizador; y las dos de la tanda 10,
+// del mismo día: la hiperfocal y el apilado de enfoque, y el flash fuera de la cámara
 const TANDA_9 = "2026-12-18";
+const TANDA_10 = "2026-12-18";
 const titulosDeLecciones = () => Object.values(cargarDatos().lecciones.porId).map((x) => x.titulo);
 const citasDe = (texto) => titulosDeLecciones().filter((t) => texto.includes("«" + t + "»"));
 const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue, pies = [], revision = REESCRITA }) => {
@@ -245,7 +247,7 @@ prueba("lecciones: Noche y larga exposición (nivel experto: lo que se mueve se 
 
 prueba("lecciones: Estrellas (nivel experto, nueva: un cielo oscuro, la cámara quieta y enfocada en una estrella, los ajustes y qué hacer si sale mal; con el móvil)", () => {
   const l = cargarDatos().lecciones.porId["astrofotografia"];
-  const texto = conPlantilla(l, { titulo: "Estrellas", nivel: "controlo", dibujos: ["astro"], sigue: "El encuadre: distancia, altura y formato" });
+  const texto = conPlantilla(l, { titulo: "Estrellas", nivel: "controlo", dibujos: ["astro"], sigue: "Hiperfocal y apilado de enfoque" });
   [/cielo oscuro/i, /lejos de las luces/i, /despejada/i, /pronóstico/i, /luna nueva/i, /Hoy/, /Vía Láctea/, /luz roja/i,
     /trípode/i, /disparador remoto/i, /temporizador/i, /autoenfoque/i, /a mano/i, /estrella más brillante/i, /planeta/i, /lupa/i, /más pequeño/i, /sin tocar el aro/i,
     /gran angular/i, /f\/2,8/, /1600/, /3200/, /6400/, /modo manual/i, /10 a 20 segundos/i, /rayitas/i, /menos ancho/i, /RAW/, /balance de blancos/i,
@@ -365,6 +367,43 @@ prueba("lecciones: las tres de la tanda 9 van en Experto antes de Noche, en su o
     const c = cargarDatos(carpetaDeIdioma(idioma));
     nuevas.forEach((id) => assert.ok(c.lecciones.porId[id], idioma + ": " + id + " existe"));
     assert.deepEqual(c.lecciones.indice.niveles[2].lecciones, indice.niveles[2].lecciones, idioma + ": el mismo orden");
+  }
+});
+
+// Tanda 10 (18 dic 2026): dos lecciones nuevas de nivel experto, solo de cámara, detrás de Estrellas. El texto es el de la propuesta que aprobó el autor
+prueba("lecciones: Hiperfocal y apilado de enfoque (nivel experto, solo cámara: qué es la hiperfocal, cómo se enfoca, el atajo, el apilado, si sale mal y el móvil)", () => {
+  const l = cargarDatos().lecciones.porId["hiperfocal-y-apilado"];
+  const texto = conPlantilla(l, { titulo: "Hiperfocal y apilado de enfoque", nivel: "controlo", para: "camara", dibujos: ["hiperfocal", "apilado"], sigue: "Flash fuera de la cámara", revision: TANDA_10 });
+  [/profundidad de campo/i, /al infinito/i, /la mitad de esa distancia/i, /APS-C/, /18 mm y f\/8/, /unos 2 m/, /desde 1 m/, /se aleja/i, /Av/, /f\/11/, /f\/16/, /difracción/i,
+    /calculadora/i, /apps gratis/i, /autoenfoque/i, /enfoque manual/i, /amplía/i, /al doble/i, /cierra un poco/i, /pocos centímetros/i, /apilado de enfoque/i, /macro/i,
+    /trípode/i, /disparador a 2 segundos/i, /modo M/, /pise/i, /dos o tres fotos/i, /focus stacking/, /horquillado de enfoque/i, /foto pequeña/i, /algo más allá/i,
+    /Vuelve a f\/8/, /dobles/i, /viento/i, /sensor tan pequeño/i, /modo macro/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/un tercio|círculo de confusión/i.test(texto), "lo que se queda fuera: el tercio de la escena, poco preciso, y el círculo de confusión");
+});
+
+prueba("lecciones: Flash fuera de la cámara (nivel experto, solo cámara: por qué sacarlo, qué necesitas, cómo dispararlo, dónde ponerlo, los dos mandos y si sale mal)", () => {
+  const l = cargarDatos().lecciones.porId["flash-fuera-de-la-camara"];
+  const texto = conPlantilla(l, { titulo: "Flash fuera de la cámara", nivel: "controlo", para: "camara", dibujos: ["flashfuera", "dosmandos"], sigue: "El encuadre: distancia, altura y formato", revision: TANDA_10 });
+  [/de frente/i, /plana/i, /a un lado/i, /algo más alto/i, /dibujan su forma/i, /modo manual/i, /1\/1/, /1\/2, 1\/4, 1\/8/, /la mitad de luz/i, /pie de luz/i,
+    /Por radio/, /zapata/i, /No hace falta que se vean/i, /inalámbrico/, /maestro/, /más básicas/i, /a pleno sol/i, /Por cable/, /45°/, /paraguas/i, /softbox/i,
+    /«La luz: dura, suave, dorada y azul»/, /cartón blanco/i, /dos luces/i, /tan corto/i, /más rápido, más oscuro/i, /la cuarta parte/i, /dos pasos menos/i,
+    /apertura y el ISO/i, /1\/200 s/, /«Luz difícil: contraluz, siluetas y flash»/, /oscurecer el cielo/i, /HSS/, /ISO a 100 o 200/, /1\/16/, /quemado/i,
+    /banda negra/i, /mismo canal/i, /destello de prueba/i, /S2/, /Media cara negra/i, /lámpara/i, /manzana/i, /al doble de distancia/i
+  ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/TTL|cortinilla|geles/i.test(texto), "lo que se queda fuera: el TTL a fondo, la cortinilla trasera y los geles");
+});
+
+prueba("lecciones: las dos de la tanda 10 van en Experto detrás de Estrellas, en su orden, solo para cámara, y existen en todos los idiomas", () => {
+  const { indice, porId } = cargarDatos().lecciones;
+  const nuevas = ["hiperfocal-y-apilado", "flash-fuera-de-la-camara"];
+  const experto = indice.niveles[2].lecciones;
+  assert.deepEqual(experto.slice(experto.indexOf("astrofotografia"), experto.indexOf("astrofotografia") + 4), ["astrofotografia", ...nuevas, "distancia-altura-y-formato"]);
+  assert.deepEqual(nuevas.map((id) => porId[id].para), ["camara", "camara"]);
+  for (const idioma of ["es", "en"]) {
+    const c = cargarDatos(carpetaDeIdioma(idioma));
+    nuevas.forEach((id) => assert.ok(c.lecciones.porId[id], idioma + ": " + id + " existe"));
+    assert.deepEqual(c.lecciones.indice.niveles[2].lecciones, experto, idioma + ": el mismo orden");
   }
 });
 

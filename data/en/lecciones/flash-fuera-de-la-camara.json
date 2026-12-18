@@ -1,0 +1,115 @@
+{
+  "id": "flash-fuera-de-la-camara",
+  "titulo": "Off-camera flash",
+  "resumen": "Why moving the flash off the camera gives depth, how to fire it from a distance and how to set the background light and the subject light separately.",
+  "minutos": 6,
+  "para": "camara",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "flashfuera",
+      "alt": "The same apple on a table, next to a wall, in two photos. 1, with the flash on the camera: the light comes from the front, from where you are; the apple looks almost the same red from side to side, flat, and its shadow is hidden underneath. 2, with the flash off the camera, up on the left, at 45°: the apple shines on the left and darkens on the right, and its shadow falls to the right, on the table and on the wall."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Off the camera, to one side and a little higher, the flash draws shadows that give shape. And in manual you set the background, with the shutter speed, and the subject, with the power, separately."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Why take it off"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "The camera's flash fires from almost where the lens is looking: the light comes from the front and the shadows fall right behind, where you can't see them, so the photo looks flat. With the flash to one side, the shadows fall on the subject and draw its shape, as with window light."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What you need"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "An external flash with a manual mode, where you choose the power yourself: 1/1 is full power, and each step, 1/2, 1/4, 1/8…, gives half the light. Something to hold it, like a light stand or a tripod. And a way to fire it from a distance:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "By radio: a transmitter on the camera's hot shoe and a receiver on the flash, if it doesn't have one built in. They don't need to see each other and the range is long: it's the easiest.",
+        "With the camera's flash, which gives the order with a burst of light: look for it in its menu as “wireless” or “master” (the most basic cameras don't have it). The external flash has to see the camera, and in bright sun it can fail.",
+        "By cable: the cheapest, but it doesn't reach farther than the cable."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Where to put it"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Start with the flash at about 45° to one side and a little above head height, pointing at the subject. The closer it is, the softer the light, and an umbrella or a softbox softens it more: more in “Light: hard, soft, golden and blue”. If the other side is too dark, a white card there bounces some light back into it."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Two controls: background and subject"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "dosmandos",
+      "alt": "A person at sunset, in front of the sky, with the flash on the left, in four photos. At the top, only the shutter speed changes, from 1/50 s to 1/200 s: the sky darkens and the person stays the same. Below, only the flash power changes, from 1/16 to 1/4: the person gets brighter and the sky stays the same."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "A flash photo combines two lights: the light of the place, which lights mostly the background, and the flash, which lights the subject. The burst is so short that the shutter speed doesn't affect it:"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "The [[velocidad|shutter speed]] changes the background: faster, darker. The subject stays the same.",
+        "The flash's power and distance change the subject, and the background stays the same. With the flash at twice the distance, a quarter of the light arrives: two stops less.",
+        "The [[apertura|aperture]] and the [[iso|ISO]] change both lights at once."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "With flash, the shutter speed has a limit, usually around 1/200 s (more in “Difficult light: backlight, silhouettes and flash”). In daylight, to darken the sky, go to that limit, stop down until the background looks the way you want, and raise the power. Some flashes go past the limit with high-speed sync (HSS), at the cost of a lot of power."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Step by step"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Put the camera in [[modo-m|M]], with ISO at 100 or 200, and the flash in manual.",
+        "Without the flash, set the shutter speed and aperture for the background, and leave it a little darker than normal: that way the flash stands out.",
+        "Turn the flash on at 1/16, at 45° and a little higher, and shoot.",
+        "If the subject comes out dark, raise the power or move the flash closer; if it's blown out, lower it or move it away. If you don't like the background, change only the shutter speed."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "If it goes wrong"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "A black band on one side: the shutter speed is past the limit. Set it to 1/200 s or slower.",
+        "It doesn't fire: the transmitter and the flash have to be on the same channel and, if it works by light, the flash's sensor has to see the camera.",
+        "It fires, but the photo comes out without its light: it went off early, with the camera's test flash. Put it in the mode that ignores it (S2 on many), or the camera's flash in manual.",
+        "Half the face in black: the flash is too far to the side. Move it toward the camera or use the white card."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "With your phone"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Your phone's flash sits right next to the lens: it's the front light that flattens. For side light, turn it off and use a lamp or a window to one side: you learn the same thing."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Put an apple on a table. Take one photo with the flash on the camera and another with the flash off the camera, at 45° and a little higher, at 1/16. Compare the depth. Then move the flash to twice the distance: how much darker does it come out?"
+    }
+  ]
+}

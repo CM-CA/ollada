@@ -1,0 +1,101 @@
+{
+  "id": "hiperfocal-y-apilado",
+  "titulo": "Hiperfocal y apilado de enfoque",
+  "resumen": "Dónde enfocar para que un paisaje salga nítido de cerca al horizonte, y qué hacer cuando no cabe en una foto: varias, enfocadas a distintas distancias, unidas en una.",
+  "minutos": 5,
+  "para": "camara",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "hiperfocal",
+      "alt": "El mismo paisaje visto de lado, dos veces: la cámara a la izquierda, una flor a algo más de 1 m, un árbol y unos montes al fondo, con una escala debajo: 1 m, 2 m e infinito. 1, enfocado al infinito: la zona nítida empieza en 2 m y la flor sale borrosa. 2, enfocado a la hiperfocal, a 2 m: la zona nítida empieza en 1 m y salen nítidos la flor, el árbol y los montes."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Si enfocas al infinito, desperdicias zona nítida. Enfoca algo más cerca, a la distancia hiperfocal, y saldrá nítido desde la mitad de esa distancia hasta el horizonte."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Qué es la hiperfocal"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Delante y detrás de donde enfocas hay una zona que también sale nítida: la profundidad de campo. Si enfocas al infinito, esa zona empieza en una distancia concreta, la hiperfocal, y lo que tengas más cerca sale borroso. Si enfocas justo en la hiperfocal, lo nítido va desde la mitad de esa distancia hasta el horizonte."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Un ejemplo con el objetivo de kit de una cámara APS-C: a 18 mm y f/8, la hiperfocal está a unos 2 m. Enfocando al infinito, sale nítido desde 2 m; enfocando a 2 m, desde 1 m. Con más zoom o con la [[apertura|apertura]] más abierta, la hiperfocal se aleja."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo se hace"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pon la cámara en [[modo-av|Av]], a f/8. Cerrar más agranda la zona nítida, pero desde f/11 en APS-C, o f/16 en formato completo, toda la foto empieza a perder nitidez: es la difracción.",
+        "Busca tu hiperfocal en una calculadora de profundidad de campo; hay apps gratis.",
+        "Enfoca con el autoenfoque algo que esté a esa distancia y pasa a [[enfoque-manual|enfoque manual]], para que no cambie al disparar.",
+        "Dispara sin tocar el aro y amplía la foto para revisar lo más cercano y el horizonte."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Sin calculadora, enfoca al doble de la distancia de lo más cercano: si una roca está a 1 m, enfoca a 2 m. Si el horizonte sale blando, cierra un poco la apertura."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuando no llega: apila"
+    },
+    {
+      "tipo": "dibujo",
+      "id": "apilado",
+      "alt": "El mismo paisaje en tres fotos y en su unión. Arriba, las tres de la serie, con la cámara quieta: enfocada cerca, la flor sale nítida y el árbol y los montes, borrosos; en medio, el árbol; lejos, los montes, y la flor sale muy borrosa. Abajo, las tres unidas: todo nítido, de la flor a los montes."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Si lo más cercano está a pocos centímetros, ninguna apertura lo cubre todo. Entonces haz varias fotos, cada una enfocada a una distancia, y únelas: es el apilado de enfoque. También sirve en [[macro|macro]], donde la franja nítida es finísima."
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pon la cámara en un trípode y dispara con el [[disparador|disparador a 2 segundos]] o con un mando: las fotos tienen que encajar.",
+        "Usa el modo [[modo-m|M]] y el enfoque manual, para que entre una foto y otra solo cambie el enfoque.",
+        "Enfoca primero lo más cercano y aleja el enfoque en cada foto, hasta el horizonte. Que la zona nítida de cada foto pise un poco la de la siguiente.",
+        "En un paisaje suelen bastar dos o tres fotos; de muy cerca, hacen falta muchas más.",
+        "Únelas con la opción de apilado de enfoque de tu editor (en inglés, focus stacking): toma lo nítido de cada foto."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Algunas cámaras tienen un horquillado de enfoque que hace la serie sola, y alguna, además, la une."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si sale mal"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "El primer plano sale blando: enfocaste demasiado lejos.",
+        "El horizonte sale blando: enfocaste demasiado cerca. Las calculadoras dan una nitidez justa, pensada para una foto pequeña: si vas a ampliarla, enfoca algo más allá.",
+        "Todo un poco blando, aunque bien enfocado: cerraste demasiado. Vuelve a f/8.",
+        "Cosas dobles o con halo en el apilado: algo se movió entre una foto y otra, como las hojas o el agua. Espera a que pare el viento."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El móvil casi no lo necesita: con su sensor tan pequeño, casi todo sale nítido de cerca a lejos. Donde se nota es muy de cerca: toca lo que más te importa para enfocarlo, o usa el modo macro."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Busca un paisaje con algo a un metro, como una roca o una flor. Con la cámara a 18 mm y f/8, haz una foto enfocada al infinito y otra enfocada a 2 m. Amplíalas: ¿en cuál sale nítido el primer plano? ¿Y el horizonte?"
+    }
+  ]
+}

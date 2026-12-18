@@ -58,11 +58,11 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
       ok(p.errores.length === 0, nombre + ": sin errores " + p.errores.join(";"));
       await ctx.close();
     };
-    await caso("cámara", PERFIL_CAMARA, "camara", "5,11,10");
+    await caso("cámara", PERFIL_CAMARA, "camara", "5,11,12");
     await caso("móvil", PERFIL_MOVIL, "movil", "6,8,10");
-    await caso("sin responder el equipo", PERFIL_SIN_EQUIPO, null, "6,11,11");
-    await caso("sin perfil", PERFIL_VACIO, null, "6,11,11");
-    await caso("nunca abrió la app", undefined, null, "6,11,11");
+    await caso("sin responder el equipo", PERFIL_SIN_EQUIPO, null, "6,11,13");
+    await caso("sin perfil", PERFIL_VACIO, null, "6,11,13");
+    await caso("nunca abrió la app", undefined, null, "6,11,13");
   }
 
   titulo("B: marcar una lección como vista sube el contador de su nivel, también tras recargar, y la fila se marca; con móvil, una de cámara no cuenta");

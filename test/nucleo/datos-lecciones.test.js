@@ -235,16 +235,17 @@ prueba("simulador: se valida el bloque (id, textos, niveles y alternativa)", () 
   assert.ok(contiene(cambiar((b) => { b.textos.grano[1] = " "; }), "textos.grano[1]: falta el texto"));
 });
 
-prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 28 lecciones una sola vez, y lecciones.json ya no tiene grupos ni «Empieza aquí»", () => {
+prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 30 lecciones una sola vez, y lecciones.json ya no tiene grupos ni «Empieza aquí»", () => {
   for (const idioma of idiomasDeDatos()) {
     const { indice, porId } = cargarDatos(carpetaDeIdioma(idioma)).lecciones;
     assert.deepEqual(indice.niveles.map((n) => n.id), ["empiezo", "defiendo", "controlo"], idioma);
-    assert.deepEqual(indice.niveles.map((n) => n.lecciones.length), [6, 11, 11], idioma);
-    // Las 28: las 16 de la unión del 14 dic, La luna, El modo manual, Editar tus fotos, Comida y Estrellas (que se separaron de otras) y las cuatro
-    // nuevas de PRO, todas del 17 dic, en la ruta de principiante a PRO; y las tres de la tanda 9 (18 dic): el modo Pro, el HDR y el polarizador
+    assert.deepEqual(indice.niveles.map((n) => n.lecciones.length), [6, 11, 13], idioma);
+    // Las 30: las 16 de la unión del 14 dic, La luna, El modo manual, Editar tus fotos, Comida y Estrellas (que se separaron de otras) y las cuatro
+    // nuevas de PRO, todas del 17 dic, en la ruta de principiante a PRO; las tres de la tanda 9 (18 dic): el modo Pro, el HDR y el polarizador; y las
+    // dos de la tanda 10 (18 dic): la hiperfocal y el flash fuera de la cámara
     const ids = indice.niveles.flatMap((n) => n.lecciones);
-    assert.equal(ids.length, 28, idioma);
-    assert.equal(new Set(ids).size, 28, idioma);
+    assert.equal(ids.length, 30, idioma);
+    assert.equal(new Set(ids).size, 30, idioma);
     indice.niveles.forEach((n) => n.lecciones.forEach((id) => assert.equal(porId[id].nivel, n.id, idioma + ": " + id)));
     assert.ok(!Object.hasOwn(indice, "grupos") && !Object.hasOwn(indice, "empieza"), idioma + ": sin grupos ni «Empieza aquí»");
   }
@@ -253,6 +254,8 @@ prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 
   assert.deepEqual(indice.niveles.flatMap((n) => n.lecciones).filter((id) => porId[id].para === "movil"), ["toca-para-enfocar-y-exponer", "modo-pro-del-movil"]);
   assert.ok(indice.niveles[0].lecciones.includes("toca-para-enfocar-y-exponer"));
   assert.ok(indice.niveles[2].lecciones.includes("modo-pro-del-movil"));
+  // Las de Experto solo para cámara: El modo manual y las dos de la tanda 10, la hiperfocal y el flash fuera de la cámara
+  assert.deepEqual(indice.niveles[2].lecciones.filter((id) => porId[id].para === "camara"), ["el-manual-de-verdad", "hiperfocal-y-apilado", "flash-fuera-de-la-camara"]);
 });
 
 // El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto
