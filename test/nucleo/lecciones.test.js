@@ -11,8 +11,8 @@ const RUTA = {
   empiezo: ["lo-basico-de-la-composicion", "luz-dura-y-luz-suave", "toca-para-enfocar-y-exponer", "atardecer-y-amanecer", "fotografia-de-retrato", "fotografia-de-paisaje"],
   defiendo: ["la-rueda-de-modos", "modos-de-medicion", "modos-de-enfoque", "distancias-focales", "contraluz-y-siluetas", "edicion-basica", "fotografiar-la-luna",
     "fotografia-urbana", "fotografia-de-mascotas", "fotografia-macro", "fotografia-de-comida"],
-  controlo: ["el-manual-de-verdad", "raw-y-jpeg", "fotografia-nocturna", "astrofotografia", "distancia-altura-y-formato", "composicion-avanzada",
-    "la-luz-como-herramienta", "tu-mirada"]
+  controlo: ["el-manual-de-verdad", "modo-pro-del-movil", "raw-y-jpeg", "horquillado-y-hdr", "polarizador", "fotografia-nocturna", "astrofotografia",
+    "distancia-altura-y-formato", "composicion-avanzada", "la-luz-como-herramienta", "tu-mirada"]
 };
 const idsDe = (n) => n.lecciones.map((l) => l.id);
 
@@ -27,14 +27,14 @@ prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con su n
   });
 });
 
-prueba("lecciones: la ruta se adapta al equipo: con móvil, sin las de cámara; con cámara, sin la del móvil; y sin saberlo, todas", () => {
+prueba("lecciones: la ruta se adapta al equipo: con móvil, sin las de cámara; con cámara, sin las del móvil; y sin saberlo, todas", () => {
   const c = cargarDatos();
   const cuantas = (e) => rutaPorNiveles(c, e).map((n) => n.lecciones.length);
-  assert.deepEqual(cuantas("movil"), [6, 8, 7]);
-  assert.deepEqual(cuantas("camara"), [5, 11, 8]);
-  [undefined, null, "", "tablet", "__proto__", "todos", 5].forEach((e) => assert.deepEqual(cuantas(e), [6, 11, 8], String(e)));
+  assert.deepEqual(cuantas("movil"), [6, 8, 10]);
+  assert.deepEqual(cuantas("camara"), [5, 11, 10]);
+  [undefined, null, "", "tablet", "__proto__", "todos", 5].forEach((e) => assert.deepEqual(cuantas(e), [6, 11, 11], String(e)));
   assert.ok(!rutaPorNiveles(c, "movil").flatMap(idsDe).some((id) => c.lecciones.porId[id].para === "camara"), "con móvil no sale ninguna de cámara");
-  assert.ok(!rutaPorNiveles(c, "camara").flatMap(idsDe).includes("toca-para-enfocar-y-exponer"), "con cámara no sale la del móvil");
+  assert.ok(!rutaPorNiveles(c, "camara").flatMap(idsDe).some((id) => c.lecciones.porId[id].para === "movil"), "con cámara no sale ninguna de móvil");
   // Filtrar no cambia el orden
   assert.deepEqual(rutaPorNiveles(c, "movil")[1].lecciones.map((l) => l.id), RUTA.defiendo.filter((id) => c.lecciones.porId[id].para !== "camara"));
 });
@@ -66,6 +66,19 @@ prueba("lecciones: «Siguiente» es la siguiente de la ruta, con su nivel, tambi
   [undefined, null, "", "no-existe", "__proto__", "constructor"].forEach((id) => assert.equal(siguienteEnRuta(c, id, null), null, String(id)));
 });
 
+prueba("lecciones: «Siguiente» en Experto con las tres de la tanda 9: El modo manual lleva al modo Pro, y cada equipo se salta la del otro", () => {
+  const c = cargarDatos();
+  const sig = (id, equipo) => siguienteEnRuta(c, id, equipo).id;
+  assert.equal(sig("el-manual-de-verdad", null), "modo-pro-del-movil");
+  assert.equal(sig("el-manual-de-verdad", "movil"), "modo-pro-del-movil", "con móvil, desde El modo manual abierta con el buscador");
+  assert.equal(sig("el-manual-de-verdad", "camara"), "raw-y-jpeg", "con cámara se salta el modo Pro");
+  assert.equal(sig("modo-pro-del-movil", "camara"), "raw-y-jpeg", "con cámara, desde el modo Pro abierto con el buscador");
+  assert.equal(sig("fotografia-de-comida", "movil"), "modo-pro-del-movil", "con móvil, Experto empieza por el modo Pro");
+  assert.equal(sig("raw-y-jpeg", null), "horquillado-y-hdr");
+  assert.equal(sig("horquillado-y-hdr", null), "polarizador");
+  assert.equal(sig("polarizador", null), "fotografia-nocturna");
+});
+
 prueba("lecciones: «Siguiente» se salta lo que no es para tu equipo, también desde una lección de otro equipo abierta con el buscador", () => {
   const c = cargarDatos();
   assert.equal(siguienteEnRuta(c, "luz-dura-y-luz-suave", "camara").id, "atardecer-y-amanecer", "con cámara se salta El móvil");
@@ -74,7 +87,7 @@ prueba("lecciones: «Siguiente» se salta lo que no es para tu equipo, también 
   assert.equal(m.id, "distancias-focales", "con móvil, el nivel medio empieza en Objetivos");
   assert.equal(m.cambiaNivel, true);
   assert.equal(siguienteEnRuta(c, "la-rueda-de-modos", "movil").id, "distancias-focales", "desde una de cámara abierta con el buscador");
-  assert.equal(siguienteEnRuta(c, "fotografia-de-comida", "movil").id, "raw-y-jpeg", "con móvil, el nivel experto empieza en RAW y color");
+  assert.equal(siguienteEnRuta(c, "fotografia-de-comida", "movil").id, "modo-pro-del-movil", "con móvil, el nivel experto empieza en El modo Pro del móvil (antes de la tanda 9, en RAW y color)");
 });
 
 prueba("lecciones: leccionPorId da la lección completa o null", () => {
@@ -98,7 +111,7 @@ prueba("lecciones: todasLasLecciones da id y revisión de cada una, en el orden 
   const c = cargarDatos();
   const lista = todasLasLecciones(c);
   assert.deepEqual(lista.map((l) => l.id), rutaPorNiveles(c, null).flatMap((n) => n.lecciones.map((l) => l.id)), "en el orden de la ruta");
-  assert.equal(lista.length, 25);
+  assert.equal(lista.length, 28);
   assert.ok(lista.length > 15);
   lista.forEach((l) => assert.deepEqual(Object.keys(l).sort(), ["id", "revision"]));
   c.lecciones.porId["la-rueda-de-modos"].revision = "2026-12-01";

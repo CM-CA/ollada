@@ -235,23 +235,24 @@ prueba("simulador: se valida el bloque (id, textos, niveles y alternativa)", () 
   assert.ok(contiene(cambiar((b) => { b.textos.grano[1] = " "; }), "textos.grano[1]: falta el texto"));
 });
 
-prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 25 lecciones una sola vez, y lecciones.json ya no tiene grupos ni «Empieza aquí»", () => {
+prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 28 lecciones una sola vez, y lecciones.json ya no tiene grupos ni «Empieza aquí»", () => {
   for (const idioma of idiomasDeDatos()) {
     const { indice, porId } = cargarDatos(carpetaDeIdioma(idioma)).lecciones;
     assert.deepEqual(indice.niveles.map((n) => n.id), ["empiezo", "defiendo", "controlo"], idioma);
-    assert.deepEqual(indice.niveles.map((n) => n.lecciones.length), [6, 11, 8], idioma);
-    // Las 25: las 16 de la unión del 14 dic, La luna, El modo manual, Editar tus fotos, Comida y Estrellas (que se separaron de otras) y las cuatro
-    // nuevas de PRO, todas del 17 dic, en la ruta de principiante a PRO
+    assert.deepEqual(indice.niveles.map((n) => n.lecciones.length), [6, 11, 11], idioma);
+    // Las 28: las 16 de la unión del 14 dic, La luna, El modo manual, Editar tus fotos, Comida y Estrellas (que se separaron de otras) y las cuatro
+    // nuevas de PRO, todas del 17 dic, en la ruta de principiante a PRO; y las tres de la tanda 9 (18 dic): el modo Pro, el HDR y el polarizador
     const ids = indice.niveles.flatMap((n) => n.lecciones);
-    assert.equal(ids.length, 25, idioma);
-    assert.equal(new Set(ids).size, 25, idioma);
+    assert.equal(ids.length, 28, idioma);
+    assert.equal(new Set(ids).size, 28, idioma);
     indice.niveles.forEach((n) => n.lecciones.forEach((id) => assert.equal(porId[id].nivel, n.id, idioma + ": " + id)));
     assert.ok(!Object.hasOwn(indice, "grupos") && !Object.hasOwn(indice, "empieza"), idioma + ": sin grupos ni «Empieza aquí»");
   }
-  // La única lección solo para móvil va en el nivel principiante
+  // Las dos lecciones solo para móvil: El móvil, en el nivel principiante, y El modo Pro del móvil, en el experto (tanda 9)
   const { indice, porId } = cargarDatos().lecciones;
-  assert.deepEqual(indice.niveles.flatMap((n) => n.lecciones).filter((id) => porId[id].para === "movil"), ["toca-para-enfocar-y-exponer"]);
+  assert.deepEqual(indice.niveles.flatMap((n) => n.lecciones).filter((id) => porId[id].para === "movil"), ["toca-para-enfocar-y-exponer", "modo-pro-del-movil"]);
   assert.ok(indice.niveles[0].lecciones.includes("toca-para-enfocar-y-exponer"));
+  assert.ok(indice.niveles[2].lecciones.includes("modo-pro-del-movil"));
 });
 
 // El criterio de los minutos (minutosDeLectura): hasta 250 palabras de texto, 2 minutos; hasta 450, 3; más, a 125 palabras por minuto

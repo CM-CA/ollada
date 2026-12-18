@@ -1,0 +1,74 @@
+{
+  "id": "horquillado-y-hdr",
+  "titulo": "Horquillado y HDR",
+  "resumen": "Qué hacer cuando la escena tiene más contraste del que cabe en una foto: cómo hacer tres fotos con distinta exposición y unirlas, y qué hace el móvil solo.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "controlo",
+  "revision": "2026-12-18",
+  "bloques": [
+    {
+      "tipo": "dibujo",
+      "id": "hdr",
+      "alt": "La misma habitación con una ventana al sol, en tres fotos y en su unión. A −2 se ve el paisaje por la ventana, pero la habitación sale negra. A 0, ni una cosa ni la otra: la ventana casi blanca y la habitación oscura. A +2 se ve la habitación, con el sofá, el cuadro y la planta, pero la ventana sale blanca. Abajo, las tres unidas en HDR: se ven a la vez el paisaje y la habitación, con detalle."
+    },
+    {
+      "tipo": "idea",
+      "texto": "Si al exponer para el cielo la sombra sale negra, y al exponer para la sombra el cielo sale blanco, haz tres fotos con distinta exposición y únelas: el HDR guarda las dos."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cuándo hace falta"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Una foto solo guarda un margen de luces: lo que pasa de ahí sale blanco o negro. Si la escena tiene más contraste, como una habitación con una ventana al sol o un cielo brillante sobre un primer plano en sombra, no cabe en una sola foto."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Para saberlo, mira el [[histograma|histograma]]. Si toca a la vez los dos bordes, hay sombras negras y luces quemadas: hace falta HDR. Si toca solo uno, corrige la exposición. Y si no toca ninguno, basta una foto en [[raw|RAW]]: al editar bajas las luces y subes las sombras. Más en «RAW y color»."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Cómo se hace con la cámara"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Pon la cámara en un trípode: las tres fotos tienen que encajar.",
+        "Usa [[modo-av|Av]], por ejemplo a f/8 e ISO 100: así cambia solo el tiempo y la apertura no varía de una foto a otra.",
+        "En el menú, activa el horquillado automático de la exposición (AEB) con tres fotos: −2, 0 y +2.",
+        "Dispara con el [[disparador|disparador a 2 segundos]] o con un mando, para no mover la cámara.",
+        "Une las tres en el editor, con su opción de HDR."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Algunas cámaras tienen además un modo HDR: hacen las tres fotos y las unen solas, en JPEG."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Si sale mal"
+    },
+    {
+      "tipo": "lista",
+      "items": [
+        "Fantasmas: lo que se mueve de una foto a otra, como la gente, las hojas o las olas, sale repetido o transparente. Funciona mejor con escenas quietas.",
+        "Halos y aspecto de dibujo: el efecto está forzado. Busca que se parezca a lo que viste.",
+        "Las fotos no encajan: la cámara se movió entre una y otra. Trípode y disparador."
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Con el móvil"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El móvil lo hace solo: en cada disparo junta varias fotos (el HDR automático), y por eso muchas veces ya se ven a la vez el cielo y la sombra. Si aun así se quema el cielo, toca el cielo y baja el brillo. Más en «El móvil: tocar, luz baja y zoom»."
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Busca una habitación con una ventana al sol. Con la cámara en el trípode, haz las tres fotos, únelas y compara el resultado con la de 0. Con el móvil, haz la misma foto y mira si se ven a la vez la ventana y la habitación."
+    }
+  ]
+}
