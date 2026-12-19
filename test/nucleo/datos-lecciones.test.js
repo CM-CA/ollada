@@ -4,6 +4,7 @@ import { cargarDeDisco as cargarDatos, carpetaDeIdioma, idiomasDeDatos } from ".
 import * as Datos from "../../src/nucleo/validacion/index.js";
 import { minutosDeLectura, palabrasDeLeccion } from "../../src/nucleo/validacion/lecciones.js";
 import { datosIncluidos } from "../../src/datos-incluidos.js";
+import { conUnidadesJuntas } from "../../src/nucleo/unidades.js";
 import { DIBUJOS } from "../../src/dibujos/index.js";
 import { FOTOS } from "../../src/fotos/index.js";
 import { prueba, errores, contiene } from "./ayudas-datos.js";
@@ -38,7 +39,8 @@ prueba("lecciones: los datos reales son válidos y están en la carga", async ()
   const c = cargarDatos();
   assert.deepEqual(Datos.validar(c), []);
   assert.ok(c.lecciones.indice.niveles[1].lecciones.includes(LECCION));
-  assert.deepEqual((await datosIncluidos()).lecciones, c.lecciones);
+  // Las lecciones de la carga son las de data/, con el número y su unidad juntos (ver unidades.test.js)
+  assert.deepEqual((await datosIncluidos()).lecciones, conUnidadesJuntas(c.lecciones));
 });
 
 prueba("lecciones: falta el índice", () => {

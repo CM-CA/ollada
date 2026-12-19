@@ -1,6 +1,7 @@
 // Accesibilidad (revisión del 16 dic 2026, prioridades media y baja):
 //  - el título de la pestaña del navegador dice en qué pantalla estás;
-//  - la letra crece si la persona agranda la letra de su navegador (tamaños en rem, no en px) y nada desborda;
+//  - la letra crece si la persona agranda la letra de su navegador (tamaños en rem, no en px) y nada desborda: tampoco, con la letra al
+//    doble, ninguna lección ni el aviso legal, en español ni en inglés;
 //  - los títulos no saltan niveles (H1 → H2 → H3) y el veredicto es un título;
 //  - los dibujos de las lecciones se anuncian una vez, con su texto alternativo (el SVG de dentro va oculto al lector);
 //  - los plegables «Cómo se calcula» e «Instalar la app» son cómodos de tocar (44 px);
@@ -9,7 +10,9 @@
 //
 // Ejecutar: node test/e2e/compilada/accesibilidad.e2e.cjs   (antes: npm run build)
 "use strict";
-const { LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const fs = require("node:fs");
+const path = require("node:path");
+const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
 const LECCION = "la-rueda-de-modos";
 
@@ -111,5 +114,34 @@ ejecutar("accesibilidad", async ({ b, base }) => {
       ok(desborda <= 0, ancho + " px, " + r + ": no desborda en horizontal (" + desborda + " px)");
     }
     await c.close();
+  }
+
+  // Con la letra al doble, una palabra larga de un título («Composición», «arquitectura», «Landscape») no cabía en la línea y se salía por
+  // la derecha; en el aviso legal, la firma de las fotos («(@un.vigues.con.camara),»). Ahora se parten antes que salirse.
+  titulo("con la letra al doble, ninguna lección ni el aviso legal se salen por los lados, en español ni en inglés");
+  const DOBLE = "html { font-size: 200% !important; }";
+  for (const [idioma, locale] of [["es", "es-ES"], ["en", "en-US"]]) {
+    const carpeta = path.join(RAIZ, "data", idioma, "lecciones");
+    const lecciones = fs.readdirSync(carpeta).sort().map((f) => JSON.parse(fs.readFileSync(path.join(carpeta, f), "utf8")));
+    for (const ancho of [320, 390]) {
+      const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR, locale, viewport: { width: ancho, height: 800 } });
+      const salen = [];
+      const medir = async (nombre) => {
+        await p.addStyleTag({ content: DOBLE });
+        const d = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (d > 0) salen.push(nombre + " (" + d + " px)");
+        await p.evaluate((css) => document.querySelectorAll("style").forEach((s) => { if (s.textContent === css) s.remove(); }), DOBLE);
+      };
+      for (const l of lecciones) {
+        await p.goto(base + "#/aprender/" + l.id);
+        await p.waitForFunction((t) => (document.querySelector("h1.apr-titulo") || {}).textContent === t, l.titulo);
+        await medir(l.id);
+      }
+      await p.goto(base + "#/aviso-legal"); await p.waitForSelector("h1");
+      await p.evaluate(() => document.querySelectorAll("details:not([open]) > summary").forEach((s) => s.click()));
+      await medir("aviso legal");
+      ok(salen.length === 0, idioma + ", " + ancho + " px: las " + lecciones.length + " lecciones y el aviso legal" + (salen.length ? " (se salen: " + salen.join(", ") + ")" : ""));
+      await ctx.close();
+    }
   }
 });

@@ -38,7 +38,7 @@ ejecutar("simulador", async ({ b, base }) => {
     await p.goto(base + URL); await p.waitForSelector(".simulador");
     const l = await lectura(p);
     ok(l.resultado === "Bien expuesta." && l.signo === "✓" && /sim-bien/.test(l.clase), "empieza bien expuesta (" + JSON.stringify(l) + ")");
-    ok(l.valores.join("|") === "f/8|1/500 s|ISO 100", "los tres valores de partida (" + l.valores + ")");
+    ok(l.valores.join("|") === "f/8|1/500\u00a0s|ISO 100", "los tres valores de partida (" + l.valores + ")");
     ok(l.efectos.join("|") === "Todo nítido, fondo incluido.|Movimiento congelado.|Foto limpia.", "lo que pasa con esos ajustes (" + l.efectos + ")");
     ok(await p.locator(".sim-reiniciar").isDisabled(), "con los ajustes de partida, «Volver al inicio» no hace falta");
     const radios = await p.evaluate(() => [...document.querySelectorAll(".sim-opcion input")].map((i) => i.value + ":" + i.checked));
@@ -50,7 +50,7 @@ ejecutar("simulador", async ({ b, base }) => {
     }));
     ok(/^img:\d{3,}$/.test(accesibles.escena), "la escena es una imagen con su texto alternativo (" + accesibles.escena + ")");
     ok(accesibles.viva === "polite", "la lectura se anuncia sin interrumpir");
-    ok(accesibles.textos.join("|") === "f/8/Apertura|1/500 s/Tiempo|ISO 100/ISO", "cada deslizador dice su valor y tiene su etiqueta (" + accesibles.textos + ")");
+    ok(accesibles.textos.join("|") === "f/8/Apertura|1/500\u00a0s/Tiempo|ISO 100/ISO", "cada deslizador dice su valor y tiene su etiqueta (" + accesibles.textos + ")");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -79,7 +79,7 @@ ejecutar("simulador", async ({ b, base }) => {
     ok(await p.locator(".sim-reiniciar").isEnabled(), "tras mover algo, «Volver al inicio» se puede pulsar");
     await p.click(".sim-reiniciar");
     l = await lectura(p);
-    ok(l.resultado === "Bien expuesta." && l.valores.join("|") === "f/8|1/500 s|ISO 100", "«Volver al inicio» deja los ajustes de partida (" + l.valores + ")");
+    ok(l.resultado === "Bien expuesta." && l.valores.join("|") === "f/8|1/500\u00a0s|ISO 100", "«Volver al inicio» deja los ajustes de partida (" + l.valores + ")");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -96,7 +96,7 @@ ejecutar("simulador", async ({ b, base }) => {
     ok(l.resultado === "Sale muy oscura: te faltan 9 pasos de luz." && l.signo === "−9" && /sim-muyOscura/.test(l.clase), "interior con los ajustes de partida: muy oscura (" + l.resultado + ")");
     await poner(p, "apertura", 0); await poner(p, "tiempo", 2); await poner(p, "iso", 4);
     l = await lectura(p);
-    ok(l.resultado === "Bien expuesta." && l.efectos[1] === "Movimiento congelado." && l.valores.join("|") === "f/2|1/250 s|ISO 1600", "el reto: f/2, 1/250 s e ISO 1600 (" + l.valores + " → " + l.resultado + ")");
+    ok(l.resultado === "Bien expuesta." && l.efectos[1] === "Movimiento congelado." && l.valores.join("|") === "f/2|1/250\u00a0s|ISO 1600", "el reto: f/2, 1/250 s e ISO 1600 (" + l.valores + " → " + l.resultado + ")");
     ok(l.efectos[0] === "Fondo muy desenfocado." && l.efectos[2] === "Algo de grano.", "lo que se paga: fondo y algo de grano (" + l.efectos + ")");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
@@ -171,7 +171,7 @@ ejecutar("simulador", async ({ b, base }) => {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR, locale: "en-US" });
     await p.goto(base + URL); await p.waitForSelector(".simulador");
     let l = await lectura(p);
-    ok(l.resultado === "Well exposed." && l.valores.join("|") === "f/8|1/500 s|ISO 100", "empieza «Well exposed.» (" + l.resultado + ")");
+    ok(l.resultado === "Well exposed." && l.valores.join("|") === "f/8|1/500\u00a0s|ISO 100", "empieza «Well exposed.» (" + l.resultado + ")");
     await poner(p, "apertura", 3);
     l = await lectura(p);
     ok(l.valores[0] === "f/5.6" && l.resultado === "Comes out bright: you have 1 stop of light too many.", "f/5.6 con punto y frase en inglés (" + l.valores[0] + ", " + l.resultado + ")");

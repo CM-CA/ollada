@@ -43,9 +43,9 @@ it("lo roto, lo raro y lo que falte se ignora sin romper nada", () => {
 
 it("cuando(): hoy / ayer / otro día, y hace cuánto", () => {
   assert.deepEqual(G.cuando(T0, T0 + 20000), { cuando: "hoy a las 14:32", hace: "hace un momento" });
-  assert.deepEqual(G.cuando(T0, T0 + 25 * 60000), { cuando: "hoy a las 14:32", hace: "hace 25 min" });
-  assert.deepEqual(G.cuando(T0, T0 + 3 * H + 40 * 60000), { cuando: "hoy a las 14:32", hace: "hace 3 h" });
-  assert.deepEqual(G.cuando(T0, T0 + 20 * H), { cuando: "ayer a las 14:32", hace: "hace 20 h" });
+  assert.deepEqual(G.cuando(T0, T0 + 25 * 60000), { cuando: "hoy a las 14:32", hace: "hace 25\u00a0min" });
+  assert.deepEqual(G.cuando(T0, T0 + 3 * H + 40 * 60000), { cuando: "hoy a las 14:32", hace: "hace 3\u00a0h" });
+  assert.deepEqual(G.cuando(T0, T0 + 20 * H), { cuando: "ayer a las 14:32", hace: "hace 20\u00a0h" });
   assert.deepEqual(G.cuando(T0, T0 + 24 * H), { cuando: "ayer a las 14:32", hace: "hace 1 día" });
   assert.equal(G.cuando(T0, T0 + 47 * H).cuando, "el 19 de noviembre a las 14:32");
   assert.equal(G.cuando(T0, T0 + 47 * H).hace, "hace 1 día");

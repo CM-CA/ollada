@@ -75,6 +75,6 @@ prueba("simulador: las etiquetas de la apertura y del tiempo, con el separador d
   assert.equal(etiquetaApertura(1, ","), "f/2,8");
   assert.equal(etiquetaApertura(1, "."), "f/2.8");
   assert.equal(etiquetaApertura(0, ","), "f/2");
-  assert.equal(etiquetaTiempo(1), "1/500 s");
-  assert.equal(etiquetaTiempo(6), "1/15 s");
+  assert.equal(etiquetaTiempo(1), "1/500\u00a0s");
+  assert.equal(etiquetaTiempo(6), "1/15\u00a0s");
 });

@@ -25,7 +25,7 @@ const vista = (h, extra) => prepararVista({ config, S, datos, lat: LAT, lon: LON
 it("formato: horas, porcentajes, guiones y mayúsculas", () => {
   assert.equal(hm(Date.parse("2026-11-19T15:00:00+01:00")), "15:00");
   assert.equal(hm(null), "—");
-  assert.equal(pct(49.5), "50 %");
+  assert.equal(pct(49.5), "50\u00a0%");
   assert.equal(unida("nor-noreste"), "nor‑noreste");
   assert.equal(unida(null), "");
   assert.equal(mayus("sábado"), "Sábado");

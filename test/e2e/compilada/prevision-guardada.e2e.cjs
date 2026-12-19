@@ -69,7 +69,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await conGuardada(p, { cuando: "2026-11-19T11:30:00+01:00" });
   await p.route(A, sinRed);
   await p.goto(base); await p.waitForSelector(aviso);
-  ok(/hoy a las 11:30/.test(await texto(p, aviso)) && /hace 3 h/.test(await texto(p, aviso)), "usa la previsión guardada a las 11:30: " + (await texto(p, aviso)).replace(/\n/g, " "));
+  ok(/hoy a las 11:30/.test(await texto(p, aviso)) && /hace 3\u00a0h/.test(await texto(p, aviso)), "usa la previsión guardada a las 11:30: " + (await texto(p, aviso)).replace(/\n/g, " "));
   await p.unroute(A, sinRed);
   await p.evaluate(() => window.dispatchEvent(new Event("online")));
   await p.waitForSelector(aviso, { state: "detached" });
@@ -87,7 +87,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await conGuardada(p, { cuando: "2026-11-18T20:10:00+01:00" });
   await p.route(A, sinRed);
   await p.goto(base); await p.waitForSelector(aviso);
-  ok(/ayer a las 20:10/.test(await texto(p, aviso)) && /hace 18 h/.test(await texto(p, aviso)), "aviso: " + (await texto(p, aviso)).replace(/\n/g, " "));
+  ok(/ayer a las 20:10/.test(await texto(p, aviso)) && /hace 18\u00a0h/.test(await texto(p, aviso)), "aviso: " + (await texto(p, aviso)).replace(/\n/g, " "));
   await ctx.close();
 
   titulo("el servicio de previsión caído (HTTP 500) se trata igual que no tener red");
