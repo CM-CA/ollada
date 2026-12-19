@@ -22,6 +22,9 @@
 
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+/* En un móvil muy estrecho y con una letra ancha, «Qué pesa en la nota» no cabía por 3 px desde que el número y su unidad no se
+   separan («(0,0 mm/h)» va entero): ahí las celdas dejan menos aire a los lados */
+@media (max-width: 359px) { th, td { padding-left: 4px; padding-right: 4px; } }
 /* «Qué pesa en la nota»: con la letra muy grande la tabla puede no caber; entonces se desplaza por dentro en vez de ensanchar la página */
 .tabla-desplazable { overflow-x: auto; }
 th { font-weight: 600; color: var(--suave); font-size: .85rem; }

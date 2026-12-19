@@ -4,6 +4,7 @@
  * Las pruebas lo fijan a mano con `fijarIdioma`.
  */
 import { elegirIdioma, localeDeFormato, leerEleccion } from "../nucleo/idioma.js";
+import { unidadesJuntas } from "../nucleo/unidades.js";
 import es from "./es.js";
 import en from "./en.js";
 
@@ -27,6 +28,7 @@ export function fijarIdioma(id, telefono) {
 /*
  * Los textos de la interfaz. Una entrada del diccionario es un texto con huecos {nombre}, una función (valores) => texto o una lista.
  * No se llama a t() al cargar un módulo (el idioma puede fijarse después, en las pruebas): solo cuando algo se pinta o se calcula.
+ * t() y crudo() juntan el número y su unidad con un espacio que no se parte («51 %», «0,0 mm/h»): ver src/nucleo/unidades.js.
  */
 const DICCIONARIOS = { es, en };
 // Si una clave faltara en inglés se ve en español (una prueba impide que falte); si no existe en ninguno, se ve la clave
@@ -34,15 +36,15 @@ const entrada = (clave) => { const e = DICCIONARIOS[idioma][clave]; return e ===
 
 export function t(clave, valores = {}) {
   const e = entrada(clave);
-  if (typeof e === "function") return e(valores);
+  if (typeof e === "function") return unidadesJuntas(e(valores));
   if (typeof e !== "string") return clave;
-  return e.replace(/\{(\w+)\}/g, (_, k) => (k in valores ? String(valores[k]) : "—"));
+  return unidadesJuntas(e.replace(/\{(\w+)\}/g, (_, k) => (k in valores ? String(valores[k]) : "—")));
 }
 
 // El texto sin rellenar, con sus {huecos}: para pintarlos con negrita o con un enlace (componente Plantilla)
 export function crudo(clave) {
   const e = entrada(clave);
-  return typeof e === "string" ? e : clave;
+  return typeof e === "string" ? unidadesJuntas(e) : clave;
 }
 
 // Una entrada que es una lista de textos (los puntos cardinales)

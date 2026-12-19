@@ -6,7 +6,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos, sinEspaciosFijos } = require("../ayudas.cjs");
 
 if (!fs.existsSync(path.join(RAIZ, "dist", "index.html"))) {
   console.log("FALLA: no hay dist/. Compila antes con: npm run build");
@@ -50,7 +50,7 @@ ejecutar("dibujos", async ({ b, base }) => {
         ok(r.fuente && /Figtree/.test(r.letra), nombreDibujo + ": con la letra de la app (" + r.letra + ")");
         ok(r.n >= 4 && r.fuera.length === 0, nombreDibujo + ": ningún texto se sale del dibujo (" + r.n + " textos" + (r.fuera.length ? "; fuera: " + r.fuera.join(", ") : "") + ")");
         ok(r.pisan.length === 0, nombreDibujo + ": ningún texto pisa a otro" + (r.pisan.length ? " (" + r.pisan.join("; ") + ")" : ""));
-        ok(r.nombre === bloque.alt, nombreDibujo + ": su nombre accesible es el texto alternativo del bloque");
+        ok(sinEspaciosFijos(r.nombre) === bloque.alt, nombreDibujo + ": su nombre accesible es el texto alternativo del bloque");
         if (CAPTURAS) await p.locator("figure.dibujo").nth(k).screenshot({ path: path.join(CAPTURAS, "dibujo-" + idioma + "-" + id + (k ? "-" + (k + 1) : "") + "-" + tema + ".png") });
       }
       ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));

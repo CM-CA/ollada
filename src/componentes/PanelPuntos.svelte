@@ -2,6 +2,7 @@
   import { hoy, resultadoDe, hmLugar } from "../estado/hoy.svelte.js";
   import { diaDe, fechaLugar } from "../nucleo/dias.js";
   import { pct, decimal, unida } from "../nucleo/formato.js";
+  import { unidadesJuntas } from "../nucleo/unidades.js";
   import { franja } from "../nucleo/franja.js";
   import { t } from "../idioma/index.js";
   import Veredicto from "./Veredicto.svelte";
@@ -27,6 +28,8 @@
   const luz = $derived(g.evento === "puesta"
     ? franja({ dorada: ms(sol.horaDorada), puesta: item.evento, azul: ms(sol.finHoraAzul), ahora: hoy.ahora, esHoy: item.fecha === fechaLugar(hoy.ahora, hoy.prev) })
     : null);
+  // El valor de un factor: la lluvia, en mm/h y con el número y su unidad juntos («0,0 mm/h»); lo demás, en %
+  const valorDe = (f) => (f.nivel ? unidadesJuntas(decimal(f.valor, 1) + " " + t("tabla.mmh")) : pct(f.valor));
 </script>
 
 {#if !r}
@@ -46,7 +49,7 @@
     <thead><tr><th>{t("puntos.factor")}</th><th>{t("puntos.queSignifica")}</th><th class="num">{t("puntos.puntos")}</th></tr></thead>
     <tbody>
       {#each r.factores as f}
-        <tr><td>{f.etiqueta} ({f.nivel ? decimal(f.valor, 1) + " " + t("tabla.mmh") : pct(f.valor)})</td><td>{f.frase}</td><td class="num">{f.puntos} / {f.max}</td></tr>
+        <tr><td>{f.etiqueta} ({valorDe(f)})</td><td>{f.frase}</td><td class="num">{f.puntos} / {f.max}</td></tr>
       {/each}
       <tr class="total"><td colspan="2">{t("puntos.total")}</td><td class="num">{r.total} / 100</td></tr>
     </tbody>

@@ -82,6 +82,7 @@ La pantalla Aprender sale de `data/es/lecciones.json` (el título, las etiquetas
 
 - **Un umbral**: por ejemplo, en `atardecer.json`, el veto de nubes bajas (`"masDe": 88`) o los tramos de puntos de cada factor.
 - **Un texto**: títulos del semáforo, resúmenes, avisos, frases de cada factor, consejos de cada fase de la luna.
+- **Un número con su unidad** («30 s», «200 mm», «51 %»): basta un espacio normal en medio. La app lo cambia por uno que no se parte, para que el número y la unidad no queden en líneas distintas (`src/nucleo/unidades.js`). En los dibujos no hace falta: cada línea ya va aparte.
 - **La lluvia**: `comun.json` define qué es llovizna, lluvia moderada y fuerte (en mm/h) para todos los géneros.
 - **Los cortes del semáforo**: `comun.json` → `niveles` (verde desde 70, ámbar desde 40).
 

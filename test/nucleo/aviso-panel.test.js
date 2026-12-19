@@ -56,7 +56,7 @@ it("atardecer y amanecer: género, día, semáforo y puntos, en una frase", () =
 
 it("noche: la mejor hora y las nubes; sin luna, solo el semáforo", () => {
   const { aviso } = enIdioma("es", ["es-ES"]);
-  assert.equal(aviso("luna"), "Noche, hoy: poco probable. Mejor hora, las 19:00, con nubes al 83 %.");
+  assert.equal(aviso("luna"), "Noche, hoy: poco probable. Mejor hora, las 19:00, con nubes al 83\u00a0%.");
   // Sin luna (o sin horas útiles) el panel no da mejor hora: la frase tampoco
   assert.equal(aviso("luna", 0, { nivel: "ninguno", titulo: "Sin luna esta noche" }), "Noche, hoy: sin luna esta noche.");
   assert.equal(aviso("luna", 0, { nivel: "rojo", titulo: "Poco probable", sinUtiles: true, mejorHora: Date.parse("2026-11-19T19:00:00+01:00"), nubes: 83 }), "Noche, hoy: poco probable.");

@@ -69,6 +69,10 @@ const urlHoy = (base) => process.env.E2E_HOY_URL || base + "#/hoy";
 const leerDatos = (...ruta) => JSON.parse(fs.readFileSync(path.join(RAIZ, "data", ...ruta), "utf8"));
 const simulada = () => JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "open-meteo-simulada.json"), "utf8"));
 
+// Un texto de data/ tal como sale en la pantalla lleva, entre un número y su unidad, un espacio que no se parte (U+00A0; ver
+// src/nucleo/unidades.js): para compararlo con el del archivo, ese espacio cuenta como uno normal
+const sinEspaciosFijos = (texto) => String(texto).replace(/\u00a0/g, " ");
+
 // La previsión simulada con otros valores durante todo un día (por defecto el 20 de noviembre, el primer amanecer de la lista a las
 // 15:00 del 19). `cambios` son campos de `hourly` (cloud_cover_low, visibility, precipitation…). Se sirve con p.route después de nuevaPagina.
 const previsionConCambios = (cambios, dia = "2026-11-20") => {
@@ -164,4 +168,4 @@ async function tocarLeccion(p, id) {
   await p.click(enlace);
 }
 
-module.exports = { RAIZ, VIGO, PONTE, LUGAR, PERFIL, leerDatos, playwright, servir, urlHoy, simulada, previsionConCambios, nuevaPagina, ok, titulo, ejecutar, esperarAprender, tocarLeccion };
+module.exports = { RAIZ, VIGO, PONTE, LUGAR, PERFIL, leerDatos, sinEspaciosFijos, playwright, servir, urlHoy, simulada, previsionConCambios, nuevaPagina, ok, titulo, ejecutar, esperarAprender, tocarLeccion };

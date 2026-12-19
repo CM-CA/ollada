@@ -73,7 +73,7 @@ ejecutar("equipo", async ({ b, base }) => {
     }));
     ok(r.tarjeta === 0 && r.invitacion === 0, "sin tarjeta de equipo ni invitación");
     ok(r.resumenEnResumen && r.visible, "#resumenEquipo está dentro del resumen de la receta y se ve");
-    ok(r.resumen === "Con una cámara · Canon · Un teleobjetivo (200 mm o más) · A veces · Nivel medio", "dice el equipo: «" + r.resumen + "»");
+    ok(r.resumen === "Con una cámara · Canon · Un teleobjetivo (200\u00a0mm o más) · A veces · Nivel medio", "dice el equipo: «" + r.resumen + "»");
     ok(r.nivel === "Explicada para nivel medio", "y debajo, para qué nivel está explicada (" + r.nivel + ")");
     ok(r.botonEnReceta && !r.botonEnResumen, "#editarEquipo está dentro de la receta, no del resumen (pulsar el resumen abre y cierra)");
     ok(r.acciones === 0, "con el equipo configurado no hay [data-accion=equipo]");

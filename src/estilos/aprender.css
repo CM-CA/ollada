@@ -3,7 +3,7 @@
 .nav-inferior { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: var(--tarjeta); border-top: 1px solid var(--borde); padding-bottom: env(safe-area-inset-bottom); }
 .nav-inferior a { flex: 1; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--suave); font: 600 0.8125rem/1.2 var(--cuerpo); text-decoration: none; }
 .nav-inferior a[aria-current="page"] { color: var(--texto); font-weight: 800; box-shadow: inset 0 3px 0 var(--texto); }
-.apr-titulo { margin: 0 0 4px; font: 400 1.875rem/1.15 var(--display); }
+.apr-titulo { margin: 0 0 4px; font: 400 1.875rem/1.15 var(--display); overflow-wrap: anywhere; } /* con la letra muy grande, una palabra larga del título («Composición», «arquitectura») se parte antes que salirse */
 .apr-titulo:focus { outline: none; }
 .apr-meta { margin: 0 0 18px; color: var(--suave); font-size: 0.9375rem; }
 .lecciones { list-style: none; margin: 0; padding: 0 16px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; }
@@ -93,6 +93,7 @@
 .pildora-aviso { margin: 18px 0 0; text-align: center; }
 .pildora-aviso a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; box-sizing: border-box; max-width: 100%; border: 1px solid var(--borde); border-radius: 999px; background: var(--tarjeta); color: var(--suave); font: 500 0.875rem/1.2 var(--cuerpo); text-decoration: none; }
 .pildora-aviso a:focus-visible { outline: 3px solid var(--azul-hora); outline-offset: 2px; }
+.aviso { overflow-wrap: anywhere; } /* con la letra muy grande, la firma de las fotos («(@un.vigues.con.camara),») se parte antes que salirse */
 .aviso h2 { margin: 26px 0 12px; color: var(--texto); font: 700 1.3125rem/1.2 var(--cuerpo); }
 .aviso-numero { margin: 0 0 6px; color: var(--suave); font-size: .9rem; overflow-wrap: anywhere; }
 .aviso ul { margin: 0 0 14px; padding-left: 20px; }

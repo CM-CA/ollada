@@ -371,12 +371,12 @@ prueba("datos: cambiar los puntos del atardecer cambia la nota", () => {
 prueba("datos: la explicación en palabras sale de los mismos datos", () => {
   const cfg = cargarDatos();
   const texto = Semaforo.crear(cfg).explicar("atardecer").join(" ");
-  assert.match(texto, /Nubes bajas \(hasta 40 puntos\): menos de 20 % da 40/);
-  assert.match(texto, /de 20 a 40 % da 28/);
-  assert.match(texto, /por encima de 88 %/);
+  assert.match(texto, /Nubes bajas \(hasta 40 puntos\): menos de 20\u00a0% da 40/);
+  assert.match(texto, /de 20 a 40\u00a0% da 28/);
+  assert.match(texto, /por encima de 88\u00a0%/);
   cfg.generos.atardecer.vetos[1].masDe = 95;
-  assert.match(Semaforo.crear(cfg).explicar("atardecer").join(" "), /por encima de 95 %/);
-  assert.match(Semaforo.crear(cfg).explicar("luna").join(" "), /menos de 30 % es verde/);
+  assert.match(Semaforo.crear(cfg).explicar("atardecer").join(" "), /por encima de 95\u00a0%/);
+  assert.match(Semaforo.crear(cfg).explicar("luna").join(" "), /menos de 30\u00a0% es verde/);
 });
 
 prueba("datos: un género NUEVO (amanecer) se añade solo con datos", () => {
@@ -404,10 +404,10 @@ prueba("datos: un género NUEVO (amanecer) se añade solo con datos", () => {
 });
 
 prueba("tramos: descripción en palabras", () => {
-  assert.equal(describirTramo({ menosDe: 20 }), "menos de 20 %");
-  assert.equal(describirTramo({ desde: 20, hasta: 70 }), "de 20 a 70 %");
-  assert.equal(describirTramo({ desde: 10, menosDe: 20 }), "de 10 % a menos de 20 %");
-  assert.equal(describirTramo({ masDe: 70, hasta: 85 }), "más de 70 % y hasta 85 %");
+  assert.equal(describirTramo({ menosDe: 20 }), "menos de 20\u00a0%");
+  assert.equal(describirTramo({ desde: 20, hasta: 70 }), "de 20 a 70\u00a0%");
+  assert.equal(describirTramo({ desde: 10, menosDe: 20 }), "de 10\u00a0% a menos de 20\u00a0%");
+  assert.equal(describirTramo({ masDe: 70, hasta: 85 }), "más de 70\u00a0% y hasta 85\u00a0%");
   assert.equal(describirTramo({}), "el resto");
 });
 

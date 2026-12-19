@@ -35,7 +35,7 @@ ejecutar("lector-y-teclado", async ({ b, base }) => {
   await p.click("#dias button[data-i='1']");
   ok(await aviso(p) === "Amanecer, sábado: poco probable. 33 de 100 puntos.", "al tocar el sábado: «" + await aviso(p) + "»");
   await p.click("#tab-luna");
-  ok(await aviso(p) === "Noche, hoy: poco probable. Mejor hora, las 19:00, con nubes al 83 %.", "al tocar Noche: «" + await aviso(p) + "»");
+  ok(await aviso(p) === "Noche, hoy: poco probable. Mejor hora, las 19:00, con nubes al 83\u00a0%.", "al tocar Noche: «" + await aviso(p) + "»");
   ok((await aviso(p)).split(/\s+/).length <= 15, "es corta (" + (await aviso(p)).split(/\s+/).length + " palabras)");
 
   titulo("las pestañas, con el teclado");
@@ -50,7 +50,7 @@ ejecutar("lector-y-teclado", async ({ b, base }) => {
   await p.keyboard.press("ArrowRight");
   ok(await elegida(p) === "tab-luna" && await enFoco(p) === "tab-luna[tab]", "→ pasa a Noche y la elige (" + await elegida(p) + ", foco " + await enFoco(p) + ")");
   ok(await p.getByRole("tabpanel", { name: "Noche" }).count() === 1, "y el panel pasa a llamarse «Noche»");
-  ok(await aviso(p) === "Noche, hoy: poco probable. Mejor hora, las 19:00, con nubes al 83 %.", "y se anuncia su frase");
+  ok(await aviso(p) === "Noche, hoy: poco probable. Mejor hora, las 19:00, con nubes al 83\u00a0%.", "y se anuncia su frase");
   await p.keyboard.press("ArrowRight");
   ok(await elegida(p) === "tab-amanecer" && await enFoco(p) === "tab-amanecer[tab]", "→ desde la última vuelve a la primera (" + await elegida(p) + ")");
   await p.keyboard.press("ArrowLeft");

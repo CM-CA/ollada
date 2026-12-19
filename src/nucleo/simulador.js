@@ -9,6 +9,7 @@
  *
  * Los pasos de luz que sobran (+) o faltan (−) salen de comparar la luz que hay con la que dejan entrar los tres ajustes.
  */
+import { unidadesJuntas } from "./unidades.js";
 
 export const APERTURAS = [2, 2.8, 4, 5.6, 8, 11, 16];
 export const TIEMPOS = [1000, 500, 250, 125, 60, 30, 15]; // el denominador: 1/1000 s, 1/500 s…
@@ -53,5 +54,5 @@ export const nivelGrano = (k) => (k <= 1 ? 0 : k <= 4 ? 1 : 2); // 0: limpio; 2:
 
 // Las etiquetas de los valores que se muestran junto a cada deslizador
 export const etiquetaApertura = (i, separador = ",") => "f/" + String(APERTURAS[i]).replace(".", separador);
-export const etiquetaTiempo = (j) => "1/" + TIEMPOS[j] + " s";
+export const etiquetaTiempo = (j) => unidadesJuntas("1/" + TIEMPOS[j] + " s"); // el número y la «s», juntos (ver unidades.js)
 export const etiquetaIso = (k) => "ISO " + ISOS[k];

@@ -77,7 +77,7 @@ ejecutar("aprender", async ({ b, base }) => {
     ok(l.niveles.map((n) => n.filas).join() === "5,11,12", "con cámara, 5, 11 y 12 lecciones (" + l.niveles.map((n) => n.filas).join() + ")");
     ok(l.niveles.map((n) => n.progreso).join("|") === "0 de 5 vistas|0 de 11 vistas|0 de 12 vistas", "los contadores: " + l.niveles.map((n) => n.progreso).join(" | "));
     ok(l.visibles.join() === INDICE.niveles[1].lecciones.join(), "solo se ven las del nivel abierto (" + l.visibles.length + ")");
-    ok(l.primera.href === "#/aprender/la-rueda-de-modos" && l.primera.t === TITULOS["la-rueda-de-modos"] && l.primera.min === LECCIONES["la-rueda-de-modos"].minutos + " min" && l.primera.r.length > 0, "la primera fila del nivel abierto: " + JSON.stringify(l.primera));
+    ok(l.primera.href === "#/aprender/la-rueda-de-modos" && l.primera.t === TITULOS["la-rueda-de-modos"] && l.primera.min === LECCIONES["la-rueda-de-modos"].minutos + "\u00a0min" && l.primera.r.length > 0, "la primera fila del nivel abierto: " + JSON.stringify(l.primera));
     ok(l.sinGrupos, "ya no hay «Empieza aquí» ni grupos por temas");
     ok(l.foco === "H1" && l.scroll === 0, "el foco va al título y la ventana está arriba (" + l.foco + ", " + l.scroll + ")");
     ok((await activo(p)).join() === "Aprender", "Aprender pasa a ser el activo (" + (await activo(p)) + ")");
@@ -389,7 +389,7 @@ ejecutar("aprender", async ({ b, base }) => {
     let { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await abrirLeccion(p, "atardecer-y-amanecer");
     let s = await siguiente(p);
-    ok(s && s.href === "#/aprender/fotografia-de-retrato" && s.rotulo === "Siguiente" && s.t === "Retrato y familia" && s.min === "3 min", "Atardecer: «Siguiente», Retrato y familia: " + JSON.stringify(s));
+    ok(s && s.href === "#/aprender/fotografia-de-retrato" && s.rotulo === "Siguiente" && s.t === "Retrato y familia" && s.min === "3\u00a0min", "Atardecer: «Siguiente», Retrato y familia: " + JSON.stringify(s));
     ok(s && s.alto >= 44, "se toca bien (" + (s && s.alto) + " px)");
     ok(!(await p.evaluate(() => document.querySelector(".pagina").innerText.includes("Para seguir"))), "ya no lleva el párrafo «Para seguir»");
     // Tocarla abre la siguiente arriba, con el foco en su título y su nombre en la pestaña

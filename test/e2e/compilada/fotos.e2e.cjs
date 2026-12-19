@@ -7,7 +7,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, VIGO, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos } = require("../ayudas.cjs");
+const { RAIZ, VIGO, LUGAR, nuevaPagina, ok, titulo, ejecutar, leerDatos, sinEspaciosFijos } = require("../ayudas.cjs");
 
 if (!fs.existsSync(path.join(RAIZ, "dist", "sw.js"))) {
   console.log("FALLA: no hay dist/. Compila antes con: npm run build");
@@ -69,7 +69,7 @@ ejecutar("fotos", async ({ b, base }) => {
             ok(f.ancho === m.ancho && f.alto === m.alto, nombre + ": se descarga entera (" + f.ancho + "x" + f.alto + ", anotada " + m.ancho + "x" + m.alto + ")");
             ok(f.izq >= 0 && f.der <= ancho && f.w > ancho * 0.6, nombre + ": cabe en " + ancho + " px (de " + Math.round(f.izq) + " a " + Math.round(f.der) + ", " + Math.round(f.w) + " de ancho)");
             ok(Math.abs(f.h / f.w - m.alto / m.ancho) < 0.01, nombre + ": conserva su proporción (" + (f.h / f.w).toFixed(3) + " frente a " + (m.alto / m.ancho).toFixed(3) + ")");
-            ok(f.alt === bloque.alt && f.pie === bloque.pie, nombre + ": lleva el texto alternativo y el pie de su bloque");
+            ok(sinEspaciosFijos(f.alt) === bloque.alt && sinEspaciosFijos(f.pie) === bloque.pie, nombre + ": lleva el texto alternativo y el pie de su bloque");
             ok(f.atributos === m.ancho + "x" + m.alto && f.lazy === "lazy", nombre + ": con sus medidas en la etiqueta (la página no salta) y carga diferida");
             ok(!f.dibujo, nombre + ": no es un dibujo (no cuenta en la prueba de dibujos)");
           });

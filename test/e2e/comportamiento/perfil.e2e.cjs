@@ -27,7 +27,7 @@ ejecutar("perfil", async ({ b, hoy }) => {
   await p.click("[data-op=defiendo]");
   ok(await p.locator("#asistente").isHidden(), "al terminar se cierra el asistente");
   const res = await txt(p, "#resumenEquipo");
-  ok(res === "Con una cámara · Nikon · El de kit (18-55 o parecido), Un teleobjetivo (200 mm o más) · A veces · Nivel medio", "resumen: " + res);
+  ok(res === "Con una cámara · Nikon · El de kit (18-55 o parecido), Un teleobjetivo (200\u00a0mm o más) · A veces · Nivel medio", "resumen: " + res);
   const guardado = await p.evaluate(() => JSON.parse(localStorage.getItem("luz-y-foto:perfil")));
   ok(guardado.equipo === "camara" && guardado.marca === "nikon" && guardado.nivel === "defiendo" && guardado.tripode === "aveces", "guardado: " + JSON.stringify(guardado));
 
@@ -134,7 +134,7 @@ ejecutar("perfil", async ({ b, hoy }) => {
   await p.goto(hoy); await p.waitForSelector(".veredicto");
   await p.click("[data-tab=atardecer]"); await p.click("#receta summary");
   r = await txt(p, "#receta");
-  ok(/Modo\. M/.test(r) && /Velocidad\./.test(r) && /ISO auto, máx\. 800/.test(r) && /-1 EV/.test(r), "experto sin trípode: M con ISO automático y -1 EV");
+  ok(/Modo\. M/.test(r) && /Velocidad\./.test(r) && /ISO auto, máx\. 800/.test(r) && /-1\u00a0EV/.test(r), "experto sin trípode: M con ISO automático y -1 EV");
   ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
   await ctx.close();
 });
