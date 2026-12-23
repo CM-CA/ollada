@@ -1,4 +1,4 @@
-// La pantalla Aprender: la barra de abajo (Hoy | Aprender), la ruta de lecciones en tres niveles y cada lección. Se comprueba que la barra no tapa
+// La pantalla Aprender: la barra de abajo (cinco secciones), la ruta de lecciones en tres niveles y cada lección. Se comprueba que la barra no tapa
 // el final de Hoy, que se llega a las lecciones y se vuelve (también con el botón «atrás»), que Hoy conserva su estado al volver (sin pedir la
 // previsión otra vez), que una lección que no existe lo dice, que «Siguiente» lleva por la ruta y que todo se ve bien en 320, 360 y 390 px, en
 // claro y oscuro, con letra normal y ancha.
@@ -438,7 +438,7 @@ ejecutar("aprender", async ({ b, base }) => {
               barra: [...document.querySelectorAll("nav.nav-inferior a")].map((a) => a.getBoundingClientRect().height)
             };
           });
-          ok(r.pagina <= 0 && r.fuera === 0 && r.barra.length === 2 && r.barra.every((h) => h >= 44),
+          ok(r.pagina <= 0 && r.fuera === 0 && r.barra.length === 5 && r.barra.every((h) => h >= 44),
             esquema + ", " + nombreLetra + ", " + ancho + " px, " + destino + (r.pagina > 0 ? " (desborda " + r.pagina + ")" : "") + (r.fuera ? " (" + r.fuera + " elementos se salen)" : "") + (r.barra.every((h) => h >= 44) ? "" : " (barra baja: " + r.barra + ")"));
           ok(p.errores.length === 0, "  sin errores: " + p.errores.join(";"));
           await ctx.close();
