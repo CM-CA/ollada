@@ -11,6 +11,18 @@ export default {
   "app.volverAHoy": "Volver a Hoy",
   "nav.secciones": "Secciones",
   "nav.hoy": "Hoy",
+  "nav.mapa": "Mapa",
+  "nav.equipo": "Equipo",
+  "nav.herramientas": "Herramientas",
+  "equipo.titulo": "Mi equipo",
+  "equipo.editar": "Configurar equipo",
+  "mapa.elegir": "Elige un lugar en Hoy",
+  "mapa.abrir": "Abrir en OpenStreetMap",
+  "mapa.hora": "Hora del dispositivo",
+  "nd.titulo": "Filtro ND",
+  "nd.base": "Tiempo sin filtro",
+  "nd.pasos": "Pasos de luz",
+  "nd.resultado": "Tiempo con filtro",
 
   // El asistente del equipo
   "asistente.pregunta": "Pregunta {n} de {total}",

@@ -10,6 +10,18 @@ export default {
   "app.volverAHoy": "Back to Today",
   "nav.secciones": "Sections",
   "nav.hoy": "Today",
+  "nav.mapa": "Map",
+  "nav.equipo": "Gear",
+  "nav.herramientas": "Tools",
+  "equipo.titulo": "My gear",
+  "equipo.editar": "Edit gear",
+  "mapa.elegir": "Choose a location in Today",
+  "mapa.abrir": "Open in OpenStreetMap",
+  "mapa.hora": "Device time",
+  "nd.titulo": "ND filter",
+  "nd.base": "Unfiltered time",
+  "nd.pasos": "Stops",
+  "nd.resultado": "Filtered time",
 
   // The gear assistant
   "asistente.pregunta": "Question {n} of {total}",

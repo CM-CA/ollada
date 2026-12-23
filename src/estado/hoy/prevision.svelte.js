@@ -3,7 +3,7 @@
  */
 import { config, S } from "../datos.js";
 import * as Guardada from "../../nucleo/previsionGuardada.js";
-import { hm, otraHora } from "../../nucleo/formato.js";
+import { hm, otraHora, fechaEnZona } from "../../nucleo/formato.js";
 import { prepararVista } from "../../nucleo/dias.js";
 import { pedirPrevision } from "../../proveedores/open-meteo.js";
 import { motivoDelFallo } from "../../nucleo/falloPrevision.js";
@@ -37,7 +37,7 @@ export async function consultar(lat, lon, { conservarVista = false } = {}) {
   const mia = ++consulta;
   hoy.consultando = true;
   hoy.estado = t("estado.consultando");
-  if (!conservarVista) { hoy.vistaLista = false; hoy.sinPrevision = null; }
+  if (!conservarVista) { hoy.vistaLista = false; hoy.listas = null; hoy.prev = null; hoy.sinConexion = null; hoy.sinPrevision = null; }
   let datos;
   try {
     datos = await pedirPrevision(lat, lon);
@@ -73,14 +73,21 @@ function sinPrevisionNueva(lat, lon, fallo) {
   try {
     if (!guardada) throw new Error("sin previsión guardada");
     const yaSeVe = mostrada === guardada.guardadaEn && hoy.lat === lat && hoy.lon === lon && hoy.listas;
-    if (!yaSeVe) { mostrar(guardada.datos, lat, lon); mostrada = guardada.guardadaEn; }
+    const mismoDia = yaSeVe && fechaEnZona(hoy.ahora, guardada.datos.timezone) === fechaEnZona(ahora, guardada.datos.timezone);
+    const indice = hoy.indice;
+    mostrar(guardada.datos, lat, lon);
+    if (mismoDia && hoy.listas[hoy.pestana]?.[indice]) hoy.indice = indice;
+    mostrada = guardada.guardadaEn;
     hoy.sinConexion = Guardada.cuando(guardada.guardadaEn, ahora, guardada.datos.timezone);
     hoy.sinPrevision = null;
     const [clave, extra] = claveYLugar("guardada", guardada.datos, ahora);
     hoy.estado = t(clave, { cuando: hoy.sinConexion.cuando, ...extra });
-    if (!yaSeVe) repintar(); else hoy.vistaLista = true;
+    if (!mismoDia) repintar(); else hoy.vistaLista = true;
   } catch (e) {
     hoy.sinConexion = null;
+    hoy.vistaLista = false;
+    hoy.listas = null;
+    hoy.prev = null;
     hoy.sinPrevision = fallo;
     hoy.estado = t(CLAVES_FALLO[fallo.motivo] || CLAVES_FALLO.sinRed, { codigo: fallo.codigo });
   }

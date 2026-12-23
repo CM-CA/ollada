@@ -38,7 +38,7 @@ ejecutar("aprender", async ({ b, base }) => {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     const enlaces = await p.evaluate(() => [...document.querySelectorAll("nav.nav-inferior a")].map((a) => ({ texto: a.textContent.trim(), href: a.getAttribute("href") })));
-    ok(enlaces.length === 2 && enlaces[0].texto === "Hoy" && enlaces[0].href === "#/hoy" && enlaces[1].texto === "Aprender" && enlaces[1].href === "#/aprender", "dos enlaces: Hoy y Aprender (" + JSON.stringify(enlaces) + ")");
+    ok(enlaces.map(a => a.href).join() === "#/hoy,#/mapa,#/equipo,#/herramientas,#/aprender" && enlaces.map(a => a.texto).join() === "Hoy,Mapa,Equipo,Herramientas,Aprender", "cinco secciones en orden");
     ok((await activo(p)).join() === "Hoy", "Hoy es el activo (" + (await activo(p)) + ")");
     await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const r = await p.evaluate(() => ({ pie: document.querySelector(".pie").getBoundingClientRect().bottom, barra: document.querySelector("nav.nav-inferior").getBoundingClientRect().top }));

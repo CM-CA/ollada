@@ -3,6 +3,7 @@
   import { t } from "./idioma/index.js";
   import { analizarRuta } from "./nucleo/rutas.js";
   import { ponerTitulo } from "./estado/titulo.js";
+  import Seccion from "./pantallas/Seccion.svelte";
   import Hoy from "./pantallas/Hoy.svelte";
   import Aprender from "./pantallas/Aprender.svelte";
   import Leccion from "./pantallas/Leccion.svelte";
@@ -12,7 +13,7 @@
 
   const pantalla = $derived(analizarRuta(ruta.actual));
   // Las pantallas ponen su título de la pestaña al abrirse; la que no existe, aquí
-  $effect(() => { if (!["hoy", "aprender", "leccion", "aviso-legal"].includes(pantalla.pantalla)) ponerTitulo(t("app.noEncuentro")); });
+  $effect(() => { if (pantalla.pantalla === "desconocida") ponerTitulo(t("app.noEncuentro")); });
 </script>
 
 <main>
@@ -26,6 +27,8 @@
     {#key pantalla.id}<Leccion id={pantalla.id} />{/key}
   {:else if pantalla.pantalla === "aviso-legal"}
     <AvisoLegal />
+  {:else if ["mapa", "equipo", "herramientas"].includes(pantalla.pantalla)}
+    {#key pantalla.pantalla}<Seccion nombre={pantalla.pantalla} />{/key}
   {:else}
     <div class="pagina">
       <h1>{t("app.noEncuentro")}</h1>

@@ -49,7 +49,7 @@ ejecutar("novedades", async ({ b, base }) => {
     ok(await punto(p) === 0, "sin punto en la barra");
     const g = await guardado(p);
     ok(g && Object.keys(g.abiertas).length === IDS.length && Object.keys(g.vistas).length === 0, "el primer uso queda guardado, con todas las lecciones conocidas y ninguna vista");
-    ok((await p.locator("nav.nav-inferior a").nth(1).innerText()).trim() === "Aprender" && await p.locator("nav.nav-inferior a").nth(1).getAttribute("aria-label") === null, "la barra no cambia: el enlace sigue llamándose «Aprender»");
+    ok((await p.locator("nav.nav-inferior a[href='#/aprender']").innerText()).trim() === "Aprender" && await p.locator("nav.nav-inferior a[href='#/aprender']").getAttribute("aria-label") === null, "la barra no cambia: el enlace sigue llamándose «Aprender»");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -59,9 +59,9 @@ ejecutar("novedades", async ({ b, base }) => {
     const { ctx, p } = await conEstado(b, partida());
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     ok(await punto(p) === 1, "en Hoy hay punto en la barra");
-    const nombre = await p.locator("nav.nav-inferior a").nth(1).getAttribute("aria-label");
+    const nombre = await p.locator("nav.nav-inferior a[href='#/aprender']").getAttribute("aria-label");
     ok(nombre === "Aprender, lecciones nuevas o actualizadas", "el enlace lo dice para quien no ve el punto: «" + nombre + "»");
-    ok((await p.locator("nav.nav-inferior a").nth(1).innerText()).trim() === "Aprender", "y el texto visible sigue siendo «Aprender»");
+    ok((await p.locator("nav.nav-inferior a[href='#/aprender']").innerText()).trim() === "Aprender", "y el texto visible sigue siendo «Aprender»");
     await p.click("nav.nav-inferior a[href='#/aprender']"); await esperarAprender(p);
     const m = await marcas(p);
     ok(m[NUEVA] === "nueva" && m[ACTUALIZADA] === "actualizada" && m[VISTA] === "vista", "nueva, actualizada y vista donde toca: " + JSON.stringify([m[NUEVA], m[ACTUALIZADA], m[VISTA]]));
@@ -153,7 +153,7 @@ ejecutar("novedades", async ({ b, base }) => {
     await p.goto(base + "#/aprender"); await esperarAprender(p);
     const textos = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".lec-etq")].map((e) => [e.dataset.etiqueta, e.textContent.replace(/\s+/g, " ").trim()])));
     ok(textos.nueva === "New" && textos.actualizada === "Updated" && textos.vista === "✓Seen", "etiquetas: " + JSON.stringify(textos));
-    ok(await p.locator("nav.nav-inferior a").nth(1).getAttribute("aria-label") === "Learn, new or updated lessons", "el enlace: «" + await p.locator("nav.nav-inferior a").nth(1).getAttribute("aria-label") + "»");
+    ok(await p.locator("nav.nav-inferior a[href='#/aprender']").getAttribute("aria-label") === "Learn, new or updated lessons", "el enlace: «" + await p.locator("nav.nav-inferior a[href='#/aprender']").getAttribute("aria-label") + "»");
     await p.goto(base + "#/aprender/" + VISTA); await p.waitForSelector("[data-accion=marcar-vista]");
     ok((await p.locator("[data-accion=marcar-vista]").innerText()).trim() === "Unmark as seen", "botón de una lección ya vista: «Unmark as seen»");
     await p.goto(base + "#/aprender/" + OTRA); await p.waitForSelector("[data-accion=marcar-vista]");
