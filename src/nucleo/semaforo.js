@@ -33,6 +33,7 @@ function prepararPrevision(datos) {
     medias: num(h.cloud_cover_mid[i]),
     altas: num(h.cloud_cover_high[i]),
     total: num(h.cloud_cover[i]),
+    viento: num(h.wind_speed_10m?.[i]),
     lluvia: num(h.precipitation && h.precipitation[i]) ?? 0,
     prob: num(h.precipitation_probability && h.precipitation_probability[i]) ?? 0,
     vis: (num(h.visibility && h.visibility[i]) ?? 99000) / 1000,

@@ -32,8 +32,8 @@ ejecutar("seguridad", async ({ b, base }) => {
   ok(es("default-src", "'self'"), "por defecto, solo lo de la propia app");
   ok(es("script-src", "'self'"), "scripts: solo los de la app (ni en línea ni 'unsafe-eval')");
   ok(es("object-src", "'none'") && es("base-uri", "'self'"), "sin plugins y sin poder cambiar la dirección base");
-  ok(es("connect-src", "'self'", "https://api.open-meteo.com", "https://geocoding-api.open-meteo.com", "https://nominatim.openstreetmap.org"), "peticiones: la app y los tres servicios que usa, nada más");
-  ok(es("img-src", "'self'") && es("font-src", "'self'") && es("manifest-src", "'self'") && es("worker-src", "'self'"), "imágenes, letras, manifiesto y service worker: solo de la app");
+  ok(es("connect-src", "'self'", "https://marine-api.open-meteo.com", "https://api.open-meteo.com", "https://geocoding-api.open-meteo.com", "https://nominatim.openstreetmap.org"), "peticiones: la app y los cuatro servicios que usa, nada más");
+  ok(es("img-src", "'self'", "https://tile.openstreetmap.org") && es("font-src", "'self'") && es("manifest-src", "'self'") && es("worker-src", "'self'"), "mapa autorizado, letras, manifiesto y service worker locales");
   ok(es("form-action", "'none'"), "ningún formulario manda datos a ninguna parte (el buscador se resuelve dentro de la app)");
   ok(!texto.includes("*") && !/unsafe-eval/.test(texto) && !/script-src[^;]*unsafe-inline/.test(texto), "sin comodines ni permisos peligrosos para scripts");
 

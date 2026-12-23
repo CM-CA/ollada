@@ -1,4 +1,5 @@
 <script>
+  import {equipo,txt} from "../nucleo/salida.js";
   import { config } from "../estado/datos.js";
   import { hoy, abrirAsistente, elegirTripode, elegirObjetivo, resumenEquipo } from "../estado/hoy.svelte.js";
   import * as Perfil from "../nucleo/perfil.js";
@@ -33,6 +34,16 @@
     <button type="button" id="editarEquipo" data-accion="equipo" class="principal" onclick={() => abrirAsistente(false)}>{t("receta.configurar")}</button>
   </section>
 {:else if receta}
+  {#if hoy.perfil.equipo==="camara"}
+    {@const d=equipo(hoy.perfil)}
+    {@const tele=Perfil.efectivo(hoy.perfil,hoy.tripodeHoy,hoy.objetivoHoy).lente==="tele"}
+    {#if tele || hoy.perfil.objetivos.includes("kit")}
+      <div class="ajustes">
+        <b>{d.modelo || txt("Cámara","Camera")} · {tele?"Tele":"Kit"} {tele?d.tele:d.kit} mm</b>
+        <div>{g.motor==="mejor-hora-nocturna" ? txt("Luna llena · ISO 100 · f/11 · 1/125 s","Full Moon · ISO 100 · f/11 · 1/125 s") : txt("Punto de partida · f/8 · ISO 100 · velocidad automática","Start at f/8 · ISO 100 · auto shutter")}</div>
+      </div>
+    {/if}
+  {/if}
   <details class="receta" id="receta" bind:open={hoy.recetaAbierta}>
     <summary>
       <span class="receta-texto">{t("receta.ver", { titulo: receta.titulo })}<small id="resumenEquipo">{resumenEquipo()}</small>{#if nivelDeLaReceta}<small class="nivel-receta">{t("receta.explicadaPara", { nivel: nivelDeLaReceta })}</small>{/if}</span>

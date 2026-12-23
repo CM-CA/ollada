@@ -1,4 +1,5 @@
 <script>
+  import {txt} from "../nucleo/salida.js";
   import { hoy, resultadoDe, hmLugar } from "../estado/hoy.svelte.js";
   import { diaDe, fechaLugar } from "../nucleo/dias.js";
   import { pct, decimal, unida } from "../nucleo/formato.js";
@@ -39,6 +40,14 @@
   <Veredicto nivel={r.nivel} titulo={r.titulo} nota={t("puntos.nota", { total: r.total })} puntos={r.total} texto={r.resumen} />
   <Avisos lista={r.avisos} />
   {#if luz}<LuzDeHoy {item} {sol} {luz} />{/if}
+  {@const hora=hoy.prev.horas.find(x=>Math.abs(x.t-item.evento)<=1800000)}
+  {#if hora}
+    <div class="meteo">
+      <div>{txt('Nubes','Clouds')}<b>{hora.total}%</b></div>
+      <div>{txt('Viento','Wind')}<b>{hora.viento==null?'—':Math.round(hora.viento)+' km/h'}</b></div>
+      <div>{txt('Lluvia','Rain')}<b>{hora.prob}%</b></div>
+    </div>
+  {/if}
   <Brujula {az}>
     <p><Plantilla texto={g.textoBrujula} valores={{ direccion: unida(palabra), grados: Math.round(az) }} negrita={["direccion"]} /></p>
   </Brujula>

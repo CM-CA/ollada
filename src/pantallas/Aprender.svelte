@@ -39,6 +39,10 @@
   <h1 class="apr-titulo" tabindex="-1" bind:this={titulo}>{indice.titulo}</h1>
   <p class="apr-meta">{indice.subtitulo}</p>
 
+  <div class="progreso">
+    <span>{niveles.reduce((s,n)=>s+vistasDe(n),0)} / {niveles.reduce((s,n)=>s+n.lecciones.length,0)}</span>
+    <progress aria-label={indice.titulo} value={niveles.reduce((s,n)=>s+vistasDe(n),0)} max={niveles.reduce((s,n)=>s+n.lecciones.length,0)}></progress>
+  </div>
   <div class="buscador" role="search">
     <label class="solo-lector" for="buscar-aprender">{et.buscar}</label>
     <input id="buscar-aprender" type="search" bind:this={campo} bind:value={busqueda.consulta} placeholder={et.buscarAyuda}

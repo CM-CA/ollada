@@ -1,4 +1,6 @@
 <script>
+  import {txt} from "../nucleo/salida.js";
+  import {portada} from "../portadas/index.js";
   import { onMount } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
   import { config } from "../estado/datos.js";
@@ -20,6 +22,7 @@
   // «Siguiente»: la lección que va detrás en la ruta y sirve para el equipo de la persona (si lo respondió en Hoy); en la última, el final de la ruta
   const perfil = Perfil.cargar(config.perfil);
   const siguiente = $derived(leccion ? siguienteEnRuta(config, id, perfil.respondidas.includes("equipo") ? perfil.equipo : null) : null);
+  let movil = $state(perfil.equipo==="movil" && perfil.respondidas.includes("equipo"));
   let titulo = $state();
 
   // Salta a un apartado: lo deja arriba y le da el foco, para quien navega con lector de pantalla o teclado. Con «reducir movimiento», sin deslizar.
@@ -42,6 +45,23 @@
     <h1 class="apr-titulo" tabindex="-1" bind:this={titulo}>{leccion.titulo}</h1>
     <p class="leccion-meta apr-meta">{etiquetaMinutos(config, leccion.minutos)} · {etiquetaPara(config, leccion.para)}</p>
 
+    <img class="portada" src={portada(leccion.id)} alt=""/>
+    {#if id==="fotografiar-la-luna" || id==="astrofotografia"}
+      <div class="nueva">
+        <div class="pills">
+          <button aria-pressed={!movil} onclick={()=>movil=false}>{txt("Cámara","Camera")}</button>
+          <button aria-pressed={movil} onclick={()=>movil=true}>{txt("Móvil","Phone")}</button>
+        </div>
+        <div class="box">
+          <h2>{txt("Ajustes de partida","Starting settings")}</h2>
+          {#if id==="fotografiar-la-luna"}
+            {movil?txt("Toca la Luna y baja el brillo hasta recuperar la textura.","Tap the Moon and lower the brightness until texture returns."):txt("Luna llena · ISO 100 · f/11 · 1/125 s","Full Moon · ISO 100 · f/11 · 1/125 s")}
+          {:else}
+            {movil?txt("Apoya el móvil y activa el modo noche.","Support your phone and enable night mode."):"18 mm · f/3,5 · 10 s · ISO 1600"}
+          {/if}
+        </div>
+      </div>
+    {/if}
     {#if indice.length}
       <nav class="indice-leccion" aria-label={etiquetas.indice}>
         <span class="rotulo" aria-hidden="true">{etiquetas.indice}</span>

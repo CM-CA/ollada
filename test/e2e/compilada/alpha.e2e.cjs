@@ -12,12 +12,13 @@ ejecutar("alpha", async ({ b, base }) => {
     await p.click("nav a[href='#/" + id + "']");
     await p.waitForSelector("nav a[href='#/" + id + "'][aria-current=page]");
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + " cabe en 320 px");
-    if (id === "mapa") ok((await p.locator("main a").first().getAttribute("href")).includes("mlat=" + LUGAR.lat), "mapa del lugar seleccionado");
+    if (id === "mapa") ok((await p.locator("main a[href*=mlat]").first().getAttribute("href")).includes("mlat=" + LUGAR.lat), "mapa del lugar seleccionado");
     if (id === "equipo") {
-      await p.click("main section button");
+      await p.click(".gear .accion");
       ok(await p.isVisible("#asistente"), "abre el asistente");
     }
     if (id === "herramientas") {
+      await p.getByText("Filtros ND", {exact:true}).click();
       ok((await p.innerText("output")).includes("8,192"), "10 pasos a 1/125 s");
       await p.selectOption("select", { label: "1/2 s" });
       ok((await p.innerText("output")).includes("512"), "recalcula al cambiar el tiempo");

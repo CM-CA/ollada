@@ -1,4 +1,6 @@
 <script>
+  import solFoto from "../portadas/sol.webp";
+  import nocheFoto from "../portadas/noche.webp";
   import { untrack } from "svelte";
   import { hoy, generoActual, itemActual, resultadoActual } from "../estado/hoy.svelte.js";
   import { sinMovimiento } from "../estado/movimiento.js";
@@ -49,7 +51,7 @@
 </script>
 
 <header class="cabecera" data-cielo={cielo}>
-  <img class="cielo" src={CIELOS[cielo]} alt="" width="780" height="524" fetchpriority="high">
+  <img class="cielo" src={cielo.startsWith("noche") ? nocheFoto : solFoto} alt="" width="780" height="524" fetchpriority="high">
   {#if luna}<img class="luna-cielo" class:sur src={luna} alt="" width="64" height="64">{/if}
   {#if anterior}
     <div class="escena-anterior" data-cielo={anterior.cielo} aria-hidden="true">

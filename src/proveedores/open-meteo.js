@@ -13,7 +13,7 @@ function urlPrevision(lat, lon) {
   const p = new URLSearchParams({
     latitude: lat, longitude: lon,
     hourly: ["cloud_cover", "cloud_cover_low", "cloud_cover_mid", "cloud_cover_high", "visibility",
-      "precipitation_probability", "precipitation", "weather_code"].join(","),
+      "precipitation_probability", "precipitation", "weather_code", "wind_speed_10m"].join(","),
     daily: "sunrise,sunset", timezone: "auto", past_days: 1, forecast_days: 4
   });
   return "https://api.open-meteo.com/v1/forecast?" + p;
