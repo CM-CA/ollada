@@ -19,7 +19,10 @@
 
 <main>
   <div class="marca">
-    <a class="logo" href="#/hoy"><svg width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true">{#each [0,60,120,180,240,300] as a}<path transform={'rotate('+a+')'} d="M-13 -6 A14.5 14.5 0 0 1 -2 -14.4 L5 -4.4 H-9Z" fill="var(--acento)" stroke="var(--fondo)" stroke-width="1.35"/>{/each}</svg>Ollada</a>
+    <a class="logo" href="#/hoy">
+      <img src="{import.meta.env.BASE_URL}favicon.svg" width="32" height="32" alt="">
+      Ollada
+    </a>
     <Ajustes />
   </div>
   <AvisoVersion />

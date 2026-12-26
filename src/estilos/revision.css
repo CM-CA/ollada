@@ -1,7 +1,6 @@
 :root{--barra-baja:#9db0c4;--barra-media:#6aa9ff;--barra-alta:#c792ea;--linea:#344056;--borde:#56657e;--suave:#bac5d8}
 main>.marca{padding:5px 12px 4px 16px}
 main>.marca .logo{font-size:1.42rem;gap:7px}
-main>.marca .logo svg{width:28px;height:28px}
 .cabecera{display:grid;grid-template-columns:minmax(0,1fr);padding:0 16px;isolation:isolate}
 .cabecera .panorama,.cabecera .fila{grid-area:1/1}
 .cabecera .panorama{width:100%;height:100%;aspect-ratio:auto;min-height:clamp(145px,41vw,236px);border-radius:17px}

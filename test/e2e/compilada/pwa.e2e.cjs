@@ -75,6 +75,14 @@ ejecutar("pwa", async ({ b, base }) => {
   const favicon = await (await ctx.request.get(new URL("favicon.svg", base).href)).text();
   ok(/#1f2740/i.test(favicon) && /#ee7d2f/i.test(favicon) && /#7f9be0/i.test(favicon) && !/#1d2b44|#f5a623|#8fb4ff/i.test(favicon), "favicon.svg con los mismos colores");
 
+  titulo("la cabecera comparte el ojo de la app instalada");
+  const marca = p.getByRole("link", { name: "Ollada", exact: true });
+  const ojo = marca.locator("img");
+  const urlOjo = new URL("favicon.svg", base).href;
+  ok(m.icons.some(i => i.type === "image/svg+xml" && new URL(i.src, respuesta.url()).href === urlOjo), "el manifiesto incluye el ojo en SVG");
+  ok(await ojo.evaluate(async img => { await img.decode(); return img.currentSrc; }) === urlOjo, "el ojo de la cabecera carga desde la ruta de Ollada");
+  ok(await ojo.isVisible() && await ojo.getAttribute("alt") === "", "el icono se ve y el lector de pantalla anuncia Ollada una sola vez");
+
   titulo("presupuesto de peso: fuentes e imágenes caben en 150 000 bytes y todas están en la lista de archivos del service worker (los dibujos de las lecciones son SVG dentro del JavaScript y no cuentan aquí; las fotos de las lecciones, de src/fotos/, tienen su propio tope en test/nucleo/fotos.test.js y tampoco)");
   const archivos = [];
   const recorrer = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const ruta = path.join(dir, e.name); if (e.isDirectory()) recorrer(ruta); else if (/\.(woff2|webp)$/.test(e.name)) archivos.push(ruta); } };
