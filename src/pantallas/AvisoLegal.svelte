@@ -4,6 +4,7 @@
   import { t } from "../idioma/index.js";
   import { version } from "../version.js";
   // Los avisos de licencia de lo que va dentro de la app: los mismos archivos que hay en el repositorio, incluidos al compilar
+  import exifr from "../../licencias/EXIFR-LICENSE.txt?raw";
   import suncalc from "../../licencias/SUNCALC-LICENSE.txt?raw";
   import svelte from "../../licencias/SVELTE-LICENSE.txt?raw";
   import vite from "../../licencias/VITE-LICENSE.txt?raw";
@@ -18,6 +19,7 @@
 
   const dentro = [
     { nombre: "SunCalc", licencia: "BSD-2-Clause", uso: t("aviso.suncalc"), texto: suncalc },
+    { nombre: "exifr", licencia: "MIT", uso: t("aviso.exifr"), texto: exifr },
     { nombre: "Svelte", licencia: "MIT", uso: t("aviso.svelte"), texto: svelte },
     { nombre: "Vite", licencia: "MIT", uso: t("aviso.vite"), texto: vite },
     { nombre: "Figtree", licencia: "SIL OFL 1.1", uso: t("aviso.figtree"), texto: figtree },

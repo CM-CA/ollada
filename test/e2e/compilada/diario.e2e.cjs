@@ -1,6 +1,18 @@
 "use strict";
-const path = require("node:path");
-const { nuevaPagina, ejecutar, ok, PERFIL, LUGAR, RAIZ } = require("../ayudas.cjs");
+const fs = require("node:fs/promises");
+const { nuevaPagina, ejecutar, ok, PERFIL, LUGAR } = require("../ayudas.cjs");
+
+// Segmento APP1 de prueba con fecha, Canon EOS 600D, EF-S 18-55, 35 mm, f/8, 1/125 s e ISO 200.
+async function fotoExif(p) {
+  const segmento = Buffer.from("/+EA2EV4aWYAAE1NACoAAAAIAAMBDwACAAAABgAAADIBEAACAAAADwAAADiHaQAEAAAAAQAAAEgAAAAAQ2Fub24AQ2Fub24gRU9TIDYwMEQAAAAGgpoABQAAAAEAAACWgp0ABQAAAAEAAACeiCcAAwAAAAEAyAAAkAMAAgAAABQAAACmkgoABQAAAAEAAAC6pDQAAgAAAA0AAADCAAAAAAAAAAEAAAB9AAAACAAAAAEyMDI2OjExOjE5IDE4OjA4OjU5AAAAACMAAAABRUYtUyAxOC01NW1tAAA=", "base64");
+  const base64 = await p.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 480;
+    return canvas.toDataURL("image/jpeg").split(",")[1];
+  });
+  const jpeg = Buffer.from(base64, "base64");
+  return {name:"toma.jpg", mimeType:"image/jpeg", buffer:Buffer.concat([jpeg.subarray(0,2),segmento,jpeg.subarray(2)])};
+}
 
 ejecutar("diario", async ({ b, base }) => {
   const { ctx, p } = await nuevaPagina(b, {
@@ -19,20 +31,41 @@ ejecutar("diario", async ({ b, base }) => {
   ok(await p.inputValue("[name=ajustes]") === "", "Las sugerencias no se dan por utilizadas");
   const plan = await p.innerText("dialog .prevision");
   ok(plan.includes("Nubes") && plan.includes("18:"), "Incluye tiempo y hora del evento");
-  await p.locator("dialog [type=file]").setInputFiles(path.join(RAIZ, "src/portadas/faro.webp"));
+  await ctx.setOffline(true);
+  await p.fill("[name=objetivo]", "Mi objetivo");
+  await p.locator("dialog [type=file]").setInputFiles(await fotoExif(p));
   await p.waitForSelector("dialog canvas");
-  await p.click("dialog[open] [aria-pressed]:first-child");
+  ok(await p.inputValue("[name=equipo]") === "Canon EOS 600D" && await p.inputValue("[name=hora]") === "18:08", "Lee modelo y hora sin conexión");
+  ok(await p.inputValue("[name=ajustes]") === "35 mm · f/8 · 1/125 s · ISO 200", "Lee los ajustes de la toma");
+  ok(await p.inputValue("[name=objetivo]") === "Mi objetivo", "Respeta el objetivo escrito a mano");
+  await p.getByText("Usar los datos de la foto").click();
+  ok(await p.inputValue("[name=objetivo]") === "EF-S 18-55mm", "Permite aplicar los datos de la foto");
+  await p.click("dialog .estrella");
   await p.fill("[name=notas]", "Se abrieron las nubes");
   await p.click("dialog [type=submit]");
   await p.waitForSelector(".registro .borrar");
-  await ctx.setOffline(true);
   await p.reload();
   await p.waitForSelector(".fila");
-  ok((await p.innerText(".fila")).includes("Acertó"), "La valoración se conserva sin conexión");
+  ok(await p.isVisible(".fila .marcada"), "Conserva la favorita sin conexión");
+  await p.click(".filtro");
+  await p.click(".copia summary");
+  const descarga = p.waitForEvent("download");
+  await p.click(".exportar");
+  const fichero = await descarga;
+  const copia = await fs.readFile(await fichero.path());
+  ok(fichero.suggestedFilename().endsWith(".ollada") && copia.length > 1000, "Copia con foto");
+  const restaurar = buffer => p.locator(".copia input").setInputFiles({name:"copia.ollada",mimeType:"application/octet-stream",buffer});
   await p.click(".fila");
   await p.waitForFunction(() => document.querySelector(".registro canvas")?.width > 300);
   ok(await p.innerText(".notas") === "Se abrieron las nubes" && await p.innerText(".prevision") === plan,
     "Conserva la foto, las notas y el pronóstico original al recargar");
+  ok(!(await p.innerText(".registro")).includes("¿Acertó"), "No pide valorar la previsión");
+  await p.click("header .estrella");
+  await p.waitForSelector('header .estrella[aria-pressed=false]');
+  await p.click(".registro header .atras");
+  ok(await p.locator(".fila").count() === 0, "El filtro oculta las que no son favoritas");
+  await p.click(".filtro");
+  await p.click(".fila");
   await p.click("header .editar");
   await p.click("dialog .opcionesDiario button:last-child");
   await p.click("dialog .atras");
@@ -48,6 +81,19 @@ ejecutar("diario", async ({ b, base }) => {
   p.once("dialog", d => d.accept());
   await p.click(".registro .borrar");
   await p.waitForSelector(".vacio");
+  await p.click(".copia summary");
+  await restaurar(copia.subarray(0,copia.length-10));
+  await p.getByText(/No se pudo restaurar/).waitFor();
+  ok(await p.isVisible(".vacio"), "Una copia truncada no deja entradas incompletas");
+  await restaurar(copia);
+  await p.waitForSelector(".fila .marcada");
+  await restaurar(copia);
+  await p.getByText(/Ya tienes todas/).waitFor();
+  ok(await p.locator(".fila").count() === 1, "Restaurar dos veces no crea duplicados");
+  await p.click(".fila");
+  await p.waitForFunction(() => document.querySelector(".registro canvas")?.width === 480);
+  ok(await p.innerText(".notas") === "Se abrieron las nubes" && await p.innerText(".prevision") === plan,
+    "Recupera el contenido de la copia sin conexión");
   ok(!p.errores.length, "Sin errores de navegador: " + p.errores.join(", "));
   await ctx.close();
 
@@ -61,5 +107,15 @@ ejecutar("diario", async ({ b, base }) => {
   await en.click("dialog [type=submit]");
   await en.waitForSelector(".registro .borrar");
   ok(await en.innerText("h1") === "Bouzas" && !en.errores.length, "Guarda sin ubicación previa, equipo ni foto");
+  await en.click("header .estrella");
+  await en.waitForSelector('header .estrella[aria-pressed=true]');
+  await en.click(".registro header .atras");
+  await en.click(".copia summary");
+  await en.locator(".copia input").setInputFiles({name:"copia.ollada",mimeType:"application/octet-stream",buffer:copia});
+  await en.getByText(/Outings added/).waitFor();
+  ok(await en.locator(".fila .marcada").count() === 2, "En otro navegador conserva las favoritas con y sin foto");
+  await en.getByText("Vigo, Galicia").click();
+  await en.waitForFunction(() => document.querySelector(".registro canvas")?.width === 480);
+  ok((await en.innerText(".registro")).includes("EF-S 18-55mm") && !en.errores.length, "Recupera foto y objetivo en el segundo navegador");
   await otro.close();
 });

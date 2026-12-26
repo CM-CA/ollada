@@ -57,6 +57,7 @@ prueba("licencias: el README explica las tres licencias y cómo pedir permiso co
 
 prueba("licencias: cada cosa de terceros que va dentro de la app tiene su aviso en el repositorio", () => {
   const avisos = {
+    "licencias/EXIFR-LICENSE.txt": /Mike Kovařík/,
     "licencias/SUNCALC-LICENSE.txt": /Volodymyr Agafonkin/,
     "licencias/SVELTE-LICENSE.txt": /Svelte Contributors/,
     "licencias/VITE-LICENSE.txt": /VoidZero Inc\. and Vite contributors/,
@@ -64,8 +65,8 @@ prueba("licencias: cada cosa de terceros que va dentro de la app tiene su aviso 
     "src/fuentes/LICENCIA-young-serif.txt": /SIL OPEN FONT LICENSE Version 1\.1/
   };
   for (const [ruta, r] of Object.entries(avisos)) assert.match(leer(...ruta.split("/")), r, ruta);
-  // Todo lo que está en `dependencies` (lo que se empaqueta) tiene aviso: hoy, solo SunCalc
-  assert.deepEqual(Object.keys(JSON.parse(leer("package.json")).dependencies || {}), ["suncalc"]);
+  // Todo lo que está en `dependencies` (lo que se empaqueta) tiene aviso: exifr y SunCalc
+  assert.deepEqual(Object.keys(JSON.parse(leer("package.json")).dependencies || {}), ["exifr", "suncalc"]);
 });
 
 // Las fotos de las lecciones son del autor y no entran en las licencias libres: se pidió dejarlo claro al añadir las cuatro lecciones de PRO, que las

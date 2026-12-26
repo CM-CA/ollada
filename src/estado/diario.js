@@ -20,7 +20,7 @@ export function nuevaSalida() {
   const escena = item && ["atardecer","amanecer","luna"].includes(hoy.pestana) ? hoy.pestana : "otra";
   const salida = {
     id: crypto.randomUUID(), creada: Date.now(), fecha: item?.fecha || local, escena,
-    lugar: lugar?.nombre || "", notas: "", ajustes: "", acierto: "", foto: false,
+    lugar: lugar?.nombre || "", notas: "", ajustes: "", favorita: false, hora: "", objetivo: "", foto: false,
     equipo: !perfil.respondidas.includes("equipo") ? "" :
       camara ? nombreCamara(config,perfil,detalle) : txt("Móvil","Phone"),
     plan: null

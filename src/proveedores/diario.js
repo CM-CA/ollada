@@ -75,3 +75,26 @@ export function pintar(canvas, blob) {
   }).catch(() => { if (vigente) canvas.hidden = true; });
   return { destroy() { vigente = false; } };
 }
+
+// Leer fichas y fotos en la misma transacción, incluso si hay otra pestaña abierta.
+export function instantanea() {
+  let filas, imagenes, claves;
+  return operar("readonly", (salidas, fotos) => {
+    filas = salidas.getAll();
+    claves = fotos.getAllKeys();
+    imagenes = fotos.getAll();
+  }).then(() => {
+    const mapa = new Map(claves.result.map((id,i) => [id,imagenes.result[i]]));
+    return filas.result.map(fila => ({fila, foto: mapa.get(fila.id)}));
+  });
+}
+
+// add, no put: si aparece un conflicto entre leer y escribir se cancela todo.
+export function incorporar(nuevas) {
+  return operar("readwrite", (salidas, fotos) => {
+    for (const {fila,foto} of nuevas) {
+      salidas.add(fila);
+      if (foto) fotos.add(foto, fila.id);
+    }
+  });
+}
