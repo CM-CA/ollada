@@ -1,5 +1,5 @@
 // El aviso legal: una píldora al final de Hoy y de Aprender («v1.0.0 · Aviso legal», con la versión de la app) lleva a una pantalla con el titular, las
-// licencias, el uso y la responsabilidad, la privacidad y los datos, el texto completo de la licencia de lo que va dentro (SunCalc, Svelte, Vite y las dos
+// licencias, el uso y la responsabilidad, la privacidad y los datos, el texto completo de la licencia de lo que va dentro (SunCalc, exifr, Svelte, Vite y las dos
 // fuentes) y los créditos de los datos. Cabe en 320, 360 y 390 px, en claro y oscuro, y existe en inglés.
 //
 // Ejecutar: node test/e2e/compilada/aviso-legal.e2e.cjs   (antes: npm run build)
@@ -103,10 +103,11 @@ ejecutar("aviso-legal", async ({ b, base }) => {
       "© colaboradores de OpenStreetMap → https://www.openstreetmap.org/copyright"
     ];
     quiere.forEach((q) => ok(e.includes(q), "enlace: " + q + (e.includes(q) ? "" : " (hay: " + e.join(" | ") + ")")));
-    ok((await resumenes(p)).join("|") === "SunCalc|Svelte|Vite|Figtree|Young Serif", "los cinco avisos de terceros, en orden (" + (await resumenes(p)) + ")");
+    ok((await resumenes(p)).join("|") === "SunCalc|exifr|Svelte|Vite|Figtree|Young Serif", "los seis avisos de terceros, en orden (" + (await resumenes(p)) + ")");
     ok(await p.locator("details.licencia[open]").count() === 0, "empiezan cerrados");
     const suncalc = await textoDe(p, "SunCalc");
     ok(/Volodymyr Agafonkin/.test(suncalc) && /Redistribution and use in source and binary forms/.test(suncalc), "SunCalc: su aviso y su licencia completos");
+    ok(/Mike Kovařík/.test(await textoDe(p, "exifr")), "exifr conserva el aviso MIT");
     const svelte = await textoDe(p, "Svelte");
     ok(/Svelte Contributors/.test(svelte) && /Permission is hereby granted/.test(svelte), "Svelte: su aviso y su licencia completos");
     const vite = await textoDe(p, "Vite");

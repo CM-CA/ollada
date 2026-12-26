@@ -1,0 +1,94 @@
+import { instantanea, incorporar, prepararFoto, listar } from "./diario.js";
+
+// Cuatro bytes de longitud, índice JSON en UTF-8 y los JPEG seguidos.
+// Blob.slice permite leer una sola foto a la vez sin convertirlas a base64.
+const formato = "ollada-diario-1";
+const limiteIndice = 32 * 1024 * 1024;
+function comprobar(condicion) {
+  if (!condicion) throw new Error("Copia de diario no válida");
+}
+function cadena(valor, max) {
+  comprobar(typeof valor === "string" && valor.length <= max);
+  return valor;
+}
+function validar(s) {
+  comprobar(/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(cadena(s.id,36)));
+  comprobar(Number.isSafeInteger(s.creada) && s.creada >= 0);
+  comprobar(["amanecer","atardecer","luna","otra"].includes(s.escena));
+  comprobar(cadena(s.lugar,120).trim());
+  comprobar(/^\d{4}-\d\d-\d\d$/.test(cadena(s.fecha,10)) && s.fecha >= "1900-01-01" &&
+    new Date(s.fecha).toISOString().startsWith(s.fecha));
+  comprobar(!s.hora || /^([01]\d|2[0-3]):[0-5]\d$/.test(cadena(s.hora,5)));
+  comprobar(typeof s.foto === "boolean" && typeof s.favorita === "boolean");
+  const fila = {
+    id:s.id, creada:s.creada, lugar:s.lugar, fecha:s.fecha, hora:s.hora || "", escena:s.escena,
+    equipo:cadena(s.equipo,100), objetivo:cadena(s.objetivo,100), ajustes:cadena(s.ajustes,150),
+    notas:cadena(s.notas,4000), favorita:s.favorita, foto:s.foto, plan:null
+  };
+  if (s.estado === "planificada" || s.estado === "realizada") fila.estado = s.estado;
+  if (s.plan != null) {
+    const p = s.plan;
+    comprobar(p.lugar.trim() === fila.lugar && p.fecha === fila.fecha && p.escena === fila.escena);
+    fila.plan = {
+      lugar:fila.lugar, fecha:fila.fecha, escena:fila.escena,
+      titulo:cadena(p.titulo,500), hora:cadena(p.hora,32), sugerencia:cadena(p.sugerencia,200),
+      guardada:p.guardada === true
+    };
+    for (const clave of ["nubes","lluvia","viento"]) {
+      comprobar(p[clave] == null || Number.isFinite(p[clave]));
+      fila.plan[clave] = p[clave] ?? null;
+    }
+  }
+  return fila;
+}
+
+export async function descargarCopia() {
+  const fotos = [];
+  const salidas = (await instantanea()).map(({fila, foto}) => {
+    const datos = validar({hora:"", objetivo:"", favorita:false, ...fila});
+    if (fila.foto) {
+      comprobar(foto?.size);
+      fotos.push(foto);
+    }
+    return {...datos, bytes:fila.foto ? foto.size : 0};
+  });
+  const indice = new TextEncoder().encode(JSON.stringify({formato, salidas}));
+  comprobar(indice.length <= limiteIndice && salidas.length);
+  const tamano = new DataView(new ArrayBuffer(4));
+  tamano.setUint32(0, indice.length);
+  const url = URL.createObjectURL(new Blob([tamano, indice, ...fotos], {type:"application/octet-stream"}));
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.download = "Diario-Ollada-" + new Date().toISOString().slice(0,10) + ".ollada";
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+export async function restaurarCopia(archivo) {
+  const longitud = new DataView(await archivo.slice(0,4).arrayBuffer()).getUint32(0);
+  let inicio = 4 + longitud;
+  comprobar(longitud > 0 && longitud <= limiteIndice && inicio <= archivo.size);
+  const copia = JSON.parse(await archivo.slice(4,inicio).text());
+  comprobar(copia.formato === formato && Array.isArray(copia.salidas) && copia.salidas.length);
+  const existentes = new Set((await listar()).map(s => s.id));
+  const leidas = new Set();
+  const nuevas = [];
+  for (const s of copia.salidas) {
+    const fila = validar(s);
+    comprobar(!leidas.has(fila.id));
+    leidas.add(fila.id);
+    comprobar(Number.isSafeInteger(s.bytes) && s.bytes >= 0 && s.bytes <= 25*1024*1024 &&
+      fila.foto === (s.bytes > 0) && inicio + s.bytes <= archivo.size);
+    const imagen = archivo.slice(inicio, inicio + s.bytes, "image/jpeg");
+    inicio += s.bytes;
+    if (existentes.has(fila.id)) continue;
+    if (fila.foto) {
+      const datos = await prepararFoto(imagen);
+      fila.miniatura = datos.miniatura;
+      nuevas.push({fila, foto:imagen});
+    } else nuevas.push({fila});
+  }
+  comprobar(inicio === archivo.size);
+  if (nuevas.length) await incorporar(nuevas);
+  return nuevas.length;
+}
