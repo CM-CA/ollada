@@ -1,13 +1,6 @@
-/* La cabecera: el cielo, la escena que se funde al cambiar de cielo, el título, el estado y la pastilla del lugar. */
-/* La cabecera: un cielo (imagen) con el título, la hora de la previsión y el lugar encima. Todo lo que se lee es texto blanco
-   con sombra: el cielo es solo adorno y la imagen no cambia de color aunque el navegador oscurezca la web. */
+/* Cabecera de Planificar */
 .cabecera { position: relative; min-height: 262px; overflow: hidden; color: #fff; background: #2f4a8c; }
 .cabecera .cielo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-/* La escena anterior (cielo y luna) se queda encima del cielo nuevo y se funde; el título y el lugar (z-index 2) van siempre por encima */
-.cabecera .escena-anterior { position: absolute; inset: 0; z-index: 1; pointer-events: none; animation: cielo-se-va .9s ease-in-out forwards; }
-.cabecera .escena-anterior .fondo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-@keyframes cielo-se-va { from { opacity: 1; } to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .cabecera .escena-anterior { display: none; } }
 /* Con la letra muy grande, si el nombre de la app y el lugar no caben juntos, el lugar baja a la línea siguiente (y la cabecera crece) */
 .cabecera .fila { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 26px 16px 0 20px; }
 .cabecera .rotulo { flex: 1 1 0; min-width: min-content; }

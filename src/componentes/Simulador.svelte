@@ -4,6 +4,12 @@
 </script>
 
 <script>
+  import {config} from "../estado/datos.js";
+  import {hoy} from "../estado/hoy.svelte.js";
+  import {cargar} from "../nucleo/perfil.js";
+  import {equipo,txt,factores} from "../nucleo/salida.js";
+  import {focalesDe,rangosDe,anguloHorizontal,encuadreRelativo} from "../nucleo/optica.js";
+  import {encuadre as encuadreEquipo} from "../nucleo/toma.js";
   import { idioma } from "../idioma/index.js";
   import {
     LUCES, INICIO, pasos, veredicto, factorDeLuz, desenfoqueFondo, desenfoqueMovimiento, intensidadGrano,
@@ -18,6 +24,17 @@
   const t = $derived(bloque.textos);
   const uid = "sim" + siguiente++;
 
+  const perfil=hoy.perfil||cargar(config.perfil);
+  const detalle=equipo(perfil);
+  const rangos=rangosDe(perfil,detalle);
+  const inicial=hoy.tomas?.[hoy.pestana]?encuadreEquipo(perfil,detalle,hoy.pestana,hoy.tomas[hoy.pestana])?.focal:null;
+  const focales=rangos.length?focalesDe(perfil,detalle):[];
+  if(inicial && !focales.includes(inicial)) focales.push(inicial);
+  focales.sort((a,b)=>a-b);
+  const referencia=inicial??focales[0]??18;
+  let focal=$state(referencia);
+  const encuadre=$derived(focales.length?encuadreRelativo(focal,focales[0]).join(' '):'0 0 360 200');
+  const angulo=$derived(anguloHorizontal(focal,detalle.sensor));
   let luz = $state(INICIO.luz);
   let apertura = $state(INICIO.apertura);
   let tiempo = $state(INICIO.tiempo);
@@ -46,13 +63,22 @@
   const grano = $derived(intensidadGrano(iso));
 
   const poner = (id, v) => { if (id === "apertura") apertura = v; else if (id === "tiempo") tiempo = v; else iso = v; };
-  function reiniciar() { luz = INICIO.luz; apertura = INICIO.apertura; tiempo = INICIO.tiempo; iso = INICIO.iso; }
-  const HAY_CAMBIOS = $derived(luz !== INICIO.luz || apertura !== INICIO.apertura || tiempo !== INICIO.tiempo || iso !== INICIO.iso);
+  function reiniciar() { luz = INICIO.luz; apertura = INICIO.apertura; tiempo = INICIO.tiempo; iso = INICIO.iso; focal=referencia; }
+  const HAY_CAMBIOS = $derived(luz !== INICIO.luz || apertura !== INICIO.apertura || tiempo !== INICIO.tiempo || iso !== INICIO.iso || (focales.length && focal!==referencia));
 </script>
 
 <div class="simulador">
+  {#if focales.length}
+    <div class="sim-focal">
+      <label>{txt("Encuadre con tus objetivos","Framing with your lenses")}
+        <select bind:value={focal}>{#each focales as v}<option value={v}>{v} mm</option>{/each}</select>
+      </label>
+      <p>{txt("Equivalente","Equivalent")}: {Math.round(focal*factores[detalle.sensor])} mm · {txt("Ángulo horizontal aprox.","Approx. horizontal angle")}: {angulo?.toFixed(1)}°</p>
+      <small>{txt("El dibujo se amplía respecto a tu focal más corta; el ejercicio de exposición no cambia.","The drawing zooms relative to your shortest focal length; the exposure exercise stays the same.")}</small>
+    </div>
+  {/if}
   <div class="sim-escena" role="img" aria-label={bloque.alt}>
-    <svg viewBox="0 0 360 200" aria-hidden="true" focusable="false">
+    <svg viewBox={encuadre} aria-hidden="true" focusable="false">
       <defs>
         <filter id="{uid}-brillo" x="0" y="0" width="360" height="200" filterUnits="userSpaceOnUse">
           <feComponentTransfer>
@@ -130,3 +156,11 @@
 
   <button type="button" class="sim-reiniciar" onclick={reiniciar} disabled={!HAY_CAMBIOS}>{t.reiniciar}</button>
 </div>
+
+<style>
+.sim-focal{margin:8px 0 12px}
+.sim-focal label{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:650}
+.sim-focal select{min-height:44px;min-width:100px;border-radius:8px;background:var(--tarjeta);color:var(--texto)}
+.sim-focal p{margin:8px 0}
+.sim-focal small{color:var(--suave);display:block}
+</style>

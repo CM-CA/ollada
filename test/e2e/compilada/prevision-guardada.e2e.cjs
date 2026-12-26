@@ -26,7 +26,7 @@ const conGuardada = (p, { cuando, lat = VIGO.latitude, lon = VIGO.longitude, dat
 
 ejecutar("prevision-guardada", async ({ b, base }) => {
   titulo("con conexión: se pide, se enseña y se guarda para la próxima vez");
-  let { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR });
+  let { ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR });
   await p.goto(base); await p.waitForSelector(".veredicto");
   const veredictoOnline = await texto(p, ".veredicto");
   ok(await p.locator(aviso).count() === 0, "sin aviso");
@@ -65,7 +65,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await ctx.close();
 
   titulo("la conexión vuelve sola: la app se actualiza sin tocar nada");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await conGuardada(p, { cuando: "2026-11-19T11:30:00+01:00" });
   await p.route(A, sinRed);
   await p.goto(base); await p.waitForSelector(aviso);
@@ -83,7 +83,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await ctx.close();
 
   titulo("un guardado de ayer lo dice con claridad");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await conGuardada(p, { cuando: "2026-11-18T20:10:00+01:00" });
   await p.route(A, sinRed);
   await p.goto(base); await p.waitForSelector(aviso);
@@ -91,7 +91,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await ctx.close();
 
   titulo("el servicio de previsión caído (HTTP 500) se trata igual que no tener red");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await conGuardada(p, { cuando: "2026-11-19T14:00:00+01:00" });
   await p.route(A, caido);
   await p.goto(base); await p.waitForSelector(aviso);
@@ -99,7 +99,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   await ctx.close();
 
   titulo("sin nada guardado: se explica el fallo y no se enseña nada inventado");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await p.route(A, caido);
   await p.goto(base); await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.getElementById("estado").innerText));
   ok(/HTTP 500/.test(await texto(p, "#estado")) && /ha fallado/.test(await texto(p, "#estado")), "estado: " + await texto(p, "#estado"));
@@ -113,7 +113,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
     ["sin horas", { cuando: "2026-11-19T14:00:00+01:00", datos: { timezone: "Europe/Madrid" } }]
   ];
   for (const [nombre, caso] of casos) {
-    ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+    ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
     await conGuardada(p, caso);
     await p.route(A, sinRed);
     await p.goto(base); await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.getElementById("estado").innerText));
@@ -123,7 +123,7 @@ ejecutar("prevision-guardada", async ({ b, base }) => {
   }
 
   titulo("una consulta lenta no pisa a otra más reciente (cambio de lugar mientras carga)");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   let soltar; const liberada = new Promise((r) => { soltar = r; });
   let n = 0;
   await p.route(A, async (r) => {

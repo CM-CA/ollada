@@ -1,4 +1,4 @@
-// La pantalla Aprender: la barra de abajo (Hoy | Aprender), la ruta de lecciones en tres niveles y cada lección. Se comprueba que la barra no tapa
+// La pantalla Aprender: la barra de abajo (cinco secciones), la ruta de lecciones en tres niveles y cada lección. Se comprueba que la barra no tapa
 // el final de Hoy, que se llega a las lecciones y se vuelve (también con el botón «atrás»), que Hoy conserva su estado al volver (sin pedir la
 // previsión otra vez), que una lección que no existe lo dice, que «Siguiente» lleva por la ruta y que todo se ve bien en 320, 360 y 390 px, en
 // claro y oscuro, con letra normal y ancha.
@@ -38,8 +38,9 @@ ejecutar("aprender", async ({ b, base }) => {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     const enlaces = await p.evaluate(() => [...document.querySelectorAll("nav.nav-inferior a")].map((a) => ({ texto: a.textContent.trim(), href: a.getAttribute("href") })));
-    ok(enlaces.length === 2 && enlaces[0].texto === "Hoy" && enlaces[0].href === "#/hoy" && enlaces[1].texto === "Aprender" && enlaces[1].href === "#/aprender", "dos enlaces: Hoy y Aprender (" + JSON.stringify(enlaces) + ")");
-    ok((await activo(p)).join() === "Hoy", "Hoy es el activo (" + (await activo(p)) + ")");
+    ok(enlaces.map(a => a.href).join() === "#/hoy,#/mapa,#/equipo,#/herramientas,#/aprender" && enlaces.map(a => a.texto).join() === "Planificar,Mapa,Equipo,Herramientas,Aprender", "cinco secciones en orden");
+    ok((await activo(p)).join() === "Planificar", "Hoy es el activo (" + (await activo(p)) + ")");
+    await p.click(".informacion summary");
     await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const r = await p.evaluate(() => ({ pie: document.querySelector(".pie").getBoundingClientRect().bottom, barra: document.querySelector("nav.nav-inferior").getBoundingClientRect().top }));
     ok(r.pie <= r.barra + 0.5, "al llegar al final, el pie queda por encima de la barra (" + Math.round(r.pie) + " y " + Math.round(r.barra) + ")");
@@ -55,6 +56,9 @@ ejecutar("aprender", async ({ b, base }) => {
     await p.click("nav.nav-inferior a[href='#/aprender']");
     await esperarAprender(p);
     ok(await hash(p) === "#/aprender", "la dirección es #/aprender (" + await hash(p) + ")");
+    ok(await p.locator("details.nivel[open]").count() === 0, "niveles plegados inicialmente");
+    const inicio = await p.evaluate(() => [document.activeElement.tagName, window.scrollY]);
+    await p.click("details.nivel[data-nivel=defiendo] summary");
     const l = await p.evaluate(() => ({
       h1: document.querySelector("h1").textContent.trim(),
       niveles: [...document.querySelectorAll("details.nivel")].map((d) => ({
@@ -74,12 +78,12 @@ ejecutar("aprender", async ({ b, base }) => {
     ok(l.niveles.map((n) => n.abierto).join() === "false,true,false", "solo va abierto el nivel del perfil, Medio (" + l.niveles.map((n) => n.abierto).join() + ")");
     ok(l.niveles.filter((n) => n.tuyo).map((n) => n.id).join() === "defiendo", "«Tu nivel» solo en el suyo");
     // Con cámara no salen las del móvil (El móvil y El modo Pro del móvil): 5, 11 y 10 lecciones, y cada contador empieza en 0
-    ok(l.niveles.map((n) => n.filas).join() === "5,11,12", "con cámara, 5, 11 y 12 lecciones (" + l.niveles.map((n) => n.filas).join() + ")");
-    ok(l.niveles.map((n) => n.progreso).join("|") === "0 de 5 vistas|0 de 11 vistas|0 de 12 vistas", "los contadores: " + l.niveles.map((n) => n.progreso).join(" | "));
+    ok(l.niveles.map((n) => n.filas).join() === "5,12,12", "con cámara, 5, 12 y 12 lecciones (" + l.niveles.map((n) => n.filas).join() + ")");
+    ok(l.niveles.map((n) => n.progreso).join("|") === "0 de 5 vistas|0 de 12 vistas|0 de 12 vistas", "los contadores: " + l.niveles.map((n) => n.progreso).join(" | "));
     ok(l.visibles.join() === INDICE.niveles[1].lecciones.join(), "solo se ven las del nivel abierto (" + l.visibles.length + ")");
     ok(l.primera.href === "#/aprender/la-rueda-de-modos" && l.primera.t === TITULOS["la-rueda-de-modos"] && l.primera.min === LECCIONES["la-rueda-de-modos"].minutos + "\u00a0min" && l.primera.r.length > 0, "la primera fila del nivel abierto: " + JSON.stringify(l.primera));
     ok(l.sinGrupos, "ya no hay «Empieza aquí» ni grupos por temas");
-    ok(l.foco === "H1" && l.scroll === 0, "el foco va al título y la ventana está arriba (" + l.foco + ", " + l.scroll + ")");
+    ok(inicio[0] === "H1" && inicio[1] === 0, "el foco va al título y la ventana está arriba (" + l.foco + ", " + l.scroll + ")");
     ok((await activo(p)).join() === "Aprender", "Aprender pasa a ser el activo (" + (await activo(p)) + ")");
     // Tocar un nivel plegado lo abre y enseña sus lecciones
     await p.click("details.nivel[data-nivel='controlo'] > summary");
@@ -94,6 +98,7 @@ ejecutar("aprender", async ({ b, base }) => {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     await p.click("nav.nav-inferior a[href='#/aprender']"); await esperarAprender(p);
+    await p.click("details.nivel[data-nivel=defiendo] summary");
     await p.click("details.nivel[open] ol.lecciones li a");
     await p.waitForSelector(".leccion-meta");
     ok(await hash(p) === "#/aprender/la-rueda-de-modos", "la dirección es la de la lección (" + await hash(p) + ")");
@@ -164,7 +169,7 @@ ejecutar("aprender", async ({ b, base }) => {
   }
 
   titulo("G: el dibujo de la lección se pinta en la página, tiene texto alternativo y toma los colores del tema");
-  for (const [esquema, tema, tinta, fondo] of [["light", "claro", "rgb(31, 39, 64)", "rgb(255, 255, 255)"], ["dark", "oscuro", "rgb(236, 235, 245)", "rgb(24, 33, 58)"]]) {
+  for (const [esquema, tema, tinta, fondo] of [["light", "claro", "rgb(246, 246, 251)", "rgb(22, 30, 46)"], ["dark", "oscuro", "rgb(246, 246, 251)", "rgb(22, 30, 46)"]]) {
     const { ctx, p } = await nuevaPagina(b, { colorScheme: esquema, perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/aprender/la-rueda-de-modos"); await p.waitForSelector("figure.dibujo svg");
     const d = await p.evaluate(() => {
@@ -231,7 +236,17 @@ ejecutar("aprender", async ({ b, base }) => {
     for (const id of IDS) {
       await p.goto(base + "#/aprender"); await esperarAprender(p);
       await tocarLeccion(p, id);
-      await p.waitForSelector(".leccion-meta"); await p.waitForSelector("figure.dibujo svg, figure.foto img", { state: "attached" });
+      await p.waitForSelector(".leccion-meta");
+      if (id === "filtros-nd") {
+        const calcular = p.locator("a.primaria[href='#/herramientas/nd']");
+        ok(await calcular.isVisible() && (await calcular.innerText()).includes("ND"), "enlace a la calculadora ND");
+        ok((await p.innerText("h1")) === TITULOS[id] && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "lección ND en 320 px");
+        await calcular.click();
+        await p.waitForSelector("output");
+        ok((await p.innerText("output")).includes("8,192"), "la lección abre la herramienta de exposición ND");
+        continue;
+      }
+      await p.waitForSelector("figure.dibujo svg, figure.foto img", { state: "attached" });
       // La imagen principal es la primera figura: un dibujo (su svg y su nombre accesible) o, en las de PRO, una foto (su img y su alt)
       const r = await p.evaluate(() => {
         const f = document.querySelector("figure.dibujo, figure.foto"), dibujo = f.classList.contains("dibujo");
@@ -278,7 +293,7 @@ ejecutar("aprender", async ({ b, base }) => {
       const SOL = "atardecer-y-amanecer", LUNA = "fotografiar-la-luna";
       const a = await enlaceDe(p, "atardecer");
       ok(a && a.href === "#/aprender/" + SOL && a.texto.includes("Aprende por qué estos ajustes") && a.texto.includes(TITULOS[SOL] + " · " + LECCIONES[SOL].minutos + " min"), "Atardecer con cámara: el enlace a «" + TITULOS[SOL] + "» (" + JSON.stringify(a) + ")");
-      const orden = await p.evaluate(() => { const l = document.querySelector("#receta a.aprende-por-que"), ol = document.querySelector("#receta ol"); return !!(ol.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); });
+      const orden = await p.evaluate(() => { const l = document.querySelector("#receta a.aprende-por-que"), ol = document.querySelector("#receta .toma"); return !!(ol.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); });
       ok(orden, "va después de los pasos");
       const luna = await enlaceDe(p, "luna");
       ok(luna && luna.href === "#/aprender/" + LUNA && luna.texto.includes(TITULOS[LUNA] + " · " + LECCIONES[LUNA].minutos + " min"), "Noche con trípode «a veces» (hoy sin él): el enlace a «" + TITULOS[LUNA] + "» (" + JSON.stringify(luna) + ")");
@@ -350,12 +365,12 @@ ejecutar("aprender", async ({ b, base }) => {
       etiqueta: (document.querySelector("nav.indice-leccion") || { getAttribute: () => "" }).getAttribute("aria-label"),
       botones: [...document.querySelectorAll("nav.indice-leccion button")].map((x) => x.textContent.trim()),
       subtitulos: [...document.querySelectorAll("h2.bloque-subtitulo")].map((h) => h.textContent.trim()),
-      trasLaMeta: !!document.querySelector(".apr-meta + nav.indice-leccion"),
+      trasLaMeta: !!document.querySelector(".fotoTitulo:has(.apr-meta) ~ nav.indice-leccion"),
       bajo: Math.min(...[...document.querySelectorAll("nav.indice-leccion button")].map((x) => x.getBoundingClientRect().height))
     }));
     ok(l.navs === 1 && l.etiqueta === "En esta lección", "hay un índice, con su nombre accesible (" + l.navs + ", «" + l.etiqueta + "»)");
     ok(l.botones.length >= 5 && l.botones.join("|") === l.subtitulos.join("|"), "un botón por cada subtítulo, en su orden: " + l.botones.join(" | "));
-    ok(l.trasLaMeta, "va justo después de los minutos, antes del primer bloque");
+    ok(l.trasLaMeta, "va después de la portada con los minutos");
     ok(l.bajo >= 44, "cada botón se toca bien (" + Math.round(l.bajo) + " px de alto)");
     const ultimo = l.botones.length - 1;
     await p.locator("nav.indice-leccion button").nth(ultimo).click();
@@ -425,11 +440,13 @@ ejecutar("aprender", async ({ b, base }) => {
   for (const esquema of ["light", "dark"]) {
     for (const [nombreLetra, css] of [["la del sistema", null], ["una letra ancha", LETRA_ANCHA]]) {
       for (const ancho of [320, 360, 390]) {
+        const { ctx, p } = await nuevaPagina(b, { viewport: { width: ancho, height: 900 }, colorScheme: esquema, perfil: PERFIL, lugar: LUGAR });
         for (const destino of ["#/hoy", "#/aprender", ...IDS.map((id) => "#/aprender/" + id)]) {
-          const { ctx, p } = await nuevaPagina(b, { viewport: { width: ancho, height: 900 }, colorScheme: esquema, perfil: PERFIL, lugar: LUGAR });
           await p.goto(base + destino);
-          await p.waitForSelector(destino === "#/hoy" ? ".veredicto" : destino === "#/aprender" ? "details.nivel > summary" : ".leccion-meta");
-          if (css) await p.addStyleTag({ content: css });
+          if (destino.startsWith("#/aprender/")) {
+            await p.waitForFunction(t => document.querySelector("h1.apr-titulo")?.textContent === t, TITULOS[destino.split("/").pop()]);
+          } else await p.waitForSelector(destino === "#/hoy" ? ".veredicto" : "details.nivel > summary");
+          if (css && destino === "#/hoy") await p.addStyleTag({ content: css });
           const r = await p.evaluate(() => {
             const borde = document.documentElement.clientWidth, main = document.querySelector("main");
             const fuera = [...main.querySelectorAll("*")].filter((e) => { const x = e.getBoundingClientRect(); return x.width > 0 && x.right > borde + 0.5; }).length;
@@ -438,11 +455,11 @@ ejecutar("aprender", async ({ b, base }) => {
               barra: [...document.querySelectorAll("nav.nav-inferior a")].map((a) => a.getBoundingClientRect().height)
             };
           });
-          ok(r.pagina <= 0 && r.fuera === 0 && r.barra.length === 2 && r.barra.every((h) => h >= 44),
+          ok(r.pagina <= 0 && r.fuera === 0 && r.barra.length === 5 && r.barra.every((h) => h >= 44),
             esquema + ", " + nombreLetra + ", " + ancho + " px, " + destino + (r.pagina > 0 ? " (desborda " + r.pagina + ")" : "") + (r.fuera ? " (" + r.fuera + " elementos se salen)" : "") + (r.barra.every((h) => h >= 44) ? "" : " (barra baja: " + r.barra + ")"));
           ok(p.errores.length === 0, "  sin errores: " + p.errores.join(";"));
-          await ctx.close();
         }
+        await ctx.close();
       }
     }
   }

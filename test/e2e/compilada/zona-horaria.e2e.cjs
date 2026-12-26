@@ -11,7 +11,7 @@ const texto = async (p, sel) => (await p.locator(sel).first().innerText()).repla
 async function verHoy(b, base, zona) {
   const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR, zona });
   await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
-  const r = { estado: await texto(p, "#estado"), luz: await texto(p, ".luz-de-hoy .horas"), dias: await texto(p, ".dias"), cielo: await p.locator("header.cabecera img.cielo").first().getAttribute("src") };
+  const r = { estado: await texto(p, "#estado"), luz: await texto(p, ".luz-de-hoy .horas"), dias: await texto(p, ".dias"), cielo: await p.locator("header.cabecera").getAttribute("data-cielo") };
   await p.locator("[role=tab]").last().click(); await p.waitForSelector("dl.sale");
   r.luna = await texto(p, "dl.sale");
   r.noche = await texto(p, "#panel");

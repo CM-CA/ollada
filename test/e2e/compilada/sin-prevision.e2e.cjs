@@ -13,7 +13,7 @@ const esperarEstado = (p, re) => p.waitForFunction((fuente) => new RegExp(fuente
 
 ejecutar("sin-prevision", async ({ b, base }) => {
   titulo("primera visita sin red: motivo en palabras, sol y luna, y reintentar");
-  let { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR });
+  let { ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR });
   await p.route(API, (r) => r.abort("internetdisconnected"));
   await p.goto(base + "#/hoy");
   await esperarEstado(p, /no hay conexión/);
@@ -23,7 +23,7 @@ ejecutar("sin-prevision", async ({ b, base }) => {
   const bloque = await texto(p, BLOQUE);
   // El 19 de noviembre de 2026 en Vigo: amanecer hacia las 8:3x y puesta a las 18:10 (la misma que da el panel con previsión)
   ok(/Amanecer 08:3\d/.test(bloque), "da el amanecer: " + bloque);
-  ok(/Puesta 18:10/.test(bloque), "da la puesta, la misma que con previsión: " + bloque);
+  ok(/Puesta de sol 18:10/.test(bloque), "da la puesta, la misma que con previsión: " + bloque);
   ok(/Hora dorada \d\d:\d\d/.test(bloque) && /hora azul \d\d:\d\d/i.test(bloque), "y la hora dorada y la azul");
   ok(/Gibosa creciente/.test(bloque) && /iluminada/.test(bloque), "da la fase de la luna: " + bloque);
   ok(/Sale \d\d:\d\d/.test(bloque) && /Se pone \d\d:\d\d/.test(bloque), "y cuándo sale y se pone");
@@ -41,7 +41,7 @@ ejecutar("sin-prevision", async ({ b, base }) => {
   await ctx.close();
 
   titulo("el servicio responde con un error: se dice cuál");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await p.route(API, (r) => r.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, body: "fallo" }));
   await p.goto(base + "#/hoy");
   await esperarEstado(p, /ha fallado/);
@@ -50,7 +50,7 @@ ejecutar("sin-prevision", async ({ b, base }) => {
   await ctx.close();
 
   titulo("el servicio no contesta: a los 15 s se abandona y se explica");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await p.route(API, () => { /* no contesta nunca */ });
   await p.goto(base + "#/hoy");
   await p.clock.runFor(10000);
@@ -61,7 +61,7 @@ ejecutar("sin-prevision", async ({ b, base }) => {
   await ctx.close();
 
   titulo("en inglés");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR, locale: "en-US" }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, locale: "en-US" }));
   await p.route(API, (r) => r.abort("internetdisconnected"));
   await p.goto(base + "#/hoy");
   await esperarEstado(p, /no connection/);

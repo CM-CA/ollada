@@ -1,5 +1,6 @@
 <script>
   import { instalacion, instalar, comoApp } from "../estado/instalacion.svelte.js";
+  import { version } from "../estado/version.svelte.js";
   import { t } from "../idioma/index.js";
 </script>
 
@@ -16,4 +17,6 @@
   {:else}
     <p>{t("instalacion.manual")}</p>
   {/if}
+  <p class="instalar-estado" role="status">{version.sinConexion === "lista" ? t("instalacion.lista") : version.sinConexion === "noDisponible" ? t("instalacion.noDisponible") : t("instalacion.preparando")}</p>
+  <p>{t("instalacion.sinRed")}</p>
 </details>

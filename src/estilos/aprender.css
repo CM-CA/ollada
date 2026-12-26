@@ -1,8 +1,15 @@
-/* La barra de abajo (Hoy | Aprender) y la pantalla Aprender con sus lecciones. */
-/* Barra de abajo (Hoy | Aprender) y pantalla Aprender. Texto y bordes del color del texto: el navegador del móvil puede oscurecer fondos y bordes. */
+/* La barra de abajo (cinco secciones) y la pantalla Aprender con sus lecciones. */
+/* Barra de abajo (cinco secciones) y pantalla Aprender. Texto y bordes del color del texto: el navegador del móvil puede oscurecer fondos y bordes. */
 .nav-inferior { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: var(--tarjeta); border-top: 1px solid var(--borde); padding-bottom: env(safe-area-inset-bottom); }
-.nav-inferior a { flex: 1; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--suave); font: 600 0.8125rem/1.2 var(--cuerpo); text-decoration: none; }
-.nav-inferior a[aria-current="page"] { color: var(--texto); font-weight: 800; box-shadow: inset 0 3px 0 var(--texto); }
+.nav-inferior a { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; text-align:center; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--suave); font: 600 0.8125rem/1.2 var(--cuerpo); text-decoration: none; }
+.nav-inferior a[aria-current="page"] { color: var(--texto); font-weight: 800; background:var(--gris-fondo); box-shadow: inset 0 3px 0 var(--violeta); }
+.nav-inferior a:nth-child(4) { flex-grow:1.55 }
+@media (max-width: 410px) {
+  .nav-inferior a { font-size:.72rem }
+  .nav-inferior a:nth-child(4) { flex-grow:1.8 }
+  .nav-inferior a:last-child { flex-grow:1.2 }
+}
+main { padding-bottom:calc(6rem + env(safe-area-inset-bottom)) }
 .apr-titulo { margin: 0 0 4px; font: 400 1.875rem/1.15 var(--display); overflow-wrap: anywhere; } /* con la letra muy grande, una palabra larga del título («Composición», «arquitectura») se parte antes que salirse */
 .apr-titulo:focus { outline: none; }
 .apr-meta { margin: 0 0 18px; color: var(--suave); font-size: 0.9375rem; }

@@ -155,3 +155,9 @@ prueba("resultados de la búsqueda: solo nombres de texto, coordenadas reales, t
   assert.equal(L.resultadosDesdeRespuesta({ results: mil }).length, 10);
   ["texto", 5, { length: 1e9, 0: { name: "x" } }, null, true].forEach((x) => assert.deepEqual(L.resultadosDesdeRespuesta({ results: x }), [], "results = " + JSON.stringify(x)));
 });
+
+prueba("el mismo nombre breve en el mapa y en el plan, incluidos alias con comas", () => {
+  assert.equal(L.nombreVisible("Vigo, Comunidad Autónoma de Galicia, España"), "Vigo, Galicia");
+  assert.equal(L.nombreVisible("O Castro, muralla, oeste"), "O Castro, muralla, oeste");
+  assert.equal(L.nombreVisible("42.23, -8.72"), "42.23, -8.72");
+});

@@ -3,7 +3,8 @@
  */
 import { config, S } from "../datos.js";
 import * as Guardada from "../../nucleo/previsionGuardada.js";
-import { hm, otraHora } from "../../nucleo/formato.js";
+import { hm, otraHora, fechaEnZona } from "../../nucleo/formato.js";
+import { indiceDeFecha } from "../../nucleo/comparacion.js";
 import { prepararVista } from "../../nucleo/dias.js";
 import { pedirPrevision } from "../../proveedores/open-meteo.js";
 import { motivoDelFallo } from "../../nucleo/falloPrevision.js";
@@ -20,13 +21,18 @@ function claveYLugar(tipo, datos, instante) {
   return lugar ? [CLAVES_ESTADO[tipo][1], { lugar }] : [CLAVES_ESTADO[tipo][0], {}];
 }
 
+let controlActual = null;
+let fechaElegida = null;
+const fechaActiva = () => hoy.listas?.[hoy.pestana]?.[hoy.indice]?.fecha;
 let consulta = 0;      // para descartar la respuesta de una consulta si mientras tanto se pidió otra (otro lugar, reintento)
 let ultima = null;     // última previsión recibida en esta sesión: { lat, lon, datos, guardadaEn }
 let mostrada = null;   // cuándo se recibió la previsión que se está viendo
 
 // Pone en pantalla una previsión (la recién recibida o la guardada). Lanza un error si los datos no se pueden leer.
 function mostrar(datos, lat, lon) {
+  const fecha = fechaActiva() ?? fechaElegida;
   const v = prepararVista({ config, S, datos, lat, lon, ahora: Date.now(), pestanaElegida: hoy.pestanaElegida, pestana: hoy.pestana });
+  if (v.pestana === hoy.pestana) v.indice = indiceDeFecha(v.listas[v.pestana], fecha, v.indice);
   hoy.prev = v.prev; hoy.lat = lat; hoy.lon = lon; hoy.ahora = v.ahora;
   hoy.listas = v.listas; hoy.pestana = v.pestana; hoy.indice = v.indice;
   return v;
@@ -35,12 +41,22 @@ function mostrar(datos, lat, lon) {
 // `conservarVista`: al reintentar, lo que ya se ve se queda mientras se consulta
 export async function consultar(lat, lon, { conservarVista = false } = {}) {
   const mia = ++consulta;
+  // Conservar la elección al buscar otro lugar, incluso si se cancela una petición intermedia.
+  if(hoy.listas) fechaElegida = hoy.pestanaElegida ? fechaActiva() : null;
+  controlActual?.abort();
+  const control = new AbortController();
+  controlActual = control;
   hoy.consultando = true;
   hoy.estado = t("estado.consultando");
-  if (!conservarVista) { hoy.vistaLista = false; hoy.sinPrevision = null; }
+  if (!conservarVista) { hoy.vistaLista = false; hoy.listas = null; hoy.prev = null; hoy.sinConexion = null; hoy.sinPrevision = null; }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    hoy.consultando = false;
+    sinPrevisionNueva(lat, lon, { motivo: "sinRed" });
+    return;
+  }
   let datos;
   try {
-    datos = await pedirPrevision(lat, lon);
+    datos = await pedirPrevision(lat, lon, control.signal);
   } catch (e) {
     if (mia !== consulta) return;
     hoy.consultando = false;
@@ -73,14 +89,19 @@ function sinPrevisionNueva(lat, lon, fallo) {
   try {
     if (!guardada) throw new Error("sin previsión guardada");
     const yaSeVe = mostrada === guardada.guardadaEn && hoy.lat === lat && hoy.lon === lon && hoy.listas;
-    if (!yaSeVe) { mostrar(guardada.datos, lat, lon); mostrada = guardada.guardadaEn; }
+    const mismoDia = yaSeVe && fechaEnZona(hoy.ahora, guardada.datos.timezone) === fechaEnZona(ahora, guardada.datos.timezone);
+    mostrar(guardada.datos, lat, lon);
+    mostrada = guardada.guardadaEn;
     hoy.sinConexion = Guardada.cuando(guardada.guardadaEn, ahora, guardada.datos.timezone);
     hoy.sinPrevision = null;
     const [clave, extra] = claveYLugar("guardada", guardada.datos, ahora);
     hoy.estado = t(clave, { cuando: hoy.sinConexion.cuando, ...extra });
-    if (!yaSeVe) repintar(); else hoy.vistaLista = true;
+    if (!mismoDia) repintar(); else hoy.vistaLista = true;
   } catch (e) {
     hoy.sinConexion = null;
+    hoy.vistaLista = false;
+    hoy.listas = null;
+    hoy.prev = null;
     hoy.sinPrevision = fallo;
     hoy.estado = t(CLAVES_FALLO[fallo.motivo] || CLAVES_FALLO.sinRed, { codigo: fallo.codigo });
   }

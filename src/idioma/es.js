@@ -8,14 +8,18 @@ export default {
   "app.nombre": "Ollada",
   "app.descripcion": "Te dice si merece la pena salir a fotografiar el atardecer o la luna, cuándo, hacia dónde mirar y qué ajustes usar.",
   "app.noEncuentro": "No encuentro esa pantalla",
-  "app.volverAHoy": "Volver a Hoy",
+  "app.volverAHoy": "Volver a Planificar",
   "nav.secciones": "Secciones",
-  "nav.hoy": "Hoy",
+  "nav.hoy": "Planificar",
+  "nav.mapa": "Mapa",
+  "nav.equipo": "Equipo",
+  "nav.herramientas": "Herramientas",
+  "equipo.titulo": "Mi equipo",
+  "equipo.editar": "Configurar equipo paso a paso",
 
   // El asistente del equipo
   "asistente.pregunta": "Pregunta {n} de {total}",
   "asistente.atras": "← Atrás",
-  "asistente.saltar": "Saltar",
   "asistente.siguiente": "Siguiente",
 
   // Avisos
@@ -84,8 +88,7 @@ export default {
   "dias.sinPrevision": "sin previsión todavía",
   "pestanas.etiqueta": "Qué fotografiar",
   "panel.sinPrevision": "No hay previsión disponible para estos días.",
-  "panel.verDatos": "Ver los datos de la previsión",
-  "panel.quePesa": "Qué pesa en la nota",
+  "panel.quePesa": "Detalle de la previsión",
   // Lo que oye el lector de pantalla al cambiar de pestaña o de día (src/nucleo/avisoPanel.js)
   "aviso.panel": "{genero}, {dia}: {veredicto}.",
   "aviso.panelConDato": "{genero}, {dia}: {veredicto}. {dato}.",
@@ -96,8 +99,8 @@ export default {
   "luz.deManana": "La luz de mañana",
   "luz.del": ({ dia }) => "La luz del " + dia.toLowerCase(),
   "luz.horaDorada": "Hora dorada",
-  "luz.puesta": "Puesta",
-  "luz.horaAzul": "Hora azul",
+  "luz.puesta": "Puesta de sol",
+  "luz.horaAzul": "Fin hora azul",
 
   // El panel del atardecer
   "puntos.sinPrevision": "No hay previsión para esa hora todavía.",
@@ -105,12 +108,11 @@ export default {
   "puntos.factor": "Factor",
   "puntos.queSignifica": "Qué significa",
   "puntos.puntos": "Puntos",
-  "puntos.total": "Total",
   "puntos.capasNubes": "Capas de nubes",
   "puntos.horasAnalizadas": "Horas analizadas",
 
   // El panel de la luna
-  "nocturno.nota": "Mejor hora: {hora} · nubes {nubes}",
+  "nocturno.nota": "Mejor hora · {hora}",
   "nocturno.noche": "Noche del {fecha}",
   "nocturno.nocheEnCurso": "Noche en curso del {fecha}",
   "nocturno.iluminadaCreciente": "{pct} iluminada, creciendo",
@@ -141,7 +143,6 @@ export default {
   "receta.cuentame": "Cuéntame tu equipo para ver la receta de esta salida.",
   "receta.configurar": "Configurar mi equipo",
   "receta.ver": "Ver receta · {titulo}",
-  "receta.explicadaPara": "Explicada para {nivel}",
   "receta.editar": "Editar mi equipo",
 
   // Instalar la app
@@ -150,7 +151,11 @@ export default {
   "instalacion.recien": "Listo, ya está instalada. Ábrela desde su icono en la pantalla de inicio.",
   "instalacion.permite": "Tu navegador permite instalarla ahora.",
   "instalacion.instalar": "Instalar la app",
-  "instalacion.manual": "Si tu navegador no te ofrece instalarla, búscalo en su menú (⋮ o ≡): «Instalar aplicación», «Añadir a pantalla de inicio» o «Añadir página a» y luego «Pantalla de inicio». Con la app instalada y guardada en el dispositivo, abre sin conexión y enseña la última previsión.",
+  "instalacion.manual": "Si tu navegador no te ofrece instalarla, en Android abre el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone o iPad, abre Ollada en Safari y pulsa Compartir → Añadir a pantalla de inicio.",
+  "instalacion.preparando": "Preparando el uso sin conexión. Mantén Ollada abierta unos instantes con internet.",
+  "instalacion.lista": "✓ Preparada para abrirse sin conexión en este navegador.",
+  "instalacion.noDisponible": "El uso sin conexión aún no está disponible en este navegador. Comprueba la conexión y vuelve a abrir Ollada.",
+  "instalacion.sinRed": "Sin internet puedes consultar tu equipo, herramientas, lecciones y cálculos del sol y la luna. Se muestra la última previsión si sigue siendo válida. Los mapas, las mareas y las previsiones nuevas necesitan internet.",
 
   // Reglas y pie de página
   "reglas.titulo": "Cómo se calcula",
@@ -179,11 +184,11 @@ export default {
   "aviso.uso2": "Salir a fotografiar tiene riesgos (el mar y las mareas, los acantilados, el tráfico, las tormentas, la oscuridad). Decide siempre con tu propio criterio y consulta los avisos oficiales del tiempo. El autor no responde de las decisiones que tomes ni de los daños que de ellas se deriven, en la medida en que la ley lo permita.",
   "aviso.privacidadTitulo": "Privacidad y datos",
   "aviso.priv1": "Ollada no tiene cuentas, publicidad ni analítica, y el autor no recibe ningún dato tuyo.",
-  "aviso.priv2": "Lo que eliges se guarda solo en tu dispositivo: el idioma, tu perfil, el lugar y la última previsión. Desaparece al borrar los datos del sitio en tu navegador.",
+  "aviso.priv2": "Lo que eliges se guarda solo en tu dispositivo: el idioma, tu perfil, los favoritos, el lugar y la última previsión. Desaparece al borrar los datos del sitio en tu navegador.",
   "aviso.priv3": "Tu ubicación (GPS) solo se lee si le das permiso al navegador. El autor no la recibe: se usa para pedir la previsión y el nombre del lugar a los servicios de abajo.",
   "aviso.priv4": "Para funcionar, la app consulta estos servicios, que ven tu dirección IP como cualquier web que visitas:",
-  "aviso.privOpenMeteo": "Open-Meteo (previsión y búsqueda de ciudades): recibe las coordenadas del lugar y el texto que escribes al buscar una ciudad.",
-  "aviso.privOsm": "OpenStreetMap (nombre del lugar): recibe coordenadas redondeadas a unos 100 m y el idioma de la app.",
+  "aviso.privOpenMeteo": "Open-Meteo (previsión, nivel del mar y búsqueda de ciudades): recibe las coordenadas del lugar y el texto que escribes al buscar una ciudad.",
+  "aviso.privOsm": "OpenStreetMap (nombre del lugar y mapa): recibe el área visible del mapa y, para buscar el nombre, coordenadas redondeadas a unos 100 m y el idioma de la app.",
   "aviso.privGithub": "GitHub Pages, donde se publica la app, puede registrar visitas técnicas (como la dirección IP) según su propia política.",
   "aviso.privCondiciones": "Condiciones y privacidad",
   "aviso.dentroTitulo": "Lo que lleva dentro",

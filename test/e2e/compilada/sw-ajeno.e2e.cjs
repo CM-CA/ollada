@@ -14,7 +14,7 @@ const extras = {
   "/otra-web.html": { tipo: "text/html; charset=utf-8", cuerpo: "<!doctype html><title>otra web</title><script>navigator.serviceWorker.register('/sw-otra-web.js', { scope: '/' })</script>" },
   "/sw-otra-web.js": { tipo: "text/javascript; charset=utf-8", cuerpo: "self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));" }
 };
-const conServiceWorker = { permisos: false, serviceWorkers: "allow", lugar: { lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" } };
+const conServiceWorker = { perfil: require("../ayudas.cjs").PERFIL, permisos: false, serviceWorkers: "allow", lugar: { lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" } };
 
 ejecutar("sw-ajeno", async ({ b, base }) => {
   const origen = new URL(base).origin;

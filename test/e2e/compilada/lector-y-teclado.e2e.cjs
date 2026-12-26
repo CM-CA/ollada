@@ -49,7 +49,7 @@ ejecutar("lector-y-teclado", async ({ b, base }) => {
   await p.focus("#tab-atardecer");
   await p.keyboard.press("ArrowRight");
   ok(await elegida(p) === "tab-luna" && await enFoco(p) === "tab-luna[tab]", "→ pasa a Noche y la elige (" + await elegida(p) + ", foco " + await enFoco(p) + ")");
-  ok(await p.getByRole("tabpanel", { name: "Noche" }).count() === 1, "y el panel pasa a llamarse «Noche»");
+  ok(await p.getByRole("tabpanel", { name: "Luna" }).count() === 1, "y el panel pasa a llamarse «Luna»");
   ok(await aviso(p) === "Noche, hoy: poco probable. Mejor hora, las 19:00, con nubes al 83\u00a0%.", "y se anuncia su frase");
   await p.keyboard.press("ArrowRight");
   ok(await elegida(p) === "tab-amanecer" && await enFoco(p) === "tab-amanecer[tab]", "→ desde la última vuelve a la primera (" + await elegida(p) + ")");
@@ -103,7 +103,7 @@ ejecutar("lector-y-teclado", async ({ b, base }) => {
   ok(await aviso(q) === "Sunset, today: possible, but uncertain. 64 out of 100 points.", "al abrir: «" + await aviso(q) + "»");
   await q.click("#tab-luna");
   ok(await aviso(q) === "Night, today: unlikely. Best time, 07:00 PM, with 83% cloud cover.", "al tocar Night: «" + await aviso(q) + "»");
-  ok(await q.getByRole("tabpanel", { name: "Night" }).count() === 1, "el panel se llama «Night»");
+  ok(await q.getByRole("tabpanel", { name: "Moon" }).count() === 1, "el panel se llama «Moon»");
   ok(q.errores.length === 0, "sin errores: " + q.errores.join(" ; "));
   await c2.close();
 });

@@ -1,6 +1,6 @@
 // El equipo ya no es una tarjeta aparte: vive en la receta. Con el equipo configurado, la receta (un desplegable) lleva su resumen y,
 // dentro, el botón para editarlo; sin configurar, en su lugar hay una invitación con un único botón. El lugar vive en la cabecera
-// (ya no hay tarjeta «Lugar»), y el asistente del equipo queda en el flujo con 16 px de margen a cada lado.
+// (ya no hay tarjeta «Lugar»), y el asistente del equipo queda en el flujo con 12 px de margen a cada lado.
 //
 // Ejecutar: node test/e2e/compilada/equipo.e2e.cjs   (antes: npm run build)
 "use strict";
@@ -48,10 +48,11 @@ ejecutar("equipo", async ({ b, base }) => {
       ok(r.receta === 0, "no hay receta");
       ok(r.lugaresFueraDeLaCabecera === 0, "no hay tarjeta «Lugar»: el lugar solo está en la cabecera (" + r.lugaresFueraDeLaCabecera + ")");
 
-      // El asistente queda en el flujo, con 16 px de margen a cada lado
+      // El asistente queda en el flujo, con 12 px de margen a cada lado
       await p.click("#editarEquipo");
       const a = await p.evaluate(() => { const x = document.querySelector("#asistente").getBoundingClientRect(); return { izq: x.left, der: x.right, ancho: document.documentElement.clientWidth, visible: x.height > 0 }; });
-      ok(a.visible && Math.abs(a.izq - 16) <= 1 && Math.abs(a.ancho - a.der - 16) <= 1, "el asistente se abre con 16 px de margen a cada lado (" + a.izq.toFixed(1) + " y " + (a.ancho - a.der).toFixed(1) + ")");
+      const margen = ancho <= 360 ? 12 : 16;
+      ok(a.visible && Math.abs(a.izq - margen) <= 1 && Math.abs(a.ancho - a.der - margen) <= 1, "el asistente se abre con el margen adecuado a cada lado (" + a.izq.toFixed(1) + " y " + (a.ancho - a.der).toFixed(1) + ")");
       ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
       await ctx.close();
     }
@@ -65,28 +66,31 @@ ejecutar("equipo", async ({ b, base }) => {
       tarjeta: document.querySelectorAll(".equipo").length, invitacion: document.querySelectorAll(".invitacion").length,
       resumenEnResumen: !!document.querySelector("#receta summary #resumenEquipo"),
       resumen: document.querySelector("#resumenEquipo") ? document.querySelector("#resumenEquipo").textContent.trim() : null,
-      visible: document.querySelector("#resumenEquipo") ? document.querySelector("#resumenEquipo").getClientRects().length > 0 : false,
+      visible: document.querySelector("#resumenEquipo") ? document.querySelector("#resumenEquipo").checkVisibility() : false,
       nivel: document.querySelector("#receta summary .nivel-receta") ? document.querySelector("#receta summary .nivel-receta").textContent.trim() : null,
       botonEnReceta: !!document.querySelector("#receta #editarEquipo"), botonEnResumen: !!document.querySelector("#receta summary #editarEquipo"),
       acciones: document.querySelectorAll("[data-accion=equipo]").length,
       abierta: document.querySelector("#receta").open, alto: document.querySelector("#receta summary").getBoundingClientRect().height
     }));
     ok(r.tarjeta === 0 && r.invitacion === 0, "sin tarjeta de equipo ni invitación");
-    ok(r.resumenEnResumen && r.visible, "#resumenEquipo está dentro del resumen de la receta y se ve");
-    ok(r.resumen === "Con una cámara · Canon · Un teleobjetivo (200\u00a0mm o más) · A veces · Nivel medio", "dice el equipo: «" + r.resumen + "»");
-    ok(r.nivel === "Explicada para nivel medio", "y debajo, para qué nivel está explicada (" + r.nivel + ")");
+    ok(!r.resumenEnResumen && !r.visible, "el equipo se muestra solo al desplegar la receta");
+    ok(["Canon","APS-C 1.6×","Medio"].every(x=>r.resumen.includes(x)), "identifica marca, sensor y nivel: «" + r.resumen + "»");
+    ok((await p.locator("#receta .unico").textContent()).includes("70–300 mm"), "muestra el teleobjetivo del perfil");
+    ok(await p.locator("#receta [data-tripode=no]").getAttribute("aria-pressed")==="true", "a veces empieza a pulso");
+    ok(r.nivel === null, "el nivel no se duplica");
     ok(r.botonEnReceta && !r.botonEnResumen, "#editarEquipo está dentro de la receta, no del resumen (pulsar el resumen abre y cierra)");
     ok(r.acciones === 0, "con el equipo configurado no hay [data-accion=equipo]");
     ok(r.alto >= 44, "el resumen se pulsa bien (" + r.alto + " px)");
     ok(!r.abierta, "la receta empieza cerrada");
 
     await p.click("#receta summary");
+    ok(await p.locator("#resumenEquipo").isVisible(), "al abrirla aparece el perfil de equipo");
     ok(await p.locator("#editarEquipo").isVisible(), "al abrirla se ve «Editar mi equipo»");
     const antes = await p.evaluate(() => { const b = document.querySelector("#editarEquipo").getBoundingClientRect(), p = document.querySelector("#receta ol").getBoundingClientRect(); return b.bottom <= p.top; });
     ok(antes, "y está antes de los pasos de la receta");
     await p.click("#editarEquipo");
     ok(await p.locator("#asistente").isVisible(), "pulsarlo abre el asistente");
-    ok(/Pregunta 1 de 5/.test(await p.locator("#asistente .paso").innerText()), "en la primera pregunta: " + await p.locator("#asistente .paso").innerText());
+    ok(/Pregunta 1 de 8/.test(await p.locator("#asistente .paso").innerText()), "en la primera pregunta: " + await p.locator("#asistente .paso").innerText());
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }

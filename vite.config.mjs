@@ -31,9 +31,9 @@ const POLITICA_DE_SEGURIDAD = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self'",
+  "img-src 'self' https://tile.openstreetmap.org",
   "font-src 'self'",
-  "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org",
+  "connect-src 'self' https://marine-api.open-meteo.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org",
   "manifest-src 'self'",
   "worker-src 'self'",
   "object-src 'none'",
@@ -51,8 +51,7 @@ function politicaDeSeguridad() {
   };
 }
 
-// La web se publica en https://cm-ca.github.io/ollada/ y se compila con esa ruta (`vite build`, sin opciones).
-// Para ensayar otra ruta: `vite build --base=/otra/ruta/`.
+// En GitHub Pages la aplicación se publica bajo /ollada/.
 // La versión (de package.json) y el commit y la fecha del último cambio se meten en la app para que se vean en el aviso legal (src/version.js).
 const version = datosDeVersion(import.meta.dirname);
 // La huella de la app: la de todo menos las lecciones. Va dentro de la app y del service worker (sw.js) y es lo que decide si una versión nueva

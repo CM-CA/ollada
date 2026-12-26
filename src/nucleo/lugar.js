@@ -17,7 +17,7 @@ function distanciaKm(a, b) {
   const rad = Math.PI / 180, R = 6371;
   const dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+  return 2 * R * Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))));
 }
 
 // El almacenamiento (localStorage) es el mismo para todas las páginas de cm-ca.github.io (el blog, otras apps…), así que lo guardado
@@ -38,8 +38,16 @@ function limpiar(l) {
 function guardar(lugar, almacen) {
   try {
     const limpio = limpiar(lugar);
-    if (limpio) (almacen || globalThis.localStorage).setItem(CLAVE, JSON.stringify(limpio));
-  } catch (e) { /* sin almacenamiento: no pasa nada */ }
+    if (!limpio) return false;
+    (almacen || globalThis.localStorage).setItem(CLAVE, JSON.stringify(limpio));
+    return true;
+  } catch { return false; }
+}
+
+export function actualizarNombre(estado, nombre, almacen) {
+  estado.lugar.nombre = nombre;
+  estado.nombreLugar = nombre;
+  return guardar(estado.lugar, almacen);
 }
 
 function cargar(almacen) {
@@ -47,3 +55,12 @@ function cargar(almacen) {
 }
 
 export { CLAVE, coordenadas, distanciaKm, guardar, cargar };
+
+// Acorta los nombres administrativos del buscador sin cortar un alias con comas.
+export function nombreVisible(nombre) {
+  const partes = (nombre || "").split(", ");
+  if (partes[1]?.startsWith("Comunidad Autónoma de ")) {
+    return [...new Set([partes[0],partes[1].slice("Comunidad Autónoma de ".length)])].join(", ");
+  }
+  return nombre || "";
+}

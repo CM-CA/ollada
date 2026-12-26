@@ -49,7 +49,7 @@ ejecutar("seguridad-entradas", async ({ b, base }) => {
   // ---------------------------------------------------------------------------------------------------------------------------------------
   titulo("0. Control: el detector de rastros ve lo que tiene que ver (si no, todas las pruebas «sin rastros» valdrían de poco)");
   {
-    const { ctx, p } = await conAlmacen(b, {});
+    const { ctx, p } = await conAlmacen(b, { "luz-y-foto:perfil": JSON.stringify(PERFIL) });
     await p.goto(base + "#/hoy");
     await p.waitForSelector(".veredicto");
     ok(!(await rastros(p)).ejecutado && (await rastros(p)).elementos === 0, "una página limpia no da rastros");

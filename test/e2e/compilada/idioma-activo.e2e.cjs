@@ -19,7 +19,7 @@ const esModuloDe = (idioma) => (url) => new RegExp("/assets/" + idioma + "-[\\w-
 ejecutar("idioma-activo", async ({ b, base }) => {
   titulo("Cada idioma descarga solo sus datos");
   for (const [locale, propio, ajeno] of [["es-ES", "es", "en"], ["en-US", "en", "es"]]) {
-    const { ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale });
+    const { ctx, p } = await nuevaPagina(b, { perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, locale });
     const pedidos = [];
     p.on("request", (q) => pedidos.push(q.url()));
     await p.goto(base);

@@ -16,7 +16,7 @@
   },
   "frasesLluvia": {
     "tormenta": "Thunderstorm expected.",
-    "sin": "No rain {momento}.",
+    "sin": "Little or no rainfall expected {momento}.",
     "llovizna": "Light drizzle.",
     "moderada": "Moderate rain.",
     "fuerte": "Heavy rain."

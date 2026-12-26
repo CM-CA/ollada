@@ -45,7 +45,7 @@ ejecutar("accesibilidad", async ({ b, base }) => {
   await p.focus("nav.nav-inferior a[href='#/hoy']"); await p.keyboard.press("Enter");
   await p.waitForSelector(".veredicto"); await p.waitForTimeout(300);
   const foco = await p.evaluate(() => { const e = document.activeElement; return e.tagName + " «" + e.innerText.trim() + "»"; });
-  ok(foco === "H1 «Ollada»", "foco en " + foco);
+  ok(foco === "H1 «Planificar»", "foco en " + foco);
 
   titulo("los títulos no saltan niveles");
   await p.click("[data-tab=atardecer]");
@@ -72,7 +72,9 @@ ejecutar("accesibilidad", async ({ b, base }) => {
 
   titulo("los plegables de abajo son cómodos de tocar, y el idioma de cada botón de idioma");
   await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+  await p.click(".marca .abrir");
   const altos = await p.evaluate(() => ["#reglas summary", "#instalar summary"].map((s) => Math.round(document.querySelector(s).getBoundingClientRect().height)));
+  await p.keyboard.press("Escape");
   ok(altos.every((a) => a >= 44), "«Cómo se calcula» e «Instalar la app»: " + altos.join(" y ") + " px de alto");
   const idiomas = await p.evaluate(() => [...document.querySelectorAll("[data-idioma]")].map((x) => x.getAttribute("data-idioma") + "=" + x.getAttribute("lang")));
   ok(idiomas.join(",") === "es=es,en=en", "botones de idioma: " + idiomas.join(", "));

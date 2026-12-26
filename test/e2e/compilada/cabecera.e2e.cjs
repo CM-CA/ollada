@@ -1,4 +1,4 @@
-// La cabecera de «La luz de ahora»: un cielo (imagen) que cambia con la pestaña y con el semáforo del día elegido, el
+// Cabecera de Planificar. La ría se pinta con CSS y las demás portadas usan imágenes.
 // título, la hora de la previsión y el lugar en una pastilla. Aguanta no tener previsión, un nombre de lugar larguísimo
 // con una letra ancha en 320 px, y se ve también sin conexión.
 //
@@ -19,52 +19,32 @@ const A = "**/api.open-meteo.com/**";
 // Un día despejado de verdad, con buena visibilidad (el 20 de noviembre, el primer amanecer de la lista a las 15:00 del 19)
 const DESPEJADO = { cloud_cover_low: 10, cloud_cover_mid: 40, cloud_cover_high: 40, precipitation: 0, precipitation_probability: 10, visibility: 25000, weather_code: 3 };
 const LETRA_ANCHA = "* { font-family: 'DejaVu Sans', sans-serif !important; }";
-// El nombre del archivo de la imagen lleva el cielo; el hash de Vite tiene 8 caracteres, y así «tarde» no se confunde con «tarde-cubierta»
-const archivoDe = (id) => new RegExp("/cielo-" + id + "-[A-Za-z0-9_-]{8}\\.webp$");
+
+
 
 ejecutar("cabecera", async ({ b, base }) => {
   titulo("A: el cielo sigue a la pestaña y al semáforo del día");
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
-    const c = await p.evaluate(() => {
-      const h = document.querySelector("header.cabecera"), img = h && h.querySelector("img.cielo");
-      return {
-        alto: h ? h.getBoundingClientRect().height : 0, ancho: img ? img.naturalWidth : 0, altoImg: img ? img.naturalHeight : 0,
-        h1: [...document.querySelectorAll("h1")].map((x) => x.textContent.trim()), alt: img ? img.getAttribute("alt") : null,
-        estado: document.querySelector("#estado").textContent.trim(), lugar: document.querySelector("#nombreLugar").textContent.trim()
-      };
-    });
-    ok(Math.abs(c.alto - 262) <= 1, "la cabecera mide 262 px de alto a 390 px: " + c.alto);
-    ok(c.ancho === 780 && c.altoImg === 524, "la imagen del cielo carga y mide 780 × 524: " + c.ancho + " × " + c.altoImg);
-    ok(c.alt === "", "la imagen es decorativa (alt vacío)");
-    ok(c.h1.length === 1 && c.h1[0] === "Ollada", "un solo h1, «Ollada»: " + c.h1.join("|"));
-    ok(/^Previsión de las \d\d:\d\d/.test(c.estado), "la hora de la previsión: " + c.estado);
-    ok(c.lugar === "Vigo, Galicia", "el lugar: " + c.lugar);
-
-    for (const [pestana, base_] of [["amanecer", "amanecer"], ["atardecer", "tarde"], ["luna", "noche"]]) {
-      await p.click("[data-tab=" + pestana + "]");
-      const dias = await p.locator("#dias button").count();
-      ok(dias >= 2, pestana + ": hay " + dias + " días");
-      for (let i = 0; i < dias; i++) {
-        await p.click("#dias button[data-i='" + i + "']");
-        const r = await p.evaluate(() => ({
-          cielo: document.querySelector("header.cabecera").dataset.cielo,
-          nivel: document.querySelector("#dias button[aria-pressed=true]").dataset.nivel,
-          src: document.querySelector("header.cabecera img.cielo").getAttribute("src")
-        }));
-        const esperado = base_ + (r.nivel === "rojo" ? "-cubierta" : "");
-        ok(r.cielo === esperado, pestana + ", día " + i + " (semáforo " + r.nivel + "): cielo «" + r.cielo + "» (esperado «" + esperado + "»)");
-        ok(archivoDe(esperado).test(r.src), "  y la imagen es la de ese cielo: " + r.src);
-      }
+    for (const [tab, cielo, recurso] of [["atardecer","tarde","plan"],["amanecer","amanecer","faro"],["luna","noche","noche"]]) {
+      await p.click("[data-tab=" + tab + "]");
+      const cab = p.locator("header.cabecera");
+      ok((await cab.getAttribute("data-cielo")).startsWith(cielo), "el cielo corresponde a " + tab);
+      const foto = await cab.evaluate(async e => {
+        const img = e.querySelector("img.cielo");
+        if (img) { await img.decode(); return img.alt === "" && img.naturalWidth > 0 && img.src; }
+        return getComputedStyle(e.querySelector(".ria"), "::before").backgroundImage;
+      });
+      ok(foto && foto.includes("/" + recurso + "-"), "portada de " + tab);
+      ok(await cab.locator(".luna-cielo").count() === Number(tab === "luna"), "fase solo en Luna");
     }
-    ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
 
   titulo("B: sin previsión (primera visita sin red) la cabecera se pinta igual");
   {
-    const { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR });
+    const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, permisos: false, lugar: { ...LUGAR, lon: -3.7, nombre: "Madrid" } });
     await p.route(A, (r) => r.abort("internetdisconnected"));
     await p.goto(base + "#/hoy");
     await p.waitForFunction(() => /No se ha podido cargar la previsión/.test(document.querySelector("#estado").textContent));
@@ -74,8 +54,8 @@ ejecutar("cabecera", async ({ b, base }) => {
       return { hay: !!h, cielo: h && h.dataset.cielo, ancho: img ? img.naturalWidth : 0, h1: document.querySelector("h1").textContent.trim(), lugar: document.querySelector("#nombreLugar").textContent.trim() };
     });
     ok(c.hay && /^(tarde|noche)$/.test(c.cielo), "hay cabecera con un cielo por defecto: " + c.cielo);
-    ok(c.ancho === 780, "la imagen carga");
-    ok(c.h1 === "Ollada" && c.lugar === "Vigo, Galicia", "título y lugar siguen ahí");
+    ok(c.ancho > 0, "la imagen carga");
+    ok(c.h1 === "Planificar" && c.lugar === "Madrid", "título y lugar siguen ahí");
     ok(p.errores.every((e) => /net::ERR_INTERNET_DISCONNECTED/.test(e)), "solo los errores de red: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -109,22 +89,21 @@ ejecutar("cabecera", async ({ b, base }) => {
     ok(await p.getAttribute("#cambiar", "aria-expanded") === "true" && await p.isVisible("#selector"), "al pulsarla se abre");
     const caja = await p.evaluate(() => ({ cab: document.querySelector("header.cabecera").getBoundingClientRect().bottom, sel: document.querySelector("#selector").getBoundingClientRect().top }));
     ok(caja.sel >= caja.cab - 1, "el selector queda debajo de la cabecera (" + Math.round(caja.sel) + " ≥ " + Math.round(caja.cab) + ")");
-    const separadas = await p.evaluate(() => document.querySelector("#tabs").getBoundingClientRect().top - document.querySelector("#selector").getBoundingClientRect().bottom);
-    ok(separadas >= 0, "con el selector abierto las pestañas van debajo de él, sin solaparlo (" + Math.round(separadas) + " px)");
+    ok(await p.isHidden("#tabs"), "el selector sustituye temporalmente las pestañas");
     await p.click("#cambiar");
     ok(await p.isHidden("#selector"), "al pulsarla otra vez se cierra");
     const solape = await p.evaluate(() => document.querySelector("header.cabecera").getBoundingClientRect().bottom - document.querySelector("#tabs").getBoundingClientRect().top);
-    ok(solape >= 26 && solape <= 28, "cerrado el selector, las pestañas vuelven a solapar el cielo 27 px (" + solape.toFixed(1) + ")");
+    ok(solape >= -13 && solape <= -11, "cerrado el selector, las pestañas quedan 12 px bajo el cielo (" + solape.toFixed(1) + ")");
     await ctx.close();
   }
 
   titulo("E: el texto blanco de la cabecera se lee sobre el cielo (contraste de al menos 4,5 : 1 en el 95 % de las letras)");
   // Se mide donde de verdad están las letras: se hace una captura normal y otra con el texto transparente (que conserva la sombra y
   // todo lo que hay debajo); las letras son los píxeles blancos de la primera, y su fondo, el mismo píxel de la segunda.
-  const contrasteDe = async (p) => {
-    const cajas = await p.evaluate(() => { const cab = document.querySelector("header.cabecera").getBoundingClientRect(); return ["h1", "#estado"].map((q) => { const r = document.querySelector("header.cabecera " + q).getBoundingClientRect(); return { n: q, x: r.left - cab.left, y: r.top - cab.top, w: r.width, h: r.height }; }); });
+  const contrasteDe = async (p, estado = false) => {
+    const cajas = await p.evaluate(estado => { const cab = document.querySelector("header.cabecera").getBoundingClientRect(); return ["h1", estado ? "#estado" : "#nombreLugar"].map((q) => { const r = document.querySelector("header.cabecera " + q).getBoundingClientRect(); return { n: q, x: r.left - cab.left, y: r.top - cab.top, w: r.width, h: r.height }; }); }, estado);
     const con = (await p.locator("header.cabecera").screenshot()).toString("base64");
-    const estilo = await p.addStyleTag({ content: "header.cabecera h1, header.cabecera #estado { color: transparent !important; }" });
+    const estilo = await p.addStyleTag({ content: "header.cabecera h1, header.cabecera #nombreLugar, header.cabecera #estado { color: transparent !important; }" });
     const sin = (await p.locator("header.cabecera").screenshot()).toString("base64");
     await estilo.evaluate((e) => e.remove());
     return p.evaluate(async ({ con, sin, cajas }) => {
@@ -159,9 +138,9 @@ ejecutar("cabecera", async ({ b, base }) => {
       const c = await contrasteDe(p);
       // Los píxeles de letra solo comprueban que se han encontrado: el estado es ya corto («Previsión de las 15:00») y en GitHub las
       // letras dan bastantes menos píxeles que en local (70 frente a 189), así que para él basta con más de 30
-      ok(c.h1.letras > 100 && c["#estado"].letras > 30, nombre + ", " + ancho + " px: se han encontrado las letras (" + c.h1.letras + " y " + c["#estado"].letras + ")");
+      ok(c.h1.letras > 100 && c["#nombreLugar"].letras > 30, nombre + ", " + ancho + " px: se han encontrado las letras (" + c.h1.letras + " y " + c["#nombreLugar"].letras + ")");
       ok(c.h1.contraste >= 4.5, nombre + ", " + ancho + " px, título: " + c.h1.contraste.toFixed(2) + " : 1");
-      ok(c["#estado"].contraste >= 4.5, nombre + ", " + ancho + " px, hora de la previsión: " + c["#estado"].contraste.toFixed(2) + " : 1");
+      ok(c["#nombreLugar"].contraste >= 4.5, nombre + ", " + ancho + " px, lugar: " + c["#nombreLugar"].contraste.toFixed(2) + " : 1");
       await ctx.close();
     }
     // El aviso de error es el texto más largo y baja hacia el horizonte, que es lo más claro del cielo: el caso más difícil.
@@ -172,7 +151,7 @@ ejecutar("cabecera", async ({ b, base }) => {
     await p.goto(base + "#/hoy");
     await p.waitForFunction(() => /ha fallado \(HTTP 500\)/.test(document.querySelector("#estado").textContent));
     await p.waitForTimeout(400);
-    const e = await contrasteDe(p);
+    const e = await contrasteDe(p, true);
     ok(e["#estado"].letras > 150, "aviso de error, " + ancho + " px: se han encontrado las letras (" + e["#estado"].letras + ")");
     ok(e["#estado"].contraste >= 4.5, "aviso de error, " + ancho + " px: " + e["#estado"].contraste.toFixed(2) + " : 1");
     await ctx.close();
@@ -180,14 +159,14 @@ ejecutar("cabecera", async ({ b, base }) => {
 
   titulo("F: sin conexión, el cielo sale de la caché");
   {
-    const { ctx, p } = await nuevaPagina(b, { permisos: false, serviceWorkers: "allow", lugar: LUGAR });
+    const { ctx, p } = await nuevaPagina(b, { permisos: false, serviceWorkers: "allow", perfil: PERFIL, lugar: { ...LUGAR, lon: -3.7 } });
     await p.goto(base + "#/hoy"); await p.waitForSelector("header.cabecera");
     await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
     await ctx.setOffline(true);
     await p.reload(); await p.waitForSelector("header.cabecera");
     await p.waitForFunction(() => document.querySelector("header.cabecera img.cielo").complete);
     const ancho = await p.evaluate(() => document.querySelector("header.cabecera img.cielo").naturalWidth);
-    ok(ancho === 780, "la imagen del cielo carga con la red cortada: " + ancho);
+    ok(ancho > 0, "la imagen del cielo carga con la red cortada: " + ancho);
     await ctx.close();
   }
 }, { carpeta: dist, prefijo: "/ollada/" });

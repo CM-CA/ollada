@@ -1,0 +1,82 @@
+:root{--barra-baja:#9db0c4;--barra-media:#6aa9ff;--barra-alta:#c792ea;--linea:#344056;--borde:#56657e;--suave:#bac5d8}
+main>.marca{padding:5px 12px 4px 16px}
+main>.marca .logo{font-size:1.42rem;gap:7px}
+main>.marca .logo svg{width:28px;height:28px}
+.cabecera{display:grid;grid-template-columns:minmax(0,1fr);padding:0 16px;isolation:isolate}
+.cabecera .panorama,.cabecera .fila{grid-area:1/1}
+.cabecera .panorama{width:100%;height:100%;aspect-ratio:auto;min-height:clamp(145px,41vw,236px);border-radius:17px}
+.cabecera .panorama:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070c18ed,transparent 71%),linear-gradient(65deg,#0b1023ba,transparent 66%)}
+.cabecera .fila{align-self:end;padding:22px 15px 6px;min-width:0}
+.cabecera .fila h1{overflow-wrap:anywhere;line-height:1.3;font-size:clamp(1.65rem,6.6vw,2.1rem);color:white;margin:0;text-shadow:0 1px 5px #090a1a}
+.cabecera .lugar{color:white;min-height:44px;margin:0;font-size:1rem;font-weight:650;gap:5px}
+.cabecera #estado{color:white}
+.cabecera .lugar svg{stroke:#e1cfff}
+.cabecera .flecha{color:#e1cfff}
+.cabecera .luna-cielo{z-index:1}
+#tabs{margin:12px 0 8px;padding:3px;gap:2px;background:var(--tarjeta);border-color:var(--linea);border-radius:13px}
+#tabs button{border-radius:10px;font-weight:650}
+.panel{padding:14px;border:1px solid var(--linea);border-radius:18px}
+.panel .veredicto{border-radius:0;padding:0;background:none;display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap}
+.panel .veredicto .titulo{margin-right:auto;line-height:1.22;font-size:1.23rem;letter-spacing:-.02em}
+.veredicto .nota{margin:0;font-size:1rem;font-variant-numeric:tabular-nums}
+.veredicto .barra{width:100%;height:5px;margin:3px 0;background:#ffffff1a}
+.veredicto p{width:100%;font-size:.98rem;margin:3px 0 0;color:var(--suave);line-height:1.38}
+.luz-de-hoy{margin-top:16px}
+.luz-de-hoy .franja,.luz-de-hoy .bloques{height:8px}
+.luz-de-hoy .franja .ahora{top:-8px}
+.luz-de-hoy .horas{font-size:.85rem}
+.luz-de-hoy .horas b{font-size:1.2rem;font-variant-numeric:tabular-nums}
+.luna-cab{margin-top:14px;gap:11px}
+.luna-cab img{height:52px;width:52px}
+.luna-cab .luna-nombre{font-size:1.15rem}
+.luna-cab .luna-detalle{font-size:.95rem}
+dl.sale{gap:7px 10px;margin-top:12px}
+dl.sale small{overflow-wrap:anywhere}
+.panel .brujula{border-top:1px solid var(--linea);margin-top:14px;padding-top:14px;gap:12px;font-size:.98rem}
+.panel .brujula svg{height:50px;width:50px}
+.panel .consejo{font-size:.96rem;margin:12px 0 0;color:var(--suave)}
+.panel details.receta,details.datos,details.reglas,details.informacion{border:0;border-top:1px solid var(--linea);border-radius:0;padding:0;margin:12px 0 0;background:transparent}
+.panel details.receta{background:var(--lila);border:0;padding:3px 11px;border-radius:11px}
+.panel details.receta>summary,details.datos>summary,details.reglas>summary,details.informacion>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none;padding:9px 0;min-height:46px;color:var(--acento);font:650 1rem/1.35 var(--cuerpo);cursor:pointer}
+details:is(.datos,.reglas,.informacion)>summary::-webkit-details-marker{display:none}
+details:is(.datos,.reglas,.informacion)>summary:after{content:"+";font:500 1.3rem var(--cuerpo)}
+details:is(.datos,.reglas,.informacion)[open]>summary:after{content:"−"}
+details.datos:not([open]){margin-bottom:-10px}
+details.reglas{border-top:0;margin-top:5px}
+details.informacion{margin:0}
+details.informacion .pie{margin:0}
+.fuente{font-size:.86rem;color:var(--suave);margin:0 0 10px}
+@media(min-width:660px){
+  .panel{padding:20px}
+  .cabecera .fila{padding:30px 22px 12px}
+  .panel .veredicto .titulo{font-size:1.48rem}
+  .luz-de-hoy .horas b{font-size:1.35rem}
+}
+@media(max-width:360px){
+  body .nav-inferior a,body .nav-inferior a[aria-current=page]{font-size:.69rem}
+  .panel{padding:12px}
+  main>.marca,.pagina,.cuerpo,.cabecera{padding-inline:12px}
+  .cabecera .fila{padding-inline:12px}
+}
+.cambio-dia{display:block;color:var(--suave);text-align:right;font-size:.83rem;margin-top:7px}
+.asistente{border:1px solid var(--linea);border-radius:16px;padding:16px}
+.asistente progress{display:block;width:100%;margin-bottom:10px;height:7px;accent-color:var(--acento)}
+.asistente button.principal,.selector button.principal{border-color:var(--acento);background:var(--acento);color:var(--fondo);font-weight:700}
+.asistente .opciones button[aria-pressed=true]{color:var(--acento);background:var(--lila);border-color:var(--acento)}
+.asistente .opciones button{min-height:48px;padding:10px;border-width:1px}
+.asistente .acciones button{min-height:44px}
+.asistente h2{line-height:1.2}
+.asistente .ayuda{font-size:.97rem}
+.cabecera:has(+.cuerpo .asistente progress) .panorama{min-height:104px}
+@media(max-width:355px){#tabs button svg{display:block;width:17px;height:17px}}
+.pagina .fotoTitulo{min-height:clamp(170px,52vw,265px);display:flex;flex-direction:column;justify-content:end}
+.pagina .fotoTitulo:after{background:linear-gradient(0deg,#070e22ee,transparent 95%),linear-gradient(70deg,#08142da8,transparent 84%)}
+.pagina .fotoTitulo h1.apr-titulo{font-size:clamp(1.6rem,6.6vw,2.1rem);max-width:100%;margin-bottom:7px}
+.pagina .fotoTitulo .leccion-meta{margin:0}
+main select:not([multiple]){appearance:none;padding-right:2.45rem!important;background-image:linear-gradient(45deg,transparent 50%,var(--suave) 50%),linear-gradient(135deg,var(--suave) 50%,transparent 50%)!important;background-size:6px 6px!important;background-repeat:no-repeat!important;background-position:calc(100% - 20px) center,calc(100% - 14px) center!important}
+@media(forced-colors:active){main select:not([multiple]){appearance:auto;background-image:none!important}}
+.selector input::placeholder{color:var(--suave);opacity:1}
+.selector:not([hidden]){margin-bottom:15px}
+.panel .veredicto p,.panel .brujula,.panel .consejo{font-size:1rem}
+.luz-de-hoy .horas,.panel .condiciones dt{font-size:.875rem}
+@media(min-width:380px){body .nav-inferior a,body .nav-inferior a[aria-current=page]{font-size:clamp(.83rem,3.55vw,.93rem)}}

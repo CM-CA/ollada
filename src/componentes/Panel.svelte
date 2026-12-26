@@ -14,7 +14,7 @@
   const aviso = $derived(hoy.vistaLista ? avisoPanel({ g, item: itemActual(), r: resultadoActual(), prev: hoy.prev, ahora: hoy.ahora }) : "");
 </script>
 
-<section class="panel" id="panel" role="tabpanel" aria-labelledby={hoy.pestana ? "tab-" + hoy.pestana : undefined} hidden={!hoy.vistaLista}>
+<div class="panel" id="panel" role="tabpanel" aria-labelledby={hoy.pestana ? "tab-" + hoy.pestana : undefined} hidden={!hoy.vistaLista}>
   {#if hoy.vistaLista && g}
     {#key hoy.pintado}
       {#if lista.length}
@@ -25,5 +25,5 @@
       {/if}
     {/key}
   {/if}
-</section>
+</div>
 <p class="solo-lector" id="aviso-panel" role="status">{aviso}</p>

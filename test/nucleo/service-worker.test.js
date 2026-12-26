@@ -89,3 +89,55 @@ it("mensajes raros no revientan el service worker ni lo activan", () => {
   oyentes.message({ data: { tipo: "saltar-espera" } });
   assert.equal(llamadas.saltar, 1, "«saltar-espera» sigue activándolo");
 });
+
+// Simula las APIs del worker sin navegador para verificar que la versión completa
+// se sirve sin red y que una instalación parcial no destruye la anterior.
+function simularWorker({ fallo = false } = {}) {
+  const { texto, version, archivos } = construirServiceWorker(carpetaDePrueba(base));
+  const oyentes = {}, almacenes = new Map([["luz-y-foto-anterior", new Map()], ["otra-app", new Map()]]);
+  const origen = "https://x.test/app/";
+  const nombre = "luz-y-foto-" + version;
+  const registro = { red: 0, control: 0 };
+  const caches = {
+    keys: async () => [...almacenes.keys()],
+    delete: async k => almacenes.delete(k),
+    open: async k => {
+      if (!almacenes.has(k)) almacenes.set(k, new Map());
+      const m = almacenes.get(k);
+      return {
+        addAll: async peticiones => {
+          for (const q of peticiones) { if (fallo && q.url.endsWith("icon.png")) throw Error("sin red"); m.set(q.url, "guardado:" + q.url); }
+        },
+        match: async q => m.get(typeof q === "string" ? q : q.url)
+      };
+    }
+  };
+  const self = { location: new URL(origen+"sw.js"), addEventListener: (n,f) => {oyentes[n]=f;}, clients: {claim: async () => {registro.control++;}} };
+  vm.runInNewContext(texto, { self, URL, caches, Request: class { constructor(a) { this.url = new URL(a,origen).href; } }, fetch: async () => { registro.red++; throw Error("sin internet"); } });
+  const emitir = (nombre, request) => {
+    let resultado;
+    oyentes[nombre]({ request, waitUntil:p=>{resultado=p;}, respondWith:p=>{resultado=p;} });
+    return resultado;
+  };
+  return { emitir, almacenes, nombre, archivos, registro, origen };
+}
+
+it("instala todos los recursos, conserva cachés ajenas y abre la aplicación y sus archivos sin red", async () => {
+  const { emitir, almacenes, nombre, archivos, registro, origen } = simularWorker();
+  await emitir("install");
+  assert.equal(almacenes.get(nombre).size, archivos.length);
+  await emitir("activate");
+  assert.equal(registro.control, 1);
+  assert.deepEqual([...almacenes.keys()].sort(), [nombre,"otra-app"].sort());
+  assert.equal(await emitir("fetch",{method:"GET",url:origen+"?desde=icono",mode:"navigate"}),"guardado:"+origen+"index.html");
+  assert.equal(await emitir("fetch",{method:"GET",url:origen+"assets/app-1.js",mode:"cors"}),"guardado:"+origen+"assets/app-1.js");
+  assert.equal(emitir("fetch",{method:"GET",url:"https://api.open-meteo.com/v1/forecast",mode:"cors"}),undefined);
+  assert.equal(registro.red,0);
+});
+
+it("si la descarga de la nueva versión falla, elimina solo la caché incompleta y conserva la anterior", async () => {
+  const { emitir, almacenes, nombre } = simularWorker({fallo:true});
+  await assert.rejects(emitir("install"), /sin red/);
+  assert.equal(almacenes.has(nombre),false);
+  assert.equal(almacenes.has("luz-y-foto-anterior"),true);
+});

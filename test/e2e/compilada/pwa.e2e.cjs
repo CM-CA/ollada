@@ -33,7 +33,7 @@ ejecutar("pwa", async ({ b, base }) => {
   ok(new URL(m.start_url, new URL(enlace, base)).pathname === raiz, "start_url vuelve a la app: " + m.start_url);
   ok(new URL(m.scope, new URL(enlace, base)).pathname === raiz, "scope es la carpeta de la app: " + m.scope);
   ok(/^#[0-9a-f]{6}$/i.test(m.theme_color) && /^#[0-9a-f]{6}$/i.test(m.background_color), "colores de barra y de arranque: " + m.theme_color + " / " + m.background_color);
-  ok(m.theme_color === "#f3eff4" && m.background_color === "#1f2740", "la barra es el fondo claro de «La luz de ahora» y el arranque el azul noche del icono (test/e2e/compilada/arranque.e2e.cjs): " + m.theme_color + " / " + m.background_color);
+  ok(m.theme_color === "#0c1320" && m.background_color === "#1f2740", "la barra coincide con el tema de Ollada y el arranque el azul noche del icono (test/e2e/compilada/arranque.e2e.cjs): " + m.theme_color + " / " + m.background_color);
 
   titulo("iconos: existen, son PNG del tamaño que dicen y hay uno «maskable»");
   const iconos = m.icons.filter((i) => i.type === "image/png");
@@ -54,7 +54,7 @@ ejecutar("pwa", async ({ b, base }) => {
   ok(ra.status() === 200 && medidas.ancho === 180 && medidas.alto === 180, "apple-touch-icon 180×180: " + apple);
   const colores = await p.locator("meta[name=theme-color]").evaluateAll((e) => e.map((x) => x.media + " " + x.content));
   ok(colores.length === 2 && colores.some((c) => /light/.test(c)) && colores.some((c) => /dark/.test(c)), "theme-color claro y oscuro: " + colores.join(" | "));
-  ok(colores.some((c) => /light.* #f3eff4$/.test(c)) && colores.some((c) => /dark.* #0f1626$/.test(c)), "y son los fondos claro (#f3eff4) y oscuro (#0f1626) de la web: " + colores.join(" | "));
+  ok(colores.some((c) => /light.* #0c1320$/.test(c)) && colores.some((c) => /dark.* #0c1320$/.test(c)), "y son los fondos claro (#0c1320) y oscuro (#0c1320) de la web: " + colores.join(" | "));
 
   titulo("los iconos llevan la paleta de la app (fondo azul noche, ojo y visor azul claro, iris naranja)");
   const pixeles = await p.evaluate(async (urls) => {
@@ -83,9 +83,12 @@ ejecutar("pwa", async ({ b, base }) => {
   const fotosDeLeccion = fs.readdirSync(path.join(__dirname, "..", "..", "..", "src", "fotos")).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5));
   const esFotoDeLeccion = (ruta) => fotosDeLeccion.some((id) => new RegExp("^" + id + "-[A-Za-z0-9_-]+\\.webp$").test(path.basename(ruta)));
   const propios = archivos.filter((a) => !esFotoDeLeccion(a));
-  const total = propios.reduce((suma, a) => suma + fs.statSync(a).size, 0);
+  const portadas = propios.filter(a => /^(canon-|nikon-|sony-|curso-|faro-|noche-|plan-|luna-[^0-9]|sol-)/.test(path.basename(a)));
+  const pesoPortadas = portadas.reduce((sum, a) => sum + fs.statSync(a).size, 0);
+  ok(portadas.length === 15 && pesoPortadas < 750000, "15 portadas y fotos del equipo en WebP, menos de 750 kB: " + pesoPortadas);
+  const total = propios.filter(a => !portadas.includes(a)).reduce((suma, a) => suma + fs.statSync(a).size, 0);
   ok(archivos.length - propios.length === fotosDeLeccion.length, fotosDeLeccion.length + " fotos de lecciones, contadas aparte (" + (archivos.length - propios.length) + " en dist/)");
-  ok(propios.length >= 24 && total < 150000, propios.length + " archivos .woff2 y .webp, " + total + " bytes (límite 150 000)");
+  ok(propios.length - portadas.length >= 18 && total < 150000, propios.length + " archivos .woff2 y .webp, " + total + " bytes (límite 150 000)");
   const sw = fs.readFileSync(path.join(dist, "sw.js"), "utf8");
   const lista = JSON.parse(/const ARCHIVOS = (\[[\s\S]*?\]);/.exec(sw)[1]);
   const sinCachear = archivos.map((a) => path.relative(dist, a).split(path.sep).join("/")).filter((a) => !lista.includes(a));

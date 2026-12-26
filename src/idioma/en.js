@@ -7,14 +7,18 @@ export default {
   "app.nombre": "Ollada",
   "app.descripcion": "Tells you whether it's worth going out to photograph the sunset or the moon, when to go, where to look and which settings to use.",
   "app.noEncuentro": "I can't find that screen",
-  "app.volverAHoy": "Back to Today",
+  "app.volverAHoy": "Back to Plan",
   "nav.secciones": "Sections",
-  "nav.hoy": "Today",
+  "nav.hoy": "Plan",
+  "nav.mapa": "Map",
+  "nav.equipo": "Gear",
+  "nav.herramientas": "Tools",
+  "equipo.titulo": "My gear",
+  "equipo.editar": "Configure gear step by step",
 
   // The gear assistant
   "asistente.pregunta": "Question {n} of {total}",
   "asistente.atras": "← Back",
-  "asistente.saltar": "Skip",
   "asistente.siguiente": "Next",
 
   // Notices
@@ -83,8 +87,7 @@ export default {
   "dias.sinPrevision": "no forecast yet",
   "pestanas.etiqueta": "What to photograph",
   "panel.sinPrevision": "No forecast available for these days.",
-  "panel.verDatos": "See the forecast data",
-  "panel.quePesa": "What counts toward the score",
+  "panel.quePesa": "Forecast details",
   // What a screen reader hears when the tab or the day changes (src/nucleo/avisoPanel.js)
   "aviso.panel": "{genero}, {dia}: {veredicto}.",
   "aviso.panelConDato": "{genero}, {dia}: {veredicto}. {dato}.",
@@ -96,7 +99,7 @@ export default {
   "luz.del": ({ dia }) => dia + "'s light",
   "luz.horaDorada": "Golden hour",
   "luz.puesta": "Sunset",
-  "luz.horaAzul": "Blue hour",
+  "luz.horaAzul": "Blue hour ends",
 
   // The sunset panel
   "puntos.sinPrevision": "No forecast for that time yet.",
@@ -104,12 +107,11 @@ export default {
   "puntos.factor": "Factor",
   "puntos.queSignifica": "What it means",
   "puntos.puntos": "Points",
-  "puntos.total": "Total",
   "puntos.capasNubes": "Cloud layers",
   "puntos.horasAnalizadas": "Hours checked",
 
   // The moon panel
-  "nocturno.nota": "Best time: {hora} · clouds {nubes}",
+  "nocturno.nota": "Best time · {hora}",
   "nocturno.noche": "Night of {fecha}",
   "nocturno.nocheEnCurso": "Night in progress, {fecha}",
   "nocturno.iluminadaCreciente": "{pct} illuminated, waxing",
@@ -140,7 +142,6 @@ export default {
   "receta.cuentame": "Tell me about your gear to see the recipe for this outing.",
   "receta.configurar": "Set up my gear",
   "receta.ver": "See recipe · {titulo}",
-  "receta.explicadaPara": "Explained for {nivel}",
   "receta.editar": "Edit my gear",
 
   // Installing the app
@@ -149,7 +150,11 @@ export default {
   "instalacion.recien": "Done, it's installed. Open it from its icon on your home screen.",
   "instalacion.permite": "Your browser lets you install it now.",
   "instalacion.instalar": "Install the app",
-  "instalacion.manual": "If your browser doesn't offer to install it, look in its menu (⋮ or ≡): “Install app”, “Add to Home Screen” or “Add page to” and then “Home Screen”. With the app installed and saved on the device, it opens offline and shows the last forecast.",
+  "instalacion.manual": "If your browser doesn't offer to install it, on Android open the ⋮ menu and choose Install app or Add to Home Screen. On iPhone or iPad, open Ollada in Safari and tap Share → Add to Home Screen.",
+  "instalacion.preparando": "Preparing offline access. Keep Ollada open for a moment with an internet connection.",
+  "instalacion.lista": "✓ Ready to open offline in this browser.",
+  "instalacion.noDisponible": "Offline access is not available in this browser yet. Check your connection and reopen Ollada.",
+  "instalacion.sinRed": "Offline you can use your gear, tools, lessons and sun and moon calculations. The last forecast is shown if it is still valid. Maps, tides and new forecasts need internet.",
 
   // Rules and footer
   "reglas.titulo": "How it's calculated",
@@ -178,11 +183,11 @@ export default {
   "aviso.uso2": "Going out to take photos has risks (the sea and the tides, cliffs, traffic, storms, darkness). Always use your own judgment and check the official weather warnings. To the extent the law allows, the author is not liable for the decisions you make or for any damage that results from them.",
   "aviso.privacidadTitulo": "Privacy and data",
   "aviso.priv1": "Ollada has no accounts, ads or analytics, and the author receives no data about you.",
-  "aviso.priv2": "What you choose is stored only on your device: the language, your profile, the place and the last forecast. It disappears when you clear the site's data in your browser.",
+  "aviso.priv2": "What you choose is stored only on your device: the language, your profile, favorites, the place and the last forecast. It disappears when you clear the site's data in your browser.",
   "aviso.priv3": "Your location (GPS) is read only if you give the browser permission. The author does not receive it: it is used to ask the services below for the forecast and the name of the place.",
   "aviso.priv4": "To work, the app queries these services, which see your IP address like any website you visit:",
-  "aviso.privOpenMeteo": "Open-Meteo (forecast and city search): receives the coordinates of the place and the text you type when you search for a city.",
-  "aviso.privOsm": "OpenStreetMap (name of the place): receives coordinates rounded to about 100 m and the app's language.",
+  "aviso.privOpenMeteo": "Open-Meteo (forecast, sea level and city search): receives the coordinates of the place and the text you type when you search for a city.",
+  "aviso.privOsm": "OpenStreetMap (name and map): receives the visible map area and, for name lookup, coordinates rounded to about 100 m and the app's language.",
   "aviso.privGithub": "GitHub Pages, where the app is published, may log technical visits (such as the IP address) under its own policy.",
   "aviso.privCondiciones": "Terms and privacy",
   "aviso.dentroTitulo": "What is inside",

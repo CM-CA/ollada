@@ -44,12 +44,12 @@ const contexto = (texto, r) => {
 
 ejecutar("ingles", async ({ b, base }) => {
   titulo("en-US: la página dice que está en inglés (<html lang>, descripción) y el nombre de la app es el de siempre");
-  let { ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale: "en-US" });
+  let { ctx, p } = await nuevaPagina(b, { perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, locale: "en-US" });
   await p.goto(base); await p.waitForSelector(".veredicto");
   ok((await lang(p)) === "en", "<html lang> = en");
   ok(/^Tells you whether it's worth going out/.test(await descripcion(p)), "descripción en inglés: «" + (await descripcion(p)).slice(0, 50) + "…»");
   ok((await p.title()) === "Ollada", "título «Ollada» (el nombre no se traduce): «" + (await p.title()) + "»");
-  ok((await p.locator("[data-tab]").allInnerTexts()).join() === "Sunrise,Sunset,Night", "pestañas: " + (await p.locator("[data-tab]").allInnerTexts()).join());
+  ok((await p.locator("[data-tab]").allInnerTexts()).join() === "Sunrise,Sunset,Moon", "pestañas: " + (await p.locator("[data-tab]").allInnerTexts()).join());
   ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
   await ctx.close();
 
@@ -67,11 +67,11 @@ ejecutar("ingles", async ({ b, base }) => {
   }
   const dibujos = Object.entries(pantallas).filter(([n]) => n.startsWith("leccion/") && !n.endsWith("/termino")).map(([, t]) => t).join("\n");
   ok(/Aperture/.test(dibujos) && /Foreground/.test(dibujos) && /Night mode/.test(dibujos), "el texto de los dibujos (SVG) está en el recorrido y en inglés");
-  ok(/Lessons to learn at your own pace\./.test(pantallas.aprender), "Aprender: «Lessons to learn at your own pace.»");
+  ok(/Get started/.test(pantallas.aprender), "Aprender: «Get started»");
 
   titulo("las horas siguen el formato del teléfono: AM/PM con en-US, 24 h con fr-FR (que también sale en inglés), 24 h con es-ES");
   for (const [locale, esperado, conAmPm] of [["en-US", "en", true], ["fr-FR", "en", false], ["es-ES", "es", false]]) {
-    ({ ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale }));
+    ({ ctx, p } = await nuevaPagina(b, { perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, locale }));
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     await p.click("[data-tab=atardecer]");
     await p.click("#datos summary"); // las horas analizadas van plegadas en «Ver los datos de la previsión»
@@ -83,21 +83,22 @@ ejecutar("ingles", async ({ b, base }) => {
   }
 
   titulo("gl-ES se lee en español; fr-FR, en inglés");
-  for (const [locale, pestanas] of [["gl-ES", "Amanecer,Atardecer,Noche"], ["fr-FR", "Sunrise,Sunset,Night"]]) {
-    ({ ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale }));
+  for (const [locale, pestanas] of [["gl-ES", "Amanecer,Atardecer,Luna"], ["fr-FR", "Sunrise,Sunset,Moon"]]) {
+    ({ ctx, p } = await nuevaPagina(b, { perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, locale }));
     await p.goto(base); await p.waitForSelector(".veredicto");
     ok((await p.locator("[data-tab]").allInnerTexts()).join() === pestanas, locale + ": pestañas " + pestanas);
     await ctx.close();
   }
 
   titulo("la elección guardada manda sobre el teléfono, y el selector solo tiene Español e English");
-  ({ ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale: "es-ES" }));
+  ({ ctx, p } = await nuevaPagina(b, { perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, locale: "es-ES" }));
   await p.addInitScript((k) => { if (!sessionStorage.getItem("__sembrado")) { localStorage.setItem(k, "en"); sessionStorage.setItem("__sembrado", "1"); } }, CLAVE);
   await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
-  ok((await lang(p)) === "en" && (await p.locator("[data-tab]").allInnerTexts()).join() === "Sunrise,Sunset,Night", "teléfono en español con «en» guardado: la app sale en inglés");
+  ok((await lang(p)) === "en" && (await p.locator("[data-tab]").allInnerTexts()).join() === "Sunrise,Sunset,Moon", "teléfono en español con «en» guardado: la app sale en inglés");
   ok((await pulsado(p)).join() === "en", "English marcado en el selector");
   ok(/^Idioma \/ Language$/.test(await p.locator(".selector-idioma h2").innerText()), "el rótulo del selector sigue siendo «Idioma / Language»");
   ok((await p.locator(".selector-idioma button").allInnerTexts()).map((t) => t.replace(/^✓\s*/, "").trim()).join("|") === "Español|English", "los botones son «Español» y «English», cada uno en su idioma y sin «Automático»");
+  await p.click(".marca .abrir");
   await Promise.all([p.waitForNavigation(), p.click(".selector-idioma button[data-idioma=es]")]);
   await p.waitForSelector(".veredicto");
   ok((await p.evaluate((k) => localStorage.getItem(k), CLAVE)) === "es" && (await lang(p)) === "es", "«Español» guarda es y la app pasa a español");
@@ -107,7 +108,7 @@ ejecutar("ingles", async ({ b, base }) => {
 
   titulo("en inglés los números llevan punto decimal y el español, coma");
   for (const [locale, decimal] of [["en-US", /f\/2\.8/], ["es-ES", /f\/2,8/]]) {
-    ({ ctx, p } = await nuevaPagina(b, { lugar: LUGAR, locale }));
+    ({ ctx, p } = await nuevaPagina(b, { perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, locale }));
     await p.goto(base + "#/aprender/la-rueda-de-modos"); await p.waitForSelector(".bloque-parrafo");
     ok(decimal.test(await p.locator("main").innerText()), locale + ": «f/2" + (locale === "en-US" ? "." : ",") + "8» en la lección de los modos y el manual");
     await ctx.close();

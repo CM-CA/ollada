@@ -24,3 +24,9 @@ prueba("rutas: la pantalla del aviso legal", () => {
 prueba("rutas: cualquier otra cosa es una pantalla desconocida", () => {
   ["otra", "aprender/a/b", "leccion/x", "hoy/x", "aprender//", "Aprender", "aviso-legal/x", "Aviso-legal", "licencias"].forEach((t) => assert.deepEqual(analizarRuta(t), { pantalla: "desconocida", id: null }, "«" + t + "»"));
 });
+
+prueba("rutas retiradas conducen a material útil, no a otra calculadora", () => {
+  assert.deepEqual(analizarRuta("herramientas/encuadre"), { pantalla: "leccion", id: "distancias-focales" });
+  assert.deepEqual(analizarRuta("herramientas/exposicion"), { pantalla: "leccion", id: "la-rueda-de-modos" });
+  assert.deepEqual(analizarRuta("herramientas/via-lactea"), { pantalla: "leccion", id: "astrofotografia" });
+});

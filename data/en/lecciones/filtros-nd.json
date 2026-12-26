@@ -1,0 +1,47 @@
+{
+  "id": "filtros-nd",
+  "titulo": "ND filters: controlling light",
+  "resumen": "Learn to smooth out waves or blur a portrait background in bright sunlight.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-23",
+  "bloques": [
+    {
+      "tipo": "idea",
+      "texto": "A neutral density (ND) filter works like sunglasses for your lens. It reduces the light reaching the sensor while ideally keeping colours unchanged."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What changes in the photo?"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Picture a wave breaking over rocks. A short exposure freezes the droplets. Over several seconds, water leaves streaks while the rocks stay sharp. In daylight an ND filter lets you extend the exposure without blowing out highlights."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "For a sunny portrait, if the image is still too bright at the lowest ISO and fastest shutter speed, an ND lets you keep a wide aperture like f/2.8 for a soft background."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "What do the numbers mean?"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Each stop halves the light. At a fixed aperture and ISO, double the time for each stop. ND8 cuts 3 stops and multiplies exposure time by 8. ND64 cuts 6 stops and multiplies it by 64."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Try it in Ollada"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Open Tools → ND filters. Set Unfiltered time to 1/125 s. Try ND8, then ND1000 ×1000. You’ll go from about 1/16 s to 8 s. Which would you choose for a misty sea?"
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "Set up a tripod by the shore. Without the filter, compose, focus and set your exposure in manual mode with fixed ISO. Note the shutter speed and take a photo. Lock focus, fit the ND and set the calculated time. Use a 2 s self-timer and compare the water and rocks in both shots."
+    }
+  ]
+}

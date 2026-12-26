@@ -3,8 +3,10 @@
   import { diaDe, fechaLugar } from "../nucleo/dias.js";
   import { pct, decimal, unida } from "../nucleo/formato.js";
   import { unidadesJuntas } from "../nucleo/unidades.js";
+  import { resumenSalida } from "../nucleo/comparacion.js";
   import { franja } from "../nucleo/franja.js";
   import { t } from "../idioma/index.js";
+  import Condiciones from "./Condiciones.svelte";
   import Veredicto from "./Veredicto.svelte";
   import Avisos from "./Avisos.svelte";
   import Receta from "./Receta.svelte";
@@ -22,12 +24,13 @@
   const alAmanecer = $derived(g.evento === "amanecer");
   const az = $derived(alAmanecer ? sol.azAmanecer : sol.azPuesta);
   const palabra = $derived(alAmanecer ? sol.palabraAmanecer : sol.palabraPuesta);
-  // «La luz de hoy» (la franja de la hora dorada a la hora azul) solo tiene sentido en un género con puesta de sol y cuando
-  // se conocen las tres horas; en cualquier otro caso queda la línea de texto de siempre.
-  const ms = (d) => d ? d.getTime() : null;
-  const luz = $derived(g.evento === "puesta"
-    ? franja({ dorada: ms(sol.horaDorada), puesta: item.evento, azul: ms(sol.finHoraAzul), ahora: hoy.ahora, esHoy: item.fecha === fechaLugar(hoy.ahora, hoy.prev) })
-    : null);
+  // La franja del alba recorre en orden inverso los tonos del atardecer.
+  const principio = $derived(alAmanecer ? sol.inicioAzul : sol.horaDorada);
+  const fin = $derived(alAmanecer ? sol.finDorada : sol.finHoraAzul);
+  const luz = $derived(franja({
+    dorada: principio?.getTime(), puesta: item.evento, azul: fin?.getTime(),
+    ahora: hoy.ahora, esHoy: item.fecha === fechaLugar(hoy.ahora, hoy.prev)
+  }));
   // El valor de un factor: la lluvia, en mm/h y con el número y su unidad juntos («0,0 mm/h»); lo demás, en %
   const valorDe = (f) => (f.nivel ? unidadesJuntas(decimal(f.valor, 1) + " " + t("tabla.mmh")) : pct(f.valor));
 </script>
@@ -36,9 +39,10 @@
   <p>{t("puntos.sinPrevision")}</p>
 {:else}
   {#if !luz}<p class="subtitulo"><Plantilla texto={g.textoEvento} valores={{ hora: hmLugar(item.evento), dorada: hmLugar(sol.horaDorada), finAzul: hmLugar(sol.finHoraAzul) }} negrita={["hora"]} /></p>{/if}
-  <Veredicto nivel={r.nivel} titulo={r.titulo} nota={t("puntos.nota", { total: r.total })} puntos={r.total} texto={r.resumen} />
+  <Veredicto nivel={r.nivel} titulo={r.titulo} nota={t("puntos.nota", { total: r.total })} puntos={r.total} texto={resumenSalida(r)} />
   <Avisos lista={r.avisos} />
-  {#if luz}<LuzDeHoy {item} {sol} {luz} />{/if}
+  {#if luz}<LuzDeHoy {item} {principio} {fin} {alAmanecer} {luz} />{/if}
+  <Condiciones {r} hora={item.evento} inicio={principio?.getTime() ?? item.evento} />
   <Brujula {az}>
     <p><Plantilla texto={g.textoBrujula} valores={{ direccion: unida(palabra), grados: Math.round(az) }} negrita={["direccion"]} /></p>
   </Brujula>
@@ -51,7 +55,6 @@
       {#each r.factores as f}
         <tr><td>{f.etiqueta} ({valorDe(f)})</td><td>{f.frase}</td><td class="num">{f.puntos} / {f.max}</td></tr>
       {/each}
-      <tr class="total"><td colspan="2">{t("puntos.total")}</td><td class="num">{r.total} / 100</td></tr>
     </tbody>
   </table></div>
 

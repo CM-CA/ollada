@@ -58,11 +58,11 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
       ok(p.errores.length === 0, nombre + ": sin errores " + p.errores.join(";"));
       await ctx.close();
     };
-    await caso("cámara", PERFIL_CAMARA, "camara", "5,11,12");
-    await caso("móvil", PERFIL_MOVIL, "movil", "6,8,10");
-    await caso("sin responder el equipo", PERFIL_SIN_EQUIPO, null, "6,11,13");
-    await caso("sin perfil", PERFIL_VACIO, null, "6,11,13");
-    await caso("nunca abrió la app", undefined, null, "6,11,13");
+    await caso("cámara", PERFIL_CAMARA, "camara", "5,12,12");
+    await caso("móvil", PERFIL_MOVIL, "movil", "6,9,10");
+    await caso("sin responder el equipo", PERFIL_SIN_EQUIPO, null, "6,12,13");
+    await caso("sin perfil", PERFIL_VACIO, null, "6,12,13");
+    await caso("nunca abrió la app", undefined, null, "6,12,13");
   }
 
   titulo("B: marcar una lección como vista sube el contador de su nivel, también tras recargar, y la fila se marca; con móvil, una de cámara no cuenta");
@@ -141,7 +141,7 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
       await p.fill(CAMPO, hostil);
       await p.waitForTimeout(150); // «$& $1» solo tiene una letra o número: no es búsqueda y no sale el estado
       const dato = await p.evaluate(() => ({
-        xss: window.__xss, imgs: document.querySelectorAll(".pagina img, .pagina script").length,
+        xss: window.__xss, imgs: [...document.querySelectorAll(".pagina img, .pagina script")].filter(e => e.tagName !== "IMG" || !e.src.startsWith(location.origin + "/ollada/assets/") || e.hasAttribute("onerror")).length,
         estado: (document.querySelector("[data-testid=resultados-estado]") || { textContent: "" }).textContent
       }));
       ok(dato.xss === undefined && dato.imgs === 0, "«" + hostil.slice(0, 22) + "…» no se ejecuta ni crea elementos");

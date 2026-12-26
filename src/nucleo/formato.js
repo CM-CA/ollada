@@ -23,7 +23,7 @@ function otraHora({ desfaseS, instante, nombre, zona }) {
 
 // El día del calendario («2026-11-19») de un instante en una zona horaria (sin zona, la del dispositivo)
 const fechaEnZona = (ms, zona) => conZona(zona, (z) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", ...z }).format(ms));
-const pct = (v) => t("formato.pct", { n: Math.round(v) });
+const pct = (v) => v == null ? "—" : t("formato.pct", { n: Math.round(v) });
 // Un número con `cifras` decimales, con la coma o el punto del idioma («0,0» en español, «0.0» en inglés)
 const decimal = (v, cifras) => v == null ? "—" : Number(v).toLocaleString(locale, { minimumFractionDigits: cifras, maximumFractionDigits: cifras });
 // Guion que no se parte al final de línea («nor-noreste» no queda cortado)
