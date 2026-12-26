@@ -6,7 +6,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
 const dist = path.join(RAIZ, "dist");
 if (!fs.existsSync(path.join(dist, "index.html"))) {
@@ -17,7 +17,7 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
 ejecutar("compilada", async ({ b, base }) => {
   titulo("carga bajo /ollada/ sin errores ni archivos que falten");
   // Con un lugar guardado, para que llegue la previsión (simulada) y salgan las pestañas, que se leen de los datos
-  const { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR });
+  const { ctx, p } = await nuevaPagina(b, { permisos: false, perfil: PERFIL, lugar: LUGAR });
   const respuestas = [];
   p.on("response", (r) => { if (r.url().startsWith(base)) respuestas.push([r.status(), r.url().slice(base.length)]); });
   await p.goto(base); await p.waitForSelector("[data-tab]");
@@ -26,7 +26,7 @@ ejecutar("compilada", async ({ b, base }) => {
 
   titulo("lee los datos incluidos en la compilación");
   const pestanas = await p.locator("[data-tab]").allInnerTexts();
-  ok(pestanas.join(",") === "Amanecer,Atardecer,Noche", "pestañas desde data/es/generos.json: " + pestanas.join(", "));
+  ok(pestanas.join(",") === "Amanecer,Atardecer,Luna", "pestañas desde data/es/generos.json: " + pestanas.join(", "));
 
   titulo("sin aviso de vista previa");
   ok(await p.locator("[data-testid=aviso-beta]").count() === 0, "la raíz no lleva el aviso de vista previa");

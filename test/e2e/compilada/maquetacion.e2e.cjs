@@ -1,7 +1,7 @@
 // Maquetación de la versión compilada: nada se sale de la pantalla ni de su tarjeta en móvil, los botones de día
 // caben siempre en una fila (también con el nombre de día más largo y con el día elegido), y las barras de nubes
 // se distinguen bien de su fondo, en modo claro y oscuro. Y lo mismo en inglés (una matriz más corta: 320, 390 y 600 px, las dos letras,
-// tema claro), donde las palabras son otras («Wednesday», «Sunrise», «Idioma / Language»…) y no tienen por qué caber igual.
+// tema claro), donde las palabras son otras («Wed», «Sunrise», «Idioma / Language»…) y no tienen por qué caber igual.
 //
 // Sustituye a la prueba de capturas frente a la web anterior (que sirvió para demostrar que la migración se veía
 // igual, con un 0,014 % de píxeles distintos) en cuanto el responsive empezó a cambiar el aspecto a propósito.
@@ -25,8 +25,8 @@ const ANCHOS = [320, 360, 390, 480, 600, 800];
 const LETRAS = [["la del sistema", null], ["una letra ancha", "'DejaVu Sans', sans-serif"]];
 // Cada idioma, con el teléfono que lo pide, el nombre de día más largo y la matriz que se prueba: el español entero y el inglés reducido
 const IDIOMAS = [
-  { id: "es", locale: "es-ES", diaLargo: "Miércoles", anchos: ANCHOS, esquemas: ["light", "dark"] },
-  { id: "en", locale: "en-US", diaLargo: "Wednesday", anchos: [320, 390, 600], esquemas: ["light"] }
+  { id: "es", locale: "es-ES", diaLargo: "Mié", anchos: ANCHOS, esquemas: ["light", "dark"] },
+  { id: "en", locale: "en-US", diaLargo: "Wed", anchos: [320, 390, 600], esquemas: ["light"] }
 ];
 
 ejecutar("maquetacion", async ({ b, base }) => {
@@ -59,7 +59,7 @@ ejecutar("maquetacion", async ({ b, base }) => {
       const cab = document.querySelector("header.cabecera").getBoundingClientRect(), tabs = document.querySelector("#tabs").getBoundingClientRect();
       return { solape: cab.bottom - tabs.top, dentro: tabs.left >= 0 && tabs.right <= document.documentElement.clientWidth + 0.5, altos: [...document.querySelectorAll("#tabs button")].map((x) => x.getBoundingClientRect().height) };
     });
-    ok(t.solape >= 26 && t.solape <= 28 && t.dentro && t.altos.length === 3 && t.altos.every((h) => h >= 44), "  pestañas: solapan " + t.solape.toFixed(1) + " px el cielo, dentro de la pantalla: " + t.dentro + ", altos " + t.altos.map((h) => h.toFixed(0)).join("/") + " px");
+    ok(t.solape >= -13 && t.solape <= -11 && t.dentro && t.altos.length === 3 && t.altos.every((h) => h >= 44), "  pestañas: desfase " + t.solape.toFixed(1) + " px el cielo, dentro de la pantalla: " + t.dentro + ", altos " + t.altos.map((h) => h.toFixed(0)).join("/") + " px");
     // Las pestañas respiran: la palabra (con su ✓ si es la elegida) deja al menos 6 px de aire a cada lado dentro de su botón,
     // ningún botón se sale de la barra y entre la pastilla elegida y la palabra de al lado quedan al menos 10 px.
     const a = await p.evaluate(() => {
@@ -78,20 +78,20 @@ ejecutar("maquetacion", async ({ b, base }) => {
       };
     });
     ok(a.aire.every((x) => x >= 6) && a.vecinos.every((x) => x >= 10) && a.dentro, "  pestañas: aire dentro de cada botón " + a.aire.map((x) => x.toFixed(1)).join(" / ") + " px (mínimo 6), junto a la elegida " + a.vecinos.map((x) => x.toFixed(1)).join(" y ") + " px (mínimo 10)" + (a.dentro ? "" : ", un botón se sale de la barra"));
-    // Los botones de día: una sola fila, con el nombre más largo posible («Miércoles») en el último y ese día elegido
+    // Los botones de día: una sola fila, con el nombre más largo posible («Mié») en el último y ese día elegido
     // (con la ✓ y la negrita, que ensanchan), y sin que nada se salga de su botón. El símbolo lleva el color de su nivel.
     const d = await p.evaluate(async (diaLargo) => {
       const botones = [...document.querySelectorAll("#dias button")];
       const ultimo = botones[botones.length - 1];
       ultimo.click(); await new Promise((r) => setTimeout(r, 60));
-      ultimo.querySelector(".etq").textContent = diaLargo;
-      const num = ultimo.querySelector(".num"); if (num) num.textContent = "28";
+      ultimo.querySelector("span").textContent = diaLargo;
+      const num = ultimo.querySelector("b"); if (num) num.textContent = "28";
       const fila = document.querySelector("#dias").getBoundingClientRect();
       const cajas = botones.map((x) => x.getBoundingClientRect());
       const dentro = (hijo, padre) => hijo.left >= padre.left - 0.5 && hijo.right <= padre.right + 0.5;
       const colores = botones.map((x) => {
-        const m = x.querySelector(".marca"), sonda = document.createElement("i");
-        const variable = { verde: "--verde", ambar: "--ambar-simbolo", rojo: "--rojo", ninguno: "--gris" }[x.dataset.nivel];
+        const m = x.querySelector("i"), sonda = document.createElement("i");
+        const variable = { verde: "--verde", ambar: "--ambar", rojo: "--rojo", ninguno: "--gris" }[x.dataset.nivel];
         sonda.style.color = "var(" + variable + ")"; document.body.appendChild(sonda);
         const esperado = getComputedStyle(sonda).color; sonda.remove();
         return { nivel: x.dataset.nivel, simbolo: m.textContent.replace("✓", "").trim(), color: getComputedStyle(m).color, esperado };
@@ -100,17 +100,17 @@ ejecutar("maquetacion", async ({ b, base }) => {
         cuantos: botones.length,
         unaFila: Math.max(...cajas.map((c) => c.top)) - Math.min(...cajas.map((c) => c.top)) <= 1,
         dentroDeLaFila: cajas.every((c) => dentro(c, fila)),
-        numerosDentro: botones.every((x, i) => { const n = x.querySelector(".num"); return !!n && dentro(n.getBoundingClientRect(), cajas[i]) && dentro(x.querySelector(".marca").getBoundingClientRect(), cajas[i]); }),
-        numerosEnFila: botones.every((x) => { const n = x.querySelector(".num"); return !!n && Math.abs(n.getBoundingClientRect().top - x.querySelector(".marca").getBoundingClientRect().top) <= 4; }),
-        textoDentro: botones.every((x, i) => dentro(x.querySelector(".etq").getBoundingClientRect(), cajas[i]) && x.scrollWidth <= x.clientWidth + 1),
+        numerosDentro: botones.every((x, i) => { const n = x.querySelector("b"); return !!n && dentro(n.getBoundingClientRect(), cajas[i]) && dentro(x.querySelector("i").getBoundingClientRect(), cajas[i]); }),
+        numerosEnFila: botones.every(x => x.querySelector("b").getBoundingClientRect().bottom <= x.querySelector("i").getBoundingClientRect().top + 1),
+        textoDentro: botones.every((x, i) => dentro(x.querySelector("span").getBoundingClientRect(), cajas[i]) && x.scrollWidth <= x.clientWidth + 1),
         // Con una letra muy ancha el nombre más largo puede cortarse con «…» (red de seguridad del CSS); con la de la app no
-        sinCortar: botones.every((x) => { const e = x.querySelector(".etq"); return e.scrollWidth <= e.clientWidth + 1; }),
+        sinCortar: botones.every((x) => { const e = x.querySelector("span"); return e.scrollWidth <= e.clientWidth + 1; }),
         colores
       };
     }, idioma.diaLargo);
     ok(d.cuantos >= 2 && d.unaFila && d.dentroDeLaFila && d.textoDentro, "  días: " + d.cuantos + " botones en una fila, con «" + idioma.diaLargo + "» elegido" + (d.unaFila ? "" : " (no caben en una fila)") + (d.dentroDeLaFila ? "" : " (se salen de la fila)") + (d.textoDentro ? "" : " (el nombre se sale del botón)"));
     if (!letra) ok(d.sinCortar, "  días: con la letra de la app el nombre «" + idioma.diaLargo + "» cabe entero, sin «…»");
-    ok(d.numerosDentro && d.numerosEnFila, "  días: el número del día («28» en el último) cabe en su botón y va en la fila del símbolo" + (d.numerosDentro ? "" : " (se sale del botón)") + (d.numerosEnFila ? "" : " (no está en la fila del símbolo)"));
+    ok(d.numerosDentro && d.numerosEnFila, "  días: el número del día («28» en el último) cabe en su botón y va sobre el símbolo" + (d.numerosDentro ? "" : " (se sale del botón)") + (d.numerosEnFila ? "" : " (no está en la fila del símbolo)"));
     ok(d.colores.every((c) => c.color === c.esperado && ["●", "▲", "■", "○"].includes(c.simbolo)), "  días: cada símbolo lleva el color de su nivel (" + d.colores.map((c) => c.nivel + " " + c.simbolo).join(", ") + ")");
     // El veredicto: cada título posible de esta pestaña (los niveles de data/<idioma>/generos/<género>.json) se queda dentro de la tarjeta con la letra
     // de la app: palabras largas a 37 px («Promising», «uncertain») pueden pasarse un poco de la caja del título, pero nunca más de 12 px
@@ -126,6 +126,7 @@ ejecutar("maquetacion", async ({ b, base }) => {
       ok(v.length === 0, "  veredicto: los " + niveles.length + " títulos posibles se quedan dentro de la tarjeta" + (v.length ? " (se salen: " + v.map((x) => "«" + x + "»").join(", ") + ")" : ""));
     }
     // El selector de idioma, al final de Hoy: dentro de la pantalla, con sus dos botones dentro de su caja y sin que el texto se salga de ellos
+    await p.click(".marca .abrir");
     const sel = await p.evaluate(() => {
       const e = document.querySelector(".selector-idioma");
       if (!e) return null;
@@ -189,7 +190,7 @@ ejecutar("maquetacion", async ({ b, base }) => {
     const meta = await p.evaluate(() => (document.querySelector("meta[name=color-scheme]") || {}).content);
     const css = await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
     ok(/light/.test(meta || "") && /dark/.test(meta || ""), "<meta color-scheme>: " + meta);
-    ok(/light/.test(css) && /dark/.test(css), "color-scheme en el CSS: " + css);
+    ok(css === "dark", "color-scheme en el CSS: " + css);
     await ctx.close();
   }
 }, { carpeta: dist, prefijo: "/ollada/" });

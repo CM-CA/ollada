@@ -237,17 +237,16 @@ prueba("simulador: se valida el bloque (id, textos, niveles y alternativa)", () 
   assert.ok(contiene(cambiar((b) => { b.textos.grano[1] = " "; }), "textos.grano[1]: falta el texto"));
 });
 
-prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 30 lecciones una sola vez, y lecciones.json ya no tiene grupos ni «Empieza aquí»", () => {
+prueba("lecciones: la ruta tiene los tres niveles del perfil, en orden, con las 31 lecciones una sola vez, y lecciones.json ya no tiene grupos ni «Empieza aquí»", () => {
   for (const idioma of idiomasDeDatos()) {
     const { indice, porId } = cargarDatos(carpetaDeIdioma(idioma)).lecciones;
     assert.deepEqual(indice.niveles.map((n) => n.id), ["empiezo", "defiendo", "controlo"], idioma);
-    assert.deepEqual(indice.niveles.map((n) => n.lecciones.length), [6, 11, 13], idioma);
-    // Las 30: las 16 de la unión del 14 dic, La luna, El modo manual, Editar tus fotos, Comida y Estrellas (que se separaron de otras) y las cuatro
-    // nuevas de PRO, todas del 17 dic, en la ruta de principiante a PRO; las tres de la tanda 9 (18 dic): el modo Pro, el HDR y el polarizador; y las
-    // dos de la tanda 10 (18 dic): la hiperfocal y el flash fuera de la cámara
+    assert.deepEqual(indice.niveles.map((n) => n.lecciones.length), [6, 12, 13], idioma);
+    // La lección sobre filtros ND cierra el nivel medio para cámaras y móviles.
+    assert.equal(indice.niveles[1].lecciones.at(-1), "filtros-nd");
     const ids = indice.niveles.flatMap((n) => n.lecciones);
-    assert.equal(ids.length, 30, idioma);
-    assert.equal(new Set(ids).size, 30, idioma);
+    assert.equal(ids.length, 31, idioma);
+    assert.equal(new Set(ids).size, 31, idioma);
     indice.niveles.forEach((n) => n.lecciones.forEach((id) => assert.equal(porId[id].nivel, n.id, idioma + ": " + id)));
     assert.ok(!Object.hasOwn(indice, "grupos") && !Object.hasOwn(indice, "empieza"), idioma + ": sin grupos ni «Empieza aquí»");
   }

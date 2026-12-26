@@ -30,7 +30,7 @@ ejecutar("veredicto", async ({ b, base }) => {
       const r = await p.evaluate(() => {
         const v = document.querySelector(".veredicto"), barras = v.querySelectorAll(".barra");
         const relleno = barras[0] && barras[0].querySelector("span");
-        const nota = v.querySelector(".nota").textContent, puntos = (nota.match(/(\d+) de 100 puntos/) || [])[1];
+        const nota = v.querySelector(".nota .solo-lector").textContent, puntos = (nota.match(/(\d+) de 100 puntos/) || [])[1];
         let texto = 0, anchoBarra = 0, mismoColor = false, ancho = null;
         if (relleno) {
           ancho = parseFloat(relleno.getAttribute("style").match(/width:\s*([\d.]+)%/)[1]); // antes de tocar el ancho
@@ -74,7 +74,7 @@ ejecutar("veredicto", async ({ b, base }) => {
   // a 320 px y con una letra ancha, el texto no se sale del bloque (las mayúsculas ensanchan).
   for (const idioma of IDIOMAS) {
   const TITULOS = titulosDe(idioma.id);
-  titulo("[" + idioma.id + "] el título del veredicto va en mayúsculas y cabe en el bloque con todas sus palabras (" + TITULOS.length + ")");
+  titulo("[" + idioma.id + "] el título del veredicto respeta las mayúsculas del texto y cabe en el bloque con todas sus palabras (" + TITULOS.length + ")");
   for (const [nombreLetra, letra] of [["la del sistema", null], ["una letra ancha", LETRA_ANCHA]]) {
     for (const ancho of [320, 360, 390, 480]) {
       const { ctx, p } = await nuevaPagina(b, { viewport: { width: ancho, height: 900 }, perfil: PERFIL, lugar: LUGAR, locale: idioma.locale });
@@ -97,7 +97,7 @@ ejecutar("veredicto", async ({ b, base }) => {
         const e = getComputedStyle(t);
         return { mayusculas: e.textTransform, fuente: e.fontFamily, demasiado, partidas };
       }, TITULOS);
-      ok(r.mayusculas === "uppercase", ancho + " px, " + nombreLetra + ": el título va en mayúsculas (" + r.mayusculas + ")");
+      ok(r.mayusculas === "none", ancho + " px, " + nombreLetra + ": el título respeta las mayúsculas del texto (" + r.mayusculas + ")");
       ok(r.demasiado.length === 0, ancho + " px, " + nombreLetra + ": ninguna palabra se sale del bloque" + (r.demasiado.length ? " (se salen: " + r.demasiado.join(", ") + ")" : ""));
       ok(r.partidas.length === 0, ancho + " px, " + nombreLetra + ": ninguna palabra se parte por la mitad" + (r.partidas.length ? " (se parten: " + r.partidas.join(", ") + ")" : ""));
       if (!letra && ancho === 390) ok(!/Young Serif/.test(r.fuente), "el título del veredicto usa la letra del cuerpo, no la serif (" + r.fuente + ")");
@@ -106,7 +106,7 @@ ejecutar("veredicto", async ({ b, base }) => {
   }
   }
 
-  titulo("títulos de sección con la letra del cuerpo; el nombre de la app, con la serif");
+  titulo("títulos de sección con la letra del cuerpo; Planificar también");
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
@@ -116,7 +116,7 @@ ejecutar("veredicto", async ({ b, base }) => {
     }));
     ok(r.secciones.length >= 1, "hay títulos de sección en Hoy (" + r.secciones.map((x) => x[0]).join(", ") + ")");
     ok(r.secciones.every(([, f]) => !/Young Serif/.test(f)), "ninguno usa la serif (" + r.secciones.map((x) => x[1].split(",")[0]).join(", ") + ")");
-    ok(/Young Serif/.test(r.app), "el nombre de la app sí (" + r.app.split(",")[0] + ")");
+    ok(/Figtree/.test(r.app), "Planificar también (" + r.app.split(",")[0] + ")");
     await ctx.close();
   }
 }, { carpeta: dist, prefijo: "/ollada/" });

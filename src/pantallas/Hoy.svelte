@@ -4,9 +4,9 @@
 </script>
 
 <script>
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
-  import { hoy, arrancar } from "../estado/hoy.svelte.js";
+  import { hoy, arrancar, elegirPestana, elegirDia } from "../estado/hoy.svelte.js";
   import Cabecera from "../componentes/Cabecera.svelte";
   import SelectorLugar from "../componentes/SelectorLugar.svelte";
   import Asistente from "../componentes/Asistente.svelte";
@@ -14,14 +14,25 @@
   import Dias from "../componentes/Dias.svelte";
   import Panel from "../componentes/Panel.svelte";
   import Reglas from "../componentes/Reglas.svelte";
-  import Instalacion from "../componentes/Instalacion.svelte";
-  import SelectorIdioma from "../componentes/SelectorIdioma.svelte";
   import PildoraAviso from "../componentes/PildoraAviso.svelte";
   import { crudo } from "../idioma/index.js";
   import { trozosDePlantilla } from "../nucleo/formato.js";
   import AvisoSinConexion from "../componentes/AvisoSinConexion.svelte";
   import SinPrevision from "../componentes/SinPrevision.svelte";
 
+  import {resolverPlan} from "../nucleo/planMapa.js";
+  import {txt} from "../nucleo/salida.js";
+  let aviso=$state(null);
+  $effect(()=>{
+    const destino=resolverPlan(hoy.planMapa,hoy.listas,hoy.pestana);
+    if(!destino)return;
+    untrack(()=>{
+      hoy.planMapa=null;
+      elegirPestana(destino.pestana);
+      elegirDia(destino.indice);
+      aviso=destino.sinFecha?hoy.pintado:null;
+    });
+  });
   onMount(() => {
     arrancar();
     ponerTitulo(null);
@@ -33,18 +44,27 @@
 
 <div class="cuerpo">
   <SelectorLugar />
-  <Asistente />
+  {#if !hoy.selectorAbierto}<Asistente />{/if}
+  {#if !hoy.asistente && !hoy.selectorAbierto}
 
-  <Pestanas />
-  <Dias />
-  <AvisoSinConexion />
-  <SinPrevision />
-  <Panel />
+    <Pestanas />
+    <AvisoSinConexion />
+    {#if aviso===hoy.pintado}
+      <p role="status">{txt("No hay previsión para la fecha del mapa. Se muestra la primera fecha disponible.","No forecast for the map date. Showing the first available date.")}</p>
+    {/if}
+    <Dias />
+    <SinPrevision />
+    <Panel />
 
-  <Reglas />
-  <Instalacion />
-  <SelectorIdioma />
+    {#if hoy.prev}
+      <Reglas />
+      {#if !hoy.sinConexion && !hoy.consultando}<p class="fuente">{hoy.estado} · <a href="https://open-meteo.com/">Open-Meteo</a></p>{/if}
+    {/if}
+  {/if}
+  <details class="informacion">
+    <summary>{txt("Fuentes y privacidad","Sources and privacy")}</summary>
 
-  <p class="pie">{#each trozosDePlantilla(crudo("hoy.pie"), { enlace: "Open-Meteo" }, ["enlace"]) as tr}{#if tr.negrita}<a href="https://open-meteo.com/">{tr.texto}</a>{:else}{tr.texto}{/if}{/each}</p>
-  <PildoraAviso />
+    <p class="pie">{#each trozosDePlantilla(crudo("hoy.pie"), { enlace: "Open-Meteo" }, ["enlace"]) as tr}{#if tr.negrita}<a href="https://open-meteo.com/">{tr.texto}</a>{:else}{tr.texto}{/if}{/each}</p>
+    <PildoraAviso />
+  </details>
 </div>

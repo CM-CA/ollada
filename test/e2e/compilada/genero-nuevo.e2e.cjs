@@ -41,13 +41,13 @@ execFileSync(path.join(proyecto, "node_modules", ".bin", "vite"), ["build", "--b
 
 ejecutar("genero-nuevo", async ({ b, base }) => {
   titulo("un género nuevo (primera-luz) añadido SOLO con datos aparece como pestaña");
-  const { ctx, p } = await nuevaPagina(b, { permisos: true, geo: VIGO });
+  const { ctx, p } = await nuevaPagina(b, { perfil: require("../ayudas.cjs").PERFIL, permisos: true, geo: VIGO });
   await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
   const pestanas = await p.locator(".pestanas button").allInnerTexts();
   ok(pestanas.length === 4, "hay 4 pestañas: " + pestanas.join(", "));
   await p.click("[data-tab=primera-luz]");
-  ok(/Primera luz a las \d\d:\d\d/.test(await p.locator(".subtitulo").innerText()), "el panel dice: " + await p.locator(".subtitulo").innerText());
-  ok(await p.locator(".franja").count() === 0 && await p.locator(".luz-de-hoy").count() === 0, "sin «La luz de hoy»: la franja es solo del género con puesta de sol");
+  ok(/Salida del sol/.test(await p.locator(".luz-de-hoy .horas").innerText()), "el panel dice: " + await p.locator(".luz-de-hoy .horas").innerText());
+  ok(await p.locator(".franja").count() === 1 && await p.locator(".luz-de-hoy .horas b").count() === 3, "la franja de amanecer tiene las tres horas");
   ok(await p.locator(".veredicto .titulo").count() === 1, "muestra su semáforo: " + await p.locator(".veredicto .titulo").innerText());
   ok(/A la primera luz, mira hacia el/.test(await p.locator(".brujula").innerText()), "brújula: " + (await p.locator(".brujula").innerText()).replace(/\n/g, " "));
   await p.click("#reglas summary");

@@ -40,7 +40,7 @@ dl.sale dd small { display: block; font-weight: 500; font-size: 0.875rem; color:
 
 /* La luna del cielo (la de la fase de esa noche) va en el 75 % del ancho y el 33 % del alto de la cabecera, por detrás del título y
    del lugar; con la noche cubierta se apaga. */
-.cabecera .luna-cielo, .cabecera .luna-anterior { position: absolute; left: 75%; top: 33%; width: 64px; height: 64px; margin: -32px 0 0 -32px; filter: drop-shadow(0 0 18px rgba(246, 239, 210, .5)); pointer-events: none; }
-.cabecera .luna-cielo.sur, .cabecera .luna-anterior.sur { transform: scaleX(-1); }
-.cabecera[data-cielo="noche-cubierta"] .luna-cielo, .cabecera .escena-anterior[data-cielo="noche-cubierta"] .luna-anterior { opacity: .4; }
+.cabecera .luna-cielo{ position: absolute; left: 75%; top: 33%; width: 64px; height: 64px; margin: -32px 0 0 -32px; filter: drop-shadow(0 0 18px rgba(246, 239, 210, .5)); pointer-events: none; }
+.cabecera .luna-cielo.sur { transform: scaleX(-1); }
+.cabecera[data-cielo="noche-cubierta"] .luna-cielo { opacity: .4; }
 .consejo { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--ambar-fondo); border-left: 6px solid var(--ambar); font-size: .95rem; }

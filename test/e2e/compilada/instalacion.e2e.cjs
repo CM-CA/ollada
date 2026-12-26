@@ -24,11 +24,11 @@ const sinTecnicismos = async (p) => { const t = await panel(p); return !TECNICO.
 
 ejecutar("instalacion", async ({ b, base }) => {
   titulo("con service worker: el panel da las instrucciones y no enseña nada técnico");
-  let { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR, serviceWorkers: "allow" });
+  let { ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, serviceWorkers: "allow" });
   await p.goto(base); await p.waitForSelector(".veredicto");
   await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
   ok(await p.locator("#instalar").evaluate((e) => !e.open), "el panel empieza cerrado");
-  await p.click("#instalar summary");
+  await p.click(".marca .abrir"); await p.click("#instalar summary");
   ok(/Si tu navegador no te ofrece instalarla/.test(await panel(p)), "con instrucciones para instalar a mano");
   ok(await p.locator("[data-testid=informe-instalacion]").count() === 0, "no hay informe de instalación");
   ok(await p.locator("#instalar h3, #instalar h4").count() === 0 && await p.locator("#instalar ul").count() === 0, "ni título «Estado de esta instalación» ni lista de comprobaciones");
@@ -58,7 +58,7 @@ ejecutar("instalacion", async ({ b, base }) => {
   await ctx.close();
 
   titulo("si el navegador ofrece instalar muy pronto (antes de que la app tenga sus datos y se monte), el aviso no se pierde");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   // El módulo de datos del idioma tarda más de un segundo en llegar, así que la app tarda en montarse; el aviso llega mientras tanto
   await p.route(/\/assets\/es-[\w-]+\.js$/, async (r) => { await new Promise((fin) => setTimeout(fin, 1200)); r.continue(); });
   await p.addInitScript(() => {
@@ -73,20 +73,20 @@ ejecutar("instalacion", async ({ b, base }) => {
   const temprano = await p.evaluate(() => window.__avisoTemprano);
   ok(temprano && temprano.montada === false, "el aviso llegó antes de que la app estuviera montada");
   ok(temprano && temprano.guardado === true, "aun así alguien lo guardó (se evitó el aviso del navegador) para usarlo con el botón");
-  await p.click("#instalar summary");
+  await p.click(".marca .abrir"); await p.click("#instalar summary");
   ok(await p.locator("[data-accion=instalar]").count() === 1, "y el botón de instalar está");
   await ctx.close();
 
   titulo("si el navegador instala la app por su cuenta («appinstalled»)");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await p.goto(base); await p.waitForSelector(".veredicto");
   await p.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
-  await p.click("#instalar summary");
+  await p.click(".marca .abrir"); await p.click("#instalar summary");
   ok(/ya está instalada\. Ábrela desde su icono/.test(await panel(p)) && !/Ya estás usando/.test(await panel(p)), "dice que ya está instalada (no que se use como app)");
   await ctx.close();
 
   titulo("abierta desde su icono (modo «standalone»): dice que ya se usa como app");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await p.addInitScript(() => {
     const original = window.matchMedia.bind(window);
     window.matchMedia = (q) => /display-mode:\s*standalone/.test(q)
@@ -94,15 +94,15 @@ ejecutar("instalacion", async ({ b, base }) => {
       : original(q);
   });
   await p.goto(base); await p.waitForSelector(".veredicto");
-  await p.click("#instalar summary");
+  await p.click(".marca .abrir"); await p.click("#instalar summary");
   ok(/Ya estás usando la app instalada\./.test(await panel(p)), "«Ya estás usando la app instalada»");
   ok(await p.locator("[data-accion=instalar]").count() === 0 && await sinTecnicismos(p), "sin botón y sin nada técnico");
   await ctx.close();
 
   titulo("si el service worker no se puede registrar: la app y el panel siguen igual, sin mensajes técnicos");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR })); // service workers bloqueados
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR })); // service workers bloqueados
   await p.goto(base); await p.waitForSelector(".veredicto");
-  await p.click("#instalar summary");
+  await p.click(".marca .abrir"); await p.click("#instalar summary");
   ok(/Si tu navegador no te ofrece instalarla/.test(await panel(p)), "el panel sigue con sus instrucciones");
   ok(await sinTecnicismos(p) && !/falló|bloquead/i.test(await panel(p)), "no cuenta el fallo ni sus motivos");
   ok(await p.locator(".veredicto").count() === 1, "y la app funciona");
@@ -114,10 +114,10 @@ ejecutar("instalacion", async ({ b, base }) => {
   fs.cpSync(dist, copia, { recursive: true });
   fs.rmSync(path.join(copia, "icon-512.png"));
   const rota = await servir({ carpeta: copia, prefijo: "/ollada/" });
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR, serviceWorkers: "allow" }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, serviceWorkers: "allow" }));
   await p.goto(rota.base); await p.waitForSelector(".veredicto");
   await p.waitForFunction(async () => { const r = await navigator.serviceWorker.getRegistration(); return !r || (!r.installing && !r.waiting && !r.active); }, null, { timeout: 10000 });
-  await p.click("#instalar summary");
+  await p.click(".marca .abrir"); await p.click("#instalar summary");
   ok(await p.evaluate(() => caches.keys().then((k) => k.length)) === 0, "no queda una caché a medias");
   ok(await sinTecnicismos(p) && !/falló|descartó|404/i.test(await panel(p)), "el panel no enseña el motivo técnico");
   await ctx.close();

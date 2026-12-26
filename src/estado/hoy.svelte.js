@@ -18,7 +18,7 @@ import { abrirAsistente } from "./hoy/equipo.svelte.js";
 export { hoy, generoActual, listaActual, indiceActual, itemActual, resultadoDe, resultadoActual, hmLugar, elegirPestana, elegirDia } from "./hoy/estado.svelte.js";
 export { reintentar } from "./hoy/prevision.svelte.js";
 export { escribirCiudad, alternarSelector, usarGps, buscar, elegirResultado } from "./hoy/lugar.svelte.js";
-export { resumenEquipo, abrirAsistente, elegirOpcion, accionAsistente, elegirTripode, elegirObjetivo } from "./hoy/equipo.svelte.js";
+export { resumenEquipo, abrirAsistente, elegirOpcion, accionAsistente, elegirTripode, elegirObjetivo, elegirEncuadre } from "./hoy/equipo.svelte.js";
 
 // Solo hace algo la primera vez que se llama en la página: al volver a Hoy desde otra pantalla (Aprender) se muestra el estado que ya hay,
 // sin pedir la previsión otra vez ni cambiar la pestaña, el día o el lugar.
@@ -29,8 +29,8 @@ export async function arrancar() {
   arrancado = true;
   escucharConexion();
   const primeraVez = !Perfil.existe();
-  hoy.perfil = Perfil.cargar(config.perfil);
-  if (primeraVez) abrirAsistente(true);
+  if (!hoy.perfil) hoy.perfil = Perfil.cargar(config.perfil);
+  if (primeraVez && !hoy.asistente && !Perfil.estaConfigurado(hoy.perfil)) abrirAsistente(true);
   const guardado = Lugar.cargar();
   if (guardado) {
     fijarLugar(guardado.lat, guardado.lon, guardado.nombre, guardado.origen);

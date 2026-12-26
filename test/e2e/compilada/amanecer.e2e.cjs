@@ -1,5 +1,5 @@
 // Amanecer y la pestaña Noche: tres pestañas en una fila (Amanecer, Atardecer, Noche), la pestaña que se abre sola según la hora,
-// los días de Amanecer («Mañana» por la tarde), su panel con la brújula hacia la salida del sol, su cielo (despejado y cubierto)
+// los días de Amanecer (el día siguiente por la tarde), su panel con la brújula hacia la salida del sol, su cielo (despejado y cubierto)
 // y la niebla como ventaja con su aviso (la lluvia fuerte sigue en rojo).
 //
 // Ejecutar: node test/e2e/compilada/amanecer.e2e.cjs   (antes: npm run build)
@@ -15,7 +15,7 @@ if (!fs.existsSync(path.join(dist, "index.html"))) {
 }
 
 const A = "**/api.open-meteo.com/**";
-const archivoDe = (id) => new RegExp("/cielo-" + id + "-[A-Za-z0-9_-]{8}\\.webp$");
+const archivoDe = (id) => new RegExp("/" + id + "-[A-Za-z0-9_-]{8}\\.webp$");
 
 const DESPEJADO = { cloud_cover_low: 10, cloud_cover_mid: 40, cloud_cover_high: 40, precipitation: 0, precipitation_probability: 10, visibility: 25000, weather_code: 3 };
 
@@ -32,7 +32,7 @@ ejecutar("amanecer", async ({ b, base }) => {
   titulo("A: tres pestañas, en este orden y en una sola fila (también a 320 px, sin letras cortadas)");
   for (const ancho of [320, 390]) {
     const { ctx, p } = await abrir(b, base, { ancho });
-    ok((await p.locator(".pestanas button").allInnerTexts()).map((t) => t.replace("✓", "").trim()).join(",") === "Amanecer,Atardecer,Noche", "textos de las pestañas, " + ancho + " px: " + (await p.locator(".pestanas button").allInnerTexts()).join(", "));
+    ok((await p.locator(".pestanas button").allInnerTexts()).map((t) => t.replace("✓", "").trim()).join(",") === "Amanecer,Atardecer,Luna", "textos de las pestañas, " + ancho + " px: " + (await p.locator(".pestanas button").allInnerTexts()).join(", "));
     ok((await p.locator(".pestanas button").evaluateAll((bs) => bs.map((x) => x.dataset.tab))).join(",") === "amanecer,atardecer,luna", "identificadores: amanecer, atardecer, luna");
     for (const id of ["amanecer", "atardecer", "luna"]) {
       await p.click("[data-tab=" + id + "]");
@@ -62,12 +62,12 @@ ejecutar("amanecer", async ({ b, base }) => {
     await ctx.close();
   }
 
-  titulo("C: los días de Amanecer: por la tarde el primero es «Mañana»; con el sol saliendo, «Hoy»");
+  titulo("C: los días de Amanecer: por la tarde el primero es el día siguiente; con el sol saliendo, «Hoy»");
   {
     const { ctx, p } = await abrir(b, base);
     await p.click("[data-tab=amanecer]");
     const primero = await p.locator("#dias button").first().innerText();
-    ok(/Mañana/.test(primero) && !/Hoy/.test(primero), "a las 15:00 el primer día es «Mañana»: " + primero.replace(/\n/g, " "));
+    ok(/Vie\s+20/i.test(primero) && !/Hoy/.test(primero), "a las 15:00 el primer día es el día siguiente: " + primero.replace(/\n/g, " "));
     ok(await p.locator("#dias button").count() >= 2, "hay al menos dos días");
     await ctx.close();
   }
@@ -83,14 +83,14 @@ ejecutar("amanecer", async ({ b, base }) => {
   {
     const { ctx, p } = await abrir(b, base);
     await p.click("[data-tab=amanecer]");
-    const sub = await p.locator(".subtitulo").innerText();
-    ok(/Amanecer a las \d\d:\d\d/.test(sub), "el panel dice: " + sub);
+    const sub = await p.locator(".luz-de-hoy .horas").innerText();
+    ok(/08:\d\d\s*Salida del sol/.test(sub), "el panel dice: " + sub);
     ok(await p.locator(".veredicto .titulo").count() === 1, "muestra su semáforo: " + await p.locator(".veredicto .titulo").innerText());
     const brujula = (await p.locator(".brujula").innerText()).replace(/\n/g, " ");
     const grados = Number((/\((\d+)°\)/.exec(brujula) || [])[1]);
     ok(/Al amanecer, mira hacia el/.test(brujula) && grados >= 90 && grados <= 150, "brújula hacia la salida del sol (sureste, 90° a 150°): " + brujula);
     ok(await p.locator("#receta").count() === 1, "tiene receta");
-    ok(await p.locator(".luz-de-hoy").count() === 0 && await p.locator(".franja").count() === 0, "sin «La luz de hoy»: la franja es de la puesta de sol");
+    ok(await p.locator(".luz-de-hoy").count() === 1 && await p.locator(".franja").count() === 1, "franja de luz al amanecer");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
   }
@@ -100,7 +100,7 @@ ejecutar("amanecer", async ({ b, base }) => {
     const { ctx, p } = await abrir(b, base, { datos: previsionConCambios({ ...DESPEJADO }) });
     await p.click("[data-tab=amanecer]");
     ok(await p.locator("header.cabecera").getAttribute("data-cielo") === "amanecer", "con el cielo despejado: «amanecer»");
-    ok(archivoDe("amanecer").test(await p.locator("header.cabecera img.cielo").getAttribute("src")), "la imagen es la de amanecer: " + await p.locator("header.cabecera img.cielo").getAttribute("src"));
+    ok(archivoDe("faro").test(await p.locator("header.cabecera img.cielo").getAttribute("src")), "la imagen es la de amanecer: " + await p.locator("header.cabecera img.cielo").getAttribute("src"));
     await p.click("[data-tab=atardecer]");
     ok(await p.locator("header.cabecera").getAttribute("data-cielo") === "tarde", "Atardecer sigue con «tarde»");
     await ctx.close();
@@ -110,7 +110,7 @@ ejecutar("amanecer", async ({ b, base }) => {
     await p.click("[data-tab=amanecer]");
     ok(await p.locator(".veredicto.rojo").count() === 1, "con el cielo bajo cerrado el semáforo es rojo");
     ok(await p.locator("header.cabecera").getAttribute("data-cielo") === "amanecer-cubierta", "y el cielo es «amanecer-cubierta»");
-    ok(archivoDe("amanecer-cubierta").test(await p.locator("header.cabecera img.cielo").getAttribute("src")), "la imagen es la de amanecer cubierto");
+    ok(archivoDe("faro").test(await p.locator("header.cabecera img.cielo").getAttribute("src")), "el faro se mantiene con cielo cubierto");
     await ctx.close();
   }
 

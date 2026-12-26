@@ -11,7 +11,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, LUGAR, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
 
 const dist = path.join(RAIZ, "dist");
 if (!fs.existsSync(path.join(dist, "index.html"))) {
@@ -32,13 +32,13 @@ ejecutar("seguridad", async ({ b, base }) => {
   ok(es("default-src", "'self'"), "por defecto, solo lo de la propia app");
   ok(es("script-src", "'self'"), "scripts: solo los de la app (ni en línea ni 'unsafe-eval')");
   ok(es("object-src", "'none'") && es("base-uri", "'self'"), "sin plugins y sin poder cambiar la dirección base");
-  ok(es("connect-src", "'self'", "https://api.open-meteo.com", "https://geocoding-api.open-meteo.com", "https://nominatim.openstreetmap.org"), "peticiones: la app y los tres servicios que usa, nada más");
-  ok(es("img-src", "'self'") && es("font-src", "'self'") && es("manifest-src", "'self'") && es("worker-src", "'self'"), "imágenes, letras, manifiesto y service worker: solo de la app");
+  ok(es("connect-src", "'self'", "https://marine-api.open-meteo.com", "https://api.open-meteo.com", "https://geocoding-api.open-meteo.com", "https://nominatim.openstreetmap.org"), "peticiones: la app y los cuatro servicios que usa, nada más");
+  ok(es("img-src", "'self'", "https://tile.openstreetmap.org") && es("font-src", "'self'") && es("manifest-src", "'self'") && es("worker-src", "'self'"), "mapa autorizado, letras, manifiesto y service worker locales");
   ok(es("form-action", "'none'"), "ningún formulario manda datos a ninguna parte (el buscador se resuelve dentro de la app)");
   ok(!texto.includes("*") && !/unsafe-eval/.test(texto) && !/script-src[^;]*unsafe-inline/.test(texto), "sin comodines ni permisos peligrosos para scripts");
 
   titulo("la app entera funciona con esa política: todas las pantallas, en los dos idiomas, sin una infracción");
-  const { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR, serviceWorkers: "allow" });
+  const { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR, perfil: PERFIL, serviceWorkers: "allow" });
   await p.addInitScript(() => {
     window.__violaciones = [];
     document.addEventListener("securitypolicyviolation", (e) => window.__violaciones.push(e.violatedDirective + " → " + e.blockedURI));
@@ -46,7 +46,7 @@ ejecutar("seguridad", async ({ b, base }) => {
   const recorrer = async (idioma) => {
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
     await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
-    await p.click("#instalar summary");
+    await p.click(".marca .abrir"); await p.click("#instalar summary"); await p.keyboard.press("Escape");
     await p.click("nav.nav-inferior a[href='#/aprender']"); await p.waitForSelector("details.nivel > summary");
     for (const id of IDS) {
       await p.evaluate((h) => { location.hash = h; }, "#/aprender/" + id);
@@ -57,6 +57,7 @@ ejecutar("seguridad", async ({ b, base }) => {
   };
   await recorrer("es");
   await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+  await p.click(".marca .abrir");
   await Promise.all([p.waitForNavigation(), p.click(".selector-idioma button[data-idioma=en]")]);
   await p.waitForSelector(".veredicto");
   await recorrer("en");

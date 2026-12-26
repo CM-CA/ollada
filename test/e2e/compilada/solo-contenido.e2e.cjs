@@ -19,7 +19,7 @@ if (!fs.existsSync(path.join(dist, "sw.js"))) {
 const copia = fs.mkdtempSync(path.join(os.tmpdir(), "luz-contenido-"));
 fs.cpSync(dist, copia, { recursive: true });
 
-const conServiceWorker = { permisos: false, serviceWorkers: "allow", lugar: { lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" } };
+const conServiceWorker = { perfil: require("../ayudas.cjs").PERFIL, permisos: false, serviceWorkers: "allow", lugar: { lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" } };
 const controlada = (p) => p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
 const hayEsperando = (p) => p.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()).waiting, null, { timeout: 10000 });
 const cachesDe = (p) => p.evaluate(() => caches.keys());

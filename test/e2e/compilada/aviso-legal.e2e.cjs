@@ -33,6 +33,7 @@ ejecutar("aviso-legal", async ({ b, base }) => {
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+    await p.click(".informacion summary");
     const a = await p.evaluate(() => { const e = document.querySelector(".pildora-aviso a"); return e ? [e.textContent.trim(), e.getAttribute("href"), Math.round(e.getBoundingClientRect().height)] : null; });
     ok(a && a[0] === "v" + VERSION + " · Aviso legal" && a[1] === "#/aviso-legal", "Hoy acaba con la píldora «v" + VERSION + " · Aviso legal» (" + JSON.stringify(a) + ")");
     ok(a && a[2] >= 44, "la píldora se toca bien (" + (a && a[2]) + " px de alto)");
@@ -58,9 +59,10 @@ ejecutar("aviso-legal", async ({ b, base }) => {
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/aprender"); await p.waitForSelector("details.nivel > summary");
-    ok(await p.locator(".pildora-aviso a").textContent() === "v" + VERSION + " · Aviso legal", "Aprender acaba con la misma píldora");
-    ok(await p.locator(".pildora-aviso a").getAttribute("href") === "#/aviso-legal", "apunta a #/aviso-legal");
-    await p.click(".pildora-aviso a"); await p.waitForSelector(".aviso");
+    await p.click(".marca .abrir");
+    ok(await p.innerText("dialog .legal") === "Aviso legal", "Aprender tiene el aviso en Ajustes");
+    ok(await p.locator("dialog .legal").getAttribute("href") === "#/aviso-legal", "apunta a #/aviso-legal");
+    await p.click("dialog .legal"); await p.waitForSelector(".aviso");
     ok(await hash(p) === "#/aviso-legal", "lleva a #/aviso-legal");
     ok(p.errores.length === 0, "sin errores: " + p.errores.join(";"));
     await ctx.close();
@@ -85,9 +87,9 @@ ejecutar("aviso-legal", async ({ b, base }) => {
     ok(/El nombre «Ollada» y su icono no están licenciados/.test(texto), "dice que el nombre y el icono no están licenciados");
     ok(/tal cual, sin garantías/.test(texto) && /avisos oficiales/.test(texto) && /no responde de las decisiones/.test(texto), "uso y responsabilidad: tal cual, avisos oficiales y sin responsabilidad por las decisiones");
     ok(/no tiene cuentas, publicidad ni analítica/.test(texto) && /el autor no recibe ningún dato tuyo/.test(texto), "privacidad: sin cuentas, publicidad ni analítica; el autor no recibe datos");
-    ok(/solo en tu dispositivo/.test(texto) && /idioma, tu perfil, el lugar y la última previsión/.test(texto), "privacidad: qué se guarda en el dispositivo");
+    ok(/solo en tu dispositivo/.test(texto) && /idioma, tu perfil, los favoritos, el lugar y la última previsión/.test(texto), "privacidad: qué se guarda en el dispositivo");
     ok(/ubicación \(GPS\)/.test(texto) && /permiso/.test(texto), "privacidad: el GPS, con permiso");
-    ok(/Open-Meteo \(previsión y búsqueda de ciudades\)/.test(texto) && /OpenStreetMap \(nombre del lugar\)/.test(texto) && /GitHub Pages/.test(texto) && /dirección IP/.test(texto), "privacidad: quién recibe qué (Open-Meteo, OpenStreetMap, GitHub Pages)");
+    ok(/Open-Meteo \(previsión, nivel del mar y búsqueda de ciudades\)/.test(texto) && /OpenStreetMap \(nombre del lugar y mapa\)/.test(texto) && /GitHub Pages/.test(texto) && /dirección IP/.test(texto), "privacidad: quién recibe qué (Open-Meteo, OpenStreetMap, GitHub Pages)");
     const e = await enlaces(p);
     const quiere = [
       "PolyForm Noncommercial 1.0.0 → https://polyformproject.org/licenses/noncommercial/1.0.0",
@@ -136,6 +138,7 @@ ejecutar("aviso-legal", async ({ b, base }) => {
   for (const ancho of [320, 390]) {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR, viewport: { width: ancho, height: 800 } });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+    await p.click(".informacion summary");
     await p.addStyleTag({ content: LETRA_ANCHA });
     const r = await p.evaluate(() => { const c = document.querySelector(".pildora-aviso a").getBoundingClientRect(); return { dentro: c.left >= -0.5 && c.right <= innerWidth + 0.5, alto: Math.round(c.height), desborde: document.documentElement.scrollWidth > innerWidth + 1 }; });
     ok(r.dentro && r.alto >= 44 && !r.desborde, ancho + " px con letra ancha: la píldora cabe y se toca bien (" + JSON.stringify(r) + ")");
@@ -146,6 +149,7 @@ ejecutar("aviso-legal", async ({ b, base }) => {
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR, locale: "en-US" });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+    await p.click(".informacion summary");
     ok(await p.locator(".pildora-aviso a").textContent() === "v" + VERSION + " · Legal notice", "la píldora dice «v" + VERSION + " · Legal notice»");
     await p.click(".pildora-aviso a"); await p.waitForSelector(".aviso");
     const texto = await p.evaluate(() => document.querySelector(".aviso").innerText);

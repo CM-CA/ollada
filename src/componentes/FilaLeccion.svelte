@@ -1,4 +1,5 @@
 <script>
+  import {portada} from "../portadas/index.js";
   import { config } from "../estado/datos.js";
   import { etiquetaMinutos } from "../nucleo/lecciones.js";
   import { etiquetaDeLeccion, leccionVista } from "../estado/lecciones.svelte.js";
@@ -10,7 +11,8 @@
 </script>
 
 <li>
-  <a href="#/aprender/{leccion.id}">
+  <a class="conFoto" href="#/aprender/{leccion.id}">
+    <img alt="" loading="lazy" src={portada(leccion.id)}/>
     {#if etiquetaDeLeccion(leccion.id) === "nueva"}
       <span class="lec-etq lec-nueva" data-etiqueta="nueva">{et.nueva}</span>
     {:else if etiquetaDeLeccion(leccion.id) === "actualizada"}

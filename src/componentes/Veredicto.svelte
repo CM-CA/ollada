@@ -9,7 +9,7 @@
 
 <div class="veredicto {nivel}">
   <h2 class="titulo"><i aria-hidden="true">{SIMBOLO[nivel]}</i> {titulo}</h2>
-  <div class="nota">{nota}</div>
+  {#if nota}<div class="nota">{#if Number.isFinite(puntos)}<span aria-hidden="true">{puntos} / 100</span><span class="solo-lector">{nota}</span>{:else}{nota}{/if}</div>{/if}
   {#if Number.isFinite(puntos)}<Medidor valor={puntos} color="currentColor" />{/if}
   <p>{texto}</p>
 </div>

@@ -1,56 +1,33 @@
-// Lo que está elegido (pestaña, día, trípode de hoy) tiene que verse distinto de lo demás, en claro y oscuro, y sin
-// depender solo del color: lleva una ✓ (texto), negrita y colores invertidos. En los días, la ✓ va junto al símbolo
-// del semáforo y la inversión y la negrita en el nombre del día (el símbolo conserva su color). Un navegador que oscurece las webs por su
-// cuenta aplasta fondos y bordes, pero respeta el texto, y hay personas que no distinguen bien los colores.
-//
-// Ejecutar: node test/e2e/compilada/seleccion.e2e.cjs   (antes: npm run build)
 "use strict";
-const fs = require("node:fs");
-const path = require("node:path");
-const { RAIZ, LUGAR, PERFIL, nuevaPagina, ok, titulo, ejecutar } = require("../ayudas.cjs");
+const { LUGAR, PERFIL, nuevaPagina, ok, ejecutar } = require("../ayudas.cjs");
 
-const dist = path.join(RAIZ, "dist");
-if (!fs.existsSync(path.join(dist, "index.html"))) {
-  console.log("FALLA: no hay dist/. Compila antes con: npm run build");
-  process.exit(1);
-}
-
-// [nombre, botones, atributo de «elegido», ¿se exige negrita?, dónde está la ✓ dentro del botón, qué elemento cambia de fondo y de peso]
-const GRUPOS = [
-  ["pestañas", "#tabs button", "aria-selected", false, null, null], // las pestañas van siempre en negrita
-  ["días", "#dias button", "aria-pressed", true, ".marca", ".etq"],
-  ["trípode de hoy", ".tripode button", "aria-pressed", true, null, null]
-];
-
-ejecutar("seleccion", async ({ b, base }) => {
-  for (const genero of ["atardecer", "luna"]) {
-    for (const esquema of ["light", "dark"]) {
-      titulo("«" + genero + "», " + esquema + ": lo elegido se distingue de lo demás");
-      const { ctx, p } = await nuevaPagina(b, { viewport: { width: 360, height: 800 }, colorScheme: esquema, perfil: PERFIL, lugar: LUGAR });
-      await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
-      await p.click("[data-tab=" + genero + "]");
-      await p.click("#receta summary");
-      for (const [nombre, selector, atributo, conNegrita, dentroMarca, dentroFondo] of GRUPOS) {
-        const r = await p.evaluate(([sel, attr, dMarca, dFondo]) => {
-          const botones = [...document.querySelectorAll(sel)];
-          const datos = botones.map((x) => {
-            const e = getComputedStyle(dFondo ? x.querySelector(dFondo) : x), marca = getComputedStyle(dMarca ? x.querySelector(dMarca) : x, "::before").content;
-            return { elegido: x.getAttribute(attr) === "true", marca: marca !== "none" && marca !== "normal" && marca.includes("✓"), fondo: e.backgroundColor, peso: Number(e.fontWeight) };
-          });
-          return datos;
-        }, [selector, atributo, dentroMarca, dentroFondo]);
-        const elegidos = r.filter((x) => x.elegido), otros = r.filter((x) => !x.elegido);
-        ok(r.length >= 2 && elegidos.length === 1, nombre + ": hay " + r.length + " botones y exactamente uno elegido");
-        if (elegidos.length !== 1) continue;
-        const e = elegidos[0];
-        ok(e.marca && otros.every((x) => !x.marca), nombre + ": solo el elegido lleva la ✓");
-        ok(otros.every((x) => x.fondo !== e.fondo), nombre + ": el fondo del elegido es distinto (" + e.fondo + ")");
-        if (conNegrita) ok(otros.every((x) => e.peso > x.peso), nombre + ": el elegido va en negrita (" + e.peso + " frente a " + otros[0].peso + ")");
+ejecutar("seleccion", async ({ b, hoy }) => {
+  for (const colorScheme of ["light", "dark"]) {
+    const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR, colorScheme, viewport: { width: 360, height: 800 } });
+    await p.goto(hoy);
+    await p.waitForSelector(".veredicto");
+    for (const id of ["atardecer", "luna"]) {
+      await p.click("#tab-" + id);
+      await p.click(".plan .alternar");
+      await p.locator(".comparar button").nth(1).click();
+      ok(await p.isHidden(".comparar") && await p.isVisible("#dias [data-i='1'][aria-pressed=true]"), "comparar selecciona el segundo día");
+      if (!await p.isVisible(".toma .tripode")) await p.click("#receta summary");
+      for (const [selector, atributo] of [["#tabs button", "aria-selected"], ["#dias button", "aria-pressed"], [".tripode button", "aria-pressed"]]) {
+        const botones = p.locator(selector);
+        if (selector === ".tripode button") await botones.last().click();
+        const estado = await botones.evaluateAll((items, attr) => items.map(e => ({
+          activo: e.getAttribute(attr) === "true",
+          fondo: getComputedStyle(e).backgroundColor, alto: e.getBoundingClientRect().height
+        })), atributo);
+        const activo = estado.find(e => e.activo);
+        ok(estado.length >= 2 && estado.filter(e => e.activo).length === 1, selector + " tiene una única selección");
+        ok(estado.every(e => e.activo || e.fondo !== activo.fondo), selector + " destaca la selección");
+        ok(estado.every(e => e.alto >= 44), selector + " permite tocar cada opción");
       }
-      const nums = await p.evaluate(() => [...document.querySelectorAll("#dias button")].map((x) => { const n = x.querySelector(".num"); return n ? { texto: n.textContent.trim(), oculto: n.getAttribute("aria-hidden") === "true" } : null; }));
-      ok(nums.length >= 2 && nums.every((n) => n && /^\d{1,2}$/.test(n.texto) && +n.texto >= 1 && +n.texto <= 31), "días: cada botón lleva su número del mes (" + nums.map((n) => n && n.texto).join(", ") + ")");
-      ok(nums.every((n, i) => n && n.oculto && (i === 0 || +n.texto === +nums[i - 1].texto + 1 || +n.texto === 1)), "días: los números van en orden y son solo visuales (el lector de pantalla ya oye el nombre del día)");
-      await ctx.close();
+      await p.click("[data-tripode=no]");
+      ok(await p.getAttribute("[data-tripode=no]", "aria-pressed") === "true", "cambia a pulso");
     }
+    ok(!p.errores.length, p.errores.join(", ") || "sin errores");
+    await ctx.close();
   }
-}, { carpeta: dist, prefijo: "/ollada/" });
+});

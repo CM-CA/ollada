@@ -19,7 +19,7 @@ fs.cpSync(dist, copia, { recursive: true });
 
 const PREFIJO = "/ollada/";
 // Con un lugar ya guardado (como en el uso normal) la app pide la previsión nada más abrir
-const conServiceWorker = { permisos: false, serviceWorkers: "allow", lugar: { lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" } };
+const conServiceWorker = { perfil: require("../ayudas.cjs").PERFIL, permisos: false, serviceWorkers: "allow", lugar: { lat: VIGO.latitude, lon: VIGO.longitude, nombre: "Vigo, Galicia", origen: "busqueda" } };
 // La versión «publicada» en mitad de la prueba lleva una marca en la página (el título no vale: la app lo cambia en cada pantalla)
 const versionDe = (p) => p.evaluate(() => document.querySelector("meta[name=prueba-version]")?.content || "1");
 
@@ -66,7 +66,7 @@ ejecutar("sin-conexion", async ({ b, base }) => {
   await p.reload(); await p.waitForSelector("[data-tab]");
   ok(await versionDe(p) === "1", "carga la página sin red: «" + await versionDe(p) + "»");
   const pestanas = (await p.locator("[data-tab]").allInnerTexts()).join(",");
-  ok(pestanas === "Amanecer,Atardecer,Noche", "con sus pestañas: " + pestanas);
+  ok(pestanas === "Amanecer,Atardecer,Luna", "con sus pestañas: " + pestanas);
   ok(await p.evaluate(() => getComputedStyle(document.querySelector("main")).maxWidth) === "760px", "con sus estilos");
   await p.goto(base + "#/nada");
   ok(/No encuentro esa pantalla/.test(await p.locator("main").innerText()), "las rutas internas también funcionan");
@@ -102,6 +102,8 @@ ejecutar("sin-conexion", async ({ b, base }) => {
   const vista = p.viewportSize();
   ok(visible && visible.x >= 0 && visible.x + visible.width <= vista.width && visible.y + visible.height <= vista.height, "el aviso cabe en pantalla");
   // Al final de la página, el aviso fijo no tapa el último texto (queda sitio de sobra bajo el pie)
+  await p.click("details.informacion > summary");
+  await p.waitForSelector("details.informacion .pie");
   await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   const tapa = await p.evaluate(() => document.querySelector(".pie").getBoundingClientRect().bottom - document.querySelector("[data-testid=aviso-version]").getBoundingClientRect().top);
   ok(tapa <= 0, "al final de la página el aviso no tapa el pie (" + Math.round(tapa) + " px de solape)");
@@ -130,7 +132,7 @@ ejecutar("sin-conexion", async ({ b, base }) => {
     const sinRedEn = (r) => r.abort("internetdisconnected");
     await pEn.route("**/api.open-meteo.com/**", sinRedEn);
     await pEn.reload(); await pEn.waitForSelector("[data-tab]");
-    ok((await pEn.locator("[data-tab]").allInnerTexts()).join(",") === "Sunrise,Sunset,Night", "sin red, con sus pestañas en inglés");
+    ok((await pEn.locator("[data-tab]").allInnerTexts()).join(",") === "Sunrise,Sunset,Moon", "sin red, con sus pestañas en inglés");
     await pEn.waitForSelector("[data-testid=aviso-sin-conexion]");
     ok(/I couldn't update the forecast\./.test(await pEn.locator("[data-testid=aviso-sin-conexion]").innerText()), "con la previsión guardada y el aviso en inglés: «" + (await pEn.locator("[data-testid=aviso-sin-conexion]").innerText()).replace(/\n/g, " ") + "»");
     await pEn.goto(base + "#/nada");

@@ -11,9 +11,9 @@ import { preguntarHuella, esCambioDeLaApp } from "../nucleo/actualizacion.js";
  * lecciones) y se compara con la de esta página. Si solo cambiaron lecciones no hay aviso: ese service worker espera y entra solo la próxima
  * vez que se abra la app, sin cambiar nada a medio uso (y entonces Aprender enseña qué lecciones son nuevas o están actualizadas).
  * Si el navegador no admite service workers o el registro falla, la app funciona igual, solo que sin uso sin conexión
- * (no se cuenta en pantalla: no hay nada que la persona pueda hacer).
+ * (el panel de instalación indica si está disponible).
  */
-export const version = $state({ nueva: false, actualizando: false });
+export const version = $state({ nueva: false, actualizando: false, sinConexion: "preparando" });
 
 // La huella de la app de esta página (la pone Vite al compilar); en desarrollo no hay y cualquier versión nueva se avisa
 const HUELLA_PROPIA = typeof __OLLADA_APP__ === "undefined" ? null : __OLLADA_APP__;
@@ -23,7 +23,15 @@ let consultado = null;     // el service worker en espera al que ya se le ha pre
 let recargando = false;
 
 export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
-  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return Promise.resolve(null);
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+    version.sinConexion = "noDisponible";
+    return Promise.resolve(null);
+  }
+  const urlPropia = new URL(base + "sw.js", location.href).href;
+  const comprobarControl = () => {
+    if (navigator.serviceWorker.controller?.scriptURL === urlPropia) version.sinConexion = "lista";
+  };
+  comprobarControl();
 
   const avisarSiHayNuevo = (reg) => {
     // Solo es una actualización si la página la controla el service worker ACTIVO de este mismo registro y hay otro esperando.
@@ -41,6 +49,7 @@ export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
   };
 
   navigator.serviceWorker.addEventListener("controllerchange", () => {
+    comprobarControl();
     // También salta en la primera instalación (el service worker toma el control): solo se recarga si se pidió actualizar
     if (!version.actualizando || recargando) return;
     recargando = true;
@@ -48,10 +57,21 @@ export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
   });
 
   return navigator.serviceWorker.register(base + "sw.js", { scope: base }).then((reg) => {
-    if (!reg) return null; // algunos navegadores con los service workers bloqueados no fallan: no devuelven nada
+    if (!reg) { version.sinConexion = "noDisponible"; return null; } // algunos navegadores con los service workers bloqueados no fallan: no devuelven nada
+    comprobarControl();
+    const vigilarInstalacion = (worker) => {
+      if (!worker) return;
+      const comprobar = () => {
+        if (worker.state === "redundant" && version.sinConexion !== "lista") version.sinConexion = "noDisponible";
+      };
+      worker.addEventListener("statechange", comprobar);
+      comprobar();
+    };
+    vigilarInstalacion(reg.installing);
     avisarSiHayNuevo(reg);
     reg.addEventListener("updatefound", () => {
       const nuevo = reg.installing;
+      vigilarInstalacion(nuevo);
       if (nuevo) nuevo.addEventListener("statechange", () => { if (nuevo.state === "installed") avisarSiHayNuevo(reg); });
     });
     // Se busca una versión nueva al volver a la app (el móvil la deja abierta días) y cada hora
@@ -59,7 +79,7 @@ export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") buscar(); });
     setInterval(buscar, 60 * 60 * 1000);
     return reg;
-  }).catch(() => null);
+  }).catch(() => { if (version.sinConexion !== "lista") version.sinConexion = "noDisponible"; return null; });
 }
 
 export function actualizar() {

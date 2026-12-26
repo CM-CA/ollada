@@ -10,7 +10,8 @@
   // Como las barras de nubes, los bloques son texto «█» y el color va en el color del texto, no en un fondo: los navegadores
   // que oscurecen las webs por su cuenta aplastan los fondos pero respetan el texto. La franja es solo visual (aria-hidden);
   // lo que cuenta lo dicen las tres horas de debajo, que son texto normal.
-  let { item, sol, luz } = $props();
+  import { txt } from "../nucleo/salida.js";
+  let { item, principio, fin, alAmanecer, luz } = $props();
 
   const titulo = $derived(tituloDeLaLuz(item.fecha, fechaLugar(hoy.ahora, hoy.prev), fechaLugar(hoy.ahora + 24 * 3600000, hoy.prev)));
   const color = (b) => b.tramo === "dia"
@@ -19,14 +20,14 @@
 </script>
 
 <section class="luz-de-hoy">
-  <h2>{titulo}</h2>
+  <h2 class="solo-lector">{titulo}</h2>
   <div class="franja" aria-hidden="true">
-    <div class="bloques">{#each luz.bloques as b}<span style:color={color(b)}>█</span>{/each}</div>
+    <div class="bloques">{#each luz.bloques as b}<span style:color={color(alAmanecer ? {tramo:b.tramo==="dia"?"noche":"dia",mezcla:1-b.mezcla}:b)}>█</span>{/each}</div>
     {#if luz.ahora !== null}<i class="ahora" style:left="{luz.ahora * 100}%">●</i>{/if}
   </div>
   <div class="horas">
-    <div><b>{hmLugar(sol.horaDorada)}</b>{t("luz.horaDorada")}</div>
-    <div><b>{hmLugar(item.evento)}</b>{t("luz.puesta")}</div>
-    <div><b>{hmLugar(sol.finHoraAzul)}</b>{t("luz.horaAzul")}</div>
+    <div><b>{hmLugar(principio)}</b>{alAmanecer?txt("Hora azul","Blue hour"):t("luz.horaDorada")}</div>
+    <div><b>{hmLugar(item.evento)}</b>{alAmanecer?txt("Salida del sol","Sunrise"):t("luz.puesta")}</div>
+    <div><b>{hmLugar(fin)}</b>{alAmanecer?txt("Fin hora dorada","Golden hour ends"):t("luz.horaAzul")}</div>
   </div>
 </section>

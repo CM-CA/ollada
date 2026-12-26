@@ -40,7 +40,7 @@ for (const f of ESTILOS) {
 
 ejecutar("arranque", async ({ b, base }) => {
   titulo("el fondo de arranque del manifiesto es el azul del icono (así el icono se funde con él)");
-  let { ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR });
+  let { ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR });
   await p.goto(base); await p.waitForSelector(".veredicto");
   const m = await p.evaluate(() => fetch("manifest.webmanifest").then((r) => r.json()));
   ok(m.background_color === AZUL, "background_color del manifiesto: " + m.background_color);
@@ -52,7 +52,7 @@ ejecutar("arranque", async ({ b, base }) => {
   }, [archivo, x, y]);
   ok(hex(await pixel("icon-512.png", 256, 30)) === AZUL, "el fondo del icono es ese azul: " + hex(await pixel("icon-512.png", 256, 30)));
   ok(hex(await pixel("icon-maskable-512.png", 10, 10)) === AZUL, "y el del icono adaptable también");
-  ok(m.theme_color === "#f3eff4", "la barra del sistema sigue con el color de la app: " + m.theme_color);
+  ok(m.theme_color === "#0c1320", "la barra del sistema sigue con el color de la app: " + m.theme_color);
 
   titulo("en el navegador no hay pantalla de arranque: la app se ve y se usa desde el primer momento");
   ok(await p.locator("#arranque").count() === 1, "la pantalla de arranque está en la página");
@@ -64,7 +64,7 @@ ejecutar("arranque", async ({ b, base }) => {
 
   titulo("abierta como app: pantalla azul con el visor, el ojo y el nombre, unos 2,5 s, y se funde con la app");
   const abierta = await servir({ carpeta: copia, prefijo: "/ollada/" });
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
   await p.addInitScript(() => {
     window.__violaciones = [];
     document.addEventListener("securitypolicyviolation", (e) => window.__violaciones.push(e.violatedDirective + " → " + e.blockedURI));
@@ -78,7 +78,7 @@ ejecutar("arranque", async ({ b, base }) => {
   ok(estilo.fondo === "rgb(31, 39, 64)", "del azul del icono: " + estilo.fondo);
   ok(await a.getAttribute("aria-hidden") === "true", "oculta a los lectores de pantalla (es solo adorno)");
   ok(await p.locator("#arranque svg").count() === 1 && /Ollada/.test(await p.locator("#arranque .nombre").textContent()), "lleva el dibujo (visor y ojo) y el nombre «Ollada»");
-  const animaciones = await a.evaluate((e) => e.getAnimations({ subtree: true }).map((x) => x.animationName));
+  const animaciones = await a.evaluate((e) => [e, ...e.querySelectorAll("*")].map(x => getComputedStyle(x).animationName).filter(n => n !== "none"));
   ok(["parpadeo", "enfoque", "asciende", "sube", "arranque-fuera"].every((n) => animaciones.includes(n)), "se animan el parpadeo del ojo, el autoenfoque del visor, la subida del icono, el nombre y el fundido final: " + animaciones.join(", "));
   const fin = await a.evaluate((e) => Math.max(...e.getAnimations({ subtree: true }).map((x) => x.effect.getComputedTiming().endTime)));
   ok(fin >= 2300 && fin <= 2700, "termina a los " + fin + " ms (unos 2,5 s)");
@@ -95,7 +95,10 @@ ejecutar("arranque", async ({ b, base }) => {
   await ctx.close();
 
   titulo("fotogramas: empieza igual que la pantalla del sistema (icono entero, centrado, del mismo tamaño) y sigue desde ahí");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR }));
+  await p.addInitScript(() => document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("#arranque, #arranque *").forEach(e => e.style.animationPlayState = "paused");
+  }));
   await p.goto(abierta.base, { waitUntil: "domcontentloaded" }); await p.waitForSelector("#arranque");
   const en = (ms) => p.evaluate((ms) => { document.getElementById("arranque").getAnimations({ subtree: true }).forEach((x) => { x.pause(); x.currentTime = ms; }); }, ms);
   const medir = () => p.evaluate(() => {
@@ -124,7 +127,7 @@ ejecutar("arranque", async ({ b, base }) => {
   await ctx.close();
 
   titulo("con «reducir movimiento» no hay pantalla de arranque ni siquiera como app");
-  ({ ctx, p } = await nuevaPagina(b, { permisos: false, lugar: LUGAR, reducedMotion: "reduce" }));
+  ({ ctx, p } = await nuevaPagina(b, { permisos: false, perfil: require("../ayudas.cjs").PERFIL, lugar: LUGAR, reducedMotion: "reduce" }));
   await p.goto(abierta.base); await p.waitForSelector(".veredicto");
   ok(await p.locator("#arranque").evaluate((e) => getComputedStyle(e).display) === "none", "oculta");
   await ctx.close();

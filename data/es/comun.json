@@ -16,7 +16,7 @@
   },
   "frasesLluvia": {
     "tormenta": "Tormenta eléctrica prevista.",
-    "sin": "Sin lluvia {momento}.",
+    "sin": "Cantidad de lluvia prevista mínima o nula {momento}.",
     "llovizna": "Llovizna ligera.",
     "moderada": "Lluvia moderada.",
     "fuerte": "Lluvia fuerte."

@@ -1,3 +1,4 @@
+import {DIAS_PLAN} from "./semana.js";
 /*
  * Qué días o noches se pueden consultar en cada género, cómo se llaman y qué pestaña se abre primero.
  * Es la lógica de la pantalla «Hoy» (días, noches, pestaña por defecto y formato), separada de los componentes.
@@ -22,9 +23,9 @@ function nochesDe(prev, ahora) {
 function listaDe(g, prev, ahora) {
   if (g.motor === "puntos-ventana") {
     return prev.dias.filter((d) => d[g.evento] + g.ventana.despuesMin * 60000 > ahora)
-      .map((d) => ({ fecha: d.fecha, evento: d[g.evento], dia: d })).slice(0, 3);
+      .map((d) => ({ fecha: d.fecha, evento: d[g.evento], dia: d })).slice(0, DIAS_PLAN);
   }
-  return nochesDe(prev, ahora).slice(0, 3);
+  return nochesDe(prev, ahora).slice(0, DIAS_PLAN);
 }
 
 /*
@@ -37,9 +38,26 @@ function diaDe(fecha, lat, lon, prev) {
   return Astro.calcularDia(mediodia, lat, lon, prev.desfaseMs / 60000);
 }
 
-// La luna de un día (o de una noche, que lleva la fecha de la tarde en que empieza) en un lugar: fase, fracción iluminada, salida y puesta
+// Una noche se identifica con la fecha de su atardecer. Al menguar la Luna,
+// el recorrido de la madrugada de ese mismo día puede haber terminado ya.
+// Conservamos la fase al atardecer y buscamos la salida que pertenece a la noche.
+export function lunaDeNoche(fecha, lat, lon, prev) {
+  const {sol,luna} = diaDe(fecha,lat,lon,prev);
+  if (!sol.puesta || luna.siempreVisible) return luna;
+  if (luna.seSitua > sol.puesta || (luna.sale && !luna.seSitua)) return luna;
+  const manana = new Date(Date.parse(fecha+"T12:00:00Z")+86400000).toISOString().slice(0,10);
+  const siguiente = diaDe(manana,lat,lon,prev);
+  const prox = siguiente.luna;
+  if (prox.sale && (!siguiente.sol.amanecer || prox.sale < siguiente.sol.amanecer)) {
+    const {sale,seSitua,azSale,azSeSitua,palabraSale,palabraSeSitua,alturaMaxima} = prox;
+    return {...luna, sale,seSitua,azSale,azSeSitua,palabraSale,palabraSeSitua,alturaMaxima,
+      saleAlDiaSiguiente:true, seSituaAlDiaSiguiente:!!seSitua, nuncaVisible:false};
+  }
+  return {...luna, sinTramo:true};
+}
+
 function lunaDe(item, lat, lon, prev) {
-  return diaDe(item.fecha, lat, lon, prev).luna;
+  return Number.isFinite(item.inicio) ? lunaDeNoche(item.fecha,lat,lon,prev) : diaDe(item.fecha, lat, lon, prev).luna;
 }
 
 /*

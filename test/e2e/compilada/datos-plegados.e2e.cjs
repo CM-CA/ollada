@@ -1,4 +1,4 @@
-// Los datos de la previsión («Qué pesa en la nota», «Capas de nubes» y las horas) van plegados en «Ver los datos de la previsión»:
+// Los datos de la previsión («Qué pesa en la nota», «Capas de nubes» y las horas) van plegados en «Detalle de la previsión»:
 // la pantalla Hoy empieza por la decisión y la receta, y quien quiere los números los tiene a un toque. No se quita nada.
 // Si se abren, siguen abiertos al cambiar de día o de pestaña (como la receta).
 //
@@ -17,13 +17,13 @@ ejecutar("datos-plegados", async ({ b, base }) => {
   const plegable = p.locator("#panel details#datos");
   ok(await plegable.count() === 1, "hay un plegable de datos en el panel");
   ok(await plegable.evaluate((d) => !d.open).catch(() => false), "empieza cerrado");
-  ok((await p.locator("#panel details#datos > summary").innerText().catch(() => "")).trim() === "Ver los datos de la previsión", "se llama «Ver los datos de la previsión»");
+  ok((await p.locator("#panel details#datos > summary").innerText().catch(() => "")).trim() === "Detalle de la previsión", "se llama «Detalle de la previsión»");
   ok(await p.locator(".veredicto").isVisible() && await p.locator("details.receta").isVisible(), "la decisión y la receta se ven");
-  ok(!(await visible(p, "Qué pesa en la nota")) && !(await visible(p, "Horas analizadas")), "las tablas no se ven");
+  ok(!(await p.isVisible("#datos .tabla-desplazable table")) && !(await visible(p, "Horas analizadas")), "las tablas no se ven");
   await p.locator("#panel details#datos > summary").click().catch(() => {});
-  ok(await visible(p, "Qué pesa en la nota") && await visible(p, "Capas de nubes") && await visible(p, "Horas analizadas"), "al abrirlo se ven las tres partes");
+  ok(await p.isVisible("#datos .tabla-desplazable table") && await visible(p, "Capas de nubes") && await visible(p, "Horas analizadas"), "al abrirlo se ven las tres partes");
   await p.locator(".dias button").nth(1).click(); await p.waitForTimeout(200);
-  ok(await visible(p, "Qué pesa en la nota"), "siguen abiertos al cambiar de día");
+  ok(await p.isVisible("#datos .tabla-desplazable table"), "siguen abiertos al cambiar de día");
   await pestana(p, 2); await p.waitForTimeout(200);
   ok(await visible(p, "Horas con la luna alta"), "y al pasar a Noche");
   await ctx.close();
@@ -41,6 +41,6 @@ ejecutar("datos-plegados", async ({ b, base }) => {
   ({ ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR, locale: "en-US" }));
   await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
   await pestana(p, 1); await p.waitForTimeout(200);
-  ok((await p.locator("#panel details#datos > summary").innerText().catch(() => "")).trim() === "See the forecast data", "«See the forecast data»");
+  ok((await p.locator("#panel details#datos > summary").innerText().catch(() => "")).trim() === "Forecast details", "«Forecast details»");
   await ctx.close();
 });

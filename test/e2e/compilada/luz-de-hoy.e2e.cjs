@@ -90,9 +90,9 @@ ejecutar("luz-de-hoy", async ({ b, base }) => {
       ok(new Set(s.colores).size > 40, "  y los colores van cambiando a lo largo de la franja (" + new Set(s.colores).size + " distintos)");
       ok(s.fondos.length === 1 && s.fondos[0] === "rgba(0, 0, 0, 0)", "  ningún bloque usa fondo: la información va en el texto (" + s.fondos.join("|") + ")");
       ok(s.huecos === 0, "  el texto de cada bloque cubre su caja (" + s.huecos + " bloques con hueco)");
-      ok(Math.abs(s.franja.alto - 14) <= 0.5, "  la franja mide 14 px de alto (" + s.franja.alto + ")");
+      ok(Math.abs(s.franja.alto - 8) <= 0.5, "  la franja mide 8 px de alto (" + s.franja.alto + ")");
       const [dorada, puestaHora, azul] = s.horas.map((h) => h.hora);
-      ok(s.horas.map((h) => h.etiqueta).join("|") === "Hora dorada|Puesta|Hora azul", "  etiquetas: " + s.horas.map((h) => h.etiqueta).join("|"));
+      ok(s.horas.map((h) => h.etiqueta).join("|") === "Hora dorada|Puesta de sol|Fin hora azul", "  etiquetas: " + s.horas.map((h) => h.etiqueta).join("|"));
       ok(/^\d\d:\d\d$/.test(dorada) && /^\d\d:\d\d$/.test(puestaHora) && /^\d\d:\d\d$/.test(azul) && dorada < puestaHora && puestaHora < azul, "  horas crecientes: " + s.horas.map((h) => h.hora).join(" < "));
       ok(s.ahora.length === 0, "  no hay marcador de «ahora» (todavía no es la hora, o no es hoy)");
       ok(s.subtitulos === 0, "  la línea de la puesta de sol ya no está duplicada (" + s.subtitulos + ")");
@@ -150,7 +150,7 @@ ejecutar("luz-de-hoy", async ({ b, base }) => {
     await ctx.close();
   }
 
-  titulo("E: la brújula, de 62 px, con el texto de la dirección");
+  titulo("E: la brújula, de 50 px, con el texto de la dirección");
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".brujula svg");
@@ -163,7 +163,7 @@ ejecutar("luz-de-hoy", async ({ b, base }) => {
         etiqueta: document.querySelector(".brujula svg").getAttribute("aria-label")
       };
     });
-    ok(Math.round(r.ancho) === 62 && Math.round(r.alto) === 62, "mide 62 × 62 px (" + r.ancho + " × " + r.alto + ")");
+    ok(Math.round(r.ancho) === 50 && Math.round(r.alto) === 50, "mide 50 × 50 px (" + r.ancho + " × " + r.alto + ")");
     ok(/^Al atardecer, mira hacia el .+ \(\d+°\)\.$/.test(r.texto), "el texto de la dirección: «" + r.texto + "»");
     ok(r.trazo === "3", "el círculo tiene el trazo de 3 px (" + r.trazo + ")");
     ok(r.flecha === "var(--ambar-simbolo)", "la flecha usa el color de símbolo ámbar (" + r.flecha + ")");

@@ -1,0 +1,47 @@
+{
+  "id": "filtros-nd",
+  "titulo": "Filtros ND: cómo controlar la luz",
+  "resumen": "Aprende a suavizar el agua de la ría o a desenfocar el fondo de un retrato a pleno sol.",
+  "minutos": 3,
+  "para": "todos",
+  "nivel": "defiendo",
+  "revision": "2026-12-23",
+  "bloques": [
+    {
+      "tipo": "idea",
+      "texto": "Un filtro de densidad neutra (ND) es como unas gafas de sol para el objetivo. Reduce la luz que llega al sensor y, en teoría, mantiene los colores."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "¿Qué cambia en la foto?"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Imagina una ola rompiendo contra las rocas. Con un tiempo corto verás las gotas. Si dejas el obturador abierto varios segundos, el agua dibujará una estela mientras las rocas siguen nítidas. De día, el filtro te permite alargar ese tiempo sin quemar la foto."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "En un retrato al sol, si ya usas el ISO mínimo y la velocidad más rápida y la foto sigue demasiado clara, un ND te permite mantener una apertura grande, como f/2,8, para desenfocar el fondo."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "¿Qué significan los números?"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Cada paso deja pasar la mitad de luz. Si mantienes la apertura y el ISO, duplica el tiempo por cada paso. Un ND8 resta 3 pasos y multiplica el tiempo por 8. Un ND64 resta 6 pasos y lo multiplica por 64."
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "Haz la prueba en Ollada"
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Abre Herramientas → Filtros ND. En «Tiempo sin filtro» elige 1/125 s. Prueba primero ND8 y después ND1000 ×1000. Pasarás de unos 1/16 s a 8 s. ¿Cuál usarías para que el mar parezca niebla?"
+    },
+    {
+      "tipo": "pruebalo",
+      "texto": "En la costa, coloca la cámara en un trípode. Sin filtro, encuadra, enfoca y ajusta la exposición en manual con ISO fijo. Anota el tiempo y haz una foto. Bloquea el enfoque, coloca el ND y usa el tiempo calculado. Dispara con el temporizador de 2 s y compara el agua y las rocas en ambas fotos."
+    }
+  ]
+}

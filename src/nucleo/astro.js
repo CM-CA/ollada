@@ -48,8 +48,10 @@ function calcularDia(fecha, lat, lon, desfaseMin) {
   const t = SunCalc.getTimes(fecha, lat, lon, 0, desfase);
 
   const sol = {
+    inicioAzul: t.dawn || null,
     amanecer: t.sunrise || null,
     puesta: t.sunset || null,
+    finDorada: t.goldenHourEnd || null,
     horaDorada: t.goldenHour || null,   // empieza la hora dorada de la tarde
     finHoraAzul: t.dusk || null,        // fin del crepúsculo civil
     azAmanecer: azimutDe(t.sunrise, lat, lon, "sol"),

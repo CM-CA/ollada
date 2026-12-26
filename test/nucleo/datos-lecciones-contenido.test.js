@@ -199,16 +199,16 @@ prueba("lecciones: Macro (nivel medio: qué es, la franja nítida, que no se mue
 
 prueba("lecciones: Comida (nivel medio, nueva: la luz de lado, el ángulo según el plato y rápido y sencillo)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-de-comida"];
-  const texto = conPlantilla(l, { titulo: "Comida", nivel: "defiendo", dibujos: ["comida"], sigue: "El modo manual" });
+  const texto = conPlantilla(l, { titulo: "Comida", nivel: "defiendo", dibujos: ["comida"], sigue: "Filtros ND: cómo controlar la luz" });
   [/la natural y suave/i, /ventana/i, /de lado/i, /sombras duras/i, /cartón/i, /desde arriba/i, /pizza/i, /45°/, /hamburguesa/i, /tarta/i, /enseguida/i, /fondo sencillo/i, /apaga el flash/i,
     /bombillas/i, /balance de blancos/i, /trípode/i, /restaurante/i, /toca/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
-prueba("lecciones: Macro y Comida van por separado y cierran el nivel medio, las dos para todos, y Comida existe en todos los idiomas", () => {
+prueba("lecciones: Macro, Comida y Filtros ND cierran el nivel medio para todos", () => {
   const { indice, porId } = cargarDatos().lecciones;
-  assert.deepEqual(indice.niveles[1].lecciones.slice(-2), ["fotografia-macro", "fotografia-de-comida"]);
-  ["fotografia-macro", "fotografia-de-comida"].forEach((id) => assert.equal(porId[id].para, "todos", id));
+  assert.deepEqual(indice.niveles[1].lecciones.slice(-3), ["fotografia-macro", "fotografia-de-comida", "filtros-nd"]);
+  ["fotografia-macro", "fotografia-de-comida", "filtros-nd"].forEach((id) => assert.equal(porId[id].para, "todos", id));
   for (const idioma of ["es", "en"]) assert.ok(Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId).includes("fotografia-de-comida"), idioma + ": Comida existe");
 });
 

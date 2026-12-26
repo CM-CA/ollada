@@ -1,13 +1,17 @@
 <script>
+  import {txt} from "../nucleo/salida.js";
+  import {portada} from "../portadas/index.js";
   import { onMount } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
   import { config } from "../estado/datos.js";
   import { sinMovimiento } from "../estado/movimiento.js";
   import { leccionPorId, etiquetaMinutos, etiquetaPara, indiceDeLeccion, siguienteEnRuta, textoSiguienteNivel } from "../nucleo/lecciones.js";
+  import {hoy} from "../estado/hoy.svelte.js";
   import * as Perfil from "../nucleo/perfil.js";
   import ConTerminos from "../componentes/ConTerminos.svelte";
   import Dibujo from "../componentes/Dibujo.svelte";
   import Foto from "../componentes/Foto.svelte";
+  import PracticaEquipo from "../componentes/PracticaEquipo.svelte";
   import Simulador from "../componentes/Simulador.svelte";
   import { abrirLeccion, leccionVista, cambiarVista } from "../estado/lecciones.svelte.js";
 
@@ -18,7 +22,7 @@
   const leccion = $derived(leccionPorId(config, id));
   const indice = $derived(indiceDeLeccion(leccion));
   // «Siguiente»: la lección que va detrás en la ruta y sirve para el equipo de la persona (si lo respondió en Hoy); en la última, el final de la ruta
-  const perfil = Perfil.cargar(config.perfil);
+  const perfil = hoy.perfil || Perfil.cargar(config.perfil);
   const siguiente = $derived(leccion ? siguienteEnRuta(config, id, perfil.respondidas.includes("equipo") ? perfil.equipo : null) : null);
   let titulo = $state();
 
@@ -39,9 +43,11 @@
   {#if !leccion}
     <h1 class="apr-titulo" tabindex="-1" bind:this={titulo}>{etiquetas.noExiste}</h1>
   {:else}
-    <h1 class="apr-titulo" tabindex="-1" bind:this={titulo}>{leccion.titulo}</h1>
+    <div class="fotoTitulo"><h1 class="apr-titulo" tabindex="-1" bind:this={titulo}>{leccion.titulo}</h1>
     <p class="leccion-meta apr-meta">{etiquetaMinutos(config, leccion.minutos)} · {etiquetaPara(config, leccion.para)}</p>
 
+    <img class="portada" src={portada(leccion.id)} alt=""/></div>
+    <PracticaEquipo {id} {perfil}/>
     {#if indice.length}
       <nav class="indice-leccion" aria-label={etiquetas.indice}>
         <span class="rotulo" aria-hidden="true">{etiquetas.indice}</span>
@@ -91,6 +97,13 @@
       {/if}
     {/each}
 
+    {#if id==="filtros-nd"}
+      <a class="primaria" href="#/herramientas/nd">{txt("Calcular el tiempo con filtro ND","Calculate ND exposure time")}</a>
+    {:else if id==="astrofotografia"}
+      <a class="primaria" href="#/herramientas/estrellas">{txt("Calcular el tiempo sin trazas","Calculate shutter speed for stars")}</a>
+    {:else if id==="hiperfocal-y-apilado"}
+      <a class="primaria" href="#/herramientas/hiperfocal">{txt("Calcular la hiperfocal","Calculate hyperfocal distance")}</a>
+    {/if}
     <div class="marcar-vista">
       {#if leccionVista(id)}<span class="marca-vista" data-testid="leccion-vista"><span aria-hidden="true">✓</span>{etiquetas.vista}</span>{/if}
       <button type="button" data-accion="marcar-vista" onclick={() => cambiarVista(id)}>

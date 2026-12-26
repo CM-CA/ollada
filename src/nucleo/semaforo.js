@@ -33,8 +33,9 @@ function prepararPrevision(datos) {
     medias: num(h.cloud_cover_mid[i]),
     altas: num(h.cloud_cover_high[i]),
     total: num(h.cloud_cover[i]),
+    viento: num(h.wind_speed_10m?.[i]),
     lluvia: num(h.precipitation && h.precipitation[i]) ?? 0,
-    prob: num(h.precipitation_probability && h.precipitation_probability[i]) ?? 0,
+    prob: num(h.precipitation_probability?.[i]),
     vis: (num(h.visibility && h.visibility[i]) ?? 99000) / 1000,
     codigo: num(h.weather_code && h.weather_code[i]) ?? 0
   })).filter((x) => x.total !== null && x.bajas !== null);
@@ -141,7 +142,7 @@ function crear(config) {
     return {
       genero: g.id, motor: g.motor, horas: v, factores, valores,
       capas: { bajas: media(v, (x) => x.bajas), medias: media(v, (x) => x.medias), altas: media(v, (x) => x.altas) },
-      lluvia: lluviaMm, prob: maximo(v, (x) => x.prob), vis, tormenta,
+      lluvia: lluviaMm, prob: v.some(x=>x.prob!==null) ? maximo(v, (x) => x.prob) : null, vis, tormenta,
       total, nivel, titulo: g.niveles[nivel], motivoVeto, avisos,
       resumen: motivoVeto || (tormenta ? g.resumenes.tormenta : g.resumenes[nivel])
     };

@@ -44,9 +44,13 @@ async function recorrer({ b, base, locale = "es-ES", viewport, conDibujos = fals
   for (const [nombrePerfil, perfil] of [["movil", MOVIL], ["camara", CAMARA]]) {
     const { ctx, p } = await ab({ perfil, lugar: LUGAR });
     await p.goto(base + "#/hoy"); await p.waitForSelector(".veredicto");
+    await p.click(".marca .abrir");
+    await p.click("#instalar summary");
+    salida["ajustes/" + nombrePerfil] = await texto(p, conDibujos);
+    await p.keyboard.press("Escape");
     for (const g of ["amanecer", "atardecer", "luna"]) {
       await p.click("[data-tab=" + g + "]");
-      for (const s of ["#receta summary", "#datos summary", "#reglas summary", "#instalar summary"]) if (await p.locator(s).count()) { const d = p.locator(s.replace(" summary", "")); if (!(await d.getAttribute("open") !== null)) await p.click(s); }
+      for (const s of ["#receta summary", "#datos summary", "#reglas summary", ".informacion summary"]) if (await p.locator(s).count()) { const d = p.locator(s.replace(" summary", "")); if (!(await d.getAttribute("open") !== null)) await p.click(s); }
       await p.waitForTimeout(400);
       salida["hoy/" + nombrePerfil + "/" + g] = await texto(p, conDibujos);
       if (await p.locator("#dias button[data-i='1']").count()) { await p.click("#dias button[data-i='1']"); salida["hoy/" + nombrePerfil + "/" + g + "/dia2"] = await texto(p, conDibujos); }
@@ -63,11 +67,11 @@ async function recorrer({ b, base, locale = "es-ES", viewport, conDibujos = fals
     salida["asistente/bienvenida"] = await texto(p, conDibujos);
     await p.click("[data-asis=empezar]");
     for (let i = 0; i < 10; i++) {
-      if (await p.locator("#asistente[hidden]").count()) break;
+      if (!await p.isVisible("#asistente")) break;
       salida["asistente/pregunta" + (i + 1)] = await texto(p, conDibujos);
-      const multiple = await p.locator("[data-asis=siguiente]").count();
-      await p.click(i === 0 ? "[data-op=camara]" : "[data-op]"); // la primera pregunta se contesta «con una cámara», que abre todas las demás
-      if (multiple) await p.click("[data-asis=siguiente]");
+      if (await p.isVisible("[data-asis=guardar]")) { await p.click("[data-asis=guardar]"); break; }
+      if (await p.isVisible("#asistente [data-op]")) await p.click(i === 0 ? "[data-op=camara]" : "[data-op]"); // la primera pregunta se contesta «con una cámara», que abre todas las demás
+      await p.click("[data-asis=siguiente]");
     }
     await ctx.close();
   }

@@ -116,9 +116,9 @@ ejecutar("brujula", async ({ b, base }) => {
       const bloque = document.querySelector("#panel .brujula-bloque"), veredicto = document.querySelector("#panel .veredicto");
       const receta = document.querySelector("#panel #receta, #panel .invitacion"), lunaCab = document.querySelector("#panel .luna-cab");
       const va = (x, y) => !!(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING);
-      return { despuesDelVeredicto: va(veredicto, bloque), antesDeLaReceta: va(bloque, receta), antesDeLaLuna: va(bloque, lunaCab) };
+      return { despuesDelVeredicto: va(veredicto, bloque), antesDeLaReceta: va(bloque, receta), trasLaLuna: va(lunaCab, bloque) };
     });
-    ok(orden.despuesDelVeredicto && orden.antesDeLaReceta && orden.antesDeLaLuna, "va debajo del veredicto y de los avisos, antes de la receta y de la luna");
+    ok(orden.despuesDelVeredicto && orden.antesDeLaReceta && orden.trasLaLuna, "va debajo del veredicto y de los avisos, después de la luna y antes de la receta");
 
     // El reloj corre: pasado un minuto, «ahora» es otro
     await p.clock.runFor(61000);
@@ -138,9 +138,9 @@ ejecutar("brujula", async ({ b, base }) => {
     for (const dia of [0, 1]) {
       await p.click("#dias button[data-i='" + dia + "']");
       await p.waitForSelector("#panel .brujula-bloque");
-      const r = await leer(p), d = direccion(r.lineas[0]), hora = /Mejor hora: (\d\d):(\d\d)/.exec(r.nota);
+      const r = await leer(p), d = direccion(r.lineas[0]), hora = /Mejor hora · (\d\d):(\d\d)/.exec(r.nota);
       ok(hora, "la noche " + dia + " tiene mejor hora en la nota del veredicto");
-      ok(r.lineas[2] === "A las " + hora[1] + ":" + hora[2] + ", la mejor hora de la noche.", "noche " + dia + ", el momento: «" + r.lineas[2] + "»");
+      ok(!r.lineas[2], "la brújula no repite la mejor hora del veredicto");
       const dd = Number(hora[1]) < 12 ? 20 + dia : 19 + dia, esperada = luna("2026-11-" + dd + "T" + hora[1] + ":" + hora[2] + ":00+01:00");
       ok(d && Math.abs(d.grados - Math.round(esperada.az)) <= 1, "noche " + dia + ", los grados son los de esa hora (" + (d && d.grados) + " y " + esperada.az.toFixed(1) + ")");
       ok(r.lineas[1].startsWith("Altura: " + Math.round(esperada.alt) + "° sobre el horizonte"), "noche " + dia + ", altura: «" + r.lineas[1] + "» (" + esperada.alt.toFixed(1) + "°)");
@@ -160,7 +160,7 @@ ejecutar("brujula", async ({ b, base }) => {
     const r = await leer(p), d = direccion(r.lineas[0]);
     ok(d && (d.grados < 90 || d.grados > 270), "la luna está en el lado norte del cielo (" + (d && d.grados) + "°)");
     ok(d && d.palabra === puntoCardinal(d.grados) && Math.abs(r.giro - d.grados) <= 0.5, "palabra y flecha siguen a los grados (" + (d && d.palabra) + ", giro " + r.giro + ")");
-    ok(MOMENTO.test(r.lineas[r.lineas.length - 1]), "y el momento tiene una de las cuatro formas: «" + r.lineas[r.lineas.length - 1] + "»");
+    ok(r.lineas.length === 2 ? /Mejor hora · \d\d:\d\d/.test(r.nota) : MOMENTO.test(r.lineas[r.lineas.length - 1]), "y el momento tiene una de las cuatro formas: «" + r.lineas[r.lineas.length - 1] + "»");
     await ctx.close();
   }
 
@@ -182,7 +182,7 @@ ejecutar("brujula", async ({ b, base }) => {
             separadas: ps.every((x, i) => i === 0 || x.top >= ps[i - 1].bottom - 0.5), svg: [svg.width, svg.height], textoDentro: ps.every((x) => x.left >= b.left - 0.5 && x.right <= b.right + 0.5)
           };
         });
-        ok(r.pagina <= 0 && r.dentro && r.separadas && r.textoDentro && r.svg[0] === 62 && r.svg[1] === 62,
+        ok(r.pagina <= 0 && r.dentro && r.separadas && r.textoDentro && r.svg[0] === 50 && r.svg[1] === 50,
           esquema + ", " + nombreLetra + ", " + ancho + " px" + (r.pagina > 0 ? " (desborda " + r.pagina + ")" : "") + (r.dentro ? "" : " (se sale de la tarjeta)") + (r.separadas ? "" : " (las líneas se pisan)") + (r.textoDentro ? "" : " (el texto se sale)"));
         ok(p.errores.length === 0, "  sin errores: " + p.errores.join(";"));
         await ctx.close();
