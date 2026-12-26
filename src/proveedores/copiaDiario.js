@@ -25,6 +25,7 @@ function validar(s) {
     equipo:cadena(s.equipo,100), objetivo:cadena(s.objetivo,100), ajustes:cadena(s.ajustes,150),
     notas:cadena(s.notas,4000), favorita:s.favorita, foto:s.foto, plan:null
   };
+  if (s.estado === "planificada" || s.estado === "realizada") fila.estado = s.estado;
   if (s.plan != null) {
     const p = s.plan;
     comprobar(p.lugar.trim() === fila.lugar && p.fecha === fila.fecha && p.escena === fila.escena);

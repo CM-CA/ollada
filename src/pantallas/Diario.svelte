@@ -1,7 +1,7 @@
 <script>
   import { onMount, tick } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
-  import { nuevaSalida, coincide } from "../estado/diario.js";
+  import { nuevaSalida, coincide, consumirAvisoGuardado } from "../estado/diario.js";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
   import { listar, leerFoto, guardar, borrar, prepararFoto, pintar } from "../proveedores/diario.js";
@@ -23,7 +23,17 @@
   let ficha = $state(null);
   let foto = $state.raw(null);
   let borrador = $state.raw(null);
-  let edicion, titulo, archivo = $state();
+  let edicion, titulo, confirmacion, galeria, ayudaFoto, zonaFoto;
+  let errorCarga = $state(false);
+  let errorBorrado = $state("");
+  let errorFoto = $state("");
+  let preparando = $state(false);
+  const guardada = txt("Salida guardada en este dispositivo.","Outing saved on this device.");
+  function estadoSalida(salida) {
+    if (salida.estado === "planificada") return " · " + txt("Planificada","Planned");
+    if (salida.estado === "realizada") return " · " + txt("Realizada","Completed");
+    return "";
+  }
   let ocupado = $state(true);
   let aviso = $state("");
   let error = $state("");
@@ -54,11 +64,17 @@
   async function cargar() {
     aviso = "";
     ocupado = true;
+    errorCarga = false;
     try { entradas = ordenar(await listar()); }
-    catch { aviso = fallo; }
+    catch { errorCarga = true; aviso = fallo; }
     finally { ocupado = false; }
   }
-  onMount(() => { ponerTitulo(diario); enfocar(); cargar(); });
+  onMount(() => {
+    ponerTitulo(diario);
+    enfocar();
+    const vieneDePlan = consumirAvisoGuardado();
+    cargar().then(() => { if (vieneDePlan && !errorCarga) aviso = guardada; });
+  });
 
   async function ver(salida) {
     if (ocupado) return;
@@ -79,6 +95,7 @@
   }
   async function editar() {
     error = "";
+    errorFoto = "";
     borrador = foto;
     ficha = actual ? { hora:"", objetivo:"", favorita:false, ...actual } : nuevaSalida();
     originales = actual ? {} : { equipo:ficha.equipo, fecha:ficha.plan ? null : ficha.fecha };
@@ -128,6 +145,7 @@
   }
 
   function quitarFoto() {
+    errorFoto = "";
     for (const [k,dato] of Object.entries(autocompletados)) {
       if (ficha[k] === dato.valor) ficha[k] = dato.anterior;
     }
@@ -147,24 +165,52 @@
     }
   }
 
-  async function adjuntar() {
-    const seleccion = archivo.files[0];
-    if (!seleccion) return;
-    ocupado = true;
-    error = "";
+  function mensajeFoto(error) {
+    if (error.message === "tamano") return txt("La foto supera los 25 MB. Elige una copia más pequeña.", "This photo exceeds 25 MB. Choose a smaller copy.");
+    if (error.message === "vacio") return txt("El archivo está vacío. Descarga la foto en el dispositivo y vuelve a intentarlo.", "The file is empty. Download the photo to your device and try again.");
+    if (error.message === "formato") return txt("Formato no compatible. Elige una foto JPG, PNG o WebP.", "Unsupported format. Choose a JPG, PNG or WebP photo.");
+    return txt("No se pudo leer la foto. Prueba con una copia JPG guardada en el dispositivo.", "Could not read the photo. Try a JPG copy saved on your device.");
+  }
+
+  async function adjuntar(seleccion) {
+    if (!seleccion || ocupado || !ficha) return;
+    preparando = ocupado = true;
+    ayudaFoto.open = false;
+    errorFoto = error = "";
     try {
       const datos = await prepararFoto(seleccion);
-      const etiquetas = await leerExif(seleccion);
+      const etiquetas = await leerExif(datos.original);
+      // Solo sustituir la foto anterior cuando la nueva ya esté lista.
       quitarFoto();
       exif = etiquetas;
       completar(etiquetas);
       borrador = datos.foto;
       ficha.miniatura = datos.miniatura;
       ficha.foto = true;
-    } catch {
-      error = txt("Elige una imagen JPG, PNG o WebP de hasta 25 MB.","Choose a JPG, PNG or WebP up to 25 MB.");
-    } finally { archivo.value = ""; ocupado = false; }
+    } catch (causa) {
+      errorFoto = mensajeFoto(causa);
+    } finally { preparando = ocupado = false; }
   }
+
+  async function desdeSelector(evento) {
+    const selector = evento.currentTarget;
+    try { await adjuntar(selector.files?.[0]); }
+    finally { selector.value = ""; }
+  }
+
+  function pegarFoto(evento) {
+    const imagen = Array.from(evento.clipboardData?.files || []).find(f => f.type.startsWith("image/"));
+    if (!imagen) return;
+    evento.preventDefault();
+    adjuntar(imagen);
+    zonaFoto.scrollIntoView({block:"center"});
+  }
+
+  function alAbrirGaleria() {
+    // Si la vista integrada no abre el selector, las demás opciones quedan a la vista.
+    if (window.self !== window.top) ayudaFoto.open = true;
+  }
+
   async function guardarFicha(evento) {
     evento.preventDefault();
     if (ocupado) return;
@@ -177,6 +223,7 @@
     try {
       const fila = $state.snapshot(ficha);
       fila.lugar = fila.lugar.trim();
+      if (fila.estado === "planificada" && fila.foto) fila.estado = "realizada";
       if (!planValido) fila.plan = null;
       await guardar(fila, borrador);
       foto = borrador;
@@ -185,20 +232,32 @@
       actual = fila;
       edicion.close();
       ficha = null;
-      aviso = txt("Salida guardada en este dispositivo.","Outing saved on this device.");
+      aviso = guardada;
       await enfocar();
     } catch { error = fallo; }
     finally { ocupado = false; }
   }
+  function pedirBorrado() {
+    if (!actual || ocupado || confirmacion.open) return;
+    errorBorrado = "";
+    confirmacion.showModal();
+  }
   async function eliminar() {
-    if (!confirm(txt("¿Eliminar esta salida y su foto del diario? No se puede deshacer.","Delete this outing and its photo? This cannot be undone."))) return;
+    if (!actual || ocupado || !confirmacion.open) return;
+    const id = actual.id;
     ocupado = true;
+    errorBorrado = "";
     try {
-      await borrar(actual.id);
-      entradas = entradas.filter(e => e.id !== actual.id);
+      await borrar(id);
+      confirmacion.close();
+      entradas = entradas.filter(e => e.id !== id);
+      if (!entradas.length) soloFavoritas = false;
       volver();
-    } catch { aviso = fallo; }
-    finally { ocupado = false; }
+      aviso = txt("Salida eliminada.","Outing deleted.");
+    } catch {
+      errorBorrado = txt("No se pudo eliminar la salida. Comprueba los permisos de almacenamiento y vuelve a intentarlo.",
+                         "Could not delete the outing. Check storage permissions and try again.");
+    } finally { ocupado = false; }
   }
 </script>
 
@@ -234,7 +293,7 @@
   {#if aviso}<small role="status">{aviso}</small>{/if}
   {#if actual}
     {#if actual.foto && foto}{#key foto}<canvas class="grande" use:pintar={foto} aria-label={actual.lugar}></canvas>{/key}{/if}
-    <p class="meta">{fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"})}{actual.hora ? " · "+actual.hora : ""} · {escenas[actual.escena]}</p>
+    <p class="meta">{fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"})}{actual.hora ? " · "+actual.hora : ""} · {escenas[actual.escena]}{estadoSalida(actual)}</p>
     {#if actual.equipo}<strong>{actual.equipo}</strong>{/if}
     {#if actual.objetivo}<p>{actual.objetivo}</p>{/if}
     {#if actual.ajustes}<p>{actual.ajustes}</p>{/if}
@@ -244,11 +303,26 @@
       </section>
     {/if}
     {#if actual.notas}<p class="notas">{actual.notas}</p>{/if}
-    <button class="borrar" disabled={ocupado} onclick={eliminar}>{txt("Eliminar salida","Delete outing")}</button>
+    <button type="button" class="borrar" aria-haspopup="dialog" disabled={ocupado} onclick={pedirBorrado}>{txt("Eliminar salida","Delete outing")}</button>
+    <dialog class="confirmar-borrado" bind:this={confirmacion} aria-labelledby="titulo-borrar" aria-describedby="dato-borrar aviso-borrar"
+            oncancel={e=>{ if (ocupado) e.preventDefault(); }}>
+      <h2 id="titulo-borrar">{txt("¿Eliminar esta salida?", "Delete this outing?")}</h2>
+      <p id="dato-borrar">{[actual.lugar, fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"}), actual.hora, escenas[actual.escena]].filter(Boolean).join(" · ")}</p>
+      <p id="aviso-borrar">{actual.foto
+        ? txt("También se borrará la foto del diario. Esta acción no se puede deshacer.","The photo will also be removed from the journal. This cannot be undone.")
+        : txt("Esta acción no se puede deshacer.","This cannot be undone.")}</p>
+      {#if errorBorrado}<p role="alert">{errorBorrado}</p>{/if}
+      <div>
+        <button type="button" disabled={ocupado} onclick={()=>confirmacion.close()}>{txt("Cancelar","Cancel")}</button>
+        <button type="button" class="eliminar" disabled={ocupado} onclick={eliminar}>
+          {ocupado ? txt("Eliminando…","Deleting…") : txt("Eliminar","Delete")}
+        </button>
+      </div>
+    </dialog>
   {:else}
     <button class="principal" onclick={editar} disabled={ocupado}>＋ {nueva}</button>
     {#if !entradas.length && !ocupado}
-      {#if aviso}
+      {#if errorCarga}
         <button class="editar" onclick={cargar}>{txt("Reintentar","Try again")}</button>
       {:else}
         <section class="vacio">
@@ -256,7 +330,7 @@
             <rect x="7" y="5" width="34" height="38" rx="5"/><path d="M14 5v38M18 33l6-9 4 5 4-4 5 8Z"/><circle cx="31" cy="16" r="4"/>
           </svg>
           <h2>{txt("Tu primera salida","Your first outing")}</h2>
-          <p>{txt("Elige lugar, día y escena en Planificar. Al crear una salida aquí, guardaremos esa previsión para que puedas compararla con tu foto.","Choose a place, day and scene in Plan. Create an outing here to compare the forecast with your photo.")}</p>
+          <p>{txt("Elige lugar, día y escena en Planificar y pulsa Guardar salida en el diario. Podrás añadir tus fotos más tarde.","Choose a place, day and scene in Plan, then tap Save outing to journal. Add your photos later.")}</p>
           <a href="#/hoy">{txt("Ir a Planificar","Go to Plan")}</a>
         </section>
       {/if}
@@ -280,7 +354,7 @@
           {/if}
           <span class="datos">
             <strong>{salida.lugar}</strong>
-            <small>{dia.format(fecha(salida))} · {escenas[salida.escena]}</small>
+            <small>{dia.format(fecha(salida))} · {escenas[salida.escena]}{estadoSalida(salida)}</small>
           </span>
           {#if salida.favorita}<span class="marcada" role="img" aria-label={favorita}>★</span>{:else}<span aria-hidden="true">›</span>{/if}
         </button>
@@ -302,25 +376,48 @@
 
 <dialog bind:this={edicion} aria-labelledby="titulo-salida" oncancel={e=>{e.preventDefault();cancelar();}}>
   {#if ficha}
-    <form onsubmit={guardarFicha} class="registro">
+    <form onsubmit={guardarFicha} onpaste={pegarFoto} class="registro">
       <header>
         <button type="button" class="atras" aria-label={txt("Cancelar","Cancel")} onclick={cancelar}>‹</button>
         <h2 id="titulo-salida">{actual ? txt("Editar salida","Edit outing") : nueva}</h2>
         <button type="button" class="estrella" aria-label={favorita} aria-pressed={ficha.favorita} onclick={()=>ficha.favorita=!ficha.favorita}>{ficha.favorita ? "★" : "☆"}</button>
       </header>
-      <input hidden type="file" accept="image/jpeg,image/png,image/webp" bind:this={archivo} onchange={adjuntar}>
       {#if ficha.foto && borrador}
         {#key borrador}<canvas class="grande" use:pintar={borrador} aria-label={txt("Foto elegida","Selected photo")}></canvas>{/key}
-        <div class="opcionesDiario">
-          <button type="button" disabled={ocupado} onclick={()=>archivo.click()}>{txt("Cambiar foto","Change photo")}</button>
-          <button type="button" disabled={ocupado} onclick={quitarFoto}>{txt("Quitar foto","Remove photo")}</button>
-        </div>
-      {:else}
-        <button type="button" class="adjuntar" disabled={ocupado} onclick={()=>archivo.click()}>
-          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="17" height="16" rx="3"/><path d="m3 18 5-6 4 4 3-3 4 5M19 1v8m-4-4h8"/><circle cx="8" cy="9" r="1"/></svg>
-          {txt("Añadir foto","Add photo")}
-        </button>
       {/if}
+      <div class="foto-diario" class:con-foto={!!borrador} bind:this={zonaFoto}>
+        <div class="acciones-foto">
+          <label class="elegir-foto">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="17" height="16" rx="3"/><path d="m3 18 5-6 4 4 3-3 4 5M19 1v8m-4-4h8"/><circle cx="8" cy="9" r="1"/></svg>
+            <span>{borrador ? txt("Cambiar foto","Change photo") : txt("Añadir foto","Add photo")}</span>
+            <input type="file" accept="image/*" aria-describedby="formatos-foto" bind:this={galeria}
+                   disabled={ocupado} onclick={alAbrirGaleria} onchange={desdeSelector}>
+          </label>
+          {#if borrador}
+            <button type="button" disabled={ocupado} onclick={()=>{quitarFoto(); ayudaFoto.open=false; galeria.focus({preventScroll:true});}}>
+              {txt("Quitar foto","Remove photo")}
+            </button>
+          {/if}
+        </div>
+        {#if preparando}<div role="status">{txt("Preparando foto…","Preparing photo…")}</div>{/if}
+        {#if errorFoto}<div role="alert">{errorFoto}</div>{/if}
+        <div class="ayuda-foto">
+          <small id="formatos-foto">{txt("JPG, PNG o WebP · Hasta 25 MB","JPG, PNG or WebP · Up to 25 MB")}</small>
+          <details bind:this={ayudaFoto}>
+            <summary>{txt("¿No se abre la galería?","Gallery not opening?")}</summary>
+            <div class="alternativas-foto">
+              <div class="acciones-foto">
+                <label>{txt("Elegir archivo","Choose file")}
+                  <input type="file" aria-describedby="formatos-foto" disabled={ocupado} onchange={desdeSelector}>
+                </label>
+                <a href="{import.meta.env.BASE_URL}#/diario" target="_blank" rel="noopener noreferrer">{txt("Abrir en otra pestaña","Open in a new tab")}</a>
+              </div>
+              <small>{txt("También puedes pegar una foto en la ficha. Si sales de la vista previa, guarda antes los cambios. Cada navegador tiene su propio diario.",
+                          "You can also paste a photo into the form. Save changes before leaving the preview. Each browser has its own journal.")}</small>
+            </div>
+          </details>
+        </div>
+      </div>
       {#if exif}
         {#if Object.keys(exif).length}
           <small class="exif">EXIF · {Object.values(exif).join(" · ")}</small>
@@ -407,22 +504,115 @@
   .notas {white-space:pre-wrap}
   .borrar,.registro [role=alert] {color:#ffacab}
   .registro [role=status] {color:var(--acento);margin:0 0 12px}
-  dialog {color:var(--texto);background:var(--fondo);border:1px solid var(--linea);border-radius:18px;padding:0;width:min(100%,33rem);max-width:100%;max-height:94dvh;overscroll-behavior:contain}
+  dialog:not(.confirmar-borrado) {color:var(--texto);background:var(--fondo);border:1px solid var(--linea);border-radius:18px;padding:0;width:min(100%,33rem);max-width:100%;max-height:94dvh;overscroll-behavior:contain}
   dialog::backdrop {background:#040916c9}
   form.registro {padding:0 16px 18px;display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
   form.registro header {position:sticky;top:0;background:var(--fondo);margin:0;padding:10px 0 5px;z-index:1}
   form.registro section {margin:0}
   form .grande {max-height:28dvh}
-  .adjuntar {display:grid;place-items:center;gap:6px;padding:20px;color:var(--acento);border:1px dashed var(--suave);border-radius:14px}
   .par {display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.25rem),1fr))}
   label {font-size:.95rem;font-weight:650}
   label {min-width:0}
-  label :is(input,textarea,select) {display:block;font:400 1rem/1.35 var(--cuerpo);min-width:0;width:100%;min-height:44px;margin-top:4px;padding:10px 8px;border-radius:10px;color:var(--texto);border:1px solid var(--borde);background:var(--tarjeta);color-scheme:dark}
+  label :is(input:not([type=file]),textarea,select) {display:block;font:400 1rem/1.35 var(--cuerpo);min-width:0;width:100%;min-height:44px;margin-top:4px;padding:10px 8px;border-radius:10px;color:var(--texto);border:1px solid var(--borde);background:var(--tarjeta);color-scheme:dark}
   label ::placeholder {color:var(--suave);opacity:1}
   .opcionesDiario {display:flex;clear:both;gap:5px}
   .opcionesDiario button {flex:1;padding:6px 2px;font-size:.95rem}
   @media(max-width:34rem) {
-    dialog {max-height:100dvh;height:100dvh;border:0;border-radius:0}
+    dialog:not(.confirmar-borrado) {max-height:100dvh;height:100dvh;border:0;border-radius:0}
     form.registro {padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  }
+
+  /* Confirmación de borrado del diario */
+  .registro .borrar[aria-haspopup="dialog"] { display: block; margin-top: .75rem }
+  .confirmar-borrado {
+    width: min(25rem, calc(100% - 2rem));
+    max-height: 90dvh;
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    padding: clamp(1rem, 5vw, 1.5rem);
+    background: var(--tarjeta);
+    color: var(--texto);
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+    box-shadow: 0 16px 48px #0005;
+  }
+  .confirmar-borrado::backdrop { background: #040916c9 }
+  .confirmar-borrado h2 { margin: 0; font-size: 1.4rem; line-height: 1.2; letter-spacing: -.02em }
+  .confirmar-borrado p { margin: .75rem 0 0; font-size: 1rem }
+  #dato-borrar { color: var(--acento); font-weight: 700 }
+  #aviso-borrar { color: var(--suave) }
+  .confirmar-borrado [role=alert] { color: var(--rojo) }
+  .confirmar-borrado [role=alert]:empty { display: none }
+  .confirmar-borrado > div { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.35rem }
+  .confirmar-borrado button { flex: 1 1 7rem; min-height: 48px; border-radius: 12px; font-size: 1rem; padding: .6rem }
+  .confirmar-borrado .eliminar { background: var(--rojo); color: var(--fondo); border-color: transparent; font-weight: 800 }
+  .confirmar-borrado .eliminar:focus-visible { outline-color: var(--fondo); outline-offset: -5px }
+  .confirmar-borrado button:disabled { opacity: .7; cursor: wait }
+
+  /* Selección nativa de fotos del diario */
+  .foto-diario { min-width: 0 }
+  .acciones-foto { display: flex; flex-wrap: wrap; gap: .6rem }
+  .acciones-foto > :is(label, button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 7rem;
+    gap: .35rem;
+    min-height: 46px;
+    min-width: 0;
+    padding: .5rem;
+    color: var(--texto);
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    font: 650 1rem/1.3 var(--cuerpo);
+    text-align: center;
+    text-decoration: none;
+  }
+  .acciones-foto label { position: relative; overflow: hidden }
+  .acciones-foto input[type=file] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .acciones-foto input::file-selector-button { cursor: pointer }
+  .acciones-foto label:focus-within { outline: 3px solid var(--acento); outline-offset: 3px }
+  .acciones-foto > .elegir-foto { color: var(--acento) }
+  .foto-diario:not(.con-foto) .elegir-foto {
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px dashed var(--suave);
+    border-radius: 14px;
+    font-size: 1.08rem;
+  }
+  .con-foto .elegir-foto svg { display: none }
+  .acciones-foto label:has(input:disabled), .acciones-foto button:disabled { opacity: .65 }
+  .foto-diario [role]:empty { display: none }
+  .foto-diario [role] { margin-top: .65rem; font-size: 1rem }
+  .foto-diario [role=status] { color: var(--acento) }
+  .foto-diario [role=alert] { color: var(--rojo) }
+  .ayuda-foto { text-align: center; margin-top: .55rem }
+  .ayuda-foto small { display: block; color: var(--suave); font-size: .9rem }
+  .ayuda-foto summary {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: .65rem .25rem;
+    min-height: 44px;
+    cursor: pointer;
+    font-size: .95rem;
+    color: var(--acento);
+    font-weight: 650;
+  }
+  .ayuda-foto details:not([open]) { margin-bottom: -.65rem }
+  .alternativas-foto { text-align: left; padding-bottom: .35rem }
+  .alternativas-foto small { margin-top: .65rem; line-height: 1.45 }
+  @media (hover: hover) {
+    .acciones-foto > :is(label, a):hover { background: var(--lila); border-color: var(--acento) }
   }
 </style>

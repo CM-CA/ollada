@@ -42,38 +42,78 @@ export const guardar = (salida, foto) => operar("readwrite", (salidas, fotos) =>
   salidas.put(salida);
 });
 
-function reducir(imagen, maximo) {
-  const escala = Math.min(1, maximo / Math.max(imagen.width, imagen.height));
+// Las cámaras, las galerías y los proveedores de archivos no siempre indican el MIME.
+const MAX_BYTES = 25 * 1024 * 1024;
+
+export async function imagenLocal(archivo) {
+  if (archivo.size > MAX_BYTES) throw new RangeError("tamano");
+  if (!archivo.size) throw new Error("vacio");
+  const cabecera = new Uint8Array(await archivo.slice(0, 16).arrayBuffer());
+  const marca = String.fromCharCode(...cabecera);
+  let tipo;
+  if (marca.startsWith("\xff\xd8\xff")) tipo = "image/jpeg";
+  else if (marca.startsWith("\x89PNG\r\n\x1a\n")) tipo = "image/png";
+  else if (marca.startsWith("RIFF") && marca.slice(8, 12) === "WEBP") tipo = "image/webp";
+  else if (/^ftyp(heic|heix|hevc|hevx)$/.test(marca.slice(4, 12))) tipo = "image/heic";
+  else if (/^ftyp(mif1|msf1)$/.test(marca.slice(4, 12))) tipo = "image/heif";
+  else if (/^ftyp(avi[fs])$/.test(marca.slice(4, 12))) tipo = "image/avif";
+  else throw new Error("formato");
+  return tipo === archivo.type ? archivo : archivo.slice(0, archivo.size, tipo);
+}
+
+// Alternativa para los navegadores integrados que no implementan createImageBitmap
+// o admiten el formato únicamente a través de un elemento de imagen.
+async function conImagen(blob, usar) {
+  let bitmap;
+  if (typeof createImageBitmap === "function") {
+    try { bitmap = await createImageBitmap(blob) } catch { /* Probar el decodificador de Image. */ }
+  }
+  if (bitmap) {
+    try { return await usar(bitmap) }
+    finally { bitmap.close() }
+  }
+  const url = URL.createObjectURL(blob);
+  try {
+    const imagen = new Image();
+    await new Promise((resolve, reject) => {
+      imagen.onload = resolve;
+      imagen.onerror = () => reject(new Error("lectura"));
+      imagen.src = url;
+    });
+    return await usar(imagen);
+  } finally { URL.revokeObjectURL(url) }
+}
+
+function reducir(imagen, lado) {
+  const escala = Math.min(1, lado / Math.max(imagen.width, imagen.height));
   const lienzo = document.createElement("canvas");
   lienzo.width = Math.max(1, Math.round(imagen.width * escala));
   lienzo.height = Math.max(1, Math.round(imagen.height * escala));
-  lienzo.getContext("2d").drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-  return new Promise((resolve, reject) => lienzo.toBlob(
-    blob => blob ? resolve(blob) : reject(new Error("JPEG")), "image/jpeg", .84
-  ));
+  const ctx = lienzo.getContext("2d");
+  ctx.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+  return new Promise((resolve, reject) => {
+    lienzo.toBlob(blob => blob ? resolve(blob) : reject(new Error("jpeg")), "image/jpeg", .84);
+  });
 }
 
 export async function prepararFoto(archivo) {
-  if (!["image/jpeg","image/png","image/webp"].includes(archivo.type) || archivo.size > 25 * 1024 * 1024)
-    throw new Error("Formato");
-  const imagen = await createImageBitmap(archivo);
-  try {
-    return { foto: await reducir(imagen, 1440), miniatura: await reducir(imagen, 360) };
-  } finally { imagen.close(); }
+  const original = await imagenLocal(archivo);
+  return conImagen(original, async imagen => ({
+    original,
+    foto: await reducir(imagen, 1440),
+    miniatura: await reducir(imagen, 360)
+  }));
 }
 
-// Evita URLs externas o permisos adicionales para mostrar archivos locales.
-export function pintar(canvas, blob) {
-  let vigente = true;
-  createImageBitmap(blob).then(imagen => {
-    try {
-      if (!vigente) return;
-      canvas.width = imagen.width;
-      canvas.height = imagen.height;
-      canvas.getContext("2d").drawImage(imagen, 0, 0);
-    } finally { imagen.close(); }
-  }).catch(() => { if (vigente) canvas.hidden = true; });
-  return { destroy() { vigente = false; } };
+export function pintar(lienzo, blob) {
+  let activo = true;
+  conImagen(blob, imagen => {
+    if (!activo) return;
+    lienzo.width = imagen.width;
+    lienzo.height = imagen.height;
+    lienzo.getContext("2d").drawImage(imagen, 0, 0);
+  }).catch(() => { if (activo) lienzo.hidden = true });
+  return { destroy() { activo = false } };
 }
 
 // Leer fichas y fotos en la misma transacción, incluso si hay otra pestaña abierta.

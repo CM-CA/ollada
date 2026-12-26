@@ -31,7 +31,8 @@ const POLITICA_DE_SEGURIDAD = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://tile.openstreetmap.org",
+  // Solo las imágenes locales del diario usan URLs blob temporales.
+  "img-src 'self' blob: https://tile.openstreetmap.org",
   "font-src 'self'",
   "connect-src 'self' https://marine-api.open-meteo.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org",
   "manifest-src 'self'",
