@@ -183,7 +183,7 @@ export default {
   "aviso.uso2": "Going out to take photos has risks (the sea and the tides, cliffs, traffic, storms, darkness). Always use your own judgment and check the official weather warnings. To the extent the law allows, the author is not liable for the decisions you make or for any damage that results from them.",
   "aviso.privacidadTitulo": "Privacy and data",
   "aviso.priv1": "Ollada has no accounts, ads or analytics, and the author receives no data about you.",
-  "aviso.priv2": "What you choose is stored only on your device: the language, your profile, favorites, the place and the last forecast. It disappears when you clear the site's data in your browser.",
+  "aviso.priv2": "What you choose is stored only on your device: the language, your profile, favorites, the place and the last forecast. The journal stores outings, notes and reduced copies of photos in this browser. Clearing site data also deletes the journal.",
   "aviso.priv3": "Your location (GPS) is read only if you give the browser permission. The author does not receive it: it is used to ask the services below for the forecast and the name of the place.",
   "aviso.priv4": "To work, the app queries these services, which see your IP address like any website you visit:",
   "aviso.privOpenMeteo": "Open-Meteo (forecast, sea level and city search): receives the coordinates of the place and the text you type when you search for a city.",

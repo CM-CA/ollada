@@ -184,7 +184,7 @@ export default {
   "aviso.uso2": "Salir a fotografiar tiene riesgos (el mar y las mareas, los acantilados, el tráfico, las tormentas, la oscuridad). Decide siempre con tu propio criterio y consulta los avisos oficiales del tiempo. El autor no responde de las decisiones que tomes ni de los daños que de ellas se deriven, en la medida en que la ley lo permita.",
   "aviso.privacidadTitulo": "Privacidad y datos",
   "aviso.priv1": "Ollada no tiene cuentas, publicidad ni analítica, y el autor no recibe ningún dato tuyo.",
-  "aviso.priv2": "Lo que eliges se guarda solo en tu dispositivo: el idioma, tu perfil, los favoritos, el lugar y la última previsión. Desaparece al borrar los datos del sitio en tu navegador.",
+  "aviso.priv2": "Lo que eliges se guarda solo en tu dispositivo: el idioma, tu perfil, los favoritos, el lugar y la última previsión. El diario guarda tus salidas, notas y copias reducidas de las fotos en este navegador. Si borras los datos del sitio, perderás también el diario.",
   "aviso.priv3": "Tu ubicación (GPS) solo se lee si le das permiso al navegador. El autor no la recibe: se usa para pedir la previsión y el nombre del lugar a los servicios de abajo.",
   "aviso.priv4": "Para funcionar, la app consulta estos servicios, que ven tu dirección IP como cualquier web que visitas:",
   "aviso.privOpenMeteo": "Open-Meteo (previsión, nivel del mar y búsqueda de ciudades): recibe las coordenadas del lugar y el texto que escribes al buscar una ciudad.",

@@ -9,6 +9,8 @@
   import Leccion from "./pantallas/Leccion.svelte";
   import AvisoLegal from "./pantallas/AvisoLegal.svelte";
   import AvisoVersion from "./componentes/AvisoVersion.svelte";
+  import Diario from "./pantallas/Diario.svelte";
+  import { txt } from "./nucleo/salida.js";
   import Ajustes from "./componentes/Ajustes.svelte";
   import NavInferior from "./componentes/NavInferior.svelte";
 
@@ -23,12 +25,21 @@
       <img src="{import.meta.env.BASE_URL}favicon.svg" width="32" height="32" alt="">
       Ollada
     </a>
+    <a class="diario" href="#/diario" aria-current={pantalla.pantalla === "diario" ? "page" : undefined}
+       aria-label={txt("Diario fotográfico", "Photo journal")}>
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v18M12 8h4M12 12h3"/>
+      </svg>
+      <span>{txt("Diario", "Journal")}</span>
+    </a>
     <Ajustes />
   </div>
   <AvisoVersion />
 
   {#if pantalla.pantalla === "hoy"}
     <Hoy />
+  {:else if pantalla.pantalla === "diario"}
+    <Diario />
   {:else if pantalla.pantalla === "aprender"}
     <Aprender />
   {:else if pantalla.pantalla === "leccion"}
@@ -46,3 +57,9 @@
 </main>
 
 <NavInferior />
+
+<style>
+  .marca a.diario {gap:5px;font-weight:650;font-size:.95rem;color:var(--suave);padding:0 6px}
+  .marca a.diario[aria-current],.marca a.diario:hover {color:var(--acento)}
+  @media(max-width:19rem){.diario span{display:none}}
+</style>
