@@ -1,5 +1,5 @@
 <script>
-  import {onDestroy,untrack} from "svelte";
+  import {onDestroy,untrack,tick} from "svelte";
   import {semanaMapa} from "../nucleo/semana.js";
   import {hoy,alternarSelector,listaActual,itemActual} from '../estado/hoy.svelte.js';
   import {fijarLugar,renombrarActual,cancelarGpsPendiente} from '../estado/hoy/lugar.svelte.js';
@@ -15,13 +15,18 @@
   let intento=$state(0);
   let favoritos=$state([].concat(leer('lugares',[])).filter(l=>Number.isFinite(l?.lat)&&Number.isFinite(l?.lon)&&Math.abs(l.lat)<=90&&Math.abs(l.lon)<=180).map(l=>({lat:l.lat,lon:l.lon,nombre:typeof l.nombre==='string'&&l.nombre.trim()?l.nombre.slice(0,120):coordenadas(l.lat,l.lon)})));
   const l=$derived(hoy.lugar);
-  import {puntoCardinal} from '../nucleo/astro.js';
+  import Brujula from './Brujula.svelte';
+  import {orientacion} from '../estado/orientacion.svelte.js';
+  import {indiceFaseLuna} from '../nucleo/cielo.js';
+  import {LUNAS} from '../imagenes/cielos.js';
+  import {getMoonIllumination} from 'suncalc';
   import {destinoMapa} from '../nucleo/planMapa.js';
   import {trayectoria} from '../nucleo/trayectoria.js';
   import {hm} from '../nucleo/formato.js';
   import {locale} from '../idioma/index.js';
   let lunar=$state(plan.get('modo')==='luna'||(hoy.pestanaElegida&&hoy.pestana==='luna'));
   const horaMapa=hora=>hm(+hora,hoy.prev?.zona);
+  const horaCorta=$derived(new Intl.DateTimeFormat(locale,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:hoy.prev?.zona||undefined}));
   let paso=$state(0);
   function fecha(i){
     const d=new Date();
@@ -35,9 +40,20 @@
       hoy.planMapa=destinoMapa(fecha(dia),lunar);
     }
   });
-  const puntos=$derived(lunar&&l?trayectoria(fecha(dia),l.lat,l.lon,hoy.prev):[]);
+  const instante=$derived(plan.has("hora") && plan.get('fecha')===destinoMapa(fecha(dia),true).dia ? Number(plan.get('hora')) : null);
+  const puntos=$derived(lunar&&l?trayectoria(fecha(dia),l.lat,l.lon,hoy.prev,instante):[]);
+  const lugar=$derived(l && (nombreVisible(favoritos[indice]?.nombre||hoy.nombreLugar)||coordenadas(l.lat,l.lon)));
+  const enLuna=$derived(lunar && !!l);
+  let horas=$state();
   const actual=$derived(puntos[paso]||puntos[0]);
-  $effect(()=>{void puntos; paso=0;});
+  $effect(()=>{paso=Math.max(0,puntos.findIndex(p=>+p.hora===instante))});
+  $effect(()=>{
+    const boton=horas?.children[paso];
+    if(!boton) return;
+    if(boton.offsetLeft < horas.scrollLeft) horas.scrollLeft=boton.offsetLeft;
+    else if(boton.offsetLeft+boton.offsetWidth>horas.scrollLeft+horas.clientWidth)
+      horas.scrollLeft=boton.offsetLeft+boton.offsetWidth-horas.clientWidth;
+  });
 
   import {proyectar,desplazar,distanciaX,teselasDeVista,radioPrecision,zoomUbicacion} from '../nucleo/cartografia.js';
   let vista=$state(null), gesto=null, movido=false;
@@ -137,15 +153,19 @@
   }
 </script>
 <svelte:document onvisibilitychange={visibilidad}/>
-<div class="busca">
-<button class="ubicacion" aria-expanded={hoy.selectorAbierto} onclick={()=>{lista=false;alternarSelector()}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{txt('Buscar','Search')}</button>
+{#snippet gps()}
   <button class="gps" class:activo={siguiendo} onclick={localizar} aria-label={txt("Mi ubicación","My location")}>
     <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
       <path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>
     </svg>
-    {txt("Mi ubicación","My location")}
+    {#if !enLuna}{txt("Mi ubicación","My location")}{/if}
   </button>
+{/snippet}
+{#snippet buscador()}
+<div class="busca">
+<button class="ubicacion" aria-expanded={hoy.selectorAbierto} onclick={()=>{lista=false;alternarSelector()}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{txt('Buscar','Search')}</button>
+  {#if !enLuna}{@render gps()}{/if}
 <button aria-expanded={lista} aria-label={txt('Lugares guardados','Saved places')} onclick={()=>{if(hoy.selectorAbierto)alternarSelector();lista=!lista}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 21V3H19V21L12 16Z"/></svg></button></div>
 {#if activo}
   <div class="seguimiento">
@@ -167,8 +187,25 @@
 {#if lista && favoritos.length}
   <div class="fav">{#each favoritos as f}<button aria-pressed={l?.lat===f.lat&&l?.lon===f.lon} onclick={()=>favorito(f)}>★ {nombreVisible(f.nombre)}</button>{/each}</div>
 {/if}
+{/snippet}
+{#if !enLuna}{@render buscador()}{/if}
 {#if l || ubicacion}
-  <div class="espacio-mapa">
+  {#snippet cambiarModo()}
+    {#if l}<button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;vista=null}}>
+      <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 -9 A9 9 0 1 0 9 3 A8 8 0 0 1 2 -9"/></svg>
+      {txt('Luna','Moon')}
+    </button>{/if}
+  {/snippet}
+  {#if enLuna}
+    <div class="encabezado">
+      {@render cambiarModo()}
+      <button class="subtitulo" onclick={async()=>{lista=false;alternarSelector();await tick();document.getElementById("ciudad")?.focus()}}>
+        {lugar}　·　{fecha(dia).toLocaleDateString(locale,{day:"numeric",month:"short"})}
+      </button>
+    </div>
+    {#if hoy.selectorAbierto}{@render buscador()}{/if}
+  {/if}
+  <div class="espacio-mapa" class:mapa-lunar={enLuna}>
   <div class="mapa" class:sinMapa bind:clientWidth={ancho} bind:clientHeight={alto}>
 
     <button class="plano" onpointerdown={iniciar} onpointermove={mover} onpointerup={terminar} onpointercancel={terminar} onlostpointercapture={terminar} aria-label={txt('Toca para elegir un lugar','Tap to select a place')} onclick={e=>{if(e.detail)punto(e);else alternarSelector()}}>
@@ -183,18 +220,22 @@
       {/key}
       {#if lunar && actual}
         <svg class="orbita" aria-hidden="true" viewBox="-100 -100 200 200" style:left={'calc(50% + '+distanciaX(pin.x,x,n)+'px)'} style:top={'calc(50% + '+((pin.y-y)*256)+'px)'}>
-          <circle r="80" fill="none" stroke="#e8ecff99" stroke-dasharray="2 4"/>
-          <line x2={actual.x} y2={actual.y} stroke="#b6ceff" stroke-width="2.5"/>
+          <circle r="80" fill="none" stroke="#ffd170" stroke-dasharray="2.4 3.4"/>
+          <g transform={'rotate('+actual.azimuth+')'} fill="#ffce65" stroke="#ffce65">
+            <path d="M0 0 V-68" stroke-width="1.5"/><path d="M-3 -65 L0 -71 L3 -65Z"/>
+          </g>
           {#each puntos as punto}
-            <circle cx={punto.x} cy={punto.y} r="4" fill={punto.tipo==='sale'?'#ffcd75':'#e2ebff'} stroke="#122444" stroke-width="1.5"/>
+            <circle cx={punto.x} cy={punto.y} r="2.2" fill="#ffcd75"/>
           {/each}
-          <g transform={'translate('+actual.x+' '+actual.y+')'}>
-            <circle r="13" fill="#152848" stroke="#c1daff" stroke-width="1.5"/>
-            <path fill="#fff1bc" d="M2 -9 A9 9 0 1 0 9 3 A8 8 0 0 1 2 -9"/>
+          <g transform={'translate('+actual.x+' '+actual.y+')'} style="filter:drop-shadow(0 0 5px #ffbd52)">
+            <circle r="8" fill="#142137"/>
+            <image x="-11" y="-11" width="22" height="22" href={LUNAS[indiceFaseLuna(getMoonIllumination(actual.hora).phase)]}/>
           </g>
         </svg>
       {/if}
-      {#if l}<span style:left={'calc(50% + '+distanciaX(pin.x,x,n)+'px)'} style:top={'calc(50% + '+((pin.y-y)*256)+'px)'} class="pin" aria-hidden="true"></span>{/if}
+      {#if l}<span style:left={'calc(50% + '+distanciaX(pin.x,x,n)+'px)'} style:top={'calc(50% + '+((pin.y-y)*256)+'px)'} class="pin" aria-hidden="true">
+        {#if lunar}<svg width="18" height="18" viewBox="0 0 24 24" fill="#110d21"><path d="M2 6h5l2-3h6l2 3h5v15H2Z"/><circle cx="12" cy="13" r="4" fill="none" stroke="var(--acento)" stroke-width="2"/></svg>{/if}
+      </span>{/if}
     </button>
     {#each favoritos as f,i}
       {#if i!==indice}
@@ -209,25 +250,54 @@
       <svg class="posicion" aria-hidden="true" width="100%" height="100%">
         <g transform={'translate('+(ancho/2+distanciaX(azul.x,x,n))+' '+(alto/2+(azul.y-y)*256)+')'}>
           <circle class="precision" r={radioPrecision(ubicacion,n)} fill="#298aff" fill-opacity=".2" stroke="#429bff" stroke-width="1.5"/>
+          {#if enLuna && orientacion.estado==="activa"}
+            <defs><linearGradient id="luz-rumbo" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#1286ff" stop-opacity=".85"/><stop offset="1" stop-color="#1286ff" stop-opacity="0"/></linearGradient></defs>
+            <path class="cono" d="M0 0L-35 -92H35Z" fill="url(#luz-rumbo)" transform={'rotate('+orientacion.rumbo+')'}/>
+          {/if}
           <circle r="13" fill="#3091ff" fill-opacity=".24"/>
           <circle class="punto-azul" r="8" fill="#0978f7" stroke="white" stroke-width="3"/>
         </g>
       </svg>
     {/if}
     {#if l && vistaActual}<button class="centrar" onclick={()=>vista=null}>{txt('Volver al punto','Recenter')}</button>{/if}
-    {#if l}<button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;vista=null}}>
-      <svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path d="M2 -9 A9 9 0 1 0 9 3 A8 8 0 0 1 2 -9"/></svg>
-      {txt('Luna','Moon')}
-    </button>{/if}
-    <span class="norte"  aria-hidden="true">↑ N</span>
+    {#if !enLuna}{@render cambiarModo()}{:else}
+      {@render gps()}
+      {#if activo}
+        <button class="exactitud" onclick={()=>detener()} title={txt("Detener GPS","Stop GPS")}>
+          {ubicacion?txt("Precisión","Accuracy")+" ±"+distancia(ubicacion.precision):txt("Buscando…","Finding…")} ×
+        </button>
+      {:else if errorGps}
+        <span class="exactitud">{errorGps}</span>
+      {/if}
+    {/if}
+    <span class="norte" aria-hidden="true"><svg width="18" height="19" viewBox="0 0 18 19"><path d="M9 0 17 19 9 14 1 19Z" fill="white"/></svg>N</span>
     <div class="zoom"><button aria-label="Zoom +" disabled={zoom>=18} onclick={()=>ampliar(1)}>+</button><button aria-label="Zoom −" disabled={zoom<=3} onclick={()=>ampliar(-1)}>−</button></div>
     <a class="credito" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
   </div>
   {#if l}
   <section class="ficha">
+    {#if lunar}
+      <section class="lunar">
+        {#if actual}
+          <div class="horas" bind:this={horas}>
+            {#each puntos as punto,i}
+              {@const etiqueta=punto.tipo==='sale'?txt('Salida','Rise'):punto.tipo==='puesta'?txt('Puesta','Set'):punto.tipo==='plan'?txt('Plan','Plan'):''}
+              <button aria-pressed={actual===punto} title={etiqueta} aria-label={etiqueta+" "+horaMapa(punto.hora)+(punto.siguiente?txt(" día siguiente"," next day"):"")} onclick={()=>paso=i}>
+                {horaCorta.format(punto.hora)}{#if punto.siguiente}<sup>+1</sup>{/if}
+              </button>
+            {/each}
+          </div>
+          <Brujula {actual}/>
+          <small>{txt('Elige una hora para ver hacia dónde mirar.','Choose a time to see where to look.')} {hoy.prev?.zona?txt("Hora local del lugar.","Local time at this location."):txt("Hora del dispositivo.","Device time.")}{puntos.some(p=>p.siguiente)?txt(' ⁺¹ Día siguiente.',' ⁺¹ Next day.'):''}</small>
+        {:else}
+          <p>{txt('La Luna no aparece sobre el horizonte esta noche.','The Moon stays below the horizon tonight.')}</p>
+        {/if}
+      </section>
+    {/if}
+    {#if enLuna && !hoy.selectorAbierto}{@render buscador()}{/if}
     <div class="nombre">
       {#if Math.abs(l.lat-42.23094)<.0025 && Math.abs(l.lon+8.72546)<.003}<div class="castro" aria-hidden="true"></div>{/if}
-      <h2 aria-live="polite">{nombreVisible(favoritos[indice]?.nombre||hoy.nombreLugar)||coordenadas(l.lat,l.lon)}</h2>
+      <h2 aria-live="polite">{lugar}</h2>
       <button aria-pressed={indice>=0} aria-label={indice<0?txt("Guardar lugar","Save place"):txt("Quitar de favoritos","Remove favorite")} onclick={marcar}>
         <svg width="22" height="24" viewBox="0 0 24 24" fill={indice>=0?'currentColor':'none'} stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 22V3H19V22L12 17Z"/></svg>
       </button>
@@ -252,24 +322,6 @@
         <option value={i}>{lunar?txt('Noche del ','Night of '):''}{fecha(i).toLocaleDateString(locale,{weekday:lunar?undefined:'long',day:'numeric',month:'long'})}</option>
       {/each}
     </select>
-    {#if lunar}
-      <section class="lunar">
-        {#if actual}
-          <output aria-live="polite">{Math.round(actual.azimuth)%360}° {puntoCardinal(actual.azimuth)} · {txt('Altura','Altitude')} {Math.max(0,Math.round(actual.altitude))}°</output>
-          <div class="horas">
-            {#each puntos as punto,i}
-              <button aria-pressed={actual===punto} onclick={()=>paso=i}>
-                {punto.tipo==='sale'?txt('Salida','Rise'):punto.tipo==='puesta'?txt('Puesta','Set'):i?'+'+i*3+' h':txt('Inicio','Start')}
-                <strong>{horaMapa(punto.hora)}{punto.siguiente?' ⁺¹':''}</strong>
-              </button>
-            {/each}
-          </div>
-          <small>{txt('Elige una hora para ver hacia dónde mirar.','Choose a time to see where to look.')} {hoy.prev?.zona?txt("Hora local del lugar.","Local time at this location."):txt("Hora del dispositivo.","Device time.")}{puntos.some(p=>p.siguiente)?txt(' ⁺¹ Día siguiente.',' ⁺¹ Next day.'):''}</small>
-        {:else}
-          <p>{txt('La Luna no aparece sobre el horizonte esta noche.','The Moon stays below the horizon tonight.')}</p>
-        {/if}
-      </section>
-    {/if}
   <details class="mareas-plegadas" bind:open={mareasAbiertas}>
     <summary>{txt("Mareas","Tides")}</summary>
     {#if mareasAbiertas}<Mareas lugar={l} {dia} {lunar} zona={hoy.prev?.zona}/>{/if}
@@ -289,11 +341,38 @@
   .modo{position:absolute;top:10px;left:64px;display:flex;align-items:center;gap:6px;border-radius:22px;background:#141a28;color:#fff;padding:6px 15px;min-height:44px}
   .modo[aria-pressed=true],.horas button[aria-pressed=true]{background:#c9dcff;color:#122342;border-color:#accaff}
   .ficha .fecha-mapa{margin:10px 0;width:100%;font-size:.98rem;padding-inline:12px;border-color:var(--linea)}
-  .lunar output{display:block;font-size:1rem;font-weight:650;margin:6px 0;padding:4px;background:none}
-  .horas{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin:9px 0}
-  .horas button{padding:7px 1px;background:transparent;border:1px solid var(--borde);font-size:.84rem;border-radius:12px}
-  .horas strong{display:block;color:inherit;font-size:1rem}
-  .norte{position:absolute;left:12px;top:12px;padding:6px 10px;background:#141a28;color:white;border-radius:12px;pointer-events:none}
+  .encabezado .modo{top:11px;right:13px;left:auto;min-width:110px;justify-content:center;gap:10px;font-weight:700;border-radius:11px;background:var(--acento);border:0;color:#100b20}
+  .encabezado .subtitulo{font-size:.98rem;color:var(--suave);text-align:left;background:none;border:0;padding:2px 6px 9px;min-height:32px;overflow-wrap:anywhere}
+  .mapa-lunar .ficha{padding:0 2px 12px;border:0;background:none;margin:0}
+  .mapa-lunar .mapa{margin:0;border-radius:12px;border:1px solid var(--linea);height:clamp(245px,48svh,545px)}
+  .mapa-lunar .mapa img{filter:invert(1) hue-rotate(192deg) saturate(.62) brightness(.9) contrast(.74)}
+  .mapa-lunar .plano:before{content:"";position:absolute;inset:0;z-index:1;background:#0d2b583d;pointer-events:none}
+  .mapa-lunar .orbita,.mapa-lunar .posicion,.mapa-lunar .norte,.mapa-lunar .credito,.mapa-lunar .centrar,.mapa-lunar .sitio{z-index:1}
+  .mapa-lunar .mapa .pin{z-index:2}
+  .mapa-lunar .mapa .punto-azul{filter:drop-shadow(0 0 4px #0978f7)}
+  .mapa-lunar .pin{border:0;display:grid;place-items:center;width:27px;height:27px;transform:translate(-50%,-119%) rotate(-45deg)}
+  .mapa-lunar .pin:after{display:none}
+  .pin svg{transform:rotate(45deg)}
+  .mapa-lunar .norte{background:transparent;text-shadow:0 1px 5px #000;top:7px;left:8px}
+  .mapa-lunar .credito{bottom:0;background:#081222bb;color:#f5f6ff;font-size:10px;border-radius:4px}
+  .mapa .gps,.mapa .exactitud,.mapa-lunar .zoom{z-index:2;position:absolute;background:#08101fee;border:1px solid var(--borde);border-radius:11px}
+  .mapa .gps{right:9px;top:10px;color:#44a6ff;width:44px;height:44px;display:grid;place-items:center;padding:0}
+  .mapa .gps svg{width:26px;height:26px}
+  .mapa .gps.activo{border-color:#44a6ff}
+  .mapa .exactitud{left:8px;bottom:12px;font-size:.85rem;max-width:90%;padding:5px 8px;min-height:30px;color:white}
+  .mapa-lunar .zoom{top:65px;gap:0;overflow:hidden}
+  .mapa-lunar .zoom button{border:0;border-radius:0;background:transparent;font-size:25px}
+  .mapa-lunar .zoom button+button{border-top:1px solid var(--linea)}
+  .horas{display:flex;position:relative;overflow-x:auto;border:1px solid var(--borde);border-radius:12px;padding:2px;margin:10px 0;scrollbar-width:thin}
+  .horas button{padding:0;flex:0 0 25%;background:transparent;border:0;border-right:1px solid var(--linea);border-radius:0;font:650 clamp(.93rem,4.5vw,1.14rem) var(--cuerpo)}
+  .horas button[aria-pressed=true]{background:var(--acento);border-radius:8px;color:#0c0920;font-weight:800}
+  .horas sup{font-size:.61em;margin-left:2px}
+  .ficha .lunar small{margin:28px 4px 14px}
+  .ficha .busca{margin-bottom:14px}
+  @media(min-width:740px) and (min-height:480px){
+    .mapa-lunar .mapa{height:clamp(310px,calc(100svh - 215px),610px)}
+  }
+  .norte{display:grid;justify-items:center;position:absolute;left:12px;top:12px;padding:6px 10px;background:#141a28;color:white;border-radius:12px;pointer-events:none}
 
   .alias{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:12px 0}
   .alias label{flex:1 1 9rem;min-width:0;margin:0;font-size:.95rem}
@@ -355,7 +434,7 @@
   .ficha summary{display:flex;align-items:center;min-height:44px;color:var(--acento);cursor:pointer}
   .ficha summary:after{content:"＋";margin-left:auto}
   .ficha details[open] summary:after{content:"−"}
-  .horas button{min-height:52px;font-variant-numeric:tabular-nums}
+  .horas button{min-height:44px;font-variant-numeric:tabular-nums}
   @media(max-width:360px){.mapa,.ficha{margin-inline:-12px}}
   @media(min-width:740px) and (min-height:480px){
     .espacio-mapa{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:16px;align-items:start;margin-top:14px}
@@ -363,6 +442,6 @@
     .credito{bottom:0}
     .ficha{margin:0;border:1px solid var(--borde);border-radius:16px;padding:16px;min-width:0}
 
-    .horas{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .horas{margin-top:0}
   }
 </style>

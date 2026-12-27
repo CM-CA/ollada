@@ -1,7 +1,8 @@
 <script>
-  import { hoy, generoActual, listaActual, indiceActual, itemActual, resultadoActual } from "../estado/hoy.svelte.js";
+  import { hoy, generoActual, listaActual, elegirDia, indiceActual, itemActual, resultadoActual } from "../estado/hoy.svelte.js";
   import { avisoPanel } from "../nucleo/avisoPanel.js";
-  import { t } from "../idioma/index.js";
+  import { txt } from "../nucleo/salida.js";
+  import { t,locale } from "../idioma/index.js";
   import PanelPuntos from "./PanelPuntos.svelte";
   import PanelNocturno from "./PanelNocturno.svelte";
 
@@ -14,8 +15,15 @@
   const aviso = $derived(hoy.vistaLista ? avisoPanel({ g, item: itemActual(), r: resultadoActual(), prev: hoy.prev, ahora: hoy.ahora }) : "");
 </script>
 
-<div class="panel" id="panel" role="tabpanel" aria-labelledby={hoy.pestana ? "tab-" + hoy.pestana : undefined} hidden={!hoy.vistaLista}>
+<div class="panel" class:plan-lunar={hoy.pestana==="luna"} id="panel" role="tabpanel" aria-labelledby={hoy.pestana ? "tab-" + hoy.pestana : undefined} hidden={!hoy.vistaLista}>
   {#if hoy.vistaLista && g}
+    {#if hoy.pestana==="luna" && lista.length}
+      <div class="dia-lunar">
+        <button aria-label={txt("Noche anterior","Previous night")} disabled={indiceActual()===0} onclick={()=>elegirDia(indiceActual()-1)}>‹</button>
+        <strong>{new Date(itemActual().fecha+"T12:00:00").toLocaleDateString(locale,{weekday:"long",day:"numeric",month:"long"})}</strong>
+        <button aria-label={txt("Noche siguiente","Next night")} disabled={indiceActual()===lista.length-1} onclick={()=>elegirDia(indiceActual()+1)}>›</button>
+      </div>
+    {/if}
     {#key hoy.pintado}
       {#if lista.length}
         {@const Contenido = PANELES[g.motor]}

@@ -18,8 +18,8 @@ ejecutar("alpha", async ({ b, base }) => {
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + " cabe en 320 px");
     if (id === "mapa") {
       ok((await p.innerText(".ficha h2")).includes("Vigo"), "mapa del lugar seleccionado");
-      await p.click(".mapa .modo");
-      ok(await p.getAttribute(".mapa .modo", "aria-pressed") === "true", "activa la orientación lunar");
+      await p.click(".modo");
+      ok(await p.getAttribute(".modo", "aria-pressed") === "true", "activa la orientación lunar");
     }
     if (id === "equipo") {
       await p.click(".gear .editar");

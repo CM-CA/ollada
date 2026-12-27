@@ -38,7 +38,12 @@
 {:else if receta}
   <details class="receta" id="receta" bind:open={hoy.recetaAbierta}>
     <summary>
-      <span class="receta-texto">{t("receta.ver", { titulo })}</span>
+      {#if g.id==="luna"}
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>
+        <span class="receta-texto">{txt("Ajustes de cámara","Camera settings")}</span>
+      {:else}
+        <span class="receta-texto">{t("receta.ver", { titulo })}</span>
+      {/if}
     </summary>
     {#if toma}
       <AjustesToma {toma} {detalle} {imagenLuna}/>

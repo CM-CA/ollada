@@ -34,7 +34,7 @@ const leer = (p) => p.evaluate(() => {
     cielo: medir(cielo), panel: medir(panel), cielos: document.querySelectorAll("img.luna-cielo").length,
     dataCielo: document.querySelector("header.cabecera").dataset.cielo,
     nombre: nombre ? { texto: nombre.textContent.trim(), tamano: getComputedStyle(nombre).fontSize, familia: getComputedStyle(nombre).fontFamily } : null,
-    detalle: document.querySelector(".luna-cab p") ? document.querySelector(".luna-cab p").textContent.replace(/\s+/g, " ").trim() : null
+    detalle: document.querySelector(".luna-detalle") ? document.querySelector(".luna-detalle").textContent.replace(/\s+/g, " ").trim() : null
   };
 });
 
@@ -57,13 +57,13 @@ ejecutar("luna", async ({ b, base }) => {
     ok(r.panel && r.cielo && r.panel.src === r.cielo.src, "el panel enseña la misma luna que el cielo (" + (r.panel && r.panel.src) + ")");
     ok(r.cielo.cargada && r.panel.cargada, "las dos imágenes cargan");
     ok(r.cielo.alt === "" && r.panel.alt === "", "las dos son decorativas (alt vacío): el nombre y el porcentaje van en el texto");
-    ok(Math.round(r.cielo.ancho) === 64 && Math.round(r.cielo.alto) === 64, "la del cielo mide 64 × 64 px (" + r.cielo.ancho + " × " + r.cielo.alto + ")");
-    ok(Math.abs(r.cielo.cx - 0.73) < 0.01 && Math.abs(r.cielo.cy - 0.33) < 0.01, "y está al 73 % del ancho y al 33 % del alto del cielo (" + (r.cielo.cx * 100).toFixed(1) + " %, " + (r.cielo.cy * 100).toFixed(1) + " %)");
+    ok(Math.round(r.cielo.ancho) === 47 && r.cielo.alto===r.cielo.ancho, "La Luna del cielo mantiene su proporción a 390 px");
+    ok(Math.abs(r.cielo.cx - 0.86) < 0.02 && Math.abs(r.cielo.cy - 0.17) < 0.02, "y está al 86 % del ancho y al 17 % del alto del cielo (" + (r.cielo.cx * 100).toFixed(1) + " %, " + (r.cielo.cy * 100).toFixed(1) + " %)");
     ok(/drop-shadow/.test(r.cielo.filtro), "con un halo: " + r.cielo.filtro);
     ok(r.cielo.transform === "none" && r.panel.transform === "none", "en el hemisferio norte no se voltea");
     ok(r.dataCielo === "noche-cubierta" && r.cielo.opacidad < 1, "la primera noche es roja (nubes y lluvia): cielo cubierto y la luna apagada (" + r.dataCielo + ", opacidad " + r.cielo.opacidad + ")");
-    ok(Math.round(r.panel.ancho) === 52 && Math.round(r.panel.alto) === 52, "la del panel mide 52 × 52 px (" + r.panel.ancho + " × " + r.panel.alto + ")");
-    ok(r.nombre && r.nombre.tamano === "18.4px" && /Figtree/.test(r.nombre.familia) && !/Young Serif/.test(r.nombre.familia), "el nombre de la fase va en Figtree de 18,4 px, como los demás títulos de sección (" + JSON.stringify(r.nombre) + ")");
+    ok(r.panel.ancho>=58 && r.panel.ancho<=86 && r.panel.alto===r.panel.ancho, "La fase del panel es circular y de tamaño adaptable");
+    ok(r.nombre && parseFloat(r.nombre.tamano)>=22 && /Young Serif/.test(r.nombre.familia), "La fase usa la tipografía de la maqueta");
     ok(/^\d+ % iluminada$/.test(r.detalle.replace(r.nombre.texto, "").trim()), "y debajo, el porcentaje iluminado: «" + r.detalle + "»");
     // La noche del 20 al 21 está despejada en la previsión de prueba: semáforo verde, cielo de noche y la luna entera
     await p.click("#dias button[data-i='1']");
@@ -87,7 +87,7 @@ ejecutar("luna", async ({ b, base }) => {
     const a = matriz(r.cielo && r.cielo.transform), c = matriz(r.panel && r.panel.transform);
     ok(a && a[0] === -1 && a[3] === 1, "la del cielo lleva un volteo horizontal (a = −1): " + (r.cielo && r.cielo.transform));
     ok(c && c[0] === -1 && c[3] === 1, "la del panel también: " + (r.panel && r.panel.transform));
-    ok(r.cielo && Math.abs(r.cielo.cx - 0.73) < 0.01 && Math.abs(r.cielo.cy - 0.33) < 0.01, "y sigue en su sitio (" + (r.cielo.cx * 100).toFixed(1) + " %, " + (r.cielo.cy * 100).toFixed(1) + " %)");
+    ok(r.cielo && Math.abs(r.cielo.cx - 0.86) < 0.02 && Math.abs(r.cielo.cy - 0.17) < 0.02, "y sigue en su sitio (" + (r.cielo.cx * 100).toFixed(1) + " %, " + (r.cielo.cy * 100).toFixed(1) + " %)");
     await ctx.close();
   }
 

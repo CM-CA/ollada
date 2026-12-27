@@ -69,9 +69,10 @@
     {#if aviso===hoy.pintado}
       <p role="status">{txt("No hay previsión para la fecha del mapa. Se muestra la primera fecha disponible.","No forecast for the map date. Showing the first available date.")}</p>
     {/if}
-    <Dias />
+    {#if hoy.pestana!=="luna"}<Dias />{/if}
     <SinPrevision />
     <Panel />
+    {#if hoy.pestana==="luna"}<Dias />{/if}
 
     {#if hoy.prev}
       <Reglas />

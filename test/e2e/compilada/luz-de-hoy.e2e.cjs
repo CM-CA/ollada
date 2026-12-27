@@ -150,25 +150,14 @@ ejecutar("luz-de-hoy", async ({ b, base }) => {
     await ctx.close();
   }
 
-  titulo("E: la brújula, de 50 px, con el texto de la dirección");
+  titulo("E: la dirección del Sol en texto");
   {
     const { ctx, p } = await nuevaPagina(b, { perfil: PERFIL, lugar: LUGAR });
-    await p.goto(base + "#/hoy"); await p.waitForSelector(".brujula svg");
-    const r = await p.evaluate(() => {
-      const s = document.querySelector(".brujula svg").getBoundingClientRect(), circulo = document.querySelector(".brujula svg circle");
-      const flecha = document.querySelector(".brujula svg g path:last-of-type"); // la punta; la cola va antes
-      return {
-        ancho: s.width, alto: s.height, texto: document.querySelector(".brujula p").textContent.trim(),
-        trazo: circulo.getAttribute("stroke-width"), flecha: flecha.getAttribute("fill"), marcaN: [...document.querySelectorAll(".brujula svg text")].map((t) => t.textContent.trim()),
-        etiqueta: document.querySelector(".brujula svg").getAttribute("aria-label")
-      };
-    });
-    ok(Math.round(r.ancho) === 50 && Math.round(r.alto) === 50, "mide 50 × 50 px (" + r.ancho + " × " + r.alto + ")");
-    ok(/^Al atardecer, mira hacia el .+ \(\d+°\)\.$/.test(r.texto), "el texto de la dirección: «" + r.texto + "»");
-    ok(r.trazo === "3", "el círculo tiene el trazo de 3 px (" + r.trazo + ")");
-    ok(r.flecha === "var(--ambar-simbolo)", "la flecha usa el color de símbolo ámbar (" + r.flecha + ")");
-    ok(r.marcaN.length === 1 && r.marcaN[0] === "N", "lleva la marca N (" + r.marcaN.join("|") + ")");
-    ok(/^Dirección: \d+ grados desde el norte$/.test(r.etiqueta), "y su etiqueta para lectores de pantalla (" + r.etiqueta + ")");
+    await p.goto(base + "#/hoy");
+    await p.waitForSelector(".direccion-sol p");
+    const texto = await p.innerText(".direccion-sol p");
+    ok(/^Al atardecer, mira hacia el .+ \(\d+°\)\.$/.test(texto), "Dirección y grados · "+texto);
+    ok(!await p.isVisible(".direccion-sol svg") && !await p.isVisible("#brujulaMovil"), "Sin flecha ni sensor en Planificar");
     await ctx.close();
   }
 }, { carpeta: dist, prefijo: "/ollada/" });

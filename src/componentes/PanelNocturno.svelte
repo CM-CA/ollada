@@ -2,19 +2,17 @@
   import { txt } from "../nucleo/salida.js";
   import { config } from "../estado/datos.js";
   import { leccionPorId, etiquetaMinutos } from "../nucleo/lecciones.js";
-  import { hoy, resultadoDe, lunaActual, hmLugar } from "../estado/hoy.svelte.js";
+  import { hoy, resultadoDe, lunaActual, hmLugar, listaActual } from "../estado/hoy.svelte.js";
   import { fechaLugar } from "../nucleo/dias.js";
   import { indiceFaseLuna } from "../nucleo/cielo.js";
   import { LUNAS } from "../imagenes/cielos.js";
-  import { pct, decimal, unida } from "../nucleo/formato.js";
+  import { pct, decimal, fechaEnZona } from "../nucleo/formato.js";
   import { puntoCardinal } from "../nucleo/astro.js";
   import { t,locale } from "../idioma/index.js";
-  import { momentoDeLaLuna, punos } from "../nucleo/rumbo.js";
+  import { momentoDeLaLuna, posicionLuna } from "../nucleo/rumbo.js";
   import Condiciones from "./Condiciones.svelte";
   import Veredicto from "./Veredicto.svelte";
   import Avisos from "./Avisos.svelte";
-  import Brujula from "./Brujula.svelte";
-  import Plantilla from "./Plantilla.svelte";
   import Receta from "./Receta.svelte";
   import DatosPrevision from "./DatosPrevision.svelte";
 
@@ -29,59 +27,55 @@
   // Con la luna casi nueva no se enseña la brújula, la receta ni el consejo de la fase (no hay nada que apuntar): se manda a la lección de las estrellas
   const casiNueva = $derived(!!r.casiNueva);
   const leccionSinLuna = $derived(casiNueva && g.casiNueva ? leccionPorId(config, g.casiNueva.leccion) : null);
-  const horaNoche = ms => hmLugar(ms) + (ms && fechaLugar(+ms,hoy.prev)>item.fecha ? " ⁺¹" : "");
-  const manana = $derived(new Date(Date.parse(item.fecha+"T12:00:00Z")+86400000).toLocaleDateString(locale,{day:"numeric",month:"long",timeZone:"UTC"}));
-  const cruza = $derived(lunaDia.saleAlDiaSiguiente || lunaDia.seSituaAlDiaSiguiente || (conHoras && fechaLugar(r.mejorHora,hoy.prev)>item.fecha));
-  const nota = $derived(conHoras ? t("nocturno.nota", { hora: horaNoche(r.mejorHora) }) : "");
-
-  // La brújula: a qué momento de la noche apunta la flecha (ahora, la mejor hora, el anochecer o la salida de la luna). «Ahora» es el
-  // reloj del dispositivo, no la hora de la previsión, y se recalcula cada minuto mientras el panel está en pantalla.
-  let reloj = $state(Date.now());
-  $effect(() => {
-    const id = setInterval(() => { reloj = Date.now(); }, 60000);
-    return () => clearInterval(id);
-  });
-  const momento = $derived(momentoDeLaLuna({ inicio: item.inicio, fin: item.fin, ahora: reloj, mejorHora: conHoras ? r.mejorHora : null, lat: hoy.lat, lon: hoy.lon }));
-  const nPunos = $derived(momento ? punos(momento.alt) : 0);
-  const textoAltura = $derived(nPunos === 0 ? g.brujula.alturaBaja : nPunos === 1 ? g.brujula.alturaUnPuno : g.brujula.altura);
+  const horaNoche = ms => hmLugar(ms) + (ms && (hoy.prev.zona ? fechaEnZona(+ms,hoy.prev.zona) : fechaLugar(+ms,hoy.prev)) > item.fecha ? " ⁺¹" : "");
+  const dias = $derived(listaActual());
+  // La indicación, el mapa y la agenda deben referirse al mismo instante.
+  const recomendado = $derived(conHoras && Number.isFinite(r.mejorHora));
+  const momento = $derived(casiNueva ? null : recomendado ?
+    {t:r.mejorHora,...posicionLuna(r.mejorHora,hoy.lat,hoy.lon)} :
+    momentoDeLaLuna({inicio:item.inicio,fin:item.fin,ahora:hoy.ahora,mejorHora:null,lat:hoy.lat,lon:hoy.lon}));
+  const enlace = $derived("#/mapa?fecha="+item.fecha+"&inicio="+dias[0].fecha+"&modo=luna"+(momento?"&hora="+momento.t:""));
 </script>
 
-<Veredicto nivel={r.nivel} titulo={r.titulo} {nota} texto={r.resumen} />
-<Avisos lista={r.avisos} />
-<div class="luna-cab">
-  <img class:sur={hoy.lat < 0} src={imagenLuna} alt="" width="66" height="66">
-  <p><span class="luna-nombre">{fase.nombre}</span><span class="luna-detalle">{pct(lunaDia.fraccion * 100)} {txt("iluminada","illuminated")}</span></p>
-</div>
-{#if !lunaDia.sinTramo}
-<dl class="sale">
-  <dt>{t("nocturno.sale")}</dt>
-  <dd>{#if lunaDia.sale}{horaNoche(lunaDia.sale)}<small>{t("nocturno.haciaEl", { direccion: unida(lunaDia.palabraSale) })}</small>{:else}—<small>{t("nocturno.noSale")}</small>{/if}</dd>
-  <dt>{t("nocturno.sePone")}</dt>
-  <dd>{#if lunaDia.seSitua}{horaNoche(lunaDia.seSitua)}<small>{t("nocturno.haciaEl", { direccion: unida(lunaDia.palabraSeSitua) })}</small>{:else}—{/if}</dd>
-</dl>
-{/if}
-{#if cruza && !lunaDia.sinTramo}
-  <small class="cambio-dia">⁺¹ {txt("Día siguiente","Next day")} · {manana}</small>
-{/if}
-{#if conHoras}<Condiciones {r} fecha={item.fecha} hora={r.mejorHora} />{/if}
-{#if leccionSinLuna}
-  <a class="aprende-por-que" id="sinLuna" href="#/aprender/{leccionSinLuna.id}">
-    <span>
-      <span class="apq-t">{g.casiNueva.enlace}</span>
-      <span class="apq-s">{leccionSinLuna.titulo} · <span class="sin-corte">{etiquetaMinutos(config, leccionSinLuna.minutos)}</span></span>
-    </span>
-    <span aria-hidden="true">›</span>
-  </a>
-{/if}
-{#if momento && !casiNueva}
-  <Brujula az={momento.az}>
-    <p><Plantilla texto={g.brujula.texto} valores={{ direccion: unida(puntoCardinal(momento.az)), grados: Math.round(momento.az) }} negrita={["direccion"]} /></p>
-    <p><Plantilla texto={textoAltura} valores={{ altura: Math.round(momento.alt), punos: nPunos }} /></p>
-    {#if !conHoras || momento.t!==r.mejorHora}<p><Plantilla texto={g.brujula.momentos[momento.tipo]} valores={{ hora: horaNoche(momento.t) }} negrita={["hora"]} /></p>{/if}
-  </Brujula>
-{/if}
+<section class="ficha-luna">
+  <div class="luna-cab">
+    <span class="astro" class:llena={imagenLuna===LUNAS[8]}><img class:sur={hoy.lat < 0} src={imagenLuna} alt="" width="58" height="58"></span>
+    <div><h2 class="luna-nombre">{fase.nombre}</h2><span class="luna-detalle">{pct(lunaDia.fraccion * 100)} {txt("iluminada","illuminated")}</span></div>
+  </div>
+  {#if momento}
+    <div class="hora-foto">
+      {recomendado?txt("Hora recomendada","Recommended time"):txt("Hora de referencia","Reference time")}
+      <strong>{horaNoche(momento.t)}</strong>
+    </div>
+  {/if}
+  {#if momento || !lunaDia.sinTramo}
+  <dl class="sale">
+    {#if momento}
+      <div><dt>{txt("Dirección","Direction")}</dt><dd>{puntoCardinal(momento.az)} · {Math.round(momento.az)%360}°</dd></div>
+      <div><dt>{txt("Altura","Altitude")}</dt><dd>{Math.max(0,Math.round(momento.alt))}°</dd></div>
+    {/if}
+    {#if !lunaDia.sinTramo}
+      <div><dt>{txt("Salida","Moonrise")}</dt><dd>{lunaDia.sale?horaNoche(lunaDia.sale):"—"}</dd></div>
+      <div><dt>{txt("Puesta","Moonset")}</dt><dd>{lunaDia.seSitua?horaNoche(lunaDia.seSitua):"—"}</dd></div>
+    {/if}
+  </dl>
+  {/if}
+</section>
 {#if !casiNueva}<Receta {g} nivel={r.nivel} iluminacion={lunaDia.fraccion} {imagenLuna} />{/if}
-{#if !casiNueva}<p class="consejo">{fase.consejo}</p>{/if}
+<a class="ir-luna" href={enlace}>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>
+  {txt("Ver mapa de la Luna","View Moon map")}
+</a>
+<div class="informe-luna">
+  <Veredicto nivel={r.nivel} titulo={r.titulo} texto={r.resumen} />
+  <Avisos lista={r.avisos} />
+  {#if conHoras}<Condiciones {r} fecha={item.fecha} hora={r.mejorHora} />{/if}
+  {#if leccionSinLuna}
+    <a class="aprende-por-que" id="sinLuna" href="#/aprender/{leccionSinLuna.id}">
+      <span><span class="apq-t">{g.casiNueva.enlace}</span><span class="apq-s">{leccionSinLuna.titulo} · {etiquetaMinutos(config, leccionSinLuna.minutos)}</span></span>
+    </a>
+  {/if}
+  {#if !casiNueva}<p class="consejo">{fase.consejo}</p>{/if}
 {#if conHoras}
   <DatosPrevision>
   <div class="tabla-desplazable"><table>
@@ -108,3 +102,5 @@
   </table>
   </DatosPrevision>
 {/if}
+
+</div>

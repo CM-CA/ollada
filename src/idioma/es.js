@@ -39,13 +39,6 @@ export default {
   "version.actualizar": "Actualizar",
 
   // La brújula
-  "brujula.usar": "Usar la brújula del móvil",
-  "brujula.dejar": "Dejar de usar la brújula del móvil",
-  "brujula.buscando": "Buscando la brújula del móvil…",
-  "brujula.mirando": "Estás mirando al {palabra} ({grados}°).",
-  "brujula.cuandoArriba": "Cuando la flecha apunte hacia arriba, estás mirando hacia allí. La brújula del móvil puede desviarse 10–20°: gira el móvil en un ocho para calibrarla.",
-  "brujula.sinPermiso": "Sin permiso para la brújula. Puedes darlo en los ajustes del navegador.",
-  "brujula.sinSensor": "Este dispositivo no da la brújula.",
   "flecha.etiqueta": "Dirección: {grados} grados desde el norte",
   cardinales: [
     "norte", "nor-noreste", "noreste", "este-noreste",
@@ -112,7 +105,6 @@ export default {
   "puntos.horasAnalizadas": "Horas analizadas",
 
   // El panel de la luna
-  "nocturno.nota": "Mejor hora · {hora}",
   "nocturno.noche": "Noche del {fecha}",
   "nocturno.nocheEnCurso": "Noche en curso del {fecha}",
   "nocturno.iluminadaCreciente": "{pct} iluminada, creciendo",

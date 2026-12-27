@@ -62,7 +62,7 @@ ejecutar("diario", async ({ b, base }) => {
   ok(planGuardado?.punto?.lat === LUGAR.lat && planGuardado?.punto?.lon === LUGAR.lon &&
      planGuardado?.zona === "Europe/Madrid" && planGuardado?.instante === Date.parse("2026-11-19T17:10:00Z"),
     "La copia conserva el punto, la zona y el instante del plan independientemente de la hora EXIF");
-  const restaurar = buffer => p.locator(".copia input").setInputFiles({name:"copia.ollada",mimeType:"application/octet-stream",buffer});
+  const restaurar = buffer => p.locator(".copia input[type=file]").setInputFiles({name:"copia.ollada",mimeType:"application/octet-stream",buffer});
   await p.click(".fila");
   await p.waitForFunction(() => document.querySelector(".registro canvas")?.width > 300);
   ok(await p.innerText(".notas") === "Se abrieron las nubes" && await p.innerText(".prevision") === plan,
@@ -103,6 +103,9 @@ ejecutar("diario", async ({ b, base }) => {
   await p.getByText(/No se pudo restaurar/).waitFor();
   ok(await p.isVisible(".vacio"), "Una copia truncada no deja entradas incompletas");
   await restaurar(copia);
+  await p.waitForSelector(".confirmar-copia");
+  ok(await p.isVisible(".vacio"), "La vista previa de la copia antigua no escribe nada");
+  await p.click(".confirmar-copia");
   await p.waitForSelector(".fila .marcada");
   await restaurar(copia);
   await p.getByText(/Ya tienes todas/).waitFor();
@@ -129,6 +132,17 @@ ejecutar("diario", async ({ b, base }) => {
   ok(punto.includes("42.232800, -8.722600") && punto.includes("Europe/Madrid") &&
     await planificar.getAttribute(".punto-plan time","datetime") === "2026-11-19T17:10:00.000Z",
     "El detalle conserva la hora y el punto elegidos desde Planificar");
+  const ruta=new URL(await planificar.getAttribute(".agenda .ruta","href"));
+  ok(ruta.searchParams.get("destination")==="42.2328,-8.7226" && !ruta.searchParams.has("origin"),"Maps usa solo el destino del plan");
+  await planificar.click(".calendar summary");
+  const calendario=async()=>new URL(await planificar.getAttribute(".calendar .crear","href")).searchParams;
+  const evento=await calendario();
+  ok(evento.get("dates")==="20261119T164000Z/20261119T174000Z" && !evento.get("location").includes("42.2328"),"Calendar propone llegar media hora antes sin compartir las coordenadas");
+  await planificar.locator(".calendar input[type=checkbox]").first().check();
+  ok((await calendario()).get("location")==="42.2328,-8.7226","Comparte coordenadas solo al marcarlas");
+  const [agenda]=await Promise.all([planificar.waitForEvent("download"),planificar.click(".calendar button")]);
+  const ics=await fs.readFile(await agenda.path(),"utf8");
+  ok(ics.includes("TRIGGER:-PT60M") && ics.includes("TRIGGER:-PT30M"),"El archivo contiene dos recordatorios");
   await planificar.click("header .editar");
   await planificar.click(".ayuda-foto summary");
   const [alternativo] = await Promise.all([planificar.waitForEvent("filechooser"), planificar.click(".ayuda-foto input")]);
@@ -159,7 +173,8 @@ ejecutar("diario", async ({ b, base }) => {
   await en.waitForSelector('header .estrella[aria-pressed=true]');
   await en.click(".registro header .atras");
   await en.click(".copia summary");
-  await en.locator(".copia input").setInputFiles({name:"copia.ollada",mimeType:"application/octet-stream",buffer:copia});
+  await en.locator(".copia input[type=file]").setInputFiles({name:"copia.ollada",mimeType:"application/octet-stream",buffer:copia});
+  await en.click(".confirmar-copia");
   await en.getByText(/Outings added/).waitFor();
   ok(await en.locator(".fila .marcada").count() === 2, "En otro navegador conserva las favoritas con y sin foto");
   await en.getByText("Vigo, Galicia").click();
