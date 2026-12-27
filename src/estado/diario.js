@@ -1,5 +1,5 @@
 // Cada entrada guarda solo los datos que se veían al planificar, sin volver a pedir el GPS ni la previsión.
-import { hoy, itemActual, resultadoActual, hmLugar } from "./hoy.svelte.js";
+import { hoy, itemActual, resultadoActual, lunaActual, hmLugar } from "./hoy.svelte.js";
 import { config } from "./datos.js";
 import { cargar as cargarLugar, coordenadas } from "../nucleo/lugar.js";
 import { cargar as cargarPerfil } from "../nucleo/perfil.js";
@@ -7,7 +7,7 @@ import { guardar } from "../proveedores/diario.js";
 import { equipo, txt } from "../nucleo/salida.js";
 import { nombreCamara } from "../nucleo/consejosToma.js";
 import { horaCercana } from "../nucleo/comparacion.js";
-import { fechaLugar, lunaDe } from "../nucleo/dias.js";
+import { fechaLugar } from "../nucleo/dias.js";
 import { ajustesDeToma } from "../nucleo/toma.js";
 
 export function nuevaSalida() {
@@ -32,7 +32,7 @@ export function nuevaSalida() {
   const luna = escena === "luna";
   const instante = luna ? r.mejorHora : item.evento;
   const meteo = instante ? horaCercana(hoy.prev.horas, instante) : null;
-  const iluminacion = luna ? lunaDe(item,hoy.lat,hoy.lon,hoy.prev).fraccion : 1;
+  const iluminacion = luna ? lunaActual().fraccion : 1;
   const toma = camara ? ajustesDeToma(perfil,detalle,escena,hoy,iluminacion) : null;
   salida.plan = {
     fecha: salida.fecha, escena, lugar: salida.lugar, titulo: r.titulo, guardada: !!hoy.sinConexion,

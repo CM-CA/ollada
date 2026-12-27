@@ -1,4 +1,4 @@
-import { instantanea, incorporar, prepararFoto, listar } from "./diario.js";
+import { instantanea, incorporar, miniaturaDeCopia, listarIds } from "./diario.js";
 
 // Cuatro bytes de longitud, índice JSON en UTF-8 y los JPEG seguidos.
 // Blob.slice permite leer una sola foto a la vez sin convertirlas a base64.
@@ -70,7 +70,7 @@ export async function restaurarCopia(archivo) {
   comprobar(longitud > 0 && longitud <= limiteIndice && inicio <= archivo.size);
   const copia = JSON.parse(await archivo.slice(4,inicio).text());
   comprobar(copia.formato === formato && Array.isArray(copia.salidas) && copia.salidas.length);
-  const existentes = new Set((await listar()).map(s => s.id));
+  const existentes = new Set(await listarIds());
   const leidas = new Set();
   const nuevas = [];
   for (const s of copia.salidas) {
@@ -83,8 +83,7 @@ export async function restaurarCopia(archivo) {
     inicio += s.bytes;
     if (existentes.has(fila.id)) continue;
     if (fila.foto) {
-      const datos = await prepararFoto(imagen);
-      fila.miniatura = datos.miniatura;
+      fila.miniatura = await miniaturaDeCopia(imagen);
       nuevas.push({fila, foto:imagen});
     } else nuevas.push({fila});
   }

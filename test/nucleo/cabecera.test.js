@@ -4,10 +4,11 @@ import Cabecera from '../../src/componentes/Cabecera.svelte';
 import {hoy} from '../../src/estado/hoy.svelte.js';
 vi.mock('../../src/estado/hoy.svelte.js',()=>({
   hoy:{lat:42.23,lon:-8.72,nombreLugar:'Vigo'},
+  lunaActual:()=>({fase:0.5}),
   generoActual:()=>hoy.pestana==='luna'?{motor:'mejor-hora-nocturna'}:{motor:'puntos-ventana',evento:hoy.pestana},
   resultadoActual:()=>({nivel:hoy.nivel}),itemActual:()=>({fecha:'2026-12-23'}),alternarSelector:()=>{}
 }));
-vi.mock('../../src/nucleo/dias.js',()=>({horaLugar:()=>12,lunaDe:()=>({fase:0.5})}));
+vi.mock('../../src/nucleo/dias.js',()=>({horaLugar:()=>12}));
 for(const nivel of ['verde','rojo']){
   test('Planificar mantiene una sola portada por pestaña con nivel '+nivel,()=>{
     hoy.nivel=nivel;

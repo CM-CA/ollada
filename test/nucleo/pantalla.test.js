@@ -10,7 +10,7 @@ import * as Astro from "../../src/nucleo/astro.js";
 import * as Semaforo from "../../src/nucleo/semaforo.js";
 import { hm, pct, decimal, unida, mayus, plantilla, trozosDePlantilla } from "../../src/nucleo/formato.js";
 import { fijarIdioma } from "../../src/idioma/index.js";
-import { nochesDe, listaDe, evaluarDia, etiquetaDia, numeroDia, lunaDe, pestanaPorDefecto, prepararVista } from "../../src/nucleo/dias.js";
+import { nochesDe, listaDe, evaluarDia, crearConsultaDias, etiquetaDia, numeroDia, lunaDe, pestanaPorDefecto, prepararVista } from "../../src/nucleo/dias.js";
 import { pedirPrevision, urlPrevision, LIMITE_PREVISION_MS } from "../../src/proveedores/open-meteo.js";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
@@ -115,6 +115,38 @@ it("evaluarDia: cada día de la lista da su semáforo, el mismo que el panel gra
   const fraccion = Astro.calcularDia(new Date(n.fecha + "T12:00:00"), LAT, LON).luna.fraccion;
   assert.deepEqual(evaluarDia({ S, g: l, prev, item: n, lat: LAT, lon: LON, ahora: deNoche }),
     S.evaluar(l.id, prev, { inicio: n.inicio, fin: n.fin, lat: LAT, lon: LON, fraccion, desde: deNoche }));
+});
+
+it("comparte cada cálculo de Planificar sin alterar el resultado ni la fase lunar", () => {
+  const ahora = instante("2026-11-19T15:00");
+  const evaluar = vi.fn(S.evaluar);
+  const consulta = crearConsultaDias({ S:{evaluar}, prev, lat:LAT, lon:LON, ahora });
+  let total = 0;
+  for (const id of config.indice.orden) {
+    const g = config.generos[id];
+    for (const item of listaDe(g, prev, ahora)) {
+      const detalle = consulta(g, item);
+      assert.deepEqual(detalle.resultado, evaluarDia({ S, g, prev, item, lat:LAT, lon:LON, ahora }));
+      if (id === "luna") assert.deepEqual(detalle.luna, lunaDe(item, LAT, LON, prev));
+      for (let i=0; i<4; i++) assert.equal(consulta(g, item), detalle);
+      total++;
+    }
+  }
+  assert.equal(evaluar.mock.calls.length, total);
+});
+
+it("una noche en curso se recalcula al renovar la vista aunque se conserve el día", () => {
+  const ahora = instante("2026-11-20T01:00");
+  const g = config.generos.luna, item = listaDe(g, prev, ahora)[0];
+  const evaluar = vi.fn(S.evaluar);
+  const opciones = { S:{evaluar}, prev, lat:LAT, lon:LON, ahora };
+  const primera = crearConsultaDias(opciones);
+  const despues = ahora + 3600000;
+  const segunda = crearConsultaDias({ ...opciones, ahora:despues });
+  primera(g, item);
+  segunda(g, item);
+  assert.deepEqual(evaluar.mock.calls.map(([, , datos]) => datos.desde), [ahora, despues]);
+  assert.equal(crearConsultaDias({ ...opciones, prev:null })(g, item), null);
 });
 
 it("pestaña por defecto: la normal de día y la nocturna de noche", () => {

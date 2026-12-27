@@ -4,7 +4,7 @@ import { indiceDeFecha } from "../../nucleo/comparacion.js";
  * Los demás archivos de esta carpeta (previsión, lugar, equipo) escriben en este mismo objeto.
  */
 import { config, S } from "../datos.js";
-import { evaluarDia } from "../../nucleo/dias.js";
+import { crearConsultaDias } from "../../nucleo/dias.js";
 import { hm } from "../../nucleo/formato.js";
 
 export const hoy = $state({
@@ -28,10 +28,10 @@ export const itemActual = () => listaActual()[indiceActual()];
 
 // El semáforo de un día de la lista con el lugar, la previsión y la hora de Hoy (null si todavía no hay previsión).
 // Lo usan los botones de los días y los paneles; resultadoActual() es el del día elegido (la cabecera elige con él el cielo).
-export function resultadoDe(g, item) {
-  if (!g || !item || !hoy.prev) return null;
-  return evaluarDia({ S, g, prev: hoy.prev, item, lat: hoy.lat, lon: hoy.lon, ahora: hoy.ahora });
-}
+// Cambiar el lugar, la previsión o la hora invalida también las noches en curso.
+const consultarDia = $derived(crearConsultaDias({ S, prev:hoy.prev, lat:hoy.lat, lon:hoy.lon, ahora:hoy.ahora }));
+export const resultadoDe = (g, item) => consultarDia(g, item)?.resultado ?? null;
+export const lunaActual = () => consultarDia(generoActual(), itemActual())?.luna;
 export const resultadoActual = () => resultadoDe(generoActual(), itemActual());
 
 // «19:05» en la hora del lugar elegido (la zona de la previsión). Acepta milisegundos o una fecha; sin hora, «—».
