@@ -8,6 +8,7 @@ import { equipo, txt } from "../nucleo/salida.js";
 import { nombreCamara } from "../nucleo/consejosToma.js";
 import { horaCercana } from "../nucleo/comparacion.js";
 import { fechaLugar } from "../nucleo/dias.js";
+import { referenciaPlan, horaDelPlan } from "../nucleo/referenciaPlan.js";
 import { ajustesDeToma } from "../nucleo/toma.js";
 
 export function nuevaSalida() {
@@ -34,18 +35,22 @@ export function nuevaSalida() {
   const meteo = instante ? horaCercana(hoy.prev.horas, instante) : null;
   const iluminacion = luna ? lunaActual().fraccion : 1;
   const toma = camara ? ajustesDeToma(perfil,detalle,escena,hoy,iluminacion) : null;
+  const referencia = referenciaPlan({
+    punto: lugar, instante: instante == null ? null : +instante,
+    zona: hoy.prev.zona
+  });
+  // Las versiones anteriores de Ollada solo entienden la hora en texto.
+  const hora = referencia.zona && referencia.instante != null
+    ? horaDelPlan({...referencia, fecha:item.fecha})
+    : instante ? hmLugar(instante) + (fechaLugar(+instante,hoy.prev) > item.fecha ? " (+1)" : "") : "";
   salida.plan = {
+    ...referencia,
     fecha: salida.fecha, escena, lugar: salida.lugar, titulo: r.titulo, guardada: !!hoy.sinConexion,
-    hora: instante ? hmLugar(instante) + (fechaLugar(+instante,hoy.prev) > item.fecha ? " (+1)" : "") : "",
+    hora,
     nubes: meteo?.total, lluvia: meteo?.prob, viento: meteo?.viento,
     sugerencia: toma ? [toma.focal+" mm","f/"+toma.apertura,"1/"+toma.velocidad+" s","ISO "+toma.iso].join(" · ") : ""
   };
   return salida;
-}
-
-export function coincide(plan, salida) {
-  return !!plan && plan.fecha === salida.fecha && plan.escena === salida.escena &&
-    plan.lugar.trim() === salida.lugar.trim();
 }
 
 // El aviso se consume una sola vez, al pasar de Planificar al diario.

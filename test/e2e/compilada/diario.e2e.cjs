@@ -57,6 +57,11 @@ ejecutar("diario", async ({ b, base }) => {
   const fichero = await descarga;
   const copia = await fs.readFile(await fichero.path());
   ok(fichero.suggestedFilename().endsWith(".ollada") && copia.length > 1000, "Copia con foto");
+  const indice = JSON.parse(copia.subarray(4,4+copia.readUInt32BE(0)).toString("utf8"));
+  const planGuardado = indice.salidas[0].plan;
+  ok(planGuardado?.punto?.lat === LUGAR.lat && planGuardado?.punto?.lon === LUGAR.lon &&
+     planGuardado?.zona === "Europe/Madrid" && planGuardado?.instante === Date.parse("2026-11-19T17:10:00Z"),
+    "La copia conserva el punto, la zona y el instante del plan independientemente de la hora EXIF");
   const restaurar = buffer => p.locator(".copia input").setInputFiles({name:"copia.ollada",mimeType:"application/octet-stream",buffer});
   await p.click(".fila");
   await p.waitForFunction(() => document.querySelector(".registro canvas")?.width > 300);
@@ -119,6 +124,11 @@ ejecutar("diario", async ({ b, base }) => {
   await planificar.waitForSelector(".registro .fila");
   ok((await planificar.innerText(".fila")).includes("Planificada"), "Guarda la previsión desde Planificar sin necesitar foto");
   await planificar.click(".fila");
+  await planificar.click(".punto-plan summary");
+  const punto = await planificar.innerText(".punto-plan");
+  ok(punto.includes("42.232800, -8.722600") && punto.includes("Europe/Madrid") &&
+    await planificar.getAttribute(".punto-plan time","datetime") === "2026-11-19T17:10:00.000Z",
+    "El detalle conserva la hora y el punto elegidos desde Planificar");
   await planificar.click("header .editar");
   await planificar.click(".ayuda-foto summary");
   const [alternativo] = await Promise.all([planificar.waitForEvent("filechooser"), planificar.click(".ayuda-foto input")]);
@@ -135,7 +145,7 @@ ejecutar("diario", async ({ b, base }) => {
   ok(await planificar.isVisible(".prevision") && !planificar.errores.length, "Conserva la foto y la previsión al reabrir");
   await tercero.close();
 
-  const { p: en, ctx: otro } = await nuevaPagina(b, { locale: "en-US", permisos: false, viewport: { width: 320, height: 700 } });
+  const { p: en, ctx: otro } = await nuevaPagina(b, { locale: "en-US", zona:"America/New_York", permisos: false, viewport: { width: 320, height: 700 } });
   en.setDefaultTimeout(7500);
   await en.goto(base + "#/diario");
   await en.click(".registro .principal");
@@ -155,5 +165,10 @@ ejecutar("diario", async ({ b, base }) => {
   await en.getByText("Vigo, Galicia").click();
   await en.waitForFunction(() => document.querySelector(".registro canvas")?.width === 480);
   ok((await en.innerText(".registro")).includes("EF-S 18-55mm") && !en.errores.length, "Recupera foto y objetivo en el segundo navegador");
+  await en.click(".punto-plan summary");
+  ok((await en.innerText(".punto-plan")).includes("Europe/Madrid") &&
+    (await en.innerText(".punto-plan time")).includes("6:10") &&
+    await en.getAttribute(".punto-plan time","datetime") === "2026-11-19T17:10:00.000Z",
+    "Al restaurar desde Nueva York sigue mostrando la hora de Vigo");
   await otro.close();
 });
