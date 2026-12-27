@@ -52,6 +52,12 @@ export function renombrarActual(nombre) {
   return Lugar.actualizarNombre(hoy, nombre);
 }
 
+// Al activar el punto azul se descarta cualquier selección GPS anterior aún en curso.
+export function cancelarGpsPendiente() {
+  gps++;
+  if (!hoy.lugar) hoy.estado = hoy.nombreLugar = t("lugar.elige");
+}
+
 export async function usarGps(silencioso) {
   const turno = ++gps;
   if (!silencioso) hoy.mensajeLugar = t("lugar.buscando");

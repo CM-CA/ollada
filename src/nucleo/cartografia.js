@@ -22,3 +22,14 @@ export function teselasDeVista({x,y},ancho,alto,n) {
     filas:rango(Math.max(0,Math.floor(y-alto/512)),Math.min(n-1,Math.ceil(y+alto/512)-1))
   };
 }
+
+// Escala local de las teselas de 256 px en Web Mercator.
+export function radioPrecision({lat, precision}, n) {
+  const rad = limitar(lat, -85.05112878, 85.05112878) * Math.PI / 180;
+  return precision * 256 * n / (2 * Math.PI * 6378137 * Math.cos(rad));
+}
+
+// Se ajusta solo al centrar por primera vez. Las lecturas siguientes respetan el zoom manual.
+export function zoomUbicacion(posicion) {
+  return limitar(Math.floor(Math.log2(48 / radioPrecision(posicion, 1))), 3, 18);
+}
