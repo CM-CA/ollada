@@ -1,3 +1,4 @@
+import { coincide, referenciaPlan } from "../nucleo/referenciaPlan.js";
 import { instantanea, incorporar, miniaturaDeCopia, listarIds } from "./diario.js";
 
 // Cuatro bytes de longitud, índice JSON en UTF-8 y los JPEG seguidos.
@@ -28,9 +29,12 @@ function validar(s) {
   if (s.estado === "planificada" || s.estado === "realizada") fila.estado = s.estado;
   if (s.plan != null) {
     const p = s.plan;
-    comprobar(p.lugar.trim() === fila.lugar && p.fecha === fila.fecha && p.escena === fila.escena);
+    const referencia = referenciaPlan(p, {desdeCopia:true});
+    comprobar(typeof p.lugar === "string" && /^\d{4}-\d\d-\d\d$/.test(cadena(p.fecha,10)) &&
+      new Date(p.fecha).toISOString().startsWith(p.fecha) && coincide({...p,...referencia},fila));
     fila.plan = {
-      lugar:fila.lugar, fecha:fila.fecha, escena:fila.escena,
+      ...referencia,
+      lugar:fila.lugar, fecha:p.fecha, escena:fila.escena,
       titulo:cadena(p.titulo,500), hora:cadena(p.hora,32), sugerencia:cadena(p.sugerencia,200),
       guardada:p.guardada === true
     };

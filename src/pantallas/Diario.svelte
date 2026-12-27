@@ -1,11 +1,12 @@
 <script>
   import { onMount, tick } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
-  import { nuevaSalida, coincide, consumirAvisoGuardado } from "../estado/diario.js";
+  import { nuevaSalida, consumirAvisoGuardado } from "../estado/diario.js";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
   import { listar, leerFoto, guardar, borrar, prepararFoto, pintar, pintarMiniatura, ConflictoSalida } from "../proveedores/diario.js";
 
+  import { coincide, horaDelPlan } from "../nucleo/referenciaPlan.js";
   import { leerExif } from "../nucleo/exif.js";
   import { descargarCopia, restaurarCopia } from "../proveedores/copiaDiario.js";
 
@@ -294,9 +295,10 @@
 </script>
 
 {#snippet prevision(plan)}
+  {@const hora = horaDelPlan(plan)}
   <div class="prevision">
     <strong>{txt("Previsión de Ollada","Ollada forecast")}</strong>
-    <p>{plan.titulo}{plan.hora ? " · "+plan.hora : ""}</p>
+    <p>{plan.titulo}{hora ? " · "+hora : ""}</p>
     {#if plan.guardada}<small>{txt("Última previsión guardada","Last saved forecast")}</small>{/if}
     {#if [plan.nubes,plan.lluvia,plan.viento].some(Number.isFinite)}
       <dl>
@@ -332,6 +334,22 @@
     {#if actual.plan}
       <section>
         {@render prevision(actual.plan)}
+        {#if actual.plan.punto}
+          {@const plan = actual.plan}
+          <details class="punto-plan">
+            <summary>{txt("Datos del punto fotográfico","Photo spot details")}</summary>
+            <div>{plan.punto.lat.toFixed(6)}, {plan.punto.lon.toFixed(6)}</div>
+            {#if plan.instante != null && plan.zona}
+              {@const instante = new Date(plan.instante)}
+              <time datetime={instante.toISOString()}>
+                {instante.toLocaleString(locale,{timeZone:plan.zona,dateStyle:"medium",timeStyle:"short"})}
+              </time>
+              <small>{plan.zona}</small>
+            {:else if plan.zona}
+              <small>{plan.zona}</small>
+            {/if}
+          </details>
+        {/if}
       </section>
     {/if}
     {#if actual.notas}<p class="notas">{actual.notas}</p>{/if}
@@ -394,7 +412,7 @@
     {/each}
     <details class="copia">
       <summary>{txt("Copia de seguridad","Backup and restore")}</summary>
-      <small>{txt("El archivo .ollada contiene tus notas, lugares y fotos reducidas. Guárdalo en privado. Al restaurar se añaden solo las salidas que faltan.","The .ollada file includes notes, places and reduced photos. Keep it private. Restoring only adds missing outings.")}</small>
+      <small>{txt("El archivo .ollada incluye notas, coordenadas de los puntos planificados y fotos reducidas. Guárdalo en privado. Al restaurar se añaden solo las salidas que faltan.","The .ollada file includes notes, planned photo spot coordinates and reduced photos. Keep it private. Restoring only adds missing outings.")}</small>
       <div class="opcionesDiario">
         <button class="exportar" disabled={ocupado || !entradas.length} onclick={()=>gestionarCopia()}>{txt("Descargar copia","Download backup")}</button>
         <button disabled={ocupado} onclick={()=>copia.click()}>{txt("Restaurar","Restore")}</button>
@@ -528,7 +546,9 @@
   .filtro {margin:14px 0 0;border-radius:22px}
   .filtro[aria-pressed=true] {color:var(--fondo);background:var(--acento)}
   .copia {margin:20px 0 0;border-top:1px solid var(--linea)}
-  .copia summary {padding:14px 0;cursor:pointer;font-weight:650}
+  .punto-plan {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .punto-plan small {display:block;color:var(--suave)}
+  .punto-plan summary,.copia summary {padding:14px 0;cursor:pointer;font-weight:650}
   .copia .opcionesDiario {margin:12px 0}
   .privacidad {margin:20px 0}
   .grande {display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain;background:var(--tarjeta);border-radius:14px}
