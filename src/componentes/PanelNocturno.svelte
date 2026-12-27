@@ -2,8 +2,8 @@
   import { txt } from "../nucleo/salida.js";
   import { config } from "../estado/datos.js";
   import { leccionPorId, etiquetaMinutos } from "../nucleo/lecciones.js";
-  import { hoy, resultadoDe, hmLugar } from "../estado/hoy.svelte.js";
-  import { lunaDe, fechaLugar } from "../nucleo/dias.js";
+  import { hoy, resultadoDe, lunaActual, hmLugar } from "../estado/hoy.svelte.js";
+  import { fechaLugar } from "../nucleo/dias.js";
   import { indiceFaseLuna } from "../nucleo/cielo.js";
   import { LUNAS } from "../imagenes/cielos.js";
   import { pct, decimal, unida } from "../nucleo/formato.js";
@@ -21,7 +21,7 @@
   // Género de «mejor hora de la noche» (luna): fase, salida y puesta, y las horas con la luna alta
   let { g, item } = $props();
 
-  const lunaDia = $derived(lunaDe(item, hoy.lat, hoy.lon, hoy.prev));
+  const lunaDia = $derived(lunaActual());
   const fase = $derived(g.fases[lunaDia.faseId]);
   const imagenLuna=$derived(LUNAS[indiceFaseLuna(lunaDia.fase)]);
   const r = $derived(resultadoDe(g, item));

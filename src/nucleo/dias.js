@@ -66,11 +66,27 @@ function lunaDe(item, lat, lon, prev) {
  * para esa hora (solo en géneros de «puntos en una ventana»).
  *   S: el semáforo creado con la configuración; item: un elemento de `listaDe`; lat, lon, ahora: lugar e instante.
  */
-function evaluarDia({ S, g, prev, item, lat, lon, ahora }) {
+function evaluarDia({ S, g, prev, item, lat, lon, ahora, luna }) {
   if (g.motor === "puntos-ventana") return S.evaluar(g.id, prev, { dia: item.dia });
-  const fraccion = lunaDe(item, lat, lon, prev).fraccion;
+  const fraccion = (luna ?? lunaDe(item, lat, lon, prev)).fraccion;
   const enCurso = item.inicio <= ahora; // una noche en curso se evalúa solo desde ahora
   return S.evaluar(g.id, prev, { inicio: item.inicio, fin: item.fin, lat, lon, fraccion, desde: enCurso ? ahora : undefined });
+}
+
+// La cabecera, los días, el panel y el diario consultan los mismos datos.
+// Cada previsión tiene su propia memoria, incluidas las horas sin resultado.
+export function crearConsultaDias({ S, prev, lat, lon, ahora }) {
+  const dias = new WeakMap();
+  return (g, item) => {
+    if (!prev || !g || !item) return null;
+    const guardado = dias.get(item);
+    if (guardado?.genero === g) return guardado;
+    const luna = g.motor === "mejor-hora-nocturna" ? lunaDe(item, lat, lon, prev) : null;
+    const resultado = evaluarDia({ S, g, prev, item, lat, lon, ahora, luna });
+    const detalle = { genero:g, luna, resultado };
+    dias.set(item, detalle);
+    return detalle;
+  };
 }
 
 function fechaLugar(ms, prev) { return new Date(ms + prev.desfaseMs).toISOString().slice(0, 10); }

@@ -4,7 +4,7 @@
   import { nuevaSalida, coincide, consumirAvisoGuardado } from "../estado/diario.js";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
-  import { listar, leerFoto, guardar, borrar, prepararFoto, pintar } from "../proveedores/diario.js";
+  import { listar, leerFoto, guardar, borrar, prepararFoto, pintar, pintarMiniatura, ConflictoSalida } from "../proveedores/diario.js";
 
   import { leerExif } from "../nucleo/exif.js";
   import { descargarCopia, restaurarCopia } from "../proveedores/copiaDiario.js";
@@ -23,7 +23,9 @@
   let ficha = $state(null);
   let foto = $state.raw(null);
   let borrador = $state.raw(null);
-  let edicion, titulo, confirmacion, galeria, ayudaFoto, zonaFoto;
+  let edicion, titulo;
+  let confirmacion = $state(), galeria = $state(), ayudaFoto = $state(), zonaFoto = $state();
+  let conflicto = $state(false);
   let errorCarga = $state(false);
   let errorBorrado = $state("");
   let errorFoto = $state("");
@@ -81,11 +83,14 @@
     ocupado = true;
     aviso = "";
     try {
-      foto = salida.foto ? await leerFoto(salida.id) : null;
+      foto = salida.foto ? await leerFoto(salida) : null;
       actual = salida;
       if (salida.foto && !foto) aviso = txt("La foto no está disponible.","Photo unavailable.");
       await enfocar();
-    } catch { aviso = fallo; }
+    } catch (causa) {
+      if (causa instanceof ConflictoSalida) await actualizarDiario();
+      else aviso = fallo;
+    }
     finally { ocupado = false; }
   }
   function volver() {
@@ -93,7 +98,14 @@
     aviso = "";
     enfocar();
   }
+  async function actualizarDiario() {
+    volver();
+    await cargar();
+    if (!errorCarga) aviso = txt("La salida cambió o se eliminó en otra pestaña. Se ha actualizado el diario.",
+      "The outing was changed or deleted in another tab. The journal has been refreshed.");
+  }
   async function editar() {
+    conflicto = false;
     error = "";
     errorFoto = "";
     borrador = foto;
@@ -110,17 +122,20 @@
     edicion.close();
     ficha = null;
     borrador = null;
+    if (conflicto) actualizarDiario();
   }
   async function alternarFavorita() {
     if (ocupado) return;
     ocupado = true;
     aviso = "";
     try {
-      const fila = { ...actual, favorita:!actual.favorita };
-      await guardar(fila);
+      const fila = await guardar({ ...actual, favorita:!actual.favorita }, null, actual);
       actual = fila;
       entradas = entradas.map(s => s.id === fila.id ? fila : s);
-    } catch { aviso = fallo; }
+    } catch (causa) {
+      if (causa instanceof ConflictoSalida) await actualizarDiario();
+      else aviso = fallo;
+    }
     finally { ocupado = false; }
   }
 
@@ -134,6 +149,7 @@
         estadoCopia = txt("Copia preparada. Comprueba tus descargas.","Backup prepared. Check your downloads.");
       } else {
         const cantidad = await restaurarCopia(archivoCopia);
+        if (!copia) return; // El usuario ya salió del diario.
         soloFavoritas = false;
         await cargar();
         estadoCopia = cantidad ? txt("Salidas añadidas","Outings added") + " · " + cantidad :
@@ -141,7 +157,14 @@
       }
     } catch {
       estadoCopia = archivoCopia ? txt("No se pudo restaurar. Revisa el archivo y el espacio disponible.","Could not restore. Check the file and available storage.") : fallo;
-    } finally { copia.value = ""; ocupado = false; }
+    } finally { ocupado = false; }
+  }
+
+  function elegirCopia(evento) {
+    const selector = evento.currentTarget;
+    const archivo = selector.files[0];
+    selector.value = "";
+    if (archivo) gestionarCopia(archivo);
   }
 
   function quitarFoto() {
@@ -213,7 +236,7 @@
 
   async function guardarFicha(evento) {
     evento.preventDefault();
-    if (ocupado) return;
+    if (ocupado || conflicto) return;
     if (!ficha.lugar.trim()) {
       error = txt("Indica el lugar de la salida.","Enter a location.");
       return;
@@ -221,11 +244,11 @@
     if (ficha.plan && !planValido && !confirm(txt("La previsión es de otra salida. ¿Guardar sin ella?","The forecast belongs to another outing. Save without it?"))) return;
     ocupado = true;
     try {
-      const fila = $state.snapshot(ficha);
-      fila.lugar = fila.lugar.trim();
-      if (fila.estado === "planificada" && fila.foto) fila.estado = "realizada";
-      if (!planValido) fila.plan = null;
-      await guardar(fila, borrador);
+      const datos = $state.snapshot(ficha);
+      datos.lugar = datos.lugar.trim();
+      if (datos.estado === "planificada" && datos.foto) datos.estado = "realizada";
+      if (!planValido) datos.plan = null;
+      const fila = await guardar(datos, borrador === foto ? null : borrador, actual);
       foto = borrador;
       borrador = null;
       entradas = ordenar([fila,...entradas.filter(e=>e.id!==fila.id)]);
@@ -234,7 +257,11 @@
       ficha = null;
       aviso = guardada;
       await enfocar();
-    } catch { error = fallo; }
+    } catch (causa) {
+      conflicto = causa instanceof ConflictoSalida;
+      error = conflicto ? txt("La salida cambió o se eliminó en otra pestaña. Copia tus notas antes de volver al diario.",
+        "The outing was changed or deleted in another tab. Copy your notes before returning to the journal.") : fallo;
+    }
     finally { ocupado = false; }
   }
   function pedirBorrado() {
@@ -248,13 +275,18 @@
     ocupado = true;
     errorBorrado = "";
     try {
-      await borrar(id);
+      await borrar(actual);
       confirmacion.close();
       entradas = entradas.filter(e => e.id !== id);
       if (!entradas.length) soloFavoritas = false;
       volver();
       aviso = txt("Salida eliminada.","Outing deleted.");
-    } catch {
+    } catch (causa) {
+      if (causa instanceof ConflictoSalida) {
+        confirmacion.close();
+        await actualizarDiario();
+        return;
+      }
       errorBorrado = txt("No se pudo eliminar la salida. Comprueba los permisos de almacenamiento y vuelve a intentarlo.",
                          "Could not delete the outing. Check storage permissions and try again.");
     } finally { ocupado = false; }
@@ -280,7 +312,7 @@
 <div class="pagina registro">
   <header>
     {#if actual}
-      <button class="atras" aria-label={diario} onclick={volver}>‹</button>
+      <button class="atras" aria-label={diario} onclick={volver} disabled={ocupado}>‹</button>
     {:else}
       <a class="atras" aria-label={txt("Volver a Planificar","Back to Plan")} href="#/hoy">‹</a>
     {/if}
@@ -348,7 +380,7 @@
       {#each grupo.items as salida (salida.id)}
         <button class="fila" class:destacada={salida===grupos[0].items[0] && salida.miniatura} onclick={()=>ver(salida)} disabled={ocupado}>
           {#if salida.miniatura}
-            <canvas use:pintar={salida.miniatura} aria-hidden="true"></canvas>
+            {#key salida.miniatura}<canvas use:pintarMiniatura={salida.miniatura} aria-hidden="true"></canvas>{/key}
           {:else}
             <span class="fecha">{fecha(salida).getDate()}</span>
           {/if}
@@ -367,7 +399,7 @@
         <button class="exportar" disabled={ocupado || !entradas.length} onclick={()=>gestionarCopia()}>{txt("Descargar copia","Download backup")}</button>
         <button disabled={ocupado} onclick={()=>copia.click()}>{txt("Restaurar","Restore")}</button>
       </div>
-      <input hidden type="file" bind:this={copia} onchange={()=>{if (copia.files[0]) gestionarCopia(copia.files[0]);}}>
+      <input hidden type="file" bind:this={copia} onchange={elegirCopia}>
       {#if estadoCopia}<small role="status">{estadoCopia}</small>{/if}
     </details>
     <small class="privacidad">{txt("El diario se guarda en este navegador. Descarga una copia antes de borrar los datos o cambiar de móvil.","Your journal stays in this browser. Download a backup before clearing site data or changing phones.")}</small>
@@ -457,7 +489,11 @@
       {/if}
       <label>{txt("Notas","Notes")}<textarea name="notas" rows="3" maxlength="4000" bind:value={ficha.notas} placeholder={txt("¿Qué luz encontraste?","What was the light like?")}></textarea></label>
       {#if error}<p role="alert">{error}</p>{/if}
-      <button type="submit" class="principal" disabled={ocupado}>{txt("Guardar salida","Save outing")}</button>
+      {#if conflicto}
+        <button type="button" class="principal" onclick={cancelar}>{txt("Volver al diario","Back to journal")}</button>
+      {:else}
+        <button type="submit" class="principal" disabled={ocupado}>{txt("Guardar salida","Save outing")}</button>
+      {/if}
     </form>
   {/if}
 </dialog>

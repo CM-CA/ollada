@@ -13,34 +13,58 @@ function abrir() {
   });
 }
 
-async function operar(modo, tarea) {
+export class ConflictoSalida extends Error {}
+
+async function operar(modo, tarea, anterior = null) {
   const db = await abrir();
   try {
     return await new Promise((resolve, reject) => {
       const tx = db.transaction(["salidas", "fotos"], modo);
       tx.onabort = () => reject(tx.error);
-      try {
-        const solicitud = tarea(tx.objectStore("salidas"), tx.objectStore("fotos"));
-        tx.oncomplete = () => resolve(solicitud?.result);
-      } catch (error) {
-        tx.abort();
-        reject(error);
+      const salidas = tx.objectStore("salidas");
+      const fotos = tx.objectStore("fotos");
+      function ejecutar() {
+        try {
+          const solicitud = tarea(salidas, fotos);
+          tx.oncomplete = () => resolve(solicitud?.result);
+        } catch (error) {
+          tx.abort();
+          reject(error);
+        }
       }
+      if (!anterior) return ejecutar();
+      // Comprobar y escribir en la misma transacción evita perder cambios de otra pestaña.
+      // Las fichas anteriores a esta versión no tienen todavía el campo revision.
+      const lectura = salidas.get(anterior.id);
+      lectura.onsuccess = () => {
+        if (!lectura.result || lectura.result.revision !== anterior.revision) {
+          tx.abort();
+          reject(new ConflictoSalida());
+          return;
+        }
+        ejecutar();
+      };
     });
   } finally { db.close(); }
 }
 
 export const listar = () => operar("readonly", salidas => salidas.getAll());
-export const leerFoto = id => operar("readonly", (_, fotos) => fotos.get(id));
-export const borrar = id => operar("readwrite", (salidas, fotos) => {
-  fotos.delete(id);
-  salidas.delete(id);
-});
-export const guardar = (salida, foto) => operar("readwrite", (salidas, fotos) => {
-  if (foto) fotos.put(foto, salida.id);
-  else if (!salida.foto) fotos.delete(salida.id);
-  salidas.put(salida);
-});
+export const listarIds = () => operar("readonly", salidas => salidas.getAllKeys());
+export const leerFoto = salida => operar("readonly", (_, fotos) => fotos.get(salida.id), salida);
+export const borrar = salida => operar("readwrite", (salidas, fotos) => {
+  fotos.delete(salida.id);
+  salidas.delete(salida.id);
+}, salida);
+export async function guardar(salida, foto, anterior = null) {
+  const fila = {...salida, revision:crypto.randomUUID()};
+  await operar("readwrite", (salidas, fotos) => {
+    if (foto) fotos.put(foto, fila.id);
+    else if (anterior?.foto && !fila.foto) fotos.delete(fila.id);
+    if (anterior) salidas.put(fila);
+    else salidas.add(fila);
+  }, anterior);
+  return fila;
+}
 
 // Las cámaras, las galerías y los proveedores de archivos no siempre indican el MIME.
 const MAX_BYTES = 25 * 1024 * 1024;
@@ -105,6 +129,13 @@ export async function prepararFoto(archivo) {
   }));
 }
 
+// La copia ya contiene la foto reducida. Al restaurar solo falta su miniatura.
+export async function miniaturaDeCopia(archivo) {
+  const foto = await imagenLocal(archivo);
+  if (foto.type !== "image/jpeg") throw new Error("formato");
+  return conImagen(foto, imagen => reducir(imagen, 360));
+}
+
 export function pintar(lienzo, blob) {
   let activo = true;
   conImagen(blob, imagen => {
@@ -114,6 +145,34 @@ export function pintar(lienzo, blob) {
     lienzo.getContext("2d").drawImage(imagen, 0, 0);
   }).catch(() => { if (activo) lienzo.hidden = true });
   return { destroy() { activo = false } };
+}
+
+// Un único observador para todo el diario. Dejar un margen para el desplazamiento
+// y liberar el búfer de cada lienzo cuando se aleja de la pantalla.
+const miniaturas = new WeakMap();
+let observador;
+export function pintarMiniatura(lienzo, blob) {
+  if (typeof IntersectionObserver !== "function") return pintar(lienzo, blob);
+  observador ??= new IntersectionObserver(entradas => {
+    for (const {target, isIntersecting} of entradas) miniaturas.get(target)?.(isIntersecting);
+  }, {rootMargin:"300px 0px"});
+  let dibujo;
+  miniaturas.set(lienzo, visible => {
+    if (visible && !dibujo) dibujo = pintar(lienzo, blob);
+    if (!visible && dibujo) {
+      dibujo.destroy();
+      dibujo = null;
+      lienzo.width = 0;
+    }
+  });
+  observador.observe(lienzo);
+  return {
+    destroy() {
+      observador.unobserve(lienzo);
+      miniaturas.delete(lienzo);
+      dibujo?.destroy();
+    }
+  };
 }
 
 // Leer fichas y fotos en la misma transacción, incluso si hay otra pestaña abierta.
@@ -133,7 +192,7 @@ export function instantanea() {
 export function incorporar(nuevas) {
   return operar("readwrite", (salidas, fotos) => {
     for (const {fila,foto} of nuevas) {
-      salidas.add(fila);
+      salidas.add({...fila, revision:crypto.randomUUID()});
       if (foto) fotos.add(foto, fila.id);
     }
   });

@@ -2,9 +2,9 @@
   import solFoto from "../portadas/sol.webp";
   import nocheFoto from "../portadas/noche.webp";
   import amanecerFoto from "../portadas/faro.webp";
-  import { hoy, generoActual, itemActual, resultadoActual } from "../estado/hoy.svelte.js";
+  import { hoy, generoActual, itemActual, resultadoActual, lunaActual } from "../estado/hoy.svelte.js";
   import { elegirCielo, indiceFaseLuna } from "../nucleo/cielo.js";
-  import { horaLugar, lunaDe } from "../nucleo/dias.js";
+  import { horaLugar } from "../nucleo/dias.js";
   import { LUNAS } from "../imagenes/cielos.js";
   import {txt} from "../nucleo/salida.js";
   import { t } from "../idioma/index.js";
@@ -20,7 +20,7 @@
     hora: horaLugar(hoy.ahora || Date.now(), hoy.prev) // la hora del lugar; sin previsión, la del dispositivo
   }));
   const item = $derived(itemActual());
-  const luna = $derived(cielo.startsWith("noche") && item && generoActual()?.motor === "mejor-hora-nocturna" ? LUNAS[indiceFaseLuna(lunaDe(item, hoy.lat, hoy.lon, hoy.prev).fase)] : null);
+  const luna = $derived(cielo.startsWith("noche") && item && generoActual()?.motor === "mejor-hora-nocturna" ? LUNAS[indiceFaseLuna(lunaActual().fase)] : null);
   const sur = $derived(hoy.lat < 0);
 
   const portada = $derived(cielo.startsWith("amanecer") ? amanecerFoto :
