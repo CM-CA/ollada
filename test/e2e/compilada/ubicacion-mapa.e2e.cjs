@@ -36,14 +36,15 @@ ejecutar("ubicacion-mapa",async({b,base})=>{
   await p.waitForSelector(".punto-azul");
   ok((await p.innerText(".seguimiento")).includes("±20 m"),"Muestra la precisión");
   const r=await radio();
-  await p.click(".zoom button:first-child");
-  await p.waitForFunction(r=>Math.abs(Number(document.querySelector(".precision").getAttribute("r"))-2*r)<.001,r);
+  ok(await p.isDisabled(".zoom button:first-child"),"La lectura de 20 m en Vigo alcanza el zoom máximo");
+  await p.click(".zoom button:last-child");
+  await p.waitForFunction(r=>Math.abs(Number(document.querySelector(".precision").getAttribute("r"))-r/2)<.001,r);
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Los controles caben en 320 px");
   const posicion=()=>p.getAttribute(".posicion g","transform");
   const centrado=await posicion();
   await emitir(0,42.2331,10);
   await p.getByText(/±10 m/).waitFor();
-  ok(await posicion()===centrado && Math.abs(await radio()-r)<.01,"El punto sigue al usuario y respeta el zoom manual");
+  ok(await posicion()===centrado && Math.abs(await radio()-r/4)<.01,"El punto sigue al usuario y respeta el zoom manual");
   await p.click(".centrar");
   const anterior=await posicion();
   await emitir(0,42.2336);
