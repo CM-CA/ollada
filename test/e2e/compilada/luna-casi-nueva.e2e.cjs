@@ -43,14 +43,14 @@ ejecutar("luna-casi-nueva", async ({ b, base }) => {
     const { ctx, p } = await abrirNoche(b, base, "2026-12-11T18:15:00+01:00");
     const veredicto = await texto(p, ".veredicto");
     ok(/sin luna esta noche/i.test(veredicto) && /casi nueva/.test(veredicto), "el veredicto dice «Sin luna esta noche» y «casi nueva»: " + veredicto);
-    ok(/Creciente/.test(await texto(p, ".luna-nombre")) && /6 %/.test(await texto(p, ".luna-detalle")), "la luna de la cabecera sigue ahí, con su fase y su porcentaje: " + await texto(p, ".luna-cab p"));
+    ok(/Creciente/.test(await texto(p, ".luna-nombre")) && /6 %/.test(await texto(p, ".luna-detalle")), "la luna de la cabecera sigue ahí, con su fase y su porcentaje: " + await texto(p, ".luna-cab"));
     ok(!(await hay(p, "#panel .brujula-bloque")), "no hay brújula");
     ok(!(await hay(p, "#receta")) && !(await hay(p, "details.receta")), "no hay receta");
     ok(!(await hay(p, "#panel .consejo")), "no hay consejo de fase («buena para una luna fina…»)");
     ok(await hay(p, "#sinLuna"), "hay un enlace a una lección");
     ok((await p.locator("#sinLuna").getAttribute("href")) === "#/aprender/astrofotografia", "el enlace va a la lección de las estrellas: " + await p.locator("#sinLuna").getAttribute("href"));
     ok(/Esta noche, mejor las estrellas/.test(await texto(p, "#sinLuna")) && /Estrellas · \d+ min/.test(await texto(p, "#sinLuna")), "el enlace dice qué es: " + await texto(p, "#sinLuna"));
-    ok(/Sale/.test(await texto(p, "dl.sale")), "la hora de salida y de puesta se siguen viendo");
+    ok(/Salida/.test(await texto(p, "dl.sale")), "la hora de salida y de puesta se siguen viendo");
     await p.click("#sinLuna");
     // Se espera a que el título sea el de la lección: Hoy ya tiene los suyos («Ollada», «Sin luna esta noche») y, justo tras el clic, la página
     // de Hoy aún puede estar mientras entra la lección, así que esperar a «h1, h2» o a la lección no basta (en Actions se leyó el título de Hoy)
@@ -65,7 +65,7 @@ ejecutar("luna-casi-nueva", async ({ b, base }) => {
     const { ctx, p } = await abrirNoche(b, base, "2026-12-13T12:34:00+01:00");
     const veredicto = await texto(p, ".veredicto");
     ok(!/sin luna esta noche/i.test(veredicto) && !/casi nueva/.test(veredicto), "tiene semáforo: " + veredicto);
-    ok(await hay(p, "#panel .brujula-bloque"), "hay brújula");
+    ok(await hay(p, ".hora-foto") && await hay(p, ".ir-luna") && !await hay(p,"#brujulaMovil"), "La orientación en directo queda en el mapa");
     ok(await hay(p, "details.receta"), "hay receta");
     ok(await hay(p, "#panel .consejo"), "hay consejo de fase");
     ok(!(await hay(p, "#sinLuna")), "no hay enlace a las estrellas");

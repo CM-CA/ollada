@@ -63,10 +63,10 @@
         {comparando ? txt("Cerrar","Close") : txt("Comparar","Compare")}
       </button>
     {/if}
-    <a aria-label={noche?txt("Mapa de la Luna","Moon map"):txt("Ver mapa","View map")} href={'#/mapa?fecha='+actual.fecha+'&inicio='+dias[0].fecha+(noche?'&modo=luna':'')}>
+    {#if !noche}<a aria-label={txt("Ver mapa","View map")} href={'#/mapa?fecha='+actual.fecha+'&inicio='+dias[0].fecha}>
       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>
       {txt("Mapa","Map")}
-    </a>
+    </a>{/if}
   </div>
   {#if comparando}
     {#if opcion}

@@ -7,8 +7,15 @@
   import { listar, leerFoto, guardar, borrar, prepararFoto, pintar, pintarMiniatura, ConflictoSalida } from "../proveedores/diario.js";
 
   import { coincide, horaDelPlan } from "../nucleo/referenciaPlan.js";
+  import Agenda from "../componentes/Agenda.svelte";
   import { leerExif } from "../nucleo/exif.js";
-  import { descargarCopia, restaurarCopia } from "../proveedores/copiaDiario.js";
+  import { descargarCopia, revisarCopia } from "../proveedores/copiaDiario.js";
+
+  import { incorporar } from "../proveedores/diario.js";
+  import { extrasCopia, pendientes, guardarExtras } from "../proveedores/copiaAjustes.js";
+  import { config } from "../estado/datos.js";
+  import { hoy } from "../estado/hoy.svelte.js";
+  import { resumen } from "../nucleo/perfil.js";
 
   const diario = txt("Diario fotográfico", "Photo journal");
   const nueva = txt("Nueva salida", "New outing");
@@ -42,6 +49,11 @@
   let error = $state("");
   let soloFavoritas = $state(false);
   let copia = $state();
+  let conLugares=$state(false), conEquipo=$state(false), revision=$state.raw(null);
+  const extras=$derived.by(()=>{
+    try {return extrasCopia(config.perfil,conLugares,conEquipo)}
+    catch {return null}
+  });
   let estadoCopia = $state("");
   let exif = $state.raw(null);
   let originales = {};
@@ -145,20 +157,43 @@
     ocupado = true;
     estadoCopia = "";
     try {
+      revision=null;
       if (!archivoCopia) {
-        await descargarCopia();
+        await descargarCopia(extras);
         estadoCopia = txt("Copia preparada. Comprueba tus descargas.","Backup prepared. Check your downloads.");
       } else {
-        const cantidad = await restaurarCopia(archivoCopia);
-        if (!copia) return; // El usuario ya salió del diario.
-        soloFavoritas = false;
-        await cargar();
-        estadoCopia = cantidad ? txt("Salidas añadidas","Outings added") + " · " + cantidad :
-          txt("Ya tienes todas las salidas de esta copia.","All these outings are already in your journal.");
+        const datos=pendientes(config.perfil,await revisarCopia(archivoCopia));
+        if (!copia) return;
+        if (datos.nuevas.length || datos.lugares.length || datos.equipo) revision=datos;
+        else estadoCopia=txt("Ya tienes todas las salidas y favoritos. Se conserva tu equipo actual.","All outings and places are already saved. Your current gear stays unchanged.");
       }
     } catch {
       estadoCopia = archivoCopia ? txt("No se pudo restaurar. Revisa el archivo y el espacio disponible.","Could not restore. Check the file and available storage.") : fallo;
     } finally { ocupado = false; }
+  }
+
+  async function confirmarCopia(){
+    if(!revision || ocupado) return;
+    ocupado=true;
+    const datos=revision;
+    revision=null;
+    try{
+      if(datos.nuevas.length) await incorporar(datos.nuevas);
+      const resultado=guardarExtras(config.perfil,datos);
+      if(resultado.equipo){
+        hoy.perfil=resultado.equipo;
+        hoy.tomas={};
+        hoy.tripodeHoy=null;
+      }
+      if(!copia) return;
+      soloFavoritas=false;
+      await cargar();
+      estadoCopia=txt("Salidas añadidas","Outings added")+" · "+datos.nuevas.length+
+        (resultado.completo ? txt(". Copia restaurada.",". Backup restored.") :
+        txt(". No se han podido guardar todos los ajustes. Revisa el almacenamiento.",". Some settings could not be saved. Check storage."));
+    }catch{
+      estadoCopia=txt("No se pudo completar la restauración. Revisa el espacio disponible.","Restore could not be completed. Check available storage.");
+    }finally{ocupado=false}
   }
 
   function elegirCopia(evento) {
@@ -353,6 +388,7 @@
       </section>
     {/if}
     {#if actual.notas}<p class="notas">{actual.notas}</p>{/if}
+    {#key actual.id}<Agenda salida={actual} escena={escenas[actual.escena]}/>{/key}
     <button type="button" class="borrar" aria-haspopup="dialog" disabled={ocupado} onclick={pedirBorrado}>{txt("Eliminar salida","Delete outing")}</button>
     <dialog class="confirmar-borrado" bind:this={confirmacion} aria-labelledby="titulo-borrar" aria-describedby="dato-borrar aviso-borrar"
             oncancel={e=>{ if (ocupado) e.preventDefault(); }}>
@@ -413,10 +449,28 @@
     <details class="copia">
       <summary>{txt("Copia de seguridad","Backup and restore")}</summary>
       <small>{txt("El archivo .ollada incluye notas, coordenadas de los puntos planificados y fotos reducidas. Guárdalo en privado. Al restaurar se añaden solo las salidas que faltan.","The .ollada file includes notes, planned photo spot coordinates and reduced photos. Keep it private. Restoring only adds missing outings.")}</small>
-      <div class="opcionesDiario">
-        <button class="exportar" disabled={ocupado || !entradas.length} onclick={()=>gestionarCopia()}>{txt("Descargar copia","Download backup")}</button>
-        <button disabled={ocupado} onclick={()=>copia.click()}>{txt("Restaurar","Restore")}</button>
-      </div>
+      {#if revision}
+        <section class="revision" aria-live="polite">
+          <h3>{txt("Revisar antes de restaurar","Review before restoring")}</h3>
+          <p>{txt("Salidas nuevas","New outings")} · {revision.nuevas.length}</p>
+          <p>{txt("Favoritos nuevos","New places")} · {revision.lugares.length}</p>
+          {#if revision.equipo}
+            <p>{txt("Equipo","Gear")} · {resumen(config.perfil,revision.equipo.perfil)} {revision.equipo.detalle.modelo}</p>
+          {:else if revision.conservar}<p>{txt("Se conservará tu equipo actual.","Your current gear will be kept.")}</p>{/if}
+          <div class="opcionesDiario">
+            <button onclick={()=>revision=null}>{txt("Cancelar","Cancel")}</button>
+            <button class="confirmar-copia" onclick={confirmarCopia}>{txt("Confirmar","Confirm")}</button>
+          </div>
+        </section>
+      {:else}
+        <label class="incluir"><input type="checkbox" bind:checked={conLugares}/>{txt("Incluir lugares favoritos","Include saved places")}</label>
+        <label class="incluir"><input type="checkbox" bind:checked={conEquipo}/>{txt("Incluir equipo","Include gear")}</label>
+        {#if !extras}<small role="alert">{txt("Revisa los favoritos o desmarca la opción para continuar.","Review saved places or uncheck the option to continue.")}</small>{/if}
+        <div class="opcionesDiario">
+          <button class="exportar" disabled={ocupado || !extras || !(entradas.length || extras.lugares?.length || extras.equipo)} onclick={()=>gestionarCopia()}>{txt("Descargar copia","Download backup")}</button>
+          <button disabled={ocupado} onclick={()=>copia.click()}>{txt("Restaurar","Restore")}</button>
+        </div>
+      {/if}
       <input hidden type="file" bind:this={copia} onchange={elegirCopia}>
       {#if estadoCopia}<small role="status">{estadoCopia}</small>{/if}
     </details>
@@ -545,6 +599,9 @@
   .estrella[aria-pressed=false] {color:var(--suave)}
   .filtro {margin:14px 0 0;border-radius:22px}
   .filtro[aria-pressed=true] {color:var(--fondo);background:var(--acento)}
+  .incluir{display:flex;align-items:center;gap:8px;min-height:44px}
+  .incluir input{width:21px;height:21px;accent-color:var(--acento)}
+  .revision{border:1px solid var(--borde);border-radius:14px;padding:12px}
   .copia {margin:20px 0 0;border-top:1px solid var(--linea)}
   .punto-plan {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
   .punto-plan small {display:block;color:var(--suave)}

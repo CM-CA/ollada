@@ -46,7 +46,7 @@ function validar(s) {
   return fila;
 }
 
-export async function descargarCopia() {
+export async function descargarCopia(extras={}) {
   const fotos = [];
   const salidas = (await instantanea()).map(({fila, foto}) => {
     const datos = validar({hora:"", objetivo:"", favorita:false, ...fila});
@@ -56,8 +56,8 @@ export async function descargarCopia() {
     }
     return {...datos, bytes:fila.foto ? foto.size : 0};
   });
-  const indice = new TextEncoder().encode(JSON.stringify({formato, salidas}));
-  comprobar(indice.length <= limiteIndice && salidas.length);
+  const indice = new TextEncoder().encode(JSON.stringify({formato, salidas,...extras}));
+  comprobar(indice.length <= limiteIndice && (salidas.length || extras.lugares?.length || extras.equipo));
   const tamano = new DataView(new ArrayBuffer(4));
   tamano.setUint32(0, indice.length);
   const url = URL.createObjectURL(new Blob([tamano, indice, ...fotos], {type:"application/octet-stream"}));
@@ -68,12 +68,12 @@ export async function descargarCopia() {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-export async function restaurarCopia(archivo) {
+export async function revisarCopia(archivo) {
   const longitud = new DataView(await archivo.slice(0,4).arrayBuffer()).getUint32(0);
   let inicio = 4 + longitud;
   comprobar(longitud > 0 && longitud <= limiteIndice && inicio <= archivo.size);
   const copia = JSON.parse(await archivo.slice(4,inicio).text());
-  comprobar(copia.formato === formato && Array.isArray(copia.salidas) && copia.salidas.length);
+  comprobar(copia.formato === formato && Array.isArray(copia.salidas) && (copia.salidas.length || copia.lugares?.length || copia.equipo));
   const existentes = new Set(await listarIds());
   const leidas = new Set();
   const nuevas = [];
@@ -92,6 +92,11 @@ export async function restaurarCopia(archivo) {
     } else nuevas.push({fila});
   }
   comprobar(inicio === archivo.size);
+  return {nuevas,lugares:copia.lugares,equipo:copia.equipo};
+}
+
+export async function restaurarCopia(archivo) {
+  const {nuevas}=await revisarCopia(archivo);
   if (nuevas.length) await incorporar(nuevas);
   return nuevas.length;
 }

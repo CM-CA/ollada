@@ -54,7 +54,7 @@ ejecutar("diario-pestanas", async ({ b, base }) => {
       return leer.call(this);
     };
   });
-  await p.locator(".copia input").setInputFiles({
+  await p.locator(".copia input[type=file]").setInputFiles({
     name:"incompleta.ollada", mimeType:"application/octet-stream", buffer:Buffer.from([0,0,0,2])
   });
   await p.waitForFunction(() => !!window.seguir);

@@ -35,7 +35,7 @@
         <img class="cielo" src={portada} alt="" fetchpriority="high">
       {/key}
     {/if}
-    {#if luna}<img class="luna-cielo" class:sur src={luna} alt="" width="64" height="64">{/if}
+    {#if luna}<span class="astro" class:llena={luna===LUNAS[8]}><img class="luna-cielo" class:sur src={luna} alt="" width="64" height="64"></span>{/if}
   </div>
   <div class="fila">
     <div class="rotulo">

@@ -11,7 +11,6 @@
   import Avisos from "./Avisos.svelte";
   import Receta from "./Receta.svelte";
   import DatosPrevision from "./DatosPrevision.svelte";
-  import Brujula from "./Brujula.svelte";
   import LuzDeHoy from "./LuzDeHoy.svelte";
   import Barra from "./Barra.svelte";
   import Plantilla from "./Plantilla.svelte";
@@ -43,9 +42,9 @@
   <Avisos lista={r.avisos} />
   {#if luz}<LuzDeHoy {item} {principio} {fin} {alAmanecer} {luz} />{/if}
   <Condiciones {r} hora={item.evento} inicio={principio?.getTime() ?? item.evento} />
-  <Brujula {az}>
+  <div class="brujula direccion-sol">
     <p><Plantilla texto={g.textoBrujula} valores={{ direccion: unida(palabra), grados: Math.round(az) }} negrita={["direccion"]} /></p>
-  </Brujula>
+  </div>
   <Receta {g} nivel={r.nivel} />
 
   <DatosPrevision>

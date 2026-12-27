@@ -2,7 +2,7 @@ import {getMoonPosition} from 'suncalc';
 import {lunaDeNoche,fechaLugar} from './dias.js';
 import {destinoMapa} from './planMapa.js';
 
-export function trayectoria(fecha,lat,lon,prev){
+export function trayectoria(fecha,lat,lon,prev,instante=null){
   const {dia} = destinoMapa(fecha,true);
   const luna = lunaDeNoche(dia,lat,lon,prev);
   if(luna.sinTramo) return [];
@@ -28,5 +28,17 @@ export function trayectoria(fecha,lat,lon,prev){
   for(let t=+inicio;t<+fin;t+=3*3600000)
     agregar(t,t===+inicio&&luna.sale?'sale':'paso');
   if(luna.seSitua)agregar(fin,'puesta');
+  // La hora elegida puede caer entre dos muestras o después de medianoche.
+  if(Number.isFinite(instante) && instante>=+inicio && instante<=+fin){
+    const i=puntos.findIndex(p=>Math.floor(+p.hora/60000)===Math.floor(instante/60000));
+    if(i<0){
+      agregar(instante,'plan');
+      puntos.sort((a,b)=>a.hora-b.hora);
+    }else{
+      const [muestra]=puntos.splice(i,1);
+      agregar(instante,muestra.tipo);
+      puntos.splice(i,0,puntos.pop());
+    }
+  }
   return puntos;
 }

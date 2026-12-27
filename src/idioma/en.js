@@ -38,13 +38,6 @@ export default {
   "version.actualizar": "Update",
 
   // The compass
-  "brujula.usar": "Use the phone's compass",
-  "brujula.dejar": "Stop using the phone's compass",
-  "brujula.buscando": "Looking for the phone's compass…",
-  "brujula.mirando": "You're facing {palabra} ({grados}°).",
-  "brujula.cuandoArriba": "When the arrow points up, you're facing that way. The phone's compass can be off by 10–20°: move the phone in a figure of eight to calibrate it.",
-  "brujula.sinPermiso": "No permission for the compass. You can allow it in the browser settings.",
-  "brujula.sinSensor": "This device doesn't provide a compass.",
   "flecha.etiqueta": "Direction: {grados} degrees from north",
   cardinales: [
     "north", "north-northeast", "northeast", "east-northeast",
@@ -111,7 +104,6 @@ export default {
   "puntos.horasAnalizadas": "Hours checked",
 
   // The moon panel
-  "nocturno.nota": "Best time · {hora}",
   "nocturno.noche": "Night of {fecha}",
   "nocturno.nocheEnCurso": "Night in progress, {fecha}",
   "nocturno.iluminadaCreciente": "{pct} illuminated, waxing",

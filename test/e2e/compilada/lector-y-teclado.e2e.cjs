@@ -60,7 +60,7 @@ ejecutar("lector-y-teclado", async ({ b, base }) => {
   await p.keyboard.press("End");
   ok(await elegida(p) === "tab-luna" && await enFoco(p) === "tab-luna[tab]", "Fin va a la última (" + await elegida(p) + ")");
   await p.keyboard.press("Tab");
-  ok(/en #dias$/.test(await enFoco(p) || ""), "el tabulador sale de las pestañas y va al primer día, sin pasar por las otras pestañas (" + await enFoco(p) + ")");
+  ok(await p.evaluate(()=>document.activeElement.matches(".dia-lunar button:enabled")), "el tabulador sale de las pestañas y va al selector de noche, sin pasar por las otras pestañas (" + await enFoco(p) + ")");
   await p.keyboard.press("Shift+Tab");
   ok(await enFoco(p) === "tab-luna[tab]", "y con mayúsculas + tabulador vuelve a la pestaña elegida (" + await enFoco(p) + ")");
   await p.keyboard.press("Enter");

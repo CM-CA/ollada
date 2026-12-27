@@ -32,3 +32,16 @@ test.each([29,30,31])('Vigo, noche del %i de diciembre: la salida y el ocaso per
   expect(tramo.every(p=>p.siguiente)).toBe(true);
   expect(fechaLugar(+luna.sale,prev)).toBe(new Date(item.fin).toISOString().slice(0,10));
 });
+test('La hora de Planificar se incorpora sin alterar los pasos o repetir un minuto',()=>{
+  const fecha=new Date(2027,0,22,12),prev={desfaseMs:3600000,zona:"Europe/Madrid"};
+  const puntos=t=>trayectoria(fecha,42.23094,-8.72546,prev,t);
+  const t=Date.parse('2027-01-22T21:44:00+01:00');
+  const muestra=puntos(t).find(p=>+p.hora===t);
+  expect(Math.round(muestra.azimuth)).toBe(91);
+  expect(Math.round(muestra.altitude)).toBe(30);
+  expect(puntos(t)).toHaveLength(puntos().length);
+  const extra=puntos(t+4*3600000);
+  expect(extra.filter(p=>p.tipo==='plan' && p.siguiente)).toHaveLength(1);
+  expect(extra.filter(p=>p.tipo!=='plan')).toEqual(puntos());
+  expect(puntos(0)).toEqual(puntos());
+});
