@@ -184,7 +184,7 @@ export default {
   "aviso.privacidadTitulo": "Privacy and data",
   "aviso.priv1": "Ollada has no accounts, ads or analytics, and the author receives no data about you.",
   "aviso.priv2": "What you choose is stored only on your device: the language, your profile, favorites, the place and the last forecast. The journal stores outings, notes and reduced copies of photos in this browser. EXIF data is read on your device. Clearing site data deletes the journal unless you have downloaded a backup.",
-  "aviso.priv3": "Your location (GPS) is read only if you give the browser permission. The author does not receive it: it is used to ask the services below for the forecast and the name of the place.",
+  "aviso.priv3": "Your location (GPS) is read only with your browser’s permission. If you choose it as your photo spot, it is used to request the forecast and place name. On the map, “My location” shows your position without recording a route or changing the selected spot. Tracking pauses when you hide the app and stops when you leave the map.",
   "aviso.priv4": "To work, the app queries these services, which see your IP address like any website you visit:",
   "aviso.privOpenMeteo": "Open-Meteo (forecast, sea level and city search): receives the coordinates of the place and the text you type when you search for a city.",
   "aviso.privOsm": "OpenStreetMap (name and map): receives the visible map area and, for name lookup, coordinates rounded to about 100 m and the app's language.",

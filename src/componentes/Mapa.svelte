@@ -1,9 +1,9 @@
 <script>
-  import {onDestroy} from "svelte";
+  import {onDestroy,untrack} from "svelte";
   import {semanaMapa} from "../nucleo/semana.js";
   import {hoy,alternarSelector,listaActual,itemActual} from '../estado/hoy.svelte.js';
-  import {fijarLugar,renombrarActual} from '../estado/hoy/lugar.svelte.js';
-  import {coordenadas,nombreVisible} from '../nucleo/lugar.js';
+  import {fijarLugar,renombrarActual,cancelarGpsPendiente} from '../estado/hoy/lugar.svelte.js';
+  import {coordenadas,nombreVisible,distanciaKm} from '../nucleo/lugar.js';
   let sinMapa=$state(false), lista=$state(false), mareasAbiertas=$state(false);
   let ancho=$state(0),alto=$state(0);
   import {leer,guardar,txt} from '../nucleo/salida.js';
@@ -11,7 +11,7 @@
   import SelectorLugar from './SelectorLugar.svelte';
   const plan=new URLSearchParams(location.hash.split("?")[1]);
   const semana=semanaMapa(plan.get("inicio")??listaActual()[0]?.fecha, plan.get("fecha")??itemActual()?.fecha);
-  let zoom=$state(12), dia=$state(semana.dia), fallo=$state(false);
+  let zoomPlan=$state(12), dia=$state(semana.dia), fallo=$state(false);
   let intento=$state(0);
   let favoritos=$state([].concat(leer('lugares',[])).filter(l=>Number.isFinite(l?.lat)&&Number.isFinite(l?.lon)&&Math.abs(l.lat)<=90&&Math.abs(l.lon)<=180).map(l=>({lat:l.lat,lon:l.lon,nombre:typeof l.nombre==='string'&&l.nombre.trim()?l.nombre.slice(0,120):coordenadas(l.lat,l.lon)})));
   const l=$derived(hoy.lugar);
@@ -38,13 +38,60 @@
   const puntos=$derived(lunar&&l?trayectoria(fecha(dia),l.lat,l.lon,hoy.prev):[]);
   const actual=$derived(puntos[paso]||puntos[0]);
   $effect(()=>{void puntos; paso=0;});
-  const n=$derived(2**zoom);
-  import {proyectar,desplazar,distanciaX,teselasDeVista} from '../nucleo/cartografia.js';
+
+  import {proyectar,desplazar,distanciaX,teselasDeVista,radioPrecision,zoomUbicacion} from '../nucleo/cartografia.js';
   let vista=$state(null), gesto=null, movido=false;
-  const centro=$derived(vista?.origen===l?vista.punto:l);
+  import {seguirGps} from '../proveedores/gps.js';
+
+  // Solo cambia la vista del mapa. El pin, la Luna y la previsión siguen ligados a l.
+  let activo=$state(false), visible=$state(!document.hidden);
+  let ubicacion=$state.raw(null), errorGps=$state("");
+  const vistaActual=$derived(vista?.origen===l ? vista : null);
+  const siguiendo=$derived(!!vistaActual?.seguir);
+  const centro=$derived(siguiendo ? ubicacion ?? l : vistaActual?.punto ?? l ?? ubicacion);
+  const zoom=$derived(vistaActual?.zoom ?? zoomPlan);
+  const n=$derived(2**zoom);
+  const formatoKm=new Intl.NumberFormat(locale,{maximumFractionDigits:1});
+  const distancia=metros=>metros<1000 ? Math.ceil(metros)+" m" : formatoKm.format(metros/1000)+" km";
+  const errores={
+    denegado:txt("Permite el acceso a la ubicación en el navegador y vuelve a intentarlo.","Allow location access in your browser and try again."),
+    tiempo:txt("El GPS tarda demasiado. Prueba de nuevo al aire libre.","GPS timed out. Try again outdoors."),
+    "no-disponible":txt("Ubicación no disponible. Comprueba el GPS del dispositivo.","Location unavailable. Check your device’s GPS.")
+  };
+
+  function localizar(){
+    lista=false;
+    if(hoy.selectorAbierto) alternarSelector();
+    cancelarGpsPendiente();
+    errorGps="";
+    activo=true;
+    vista={origen:l,seguir:true,zoom:ubicacion ? zoomUbicacion(ubicacion) : null};
+  }
+  function detener(codigo){
+    activo=false;
+    ubicacion=null;
+    if(vistaActual?.seguir || vistaActual?.zoom!=null) vista=null;
+    errorGps=errores[codigo] ?? "";
+  }
+  $effect(()=>{
+    if(!activo || !visible) return;
+    return untrack(()=>seguirGps(p=>{
+      ubicacion=p;
+      if(siguiendo && vista.zoom==null) vista.zoom=zoomUbicacion(p);
+    },detener));
+  });
+  function visibilidad(){
+    visible=!document.hidden;
+    if(!visible) ubicacion=null;
+  }
+  function ampliar(delta){
+    if(siguiendo || vistaActual?.zoom!=null) vista.zoom=zoom+delta;
+    else zoomPlan=zoom+delta;
+  }
   const pos=$derived(centro?proyectar(centro,n):{x:0,y:0});
   const x=$derived(pos.x),y=$derived(pos.y);
   const pin=$derived(l?proyectar(l,n):pos);
+  const azul=$derived(ubicacion && proyectar(ubicacion,n));
   const columna=$derived(Math.floor(x)),fila=$derived(Math.floor(y));
   const teselas=$derived(teselasDeVista(pos,ancho,alto,n));
   function iniciar(e){
@@ -59,7 +106,7 @@
     if(!movido&&Math.hypot(dx,dy)<7)return;
     movido=true;
     sinMapa=false;
-    vista={origen:l,punto:desplazar(gesto.pos,dx,dy,n)};
+    vista={origen:l,punto:desplazar(gesto.pos,dx,dy,n),zoom:vistaActual?.zoom};
   }
   function terminar(e){if(gesto?.id===e.pointerId)gesto=null}
   function favorito(f){
@@ -89,15 +136,38 @@
     fijarLugar(lat,lon,coordenadas(lat,lon),'busqueda');
   }
 </script>
+<svelte:document onvisibilitychange={visibilidad}/>
 <div class="busca">
-<button class="ubicacion" aria-expanded={hoy.selectorAbierto} onclick={()=>{lista=false;alternarSelector()}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{txt('Buscar lugar','Search location')}</button>
+<button class="ubicacion" aria-expanded={hoy.selectorAbierto} onclick={()=>{lista=false;alternarSelector()}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{txt('Buscar','Search')}</button>
+  <button class="gps" class:activo={siguiendo} onclick={localizar} aria-label={txt("Mi ubicación","My location")}>
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+      <path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>
+    </svg>
+    {txt("Mi ubicación","My location")}
+  </button>
 <button aria-expanded={lista} aria-label={txt('Lugares guardados','Saved places')} onclick={()=>{if(hoy.selectorAbierto)alternarSelector();lista=!lista}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 21V3H19V21L12 16Z"/></svg></button></div>
-<SelectorLugar/>
+{#if activo}
+  <div class="seguimiento">
+    <div>
+      {#if ubicacion}
+        <strong>{txt("Precisión","Accuracy")} ±{distancia(ubicacion.precision)}</strong>
+        {#if l}<span>{txt("Distancia al punto","Distance to pin")} · {distancia(distanciaKm(ubicacion,l)*1000)}</span>{/if}
+      {:else}
+        <span role="status">{txt("Buscando tu ubicación…","Finding your location…")}</span>
+      {/if}
+    </div>
+    <button onclick={()=>detener()}>{txt("Detener","Stop")}</button>
+  </div>
+{:else if errorGps}
+  <p class="error-gps" role="alert">{errorGps}</p>
+{/if}
+<SelectorLugar etiquetaGps={txt("Elegir mi ubicación como punto fotográfico","Set my location as the photo spot")}/>
 {#if lista && !favoritos.length}<p>{txt('Aún no has guardado lugares.','No saved places yet.')}</p>{/if}
 {#if lista && favoritos.length}
   <div class="fav">{#each favoritos as f}<button aria-pressed={l?.lat===f.lat&&l?.lon===f.lon} onclick={()=>favorito(f)}>★ {nombreVisible(f.nombre)}</button>{/each}</div>
 {/if}
-{#if l}
+{#if l || ubicacion}
   <div class="espacio-mapa">
   <div class="mapa" class:sinMapa bind:clientWidth={ancho} bind:clientHeight={alto}>
 
@@ -124,7 +194,7 @@
           </g>
         </svg>
       {/if}
-      <span style:left={'calc(50% + '+distanciaX(pin.x,x,n)+'px)'} style:top={'calc(50% + '+((pin.y-y)*256)+'px)'} class="pin"  aria-hidden="true"></span>
+      {#if l}<span style:left={'calc(50% + '+distanciaX(pin.x,x,n)+'px)'} style:top={'calc(50% + '+((pin.y-y)*256)+'px)'} class="pin" aria-hidden="true"></span>{/if}
     </button>
     {#each favoritos as f,i}
       {#if i!==indice}
@@ -135,15 +205,25 @@
         {/if}
       {/if}
     {/each}
-    {#if vista?.origen===l}<button class="centrar" onclick={()=>vista=null}>{txt('Volver al punto','Recenter')}</button>{/if}
-    <button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;vista=null}}>
+    {#if azul}
+      <svg class="posicion" aria-hidden="true" width="100%" height="100%">
+        <g transform={'translate('+(ancho/2+distanciaX(azul.x,x,n))+' '+(alto/2+(azul.y-y)*256)+')'}>
+          <circle class="precision" r={radioPrecision(ubicacion,n)} fill="#298aff" fill-opacity=".2" stroke="#429bff" stroke-width="1.5"/>
+          <circle r="13" fill="#3091ff" fill-opacity=".24"/>
+          <circle class="punto-azul" r="8" fill="#0978f7" stroke="white" stroke-width="3"/>
+        </g>
+      </svg>
+    {/if}
+    {#if l && vistaActual}<button class="centrar" onclick={()=>vista=null}>{txt('Volver al punto','Recenter')}</button>{/if}
+    {#if l}<button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;vista=null}}>
       <svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path d="M2 -9 A9 9 0 1 0 9 3 A8 8 0 0 1 2 -9"/></svg>
       {txt('Luna','Moon')}
-    </button>
+    </button>{/if}
     <span class="norte"  aria-hidden="true">↑ N</span>
-    <div class="zoom"><button aria-label="Zoom +" disabled={zoom>=18} onclick={()=>zoom++}>+</button><button aria-label="Zoom −" disabled={zoom<=3} onclick={()=>zoom--}>−</button></div>
+    <div class="zoom"><button aria-label="Zoom +" disabled={zoom>=18} onclick={()=>ampliar(1)}>+</button><button aria-label="Zoom −" disabled={zoom<=3} onclick={()=>ampliar(-1)}>−</button></div>
     <a class="credito" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
   </div>
+  {#if l}
   <section class="ficha">
     <div class="nombre">
       {#if Math.abs(l.lat-42.23094)<.0025 && Math.abs(l.lon+8.72546)<.003}<div class="castro" aria-hidden="true"></div>{/if}
@@ -196,10 +276,14 @@
   </details>
   <a class="primaria" href="#/hoy">{txt('Planificar aquí','Plan here')}</a>
   </section>
+  {:else}
+    <p class="ficha">{sinMapa ? txt("Mapa no disponible. Busca un lugar por nombre.","Map unavailable. Search for a place by name.") :
+      txt("Toca el mapa para elegir el punto fotográfico.","Tap the map to choose your photo spot.")}</p>
+  {/if}
   </div>
   {#if fallo}<p role="status">{txt("Solo para esta sesión","Session only")}</p>{/if}
 
-{:else}<p>{hoy.estado}</p>{/if}
+{:else if !activo && !errorGps}<p>{hoy.estado}</p>{/if}
 <style>
   .orbita{position:absolute;width:min(78cqw,76cqh,370px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 2px #091427)}
   .modo{position:absolute;top:10px;left:64px;display:flex;align-items:center;gap:6px;border-radius:22px;background:#141a28;color:#fff;padding:6px 15px;min-height:44px}
@@ -219,7 +303,22 @@
 
   .busca,.nombre{display:flex;align-items:center;gap:10px;justify-content:space-between}
   .busca button,.nombre button{display:flex;align-items:center;gap:10px;background:transparent}
-  .busca .ubicacion{flex:1;font-weight:500}
+  .busca{gap:7px;flex-wrap:wrap}
+  .busca button{justify-content:center;gap:6px;padding:8px;min-width:44px}
+  .busca svg{flex-shrink:0}
+  .busca .ubicacion{flex:1 1 auto;font-weight:500}
+  .busca .gps{flex:1 1 auto;font-size:.96rem}
+  .busca .gps svg{color:#2676d9}
+  .busca .gps.activo{color:white;background:#1257ae;border-color:#1257ae}
+  .busca .gps.activo svg{color:inherit}
+  .seguimiento{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.93rem}
+  .seguimiento:before{content:"";flex:none;width:10px;height:10px;margin-left:5px;border-radius:50%;background:#0978f7;box-shadow:0 0 0 2px white,0 0 0 5px #278bff38}
+  .seguimiento div{min-width:0}
+  .seguimiento span{display:block;color:var(--suave)}
+  .seguimiento button{margin-left:auto;background:transparent;font-size:.9rem}
+  .error-gps{font-size:.95rem;margin-bottom:0}
+  .posicion{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .punto-azul{filter:drop-shadow(0 1px 2px #001c5666)}
   .nombre button{color:var(--acento);border:0}
   .castro{flex:none;width:24%;aspect-ratio:1.23;background:url('../portadas/plan.webp') 38.3% 84.9% / 897% auto;border-radius:8px}
   .ficha small{display:block;color:var(--suave);margin-bottom:6px}
@@ -232,7 +331,7 @@
   .ficha details summary{padding:9px 0}
   .ficha .primaria{color:var(--fondo);margin-top:14px}
   .mapa{container-type:size;position:relative;overflow:hidden;background:var(--gris-fondo)}
-  .centrar{position:absolute;bottom:30px;left:10px;font-size:.88rem}
+  .centrar{position:absolute;bottom:51px;left:10px;font-size:.88rem}
 
   .plano:active{cursor:grabbing}
   .plano{touch-action:pinch-zoom;user-select:none;position:absolute;inset:0;width:100%;border:0;cursor:crosshair;background:transparent;overflow:hidden;padding:0}

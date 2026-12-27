@@ -16,7 +16,7 @@
     ponerTitulo(titulo);
     window.scrollTo(0,0);
     encabezado.focus({preventScroll:true});
-    if(nombre==='mapa') arrancar();
+    if(nombre==='mapa') arrancar({desdeMapa:true});
     if(nombre==='equipo'&&!hoy.perfil)hoy.perfil=cargar(config.perfil);
   });
 </script>

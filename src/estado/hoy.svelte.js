@@ -24,7 +24,7 @@ export { resumenEquipo, abrirAsistente, elegirOpcion, accionAsistente, elegirTri
 // sin pedir la previsión otra vez ni cambiar la pestaña, el día o el lugar.
 let arrancado = false;
 
-export async function arrancar() {
+export async function arrancar({desdeMapa = false} = {}) {
   if (arrancado) return;
   arrancado = true;
   escucharConexion();
@@ -34,7 +34,11 @@ export async function arrancar() {
   const guardado = Lugar.cargar();
   if (guardado) {
     fijarLugar(guardado.lat, guardado.lon, guardado.nombre, guardado.origen);
-    if (guardado.origen === "gps") refrescarGps(guardado);
+    if (!desdeMapa && guardado.origen === "gps") refrescarGps(guardado);
+  } else if (desdeMapa) {
+    // Al abrir directamente el mapa, el punto de la foto se elige de forma explícita.
+    hoy.nombreLugar = t("lugar.elige");
+    hoy.estado = hoy.nombreLugar;
   } else {
     hoy.estado = t("lugar.buscando");
     usarGps(false);
