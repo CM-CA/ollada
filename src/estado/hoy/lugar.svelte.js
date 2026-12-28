@@ -17,7 +17,12 @@ const CLAVES_GPS = { denegado: "gps.denegado", "no-disponible": "gps.noDisponibl
 let peticion = 0; // para descartar el nombre de un lugar si mientras tanto se eligió otro
 
 let gps = 0;
-let busqueda = 0;
+let peticionCiudad = null;
+function cancelarBusqueda() {
+  peticionCiudad?.abort();
+  peticionCiudad = null;
+  sugeridor.cancelar();
+}
 
 const mensajeInicial = () => t("selector.mensajeInicial");
 // Las sugerencias mientras se escribe llenan la misma lista que la búsqueda con Intro o con la lupa
@@ -26,14 +31,20 @@ const sugeridor = crearSugeridor({
   alVaciar: () => { hoy.resultados = []; hoy.mensajeLugar = mensajeInicial(); },
   alRecibir: (resultados) => { hoy.resultados = resultados; hoy.mensajeLugar = resultados.length ? t("selector.eligeLugar") : mensajeInicial(); }
 });
-export function escribirCiudad(texto) { busqueda++; hoy.resultados = []; sugeridor.escribir(texto); }
+export function escribirCiudad(texto) {
+  gps++;
+  cancelarBusqueda();
+  hoy.resultados = [];
+  hoy.mensajeLugar = mensajeInicial();
+  sugeridor.escribir(texto);
+}
 
 function abrirSelector(mensaje) { hoy.selectorAbierto = true; hoy.mensajeLugar = mensaje || ""; }
-function cerrarSelector() { busqueda++; gps++; sugeridor.cancelar(); hoy.selectorAbierto = false; hoy.resultados = []; hoy.mensajeLugar = ""; }
+export function cerrarSelector() { gps++; cancelarBusqueda(); hoy.selectorAbierto = false; hoy.resultados = []; hoy.mensajeLugar = ""; }
 export function alternarSelector() { if (hoy.selectorAbierto) cerrarSelector(); else abrirSelector(mensajeInicial()); }
 
 export async function fijarLugar(lat, lon, nombre, origen) {
-  gps++;
+  cerrarSelector();
   const mia = ++peticion;
   hoy.planMapa = null;
   hoy.lugar = { lat, lon, nombre: nombre || null, origen };
@@ -59,12 +70,13 @@ export function cancelarGpsPendiente() {
 }
 
 export async function usarGps(silencioso) {
+  cancelarBusqueda();
+  hoy.resultados = [];
   const turno = ++gps;
   if (!silencioso) hoy.mensajeLugar = t("lugar.buscando");
   try {
     const p = await posicionGps();
     if (turno !== gps) return;
-    cerrarSelector();
     fijarLugar(p.lat, p.lon, null, "gps");
   } catch (e) {
     if (turno === gps && !silencioso) {
@@ -87,21 +99,25 @@ export async function refrescarGps(guardado) {
 }
 
 export async function buscar(texto) {
-  const turno = ++busqueda;
+  gps++;
+  cancelarBusqueda();
   hoy.resultados = [];
-  sugeridor.cancelar();
   const q = texto.trim();
   if (q.length < 2) { hoy.mensajeLugar = t("selector.minimoLetras"); return; }
-  hoy.mensajeLugar = t("selector.buscando"); hoy.resultados = [];
+  hoy.mensajeLugar = t("selector.buscando");
+  const control = new AbortController();
+  peticionCiudad = control;
   try {
-    const resultados = await buscarCiudad(q);
-    if (turno !== busqueda) return;
+    const resultados = await buscarCiudad(q, control.signal);
+    if (control.signal.aborted) return;
     hoy.resultados = resultados;
     if (!hoy.resultados.length) { hoy.mensajeLugar = t("selector.noEncontrado"); return; }
     hoy.mensajeLugar = t("selector.eligeLugar");
   } catch (e) {
-    if (turno !== busqueda) return;
+    if (control.signal.aborted) return;
     hoy.mensajeLugar = t("selector.errorBusqueda");
+  } finally {
+    if (peticionCiudad === control) peticionCiudad = null;
   }
 }
 
@@ -109,6 +125,5 @@ export function elegirResultado(i) {
   const x = hoy.resultados[i];
   if (!x) return;
   const { lat, lon, texto } = x;
-  cerrarSelector();
   fijarLugar(lat, lon, texto, "busqueda");
 }

@@ -38,6 +38,8 @@
   let errorBorrado = $state("");
   let errorFoto = $state("");
   let preparando = $state(false);
+  const repetida = txt("Esta salida ya estaba guardada. Se conservan tus cambios.","This outing was already saved. Your changes are intact.");
+  let existente = $state.raw(null);
   const guardada = txt("Salida guardada en este dispositivo.","Outing saved on this device.");
   function estadoSalida(salida) {
     if (salida.estado === "planificada") return " · " + txt("Planificada","Planned");
@@ -88,7 +90,13 @@
     ponerTitulo(diario);
     enfocar();
     const vieneDePlan = consumirAvisoGuardado();
-    cargar().then(() => { if (vieneDePlan && !errorCarga) aviso = guardada; });
+    cargar().then(() => {
+      if (!vieneDePlan || errorCarga) return;
+      const fila = entradas.find(s => s.id === vieneDePlan.id);
+      if (!fila) return;
+      if (vieneDePlan.existente) existente = fila;
+      aviso = existente ? repetida : guardada;
+    });
   });
 
   async function ver(salida) {
@@ -360,6 +368,9 @@
     {/if}
   </header>
   {#if aviso}<small role="status">{aviso}</small>{/if}
+  {#if aviso === repetida && existente}
+    <button onclick={() => ver(existente)}>{txt("Ver salida","View outing")}</button>
+  {/if}
   {#if actual}
     {#if actual.foto && foto}{#key foto}<canvas class="grande" use:pintar={foto} aria-label={actual.lugar}></canvas>{/key}{/if}
     <p class="meta">{fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"})}{actual.hora ? " · "+actual.hora : ""} · {escenas[actual.escena]}{estadoSalida(actual)}</p>

@@ -86,6 +86,7 @@ prueba("giro: cuánto hay que girar desde el rumbo hasta el objetivo", () => {
 prueba("rumboDe: iPhone (webkitCompassHeading)", () => {
   assert.equal(rumboDe({ webkitCompassHeading: 123.4 }), 123.4);
   assert.equal(rumboDe({ webkitCompassHeading: 0 }), 0);
+  assert.equal(rumboDe({ webkitCompassHeading: -1 }), null);
   cerca(rumboDe({ webkitCompassHeading: NaN, absolute: true, alpha: 270, beta: 90, gamma: 0 }), 90);
 });
 

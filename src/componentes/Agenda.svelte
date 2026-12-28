@@ -12,13 +12,15 @@
   const fechaHora = $derived(new Intl.DateTimeFormat(locale,{timeZone:zona,dateStyle:"medium",timeStyle:"short"}));
   const cuando = t => fechaHora.format(t);
   const etiquetas = [txt("Prepararse","Get ready"),txt("Salir","Leave")];
-  const manual = $state({lugar:"",fecha:"",hora:""});
+  const manual = $state({lugar:"",fecha:null,hora:""});
+  // Solo proponemos el día de la ficha. Una hora EXIF no es una cita.
+  const fechaPropuesta = $derived(manual.fecha ?? salida.fecha);
   const lugarManual = $derived(manual.lugar.trim());
   let incluirPunto = $state(false), incluirToma = $state(false);
   let margen = $state(30), opciones = $state([60,30]), minutos = $state([90,45]);
   let anterior = $state(false);
   const anticipacion = i => opciones[i]===-1 ? (minutos[i] || null) : opciones[i];
-  const horaManual = $derived(manual.fecha && manual.hora ? new Date(manual.fecha+"T"+manual.hora) : null);
+  const horaManual = $derived(fechaPropuesta && manual.hora ? new Date(fechaPropuesta+"T"+manual.hora) : null);
   const instante = $derived(conocido ? salida.plan.instante : horaManual &&
     horaManual.getHours()===Number(manual.hora.slice(0,2)) ? +horaManual : null);
   const h = $derived(horario(instante,margen,anticipacion(0),anticipacion(1)));
@@ -73,7 +75,7 @@
     <summary>{txt("Añadir a Google Calendar","Add to Google Calendar")}</summary>
     {#if !conocido}
       <p>{txt("Falta la hora exacta del plan. Indica el día y la hora de la foto en la zona del dispositivo.","No saved event time. Enter the photo date and time in your device’s time zone.")} ({zona})</p>
-      <label>{txt("Fecha de la foto","Photo date")}<input type="date" bind:value={manual.fecha}/></label>
+      <label>{txt("Fecha de la foto","Photo date")}<input type="date" min="0001-01-01" max="9999-12-31" value={fechaPropuesta} oninput={e=>manual.fecha=e.currentTarget.value}/></label>
       <label>{txt("Hora de la foto","Photo time")}<input type="time" bind:value={manual.hora}/></label>
     {/if}
     <label>{txt("Llegar antes de la foto (min)","Arrive before the photo (min)")}

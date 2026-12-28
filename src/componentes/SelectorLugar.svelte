@@ -1,9 +1,14 @@
 <script>
+  import { onDestroy } from "svelte";
+  import { cerrarSelector } from "../estado/hoy/lugar.svelte.js";
   import { hoy, usarGps, buscar, escribirCiudad, elegirResultado } from "../estado/hoy.svelte.js";
   import { t } from "../idioma/index.js";
 
   let { etiquetaGps = t("selector.ubicacion") } = $props();
   let texto = $state("");
+  onDestroy(() => {
+    if (hoy.selectorAbierto) cerrarSelector();
+  });
 </script>
 
 <section class="selector" id="selector" hidden={!hoy.selectorAbierto}>

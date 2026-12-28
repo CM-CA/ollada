@@ -32,10 +32,10 @@
       <svg class:izquierda width="35" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true"><path d="M1 30 Q3 9 23 8 V2 L35 11 L23 20 V14 Q9 15 7 30 Z"/></svg>
       {txt("Gira "+grados+"° a la "+(izquierda?"izquierda":"derecha"),"Turn "+grados+"° "+(izquierda?"left":"right"))}
     {:else}
-      {puntoCardinal(actual.azimuth)} · {az}°
+      {puntoCardinal(actual.azimuth)}
     {/if}
   </div>
-  <output><span>{txt("Tu rumbo","Heading")} <b>{activa?rumbo+"°":"—"}</b></span>
+  <output>{#if activa}<span>{txt("Tu rumbo","Heading")} <b>{rumbo}°</b></span>{/if}
     <span>{txt("Luna","Moon")} {az}° · {txt("Altura","Altitude")} {Math.max(0,Math.round(actual.altitude))}°</span></output>
   {#if !compatible || orientacion.estado==='sinSensor'}
     <p role="status">{txt("Sin lectura del sensor. Usa el norte del mapa.","No sensor reading. Use north on the map.")}</p>
@@ -58,7 +58,7 @@
   .izquierda{transform:scaleX(-1)}
   .alineada{color:#96f075}
   .guia output{display:flex;background:none;text-align:left;border-radius:0;font-weight:550;justify-content:space-between;border-top:1px solid var(--borde);padding:11px 1%;margin:0;gap:0;line-height:1.35}
-  output span:first-child{width:42%;padding-right:5px;border-right:1px solid var(--borde);color:var(--suave)}
+  .activa output span:first-child{width:42%;padding-right:5px;border-right:1px solid var(--borde);color:var(--suave)}
   output span+span{padding-left:6px}
   b{color:var(--texto)}
   p{margin:0 0 10px}

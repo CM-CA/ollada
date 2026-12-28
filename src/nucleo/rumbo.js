@@ -73,7 +73,8 @@ export function giro(az, rumbo) {
  */
 export function rumboDe(evento) {
   if (!evento || typeof evento !== "object") return null;
-  if (esNumero(evento.webkitCompassHeading)) return entre0y360(evento.webkitCompassHeading);
+  if (esNumero(evento.webkitCompassHeading) && evento.webkitCompassHeading >= 0 && evento.webkitCompassHeading <= 360)
+    return entre0y360(evento.webkitCompassHeading);
   if (evento.absolute !== true || !esNumero(evento.alpha)) return null;
 
   const z = evento.alpha * RAD, x = (esNumero(evento.beta) ? evento.beta : 0) * RAD, y = (esNumero(evento.gamma) ? evento.gamma : 0) * RAD;

@@ -14,6 +14,10 @@ test("Foto, llegada y los dos avisos respetan el margen",()=>{
   expect(horario(h.instante,-1,15,0)).toBeNull();
   expect(horario(null,10,60,30)).toBeNull();
 });
+test("No exporta fechas que desbordan el calendario",()=>{
+  expect(horario(Date.UTC(9999,11,31,23,55),0,0,0)).toBeNull();
+  expect(horario(Number.MAX_SAFE_INTEGER,30,60,30)).toBeNull();
+});
 test("Aviso de madrugada y cambio de hora en Madrid",()=>{
   const luna=horario(Date.parse("2027-01-01T00:20:00+01:00"),0,60,0);
   expect(luna.avisos).toEqual([Date.parse("2026-12-31T23:20:00+01:00"),null]);

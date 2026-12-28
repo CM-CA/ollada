@@ -5,9 +5,8 @@
  import {hm} from '../nucleo/formato.js';
  import {intervaloMareas} from '../nucleo/intervaloMareas.js';
  import {locale} from '../idioma/index.js';
- let {lugar,dia=0,lunar=false,zona=null}=$props();
+ let {lugar,fecha,lunar=false,zona=null}=$props();
  let respuesta=$state(null),error=$state(false),intento=$state(0),sinCosta=$state(false);
- const fecha=$derived.by(()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+dia);return d});
  const metros=v=>v.toLocaleString(locale,{maximumFractionDigits:2,minimumFractionDigits:2})+'\u00a0m';
  $effect(()=>{
    const {lat,lon}=lugar;
@@ -68,7 +67,9 @@
 {/if}
 {#if sinCosta}<p role="status">{txt("No hay datos de mareas suficientemente cercanos a este lugar.","No tide data close enough to this location.")}</p>
 {:else if !respuesta&&!error}<p role="status">{txt("Consultando mareas…","Loading tides…")}</p>{/if}
-{#if error}<button onclick={()=>intento++}>{txt('Reintentar consulta de mareas','Retry tides')}</button>{/if}
+{#if error}
+ <p role="status">{txt("No se pudieron consultar las mareas para este punto.","Could not load tides for this spot.")}</p>
+ <button onclick={()=>intento++}>{txt('Reintentar consulta de mareas','Retry tides')}</button>{/if}
 <style>
 .mar{margin:10px 0;font-variant-numeric:tabular-nums}
 .mar svg{display:block;max-height:160px}

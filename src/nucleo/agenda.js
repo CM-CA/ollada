@@ -19,7 +19,11 @@ export function horario(instante, margen, prepararse, salir) {
   if (prepararse && salir && prepararse<=salir) return null;
   const inicio = instante - margen*minuto;
   const avisos = [prepararse,salir].map(m => m ? inicio-m*minuto : null);
-  return {instante, inicio, fin:instante+30*minuto, avisos};
+  const fin = instante+30*minuto;
+  // El formato del calendario requiere años de cuatro cifras, también en UTC.
+  const primero = Math.min(inicio, ...avisos.filter(t => t != null));
+  if (primero < Date.parse("0001-01-01T00:00:00Z") || fin >= Date.UTC(10000,0,1)) return null;
+  return {instante, inicio, fin, avisos};
 }
 
 // El formulario de Google admite los datos del evento. Las notificaciones se

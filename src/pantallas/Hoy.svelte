@@ -4,7 +4,7 @@
 </script>
 
 <script>
-  import { onMount, untrack } from "svelte";
+  import { onMount, onDestroy, untrack } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
   import { hoy, arrancar, elegirPestana, elegirDia } from "../estado/hoy.svelte.js";
   import Cabecera from "../componentes/Cabecera.svelte";
@@ -22,8 +22,10 @@
 
   import {resolverPlan} from "../nucleo/planMapa.js";
   import {txt} from "../nucleo/salida.js";
-  import { planDisponible, guardarPlan } from "../estado/diario.js";
+  import { planDisponible, guardarPlan, anunciarGuardado } from "../estado/diario.js";
 
+  let presente = true;
+  onDestroy(() => { presente = false; });
   let guardando = $state(false);
   let errorPlan = $state("");
   let disponible = $derived(planDisponible());
@@ -32,7 +34,9 @@
     guardando = true;
     errorPlan = "";
     try {
-      await guardarPlan();
+      const resultado = await guardarPlan();
+      if (!presente) return;
+      anunciarGuardado(resultado);
       location.hash = "#/diario";
     } catch {
       errorPlan = txt("No se pudo guardar la salida. Revisa el almacenamiento y vuelve a intentarlo.", "Could not save the outing. Check storage and try again.");

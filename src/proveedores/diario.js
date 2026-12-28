@@ -66,6 +66,36 @@ export async function guardar(salida, foto, anterior = null) {
   return fila;
 }
 
+// Dos pestañas pueden guardar a la vez. Comprobar y crear en la misma
+// transacción conserva las notas, fotos y revisiones de la primera ficha.
+export function guardarPlanUnico(salida) {
+  const plan = salida.plan;
+  return operar("readwrite", salidas => {
+    const respuesta = {};
+    const lectura = salidas.openCursor();
+    lectura.onsuccess = () => {
+      const cursor = lectura.result;
+      if (!cursor) {
+        salidas.add({...salida, revision:crypto.randomUUID()});
+        respuesta.result = {id:salida.id, existente:false};
+        return;
+      }
+      const ficha = cursor.value;
+      const otro = ficha.plan;
+      if (ficha.estado === "planificada" && otro?.punto && plan.punto &&
+          otro.punto.lat === plan.punto.lat && otro.punto.lon === plan.punto.lon &&
+          otro.fecha === plan.fecha && otro.escena === plan.escena &&
+          otro.instante === plan.instante && (plan.instante != null || otro.hora === plan.hora) &&
+          otro.sugerencia === plan.sugerencia && ficha.equipo === salida.equipo) {
+        respuesta.result = {id:ficha.id, existente:true};
+        return;
+      }
+      cursor.continue();
+    };
+    return respuesta;
+  });
+}
+
 // Las cámaras, las galerías y los proveedores de archivos no siempre indican el MIME.
 const MAX_BYTES = 25 * 1024 * 1024;
 
