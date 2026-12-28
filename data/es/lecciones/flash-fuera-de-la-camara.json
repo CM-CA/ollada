@@ -5,7 +5,7 @@
   "minutos": 6,
   "para": "camara",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -93,7 +93,7 @@
     {
       "tipo": "lista",
       "items": [
-        "Una banda negra en un lado: el tiempo pasa del tope. Ponlo en 1/200 s o más lento.",
+        "Una banda oscura puede indicar que has superado la velocidad de sincronización. Prueba a 1/125 s o a una velocidad más lenta si lo exige tu cámara.",
         "No salta: el emisor y el flash tienen que estar en el mismo canal y, si va por destello, el sensor del flash tiene que ver la cámara.",
         "Salta, pero la foto sale sin su luz: se adelantó con el destello de prueba de la cámara. Ponlo en el modo que lo ignora (en muchos, S2), o el flash de la cámara en manual.",
         "Media cara negra: el flash está demasiado de lado. Llévalo hacia la cámara o pon el cartón blanco."
@@ -109,7 +109,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pon una manzana en una mesa. Haz una foto con el flash en la cámara y otra con el flash fuera, a 45° y algo más alto, a 1/16. Compara el relieve. Después aleja el flash al doble de distancia: ¿cuánto más oscura sale?"
+      "texto": "Fotografía una manzana con el flash en manual a 1/16, primero de frente y luego a 45° desde la misma distancia. Compara las sombras. Con poca luz ambiente y flash directo, duplica la distancia del flash sin cambiar los ajustes. La manzana recibe aproximadamente dos pasos menos de luz del flash."
     }
   ]
 }

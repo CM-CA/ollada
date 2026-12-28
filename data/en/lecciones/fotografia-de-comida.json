@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -26,7 +26,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Indoor bulbs tint food orange: if your camera lets you, adjust the [[balance-de-blancos|white balance]]."
+      "texto": "Mixing window light with a warm bulb can give part of the dish an orange cast. Try turning off the bulb before adjusting [[balance-de-blancos|white balance]]."
     },
     {
       "tipo": "subtitulo",

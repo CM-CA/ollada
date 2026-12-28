@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "foto",
@@ -23,7 +23,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Framing is choosing what goes into the photo and what stays out. The zoom only crops what you see from where you stand. If you move, the scene itself changes: what hides what, how big the subject looks against the background and what is behind it."
+      "texto": "Framing means choosing what to include. From a fixed spot, zoom changes how much of the scene you see. Moving also changes perspective. Watch what overlaps and how large the subject looks against the background."
     },
     {
       "tipo": "subtitulo",

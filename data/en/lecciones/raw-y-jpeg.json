@@ -2,10 +2,10 @@
   "id": "raw-y-jpeg",
   "titulo": "RAW and color",
   "resumen": "Which format to choose, how much room each one gives you when editing, and how to get the camera to get the color of the light right.",
-  "minutos": 5,
+  "minutos": 4,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -31,7 +31,7 @@
     {
       "tipo": "lista",
       "items": [
-        "RAW: more room when editing. You can change the white balance and the exposure, and recover highlights and shadows with less noise. It handles difficult light better and gives more quality in large prints.",
+        "RAW retains more information for editing colour and tone. You can lift shadows or recover some highlights if the sensor recorded detail. Fully clipped areas will still lack texture.",
         "JPEG: small files, so more fit on the card and they move faster, ready to share without editing, and longer bursts, because the camera saves more JPEGs in a row than RAW files before slowing down. But it handles big changes worse: banding and strange colors appear."
       ]
     },

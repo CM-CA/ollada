@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Find a place far from the city lights and a clear night: check the forecast before you go out. It's best near the new moon, when there is no moonlight; Today tells you when the moon is barely visible. Under a very dark sky you can even capture the Milky Way. Bring a flashlight with red light, which is easier on the eyes."
+      "texto": "Find a site away from lights and check the cloud forecast. In Plan → Moon, check the illuminated fraction, moonrise and moonset when available. For the Milky Way, choose a clear night near new moon or wait until the Moon sets and the sky is dark. Bring a dim red torch."
     },
     {
       "tipo": "subtitulo",
@@ -30,7 +30,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Put the camera on a tripod and shoot with a remote release or the [[disparador|timer]], so you don't touch it. With stars, autofocus gets lost, so switch to [[enfoque-manual|manual focus]]: point at the brightest star you can see (a planet or the moon works too), magnify it with the screen magnifier and turn the ring until it is the smallest point of light you can get. Then frame without touching the ring. How to focus by hand, in “Focusing: auto and manual”."
+      "texto": "Use a tripod and a remote release or [[disparador|self-timer]]. If autofocus struggles, switch to [[enfoque-manual|manual focus]]. Magnify the brightest star or a planet in live view. Turn the ring until the point looks as small as possible. Frame without touching the ring and refocus if you zoom."
     },
     {
       "tipo": "subtitulo",
@@ -39,9 +39,9 @@
     {
       "tipo": "lista",
       "items": [
-        "A wide angle and the [[apertura|aperture]] as wide open as possible, for example f/2.8 or wider: more light gets in and more sky fits.",
-        "Manual mode and a [[velocidad|shutter speed]] of about 10 to 20 seconds. Longer, and the stars come out as streaks, sooner still with a less wide lens.",
-        "High [[iso|ISO]], because the time can't get any longer: start around 1600 and go up to about 3200 or 6400 if you need to.",
+        "Use a wide angle and the widest available [[apertura|aperture]]. If your 18–55 mm lens opens to f/3.5 at 18 mm, start there.",
+        "In Tools → Stars, select your sensor and enter the actual focal length. At 18 mm on APS-C 1.6×, the 300 rule estimates a limit of 10.42 s. Try M with a [[velocidad|shutter speed]] of 10 s.",
+        "Start at [[iso|ISO]] 1600. If the image is too dark at the longest usable exposure, try ISO 3200 or 6400 and compare noise.",
         "[[raw|RAW]], to adjust the [[balance-de-blancos|white balance]] afterwards (more in “RAW and color”)."
       ]
     },
@@ -51,7 +51,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Look at the photo magnified on the screen. If the stars are streaks, shorten the time or use a wider lens. If they are blobs instead of dots, the focus is off: do it again on the brightest star. If it comes out almost black, raise the ISO."
+      "texto": "If the stars all leave similar streaks, shorten the exposure. If they look round but bloated, recheck focus. If the landscape is blurred too, check the camera support."
     },
     {
       "tipo": "subtitulo",
@@ -63,7 +63,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "On a clear night, far from the lights, put the camera on a tripod with the wide angle, the aperture wide open and ISO 3200. Focus by hand on the brightest star and take a photo of about 15 seconds. Zoom in: are the stars dots or streaks? If they're streaks, shorten the time. With your phone, use night mode, rested on something."
+      "texto": "On a tripod, try the suggested exposure time and then halve it, keeping ISO and aperture fixed. Zoom in and compare the shape of one star. On a phone, compare night mode handheld and on a stable support."
     }
   ]
 }

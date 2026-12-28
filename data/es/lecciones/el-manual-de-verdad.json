@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "camara",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "En manual eliges tú los tres ajustes, y la exposición no cambia aunque reencuadres: es lo mejor cuando la luz no cambia y tienes tiempo."
+      "texto": "En manual con ISO fijo, el encuadre puede cambiar sin que la cámara cambie tus ajustes. Es útil cuando la luz se mantiene estable."
     },
     {
       "tipo": "subtitulo",
@@ -22,14 +22,14 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En [[modo-m|M]] la cámara no decide nada: tú pones la [[apertura|apertura]], el [[velocidad|tiempo]] y el [[iso|ISO]]. Es más lento, pero la foto sale igual de clara aunque cambies el encuadre, y un fondo muy claro o muy oscuro no engaña a la cámara."
+      "texto": "En [[modo-m|M]] controlas la [[apertura|apertura]] y el [[velocidad|tiempo]]. Si también fijas el [[iso|ISO]], una pared blanca o una chaqueta negra pueden cambiar la lectura del exposímetro, pero los ajustes se mantienen."
     },
     {
       "tipo": "lista",
       "items": [
         "Sí: cuando la luz no cambia y la cámara está sobre un trípode, como con la luna, una calle de noche o un interior con luz fija.",
         "Sí: cuando haces varias fotos para unirlas en una panorámica, para que todas salgan iguales.",
-        "Con cuidado: cuando la luz cambia deprisa, como en un atardecer, tendrás que retocar los ajustes cada pocos minutos; la receta de Hoy te da los tiempos de cada momento. Si no te da tiempo, vuelve a Av con la [[compensacion|compensación]]."
+        "Al atardecer la luz cambia deprisa. Con tu equipo configurado, abre «Ver receta» en Planificar → Atardecer. Usa los valores como punto de partida y revisa la foto al cambiar la luz. Si prefieres Av/A, usa la [[compensacion|compensación]]."
       ]
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Muchas cámaras dejan usar M con el ISO automático: tú fijas la apertura y el tiempo, y la cámara sube o baja el ISO para que la foto salga bien expuesta. Así controlas el fondo y el movimiento a la vez, y la compensación vuelve a funcionar. Ponle un tope al ISO para que el grano no se dispare."
+      "texto": "En cámaras compatibles, M con ISO automático mantiene la apertura y el tiempo que eliges. El ISO puede variar al reencuadrar. Comprueba en tu modelo si puedes compensar la exposición y fijar un límite de ISO en este modo."
     },
     {
       "tipo": "subtitulo",
@@ -91,7 +91,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pon la cámara en M sobre algo firme y ajusta hasta que el indicador marque 0. Haz una foto, otra con el tiempo doble y otra con la mitad. Compara cuánto cambia la claridad: eso es un paso de luz."
+      "texto": "Apoya la cámara y elige M con ISO fijo. Mantén la apertura. Busca una lectura cercana a 0 y haz una foto. Duplica el tiempo para la segunda y usa la mitad del tiempo inicial para la tercera. ¿En cuál conservas mejor las luces?"
     }
   ]
 }

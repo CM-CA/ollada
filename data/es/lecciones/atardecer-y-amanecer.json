@@ -2,10 +2,10 @@
   "id": "atardecer-y-amanecer",
   "titulo": "Atardecer y amanecer",
   "resumen": "Cuándo llegar, cómo evitar que el cielo salga blanco y qué poner delante para que la foto cuente algo.",
-  "minutos": 4,
+  "minutos": 3,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La pantalla Hoy te da la hora de la puesta. Llega 20 o 30 minutos antes, para buscar el sitio y preparar la cámara con calma. Y no te vayas cuando el sol desaparece: a menudo el cielo sigue tiñéndose unos minutos después. El amanecer va al revés: el color llega antes de que salga el sol."
+      "texto": "En Planificar elige el lugar, la fecha y Amanecer o Atardecer. Consulta la franja de luz y la hora de salida o puesta del Sol. Llega con 20 o 30 minutos de margen. El cielo puede teñirse antes del amanecer o después de la puesta."
     },
     {
       "tipo": "subtitulo",
@@ -30,14 +30,14 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En automático, la cámara mide la luz de toda la escena, y el suelo oscuro le hace aclarar la foto: el cielo sale blanco y pierde el color. Para evitarlo, baja la exposición con la [[compensacion|compensación]], el botón o la rueda con +/-:"
+      "texto": "Si el cielo pierde color porque la cámara aclara las sombras del suelo, prueba la [[compensacion|compensación de exposición]] en un modo que la admita, como Av/A."
     },
     {
       "tipo": "lista",
       "items": [
-        "Empieza en -1.",
-        "Si el disco del sol sigue saliendo grande y blanco, baja hasta -2.",
-        "El sol en sí siempre sale blanco: lo que tiene que conservar el color es el cielo de alrededor."
+        "Haz una primera foto a 0 EV.",
+        "Prueba otra a −1 EV sin cambiar el encuadre.",
+        "Compara las nubes más claras y las sombras. Conserva la toma que muestre el detalle que buscabas."
       ]
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Un cielo vacío aburre. Con el cielo bien expuesto, lo que está en el suelo, como un árbol, una barca o una persona, sale como una silueta, y suele quedar muy bien. Deja el horizonte en el tercio de abajo para que el cielo ocupe más foto. La brújula de Hoy te dice hacia dónde se pone el sol."
+      "texto": "Lee la dirección del Sol en el texto bajo las condiciones de Planificar. Los grados se cuentan desde el norte en sentido horario. Por ejemplo, 270° indica el oeste. Busca una silueta y prueba a colocar el horizonte en el tercio inferior. La brújula de Mapa → Luna sigue la Luna."
     },
     {
       "tipo": "parrafo",
@@ -59,21 +59,21 @@
     {
       "tipo": "lista",
       "items": [
-        "Con un gran angular, o con el móvil sin zoom, el sol es un punto pequeño: busca un primer plano, como unas rocas, una barandilla o una persona.",
-        "Con un tele, el sol sale grande y se mueve deprisa por el encuadre: busca detalles, como una barca, un pájaro o capas de montes, y reencuadra cada pocos minutos."
+        "Con un gran angular o el móvil a 1×, incluye unas rocas o una barandilla en primer plano.",
+        "Con un tele, aísla una barca o las capas de montes contra el cielo de color tras la puesta."
       ]
     },
     {
       "tipo": "parrafo",
-      "texto": "Nunca mires al sol por el visor, y menos aún con un tele."
+      "texto": "Nunca mires al Sol a través del visor óptico. Para esta práctica, deja el disco fuera del encuadre o espera a que se oculte. Un filtro ND fotográfico corriente no sirve como filtro solar."
     },
     {
       "tipo": "subtitulo",
-      "texto": "Los ajustes, en la receta de Hoy"
+      "texto": "Los ajustes en Planificar"
     },
     {
       "tipo": "parrafo",
-      "texto": "Si ya usas Av, Tv o el modo manual, la receta de Hoy te da los ajustes para tu nivel y tu objetivo; en manual, también el tiempo para cada momento de la luz. Cuando el sol se pone, la luz baja deprisa: apoya la cámara en algo firme. Y si quieres seguir, la hora azul empieza enseguida."
+      "texto": "Con el equipo configurado, abre «Ver receta» en Planificar. Si has registrado la focal, prueba «Paisaje» y «Detalle». Elige «A pulso» o «Con trípode» según cómo vayas a disparar. Los valores son orientativos. Revisa una foto de prueba cada vez que cambie la luz."
     },
     {
       "tipo": "subtitulo",
@@ -81,11 +81,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Toca el cielo junto al sol, no el sol, y baja el brillo hasta que los colores no se laven. Para acercarte al sol, usa los botones de zoom, no los dedos. Después de la puesta, el móvil activará el modo noche: déjalo apoyado y no lo muevas."
+      "texto": "Toca una nube clara y baja la exposición hasta recuperar su color. Si el móvil ofrece modo noche durante la hora azul, apóyalo y espera a que termine la captura."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Mañana, sal 20 minutos antes de la puesta. Con el mismo encuadre, haz una foto con la compensación en 0 y otra en -1 (con el móvil, una tocando el suelo y otra tocando el cielo junto al sol). Compáralas."
+      "texto": "Tras la puesta, coloca una barca o un árbol contra el cielo. Haz una foto midiendo en las nubes y otra en el primer plano. Con el móvil, toca cada zona antes de disparar. ¿En cuál se distingue mejor la silueta?"
     }
   ]
 }

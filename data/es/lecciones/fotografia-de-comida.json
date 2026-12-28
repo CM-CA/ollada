@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -26,7 +26,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Las bombillas de interior tiñen la comida de naranja: si tu cámara te deja, ajusta el [[balance-de-blancos|balance de blancos]]."
+      "texto": "Si mezclas la luz de la ventana con una bombilla cálida, parte del plato puede verse anaranjada. Prueba a apagar la bombilla antes de ajustar el [[balance-de-blancos|balance de blancos]]."
     },
     {
       "tipo": "subtitulo",

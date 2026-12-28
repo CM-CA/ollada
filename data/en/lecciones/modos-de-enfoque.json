@@ -5,7 +5,7 @@
   "minutos": 4,
   "para": "camara",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,7 +56,7 @@
     {
       "tipo": "lista",
       "items": [
-        "At night, with stars, the moon or distant lights: there is little light and little contrast, and autofocus gets lost.",
+        "If focus hunts, try a high-contrast edge. If you’re close, step back and check the lens’s minimum focusing distance. For stars, magnify the live view and focus manually.",
         "Very close up, in [[macro|macro]]: a few centimeters away, the camera hesitates.",
         "Behind glass or a fence: it tends to focus on what's in front.",
         "When the camera hunts back and forth without locking."

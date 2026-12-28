@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17-2",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -52,7 +52,7 @@
         "Sujeto quieto: trípode y [[disparador|temporizador]], o disparador remoto, para no tocar la cámara.",
         "Un insecto o una flor con brisa: tiempo rápido y la cámara bien sujeta. De cerca, hasta una brisa se nota mucho.",
         "Luz suave, como la de un día nublado. A primera hora de la mañana los insectos suelen estar más tranquilos.",
-        "Si el objetivo no enfoca, estás más cerca de su distancia mínima de enfoque: aléjate un poco."
+        "Si el objetivo no consigue enfocar, retrocede hasta recuperar la nitidez. La distancia mínima de enfoque se mide desde el plano del sensor hasta el sujeto. El espacio entre la parte delantera del objetivo y el sujeto es menor."
       ]
     },
     {

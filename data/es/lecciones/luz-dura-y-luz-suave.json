@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -27,9 +27,9 @@
     {
       "tipo": "lista",
       "items": [
-        "Su tamaño, comparado con el sujeto: el sol alto, el flash o una bombilla sin pantalla son fuentes pequeñas y dan luz dura; un cielo nublado o una ventana son fuentes grandes y dan luz suave.",
-        "Su distancia: cuanto más cerca está la luz, más suave.",
-        "La hora: el sol del mediodía es duro; con el sol bajo, la luz se suaviza."
+        "Lo que importa es el tamaño aparente de la fuente desde el sujeto. Una ventana amplia y cercana da sombras más suaves que un pequeño flash directo.",
+        "Al acercar una lámpara con difusor, ocupa más campo visual y las sombras se suavizan.",
+        "Al mediodía, el sol alto puede producir sombras cortas y duras. El sol bajo alarga las sombras. Con cielo despejado, sus bordes aún pueden quedar bien marcados."
       ]
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La [[hora-dorada|hora dorada]] es la hora después de la salida del sol y la hora antes de la puesta. La luz es cálida y suave, las sombras son largas y los colores se ven más ricos. Sirve para casi todo: paisaje, ciudad, retrato."
+      "texto": "En la [[hora-dorada|hora dorada]], poco después de salir el sol o antes de ponerse, la luz suele ser cálida y las sombras largas. Su duración cambia con el lugar y la época del año."
     },
     {
       "tipo": "parrafo",
@@ -75,7 +75,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Las dos duran entre unos minutos y una hora, según la época y el lugar. La pantalla Hoy te dice a qué hora empiezan: en Atardecer, «hora dorada desde las…» y «hora azul hasta las…»."
+      "texto": "En Planificar → Amanecer, lee la franja de izquierda a derecha. Indica el comienzo de la hora azul, la salida del sol y el final de la hora dorada. En Atardecer verás el comienzo de la hora dorada, la puesta de sol y el final de la hora azul."
     },
     {
       "tipo": "subtitulo",
@@ -99,7 +99,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Mira en Hoy a qué hora empieza la hora dorada y sal 20 minutos antes. Haz la misma foto cada 10 minutos hasta que el sol se ponga y compara cómo cambian el color y las sombras."
+      "texto": "En Planificar → Atardecer, apunta las tres horas de la franja. Desde el mismo sitio, fotografía una fachada en cada una. Compara el color de la pared, las sombras y la luz de las ventanas."
     }
   ]
 }

@@ -2,10 +2,10 @@
   "id": "raw-y-jpeg",
   "titulo": "RAW y color",
   "resumen": "Qué formato elegir, cuánto margen da cada uno al editar y cómo hacer que la cámara acierte con el color de la luz.",
-  "minutos": 5,
+  "minutos": 4,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -31,7 +31,7 @@
     {
       "tipo": "lista",
       "items": [
-        "RAW: más margen al editar. Puedes cambiar el balance de blancos y la exposición, y recuperar luces y sombras con menos ruido. Va mejor con luz difícil y da más calidad en copias grandes.",
+        "RAW conserva más información para editar el color y los tonos. Puedes aclarar sombras o recuperar parte de las luces si el sensor registró detalle. Las zonas totalmente saturadas seguirán sin textura.",
         "JPEG: archivos pequeños, que caben más en la tarjeta y se mueven más rápido, listos para compartir sin editar, y ráfagas más largas, porque la cámara guarda más JPEG seguidos que RAW antes de frenarse. Pero aguanta peor los cambios fuertes: salen bandas y colores raros."
       ]
     },

@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-23",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "idea",
@@ -37,11 +37,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Abre Herramientas → Filtros ND. En «Tiempo sin filtro» elige 1/125 s. Prueba primero ND8 y después ND1000 ×1000. Pasarás de unos 1/16 s a 8 s. ¿Cuál usarías para que el mar parezca niebla?"
+      "texto": "En Herramientas → Filtros ND, elige 1/125 s en «Tiempo sin filtro». ND8 da 0,064 s, aproximadamente 1/16 s. «ND1000 · ×1000» da 8 s. Si el fabricante indica 10 pasos, elige ND1024 para obtener 8,192 s. Usa el factor que corresponda a tu filtro."
     },
     {
       "tipo": "pruebalo",
-      "texto": "En la costa, coloca la cámara en un trípode. Sin filtro, encuadra, enfoca y ajusta la exposición en manual con ISO fijo. Anota el tiempo y haz una foto. Bloquea el enfoque, coloca el ND y usa el tiempo calculado. Dispara con el temporizador de 2 s y compara el agua y las rocas en ambas fotos."
+      "texto": "Apoya la cámara, enfoca y haz una foto sin filtro en M con ISO fijo. Bloquea el enfoque y coloca el filtro sin mover la cámara. Cambia solo el tiempo y compara el agua y las rocas. Con móvil sin filtro, prueba la calculadora con 1/125 s y busca qué densidad te acerca a medio segundo."
     }
   ]
 }

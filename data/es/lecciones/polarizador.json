@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "El polarizador quita reflejos del agua y del cristal y oscurece el cielo azul. Funciona con el sol a un lado: gíralo mirando la pantalla hasta ver el efecto."
+      "texto": "Un polarizador puede reducir reflejos del agua o del cristal y oscurecer el cielo azul. Gíralo mientras observas la zona que te interesa."
     },
     {
       "tipo": "subtitulo",
@@ -38,7 +38,7 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Dónde ponerte: el sol a un lado"
+      "texto": "Cómo elegir el ángulo"
     },
     {
       "tipo": "dibujo",
@@ -47,7 +47,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "El efecto es máximo en ángulo recto con el sol. Si apuntas hacia el sol o le das la espalda, casi no hace nada; por eso no ayuda en un atardecer con el sol en la foto. Un truco: apunta al sol con el índice y estira el pulgar. Hacia donde señala el pulgar al girar la mano, el cielo se oscurece más."
+      "texto": "En el cielo azul, el efecto suele ser más fuerte a unos 90° de la dirección del sol. Para controlar el reflejo de un escaparate o del agua importa el ángulo desde el que miras la superficie. Prueba desde un lado y vuelve a girar el filtro."
     },
     {
       "tipo": "subtitulo",
@@ -85,7 +85,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Busca agua o un escaparate con el sol a un lado. Haz una foto sin filtro y otra girando el polarizador, o unas gafas de sol polarizadas, hasta que se vaya el reflejo. Compara."
+      "texto": "Fotografía un escaparate desde un lado. Gira el filtro hasta reducir el reflejo y haz una foto. Gíralo un cuarto de vuelta y repite. Compara cuánto se ve del interior y del reflejo de la calle."
     }
   ]
 }

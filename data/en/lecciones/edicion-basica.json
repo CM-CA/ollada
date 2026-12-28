@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,7 +56,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Snapseed is a free photo editor from Google, for Android and iPhone. It opens JPG and RAW files, and its editing is non-destructive: it saves the steps and you can change them again. The names of the tools and menus change depending on the phone and the version: if you can't find one, look for it by what it does."
+      "texto": "For this example you can use Snapseed or another editor. Try a JPEG copy first. RAW support depends on file format and device. If a file won’t open, develop the original in a compatible editor and export a copy."
     },
     {
       "tipo": "parrafo",

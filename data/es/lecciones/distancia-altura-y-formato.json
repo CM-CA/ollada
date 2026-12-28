@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "foto",
@@ -23,7 +23,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Encuadrar es elegir qué entra en la foto y qué se queda fuera. El zoom solo recorta lo que ves desde donde estás. Si te mueves, cambia la propia escena: qué tapa a qué, lo grande que se ve el sujeto frente al fondo y lo que queda detrás."
+      "texto": "Encuadrar es elegir qué queda dentro de la foto. Desde un punto fijo, el zoom cambia cuánto abarca la imagen. Si te mueves, también cambia la perspectiva. Fíjate en qué tapa a qué y en el tamaño del sujeto respecto al fondo."
     },
     {
       "tipo": "subtitulo",

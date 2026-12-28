@@ -2,10 +2,10 @@
   "id": "modos-de-medicion",
   "titulo": "Metering and checking the light",
   "resumen": "Which part of the photo the camera measures, how to correct it with exposure compensation and how to check with the histogram that the light is what you want.",
-  "minutos": 6,
+  "minutos": 5,
   "para": "camara",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The camera measures the light in the scene and chooses the exposure so that it comes out as a middle gray. It's almost always right, but it doesn't know what you're photographing: snow looks too bright to it, so it darkens it and makes it gray; something very dark looks short of light to it, so it brightens it too much."
+      "texto": "The meter reads light reflected by the scene. Snow can look grey if the camera darkens it. A very dark background can cause the opposite problem. In automatic modes the camera adjusts the shot. In M with a fixed ISO, the reading is a guide."
     },
     {
       "tipo": "subtitulo",
@@ -37,7 +37,7 @@
       "items": [
         "Evaluative (or matrix): measures the whole scene at once and is usually the default. It works for almost everything.",
         "Center-weighted: gives more weight to the center. It works well with a centered subject, like a portrait.",
-        "Spot: measures only a small point, which on many cameras follows the focus point. It's useful when the subject and the background have very different light, like a backlit face or the moon in a dark sky. Put the point on what you want well exposed, lock the exposure with [[bloqueo-ae-af|AE/AF Lock]] and frame.",
+        "Spot metering reads a small area. Some cameras use the centre and others link it to the focus point. Check where yours meters. Place that area over your subject and use [[bloqueo-ae-af|exposure lock]] if you reframe.",
         "Partial: like spot, but with a slightly larger area. Not every camera has it."
       ]
     },
@@ -54,7 +54,7 @@
       "items": [
         "Snow, sand or a white wall: +1, or up to +2.",
         "A dark subject on a dark background: -1.",
-        "A sunset: -1, or down to -2 if the sun's disk comes out big and white."
+        "If sunset clouds lose their colour, try −1 EV and check the highlights."
       ]
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The histogram tells you whether the photo is short of light or has too much, and neither the screen brightness nor the light around you fools it. Press the info button (Info, Display or DISP, depending on the camera) several times until it appears: you'll see it when reviewing the photo and, on many cameras, also in live view. If you can't find it, check your camera's manual."
+      "texto": "While reviewing a shot, press Info, Display or DISP until the histogram appears. Many cameras can display it before shooting too. It shows the distribution of tones even in bright sunlight when the screen is hard to see."
     },
     {
       "tipo": "parrafo",
@@ -82,7 +82,7 @@
       "tipo": "lista",
       "items": [
         "Pushed to the left: the photo is dark. Pushed to the right: it's bright.",
-        "Cut off against an edge: detail has been lost. On the right, blown-out highlights, white areas with no detail; on the left, shadows that turn black.",
+        "If tones pile up at one end, check whether you are losing detail in important areas. A silhouette can be solid black on purpose.",
         "There is no correct shape: a night scene leans left and a sunny beach, right. What matters is not losing detail where you want it.",
         "To correct it, move the compensation: toward - if it's cut off on the right and toward + if it's cut off on the left. Take another photo and watch how the graph moves."
       ]
@@ -93,7 +93,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The screen changes with its brightness and with the light around it: in the sun, a well-exposed photo looks dark and, at night, bright. The histogram doesn't change with that, so trust it to decide whether light is missing or left over, and trust the screen to frame and focus."
+      "texto": "The camera histogram usually reflects the processed preview. A RAW file may have a little extra headroom. If highlights look blown or shadows lack detail, zoom in on the area that matters before adjusting exposure."
     },
     {
       "tipo": "subtitulo",

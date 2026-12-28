@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -76,7 +76,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "In portrait mode, the background blur is done by the phone's software, not the lens, and it can fail on hair, glasses and edges. On many phones, the 2x or 3x lens is more flattering than the main one, which distorts faces up close. Tap the screen on their eyes to focus on them."
+      "texto": "In portrait mode, check the blur around hair and glasses. If you see mistakes, try normal photo mode. For a close-up, step back a little and try 2× framing if available. Tap the nearer eye to focus."
     },
     {
       "tipo": "pruebalo",

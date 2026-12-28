@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "camara",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "In manual you choose all three settings, and the exposure doesn't change when you reframe: it's best when the light doesn't change and you have time."
+      "texto": "In manual mode with a fixed ISO, you can reframe without the camera changing your settings. This is useful in steady light."
     },
     {
       "tipo": "subtitulo",
@@ -22,14 +22,14 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "In [[modo-m|M]] the camera decides nothing: you set the [[apertura|aperture]], the [[velocidad|shutter speed]] and the [[iso|ISO]]. It's slower, but the photo comes out just as bright when you change the framing, and a very bright or very dark background doesn't fool the camera."
+      "texto": "In [[modo-m|M]] you control [[apertura|aperture]] and [[velocidad|shutter speed]]. If you also fix [[iso|ISO]], a white wall or a black jacket can change the meter reading while your settings stay put."
     },
     {
       "tipo": "lista",
       "items": [
         "Yes: when the light doesn't change and the camera is on a tripod, like with the moon, a street at night or an indoor scene with steady light.",
         "Yes: when you take several photos to join them into a panorama, so they all come out the same.",
-        "Carefully: when the light changes fast, like at sunset, you'll have to adjust the settings every few minutes; the Today recipe gives you the shutter speed for each moment. If you don't have time, go back to Av with [[compensacion|exposure compensation]]."
+        "Light fades fast at sunset. With your gear set up, open “See recipe” in Plan → Sunset. Start with the suggested values and check your shot as the light changes. If you prefer Av/A, use exposure [[compensacion|compensation]]."
       ]
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Many cameras let you use M with auto ISO: you fix the aperture and the shutter speed, and the camera raises or lowers the ISO so the photo comes out well exposed. That way you control the background and the movement at the same time, and exposure compensation works again. Set a limit on the ISO so the grain doesn't shoot up."
+      "texto": "On supported cameras, M with Auto ISO keeps your chosen aperture and shutter speed. ISO can change when you reframe. Check whether your camera allows exposure compensation and an ISO limit in this mode."
     },
     {
       "tipo": "subtitulo",
@@ -91,7 +91,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Put the camera in M on something firm and adjust until the indicator reads 0. Take one photo, another with twice the shutter time and another with half. Compare how much the brightness changes: that is a stop of light."
+      "texto": "Steady the camera and select M with a fixed ISO. Keep aperture constant. Start near zero on the meter and take a shot. Double the exposure time for the second frame and halve the original time for the third. Which preserves the highlights best?"
     }
   ]
 }

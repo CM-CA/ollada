@@ -5,7 +5,7 @@
   "minutos": 6,
   "para": "camara",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Every setting that lets light in also changes something else in the photo: aperture, the background; shutter speed, the movement; and ISO, the grain. Choose what you want to control and leave the rest to the camera."
+      "texto": "Decide what you want to control. Aperture affects the background, shutter speed affects motion and ISO influences image brightness and visible noise, often called grain."
     },
     {
       "tipo": "subtitulo",
@@ -22,14 +22,14 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The dial on your camera decides who chooses three settings: [[apertura|aperture]], [[velocidad|shutter speed]] and [[iso|ISO]]. All three control how much light reaches the sensor, but each one also changes something else in the photo, and that is its price:"
+      "texto": "The mode dial lets you decide which settings to control. [[apertura|Aperture]] and [[velocidad|shutter speed]] govern how much light the sensor collects. [[iso|ISO]] lets you adjust image brightness with the light you captured."
     },
     {
       "tipo": "lista",
       "items": [
-        "Aperture (f/): how wide the lens opens. Wide open, like f/2.8, a lot of light comes in and the background comes out blurry; closed down, like f/11, little comes in and everything comes out sharp. Price: the background.",
-        "Shutter speed: how long the sensor receives light. Fast, like 1/500 s, freezes movement; slow, like 1 s, blurs everything and, handheld, moves the camera too. Price: the movement.",
-        "ISO: the sensitivity of the sensor. Low, like 100, the photo comes out clean; high, like 3200, it sees more in the dark, but it comes out grainy. Price: the grain."
+        "At f/2.8 the lens lets in more light than at f/11. At the same focal length and focus distance, f/11 gives greater depth of field.",
+        "At 1/500 s you can freeze a runner. With a one-second exposure, moving subjects leave trails. Support the camera to keep the background sharp.",
+        "With aperture and shutter speed fixed, raising ISO from 100 to 200 brightens the image by one stop. In low light, shots at high ISO often show more noise."
       ]
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "A [[paso-de-luz|stop]] of light is double or half the light. Each setting has its own scale: from f/4 to f/2.8, from 1/60 s to 1/30 s or from ISO 200 to ISO 400 is one stop more. That is why they can be traded for each other: if you open the aperture one stop and cut the shutter time in half, the photo stays just as bright."
+      "texto": "Opening from f/4 to f/2.8 or going from 1/60 s to 1/30 s adds one [[paso-de-luz|stop]] of light. If you open up one stop and halve the exposure time at a fixed ISO, exposure stays the same. What changes in the background and in the motion?"
     },
     {
       "tipo": "subtitulo",
@@ -54,10 +54,10 @@
       "tipo": "lista",
       "items": [
         "Auto: the camera decides everything.",
-        "P: the camera chooses the aperture and the shutter speed; you choose the ISO.",
+        "In P, the camera sets aperture and shutter speed. The drawing assumes you set ISO yourself in P, Av, Tv and M.",
         "[[modo-av|Av]] (A on some cameras): you choose the aperture, and with it the background; the camera chooses the shutter speed.",
         "[[modo-tv|Tv]] (S on some cameras): you choose the shutter speed, and with it the movement; the camera chooses the aperture.",
-        "[[modo-m|M]]: you choose all three. It has its own lesson, “Manual mode”."
+        "In [[modo-m|M]], you choose aperture and shutter speed. You can also fix ISO. See the lesson on manual mode."
       ]
     },
     {
@@ -81,7 +81,7 @@
       "items": [
         "In Av in low light, the camera lengthens the shutter time and the photo comes out blurred. Handheld, don't go slower than 1/(focal length × 1.5 or 1.6, depending on the brand) on an APS-C camera, or 1/focal length on full frame: at 50 mm on APS-C, about 1/80 s. If you can't get there, raise the ISO or rest the camera on something.",
         "In Tv in low light, if you ask for a very fast shutter speed, the camera can't open any wider and the photo comes out dark. Use a slower shutter speed or raise the ISO.",
-        "Auto ISO with a limit (for example, 3200) solves it almost every time: the camera raises it only when light is short and never goes past it.",
+        "If your camera offers Auto ISO, try setting a limit of 3200. Once it reaches the limit, check shutter speed and exposure.",
         "If the photo comes out bright or dark even though the settings look right, the camera has metered wrong: fix it with [[compensacion|exposure compensation]]."
       ]
     },
@@ -91,7 +91,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Move the aperture, the shutter speed and the ISO and watch what changes: the light that comes in, the background, the movement and the grain. Each notch of a slider is a stop of light."
+      "texto": "In the simulator, leave f/8 and 1/500 s set and raise only ISO. Watch image brightness and grain. Reset and change only shutter speed. What happens to the ball?"
     },
     {
       "tipo": "simulador",
@@ -135,7 +135,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "A challenge: set the light to “Indoors” and find a well-exposed photo with the movement frozen, without going above ISO 1600. What do you have to pay: background, movement or grain?"
+      "texto": "Choose “Indoors” and try f/2, 1/250 s and ISO 1600. The ball is frozen. Switch to f/4 and 1/60 s with ISO unchanged. What did the background gain and what did the ball lose?"
     },
     {
       "tipo": "subtitulo",

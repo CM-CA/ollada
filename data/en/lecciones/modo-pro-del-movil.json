@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "movil",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "In Pro mode you choose the shutter speed, the ISO, the focus and the color. The aperture is usually fixed, so the light comes down to shutter speed and ISO."
+      "texto": "Phone aperture is usually fixed. If Pro mode lets you set shutter speed and ISO, use exposure time to control the light you collect and ISO to adjust image brightness."
     },
     {
       "tipo": "subtitulo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "It's called Pro or Manual and it's among the camera's modes. You tap a control and adjust it with a slider:"
+      "texto": "Look for Pro or Manual in the camera modes. The available controls depend on your phone and the selected lens."
     },
     {
       "tipo": "lista",
@@ -36,7 +36,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "With a fixed aperture, the light is split between shutter speed and ISO: if you make the shutter speed twice as long, you can halve the ISO and the photo comes out just as bright, with less grain. And that's why, in daylight, a long shutter speed blows out the photo."
+      "texto": "Try 1 s at ISO 200 and then 2 s at ISO 100 in the same light at the same aperture. The second shot gathers twice as much light with similar brightness. Moving lights leave longer trails. Try it at dusk to avoid clipping highlights."
     },
     {
       "tipo": "subtitulo",

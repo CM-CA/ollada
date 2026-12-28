@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Busca un sitio lejos de las luces de la ciudad y una noche despejada: mira el pronóstico antes de salir. Lo mejor es cerca de la luna nueva, cuando no hay luz de luna; Hoy te avisa cuando la luna casi no se ve. Con un cielo muy oscuro puedes captar incluso la Vía Láctea. Lleva una linterna con luz roja, que molesta menos a la vista."
+      "texto": "Busca un lugar lejos de las luces y consulta el pronóstico de nubes. En Planificar → Luna, mira la fracción iluminada, la salida y la puesta cuando aparezcan. Para la Vía Láctea, busca una noche despejada cerca de la luna nueva o espera a que la Luna se oculte y el cielo esté oscuro. Lleva una linterna de luz roja tenue."
     },
     {
       "tipo": "subtitulo",
@@ -30,7 +30,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pon la cámara en un trípode y dispara con un disparador remoto o con el [[disparador|temporizador]], para no tocarla. Con las estrellas el autoenfoque se pierde, así que pasa a [[enfoque-manual|enfoque manual]]: apunta a la estrella más brillante que veas (también vale un planeta o la luna), amplíala con la lupa de la pantalla y gira el aro hasta que sea el punto de luz más pequeño posible. Después encuadra sin tocar el aro. Cómo se enfoca a mano, en «Enfocar: automático y a mano»."
+      "texto": "Usa trípode y disparador remoto o [[disparador|temporizador]]. Si el autoenfoque falla, pasa a [[enfoque-manual|enfoque manual]]. Amplía con la lupa la estrella más brillante o un planeta. Gira el aro hasta ver el punto más pequeño posible. Encuadra sin tocar el aro y revisa el enfoque si cambias la focal."
     },
     {
       "tipo": "subtitulo",
@@ -39,9 +39,9 @@
     {
       "tipo": "lista",
       "items": [
-        "Un gran angular y la [[apertura|apertura]] lo más abierta posible, por ejemplo f/2,8 o más: entra más luz y cabe más cielo.",
-        "Modo manual y un [[velocidad|tiempo]] de unos 10 a 20 segundos. Más largo, las estrellas salen como rayitas, y antes aún con un objetivo menos ancho.",
-        "[[iso|ISO]] alto, porque el tiempo no puede alargarse: empieza hacia 1600 y sube hasta unos 3200 o 6400 si hace falta.",
+        "Usa un gran angular con la mayor [[apertura|apertura]] disponible. Si tu 18–55 mm abre a f/3,5 a 18 mm, empieza ahí.",
+        "En Herramientas → Estrellas, elige el sensor e introduce la focal real del objetivo. Para 18 mm en APS-C 1.6×, la regla del 300 estima un límite de 10,42 s. Prueba en M con un [[velocidad|tiempo]] de 10 s.",
+        "Empieza con [[iso|ISO]] 1600. Si la imagen queda demasiado oscura y ya has alcanzado el tiempo sin trazas, prueba ISO 3200 o 6400 y compara el ruido.",
         "[[raw|RAW]], para ajustar después el [[balance-de-blancos|balance de blancos]] (más en «RAW y color»)."
       ]
     },
@@ -51,7 +51,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Mira la foto ampliada en la pantalla. Si las estrellas son rayitas, acorta el tiempo o usa un objetivo más ancho. Si son manchas en vez de puntos, el enfoque no está bien: repítelo sobre la estrella más brillante. Si sale casi negra, sube el ISO."
+      "texto": "Si todas las estrellas dejan rayitas parecidas, acorta el tiempo. Si se ven redondas pero hinchadas, revisa el enfoque. Si también se mueve el paisaje, comprueba el apoyo de la cámara."
     },
     {
       "tipo": "subtitulo",
@@ -63,7 +63,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Una noche despejada, lejos de las luces, pon la cámara en un trípode con el gran angular, la apertura más abierta e ISO 3200. Enfoca a mano la estrella más brillante y haz una foto de unos 15 segundos. Amplíala: ¿las estrellas son puntos o rayitas? Si son rayitas, acorta el tiempo. Con el móvil, usa el modo noche, apoyado."
+      "texto": "Con trípode, prueba el tiempo sugerido y luego la mitad, manteniendo el ISO y la apertura. Compara la forma de una estrella al ampliar. Con el móvil, compara el modo noche a pulso y con apoyo."
     }
   ]
 }

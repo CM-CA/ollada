@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "A polarizer removes reflections from water and glass and darkens a blue sky. It works with the sun to one side: turn it while watching the screen until you see the effect."
+      "texto": "A polariser can reduce reflections on water or glass and darken a blue sky. Rotate it while watching the area that matters to you."
     },
     {
       "tipo": "subtitulo",
@@ -38,7 +38,7 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Where to stand: the sun to one side"
+      "texto": "Choosing an angle"
     },
     {
       "tipo": "dibujo",
@@ -47,7 +47,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The effect is strongest at a right angle to the sun. If you point toward the sun or turn your back on it, it does almost nothing; that's why it doesn't help at sunset with the sun in the photo. A trick: point at the sun with your index finger and stick out your thumb. Wherever your thumb points as you turn your hand, the sky darkens the most."
+      "texto": "On blue sky, the effect is usually strongest about 90° from the direction of the Sun. On a window or water, the angle at which you view the surface matters. Move to one side and turn the filter again."
     },
     {
       "tipo": "subtitulo",
@@ -85,7 +85,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Find water or a shop window with the sun to one side. Take a photo without the filter and another turning the polarizer, or a pair of polarized sunglasses, until the reflection goes away. Compare."
+      "texto": "Photograph a shop window from one side. Rotate the filter to reduce the reflection and take a shot. Turn it a quarter turn and repeat. Compare how much of the interior and the street reflection you can see."
     }
   ]
 }

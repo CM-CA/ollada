@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -76,7 +76,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En el modo retrato, el desenfoque lo hace el programa del móvil, no la lente, y puede fallar en el pelo, en las gafas y en los bordes. En muchos móviles, la lente de 2x o 3x favorece más que la normal, que deforma las caras de cerca. Toca la pantalla sobre sus ojos para enfocarlos."
+      "texto": "En modo retrato, revisa el desenfoque alrededor del pelo y las gafas. Si hay errores, repite en modo normal. Para un primer plano, prueba a alejarte un poco y encuadrar a 2× si tu móvil lo permite. Toca el ojo más cercano para enfocar."
     },
     {
       "tipo": "pruebalo",

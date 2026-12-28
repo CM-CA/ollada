@@ -5,7 +5,7 @@
   "minutos": 6,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -39,7 +39,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Un gran angular mete el edificio entero o una sala pequeña, pero acentúa las verticales inclinadas: con él, inclina la cámara aún menos."
+      "texto": "El gran angular permite incluir más fachada manteniendo la cámara nivelada. Si inclinas la cámara hacia arriba, las verticales convergen. Prueba a retroceder o a buscar un punto de vista más alto."
     },
     {
       "tipo": "subtitulo",
@@ -118,7 +118,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pasa más desapercibido que una cámara. Para acercarte, hazlo tú o usa los botones de zoom, en vez de pellizcar la pantalla. Activa la cuadrícula para comprobar que las líneas están rectas. En muchos móviles, el 0,5x es un gran angular y acentúa las verticales inclinadas: para un edificio, usa el 1x y aléjate. De noche, con el modo noche, quédate quieto: lo que se mueva puede salir borroso."
+      "texto": "Activa la cuadrícula del móvil y alinea una vertical del edificio con ella. Compara 1× y 0,5× desde el mismo lugar, manteniendo el móvil vertical. Revisa las esquinas antes de elegir."
     },
     {
       "tipo": "pruebalo",
