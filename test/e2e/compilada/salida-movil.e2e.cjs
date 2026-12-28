@@ -52,7 +52,7 @@ ejecutar("salida-movil",async({b,base})=>{
   await p.getByText(/Realizada/).waitFor();
   ok(p.url().endsWith("#/hoy") && (await p.innerText(".guardar-plan")).includes(ajustes),"La salida terminada se ve en Planificar");
   await p.click(".marca .diario");
-  await p.click(".fila");
+  await p.click(".registro .fila");
   const ruta=new URL(await p.getAttribute(".agenda .ruta","href"));
   ok(await p.innerText("h1")==="Mirador de prueba" && await p.isVisible(".prevision") &&
     ruta.searchParams.get("destination")==="42.2328123,-8.7226","Renombrar conserva las coordenadas exactas, la ruta y la previsión");

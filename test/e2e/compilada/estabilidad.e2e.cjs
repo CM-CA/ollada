@@ -75,7 +75,7 @@ ejecutar("estabilidad",async({b,base})=>{
   await p.click("dialog[open] [type=submit]");
   await p.waitForSelector(".guardar-plan .notas");
   await p.click(".marca .diario");
-  await p.waitForSelector(".fila");
+  await p.waitForSelector(".registro .fila");
   ok(await p.locator(".registro .fila").count()===1,"Una sola ficha al añadir las notas desde el plan");
   await volver();
   await p.waitForSelector(".guardar-plan .notas");

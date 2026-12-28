@@ -38,7 +38,7 @@
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       {buscando ? txt("Buscando…","Searching…") : txt("Buscar calle","Find street")}
     </button>
-    <small>© OpenStreetMap · {txt("Punto aproximado (10 m)","Approximate spot (10 m)")}</small>
+    <small>© OpenStreetMap · {txt("Punto aproximado","Approximate spot")} <span>(10 m)</span></small>
   {/if}
   {#if aviso}<small role="status">{aviso}</small>{/if}
 </div>
@@ -50,5 +50,6 @@
   input::placeholder {color:var(--suave);opacity:1}
   button {display:flex;align-items:center;gap:6px;min-height:44px;background:none;border:0;padding:0;color:var(--acento);font:650 .96rem var(--cuerpo);cursor:pointer}
   small {font-size:.88rem;color:var(--suave);line-height:1.35}
+  small span {white-space:nowrap}
   small[role=status] {width:100%;color:var(--texto)}
 </style>
