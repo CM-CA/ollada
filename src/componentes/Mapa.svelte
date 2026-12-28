@@ -162,7 +162,20 @@
     {#if !enLuna}{txt("Mi ubicación","My location")}{/if}
   </button>
 {/snippet}
-{#snippet buscador()}
+{#snippet cambiarModo()}
+  {#if l}<button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;vista=null}}>
+    <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 -9 A9 9 0 1 0 9 3 A8 8 0 0 1 2 -9"/></svg>
+    {txt('Luna','Moon')}
+  </button>{/if}
+{/snippet}
+{#if enLuna}
+  <div class="encabezado">
+    {@render cambiarModo()}
+    <button class="subtitulo" onclick={async()=>{lista=false;alternarSelector();await tick();document.getElementById("ciudad")?.focus()}}>
+      {lugar}　·　{fecha(dia).toLocaleDateString(locale,{day:"numeric",month:"short"})}
+    </button>
+  </div>
+{/if}
 <div class="busca">
 <button class="ubicacion" aria-expanded={hoy.selectorAbierto} onclick={()=>{lista=false;alternarSelector()}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{txt('Buscar','Search')}</button>
   {#if !enLuna}{@render gps()}{/if}
@@ -187,24 +200,7 @@
 {#if lista && favoritos.length}
   <div class="fav">{#each favoritos as f}<button aria-pressed={l?.lat===f.lat&&l?.lon===f.lon} onclick={()=>favorito(f)}>★ {nombreVisible(f.nombre)}</button>{/each}</div>
 {/if}
-{/snippet}
-{#if !enLuna}{@render buscador()}{/if}
 {#if l || ubicacion}
-  {#snippet cambiarModo()}
-    {#if l}<button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;vista=null}}>
-      <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 -9 A9 9 0 1 0 9 3 A8 8 0 0 1 2 -9"/></svg>
-      {txt('Luna','Moon')}
-    </button>{/if}
-  {/snippet}
-  {#if enLuna}
-    <div class="encabezado">
-      {@render cambiarModo()}
-      <button class="subtitulo" onclick={async()=>{lista=false;alternarSelector();await tick();document.getElementById("ciudad")?.focus()}}>
-        {lugar}　·　{fecha(dia).toLocaleDateString(locale,{day:"numeric",month:"short"})}
-      </button>
-    </div>
-    {#if hoy.selectorAbierto}{@render buscador()}{/if}
-  {/if}
   <div class="espacio-mapa" class:mapa-lunar={enLuna}>
   <div class="mapa" class:sinMapa bind:clientWidth={ancho} bind:clientHeight={alto}>
 
@@ -294,7 +290,6 @@
         {/if}
       </section>
     {/if}
-    {#if enLuna && !hoy.selectorAbierto}{@render buscador()}{/if}
     <div class="nombre">
       {#if Math.abs(l.lat-42.23094)<.0025 && Math.abs(l.lon+8.72546)<.003}<div class="castro" aria-hidden="true"></div>{/if}
       <h2 aria-live="polite">{lugar}</h2>
@@ -368,7 +363,7 @@
   .horas button[aria-pressed=true]{background:var(--acento);border-radius:8px;color:#0c0920;font-weight:800}
   .horas sup{font-size:.61em;margin-left:2px}
   .ficha .lunar small{margin:28px 4px 14px}
-  .ficha .busca{margin-bottom:14px}
+  .espacio-mapa.mapa-lunar{margin-top:12px}
   @media(min-width:740px) and (min-height:480px){
     .mapa-lunar .mapa{height:clamp(310px,calc(100svh - 215px),610px)}
   }
