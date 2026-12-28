@@ -1,9 +1,8 @@
 // Cada entrada guarda solo los datos que se veían al planificar, sin volver a pedir el GPS ni la previsión.
 import { hoy, itemActual, resultadoActual, lunaActual, hmLugar } from "./hoy.svelte.js";
 import { config } from "./datos.js";
-import { cargar as cargarLugar, coordenadas } from "../nucleo/lugar.js";
+import { cargar as cargarLugar } from "../nucleo/lugar.js";
 import { cargar as cargarPerfil } from "../nucleo/perfil.js";
-import { guardarPlanUnico } from "../proveedores/diario.js";
 import { equipo, txt } from "../nucleo/salida.js";
 import { nombreCamara } from "../nucleo/consejosToma.js";
 import { horaCercana } from "../nucleo/comparacion.js";
@@ -53,27 +52,11 @@ export function nuevaSalida() {
   return salida;
 }
 
-// El aviso se consume una sola vez, al pasar de Planificar al diario.
-let guardada = null;
-export function anunciarGuardado(resultado) {
-  guardada = resultado;
-}
-export function consumirAvisoGuardado() {
-  const pendiente = guardada;
-  guardada = null;
-  return pendiente;
-}
-
 export function planDisponible() {
   return !!(hoy.vistaLista && hoy.prev && !hoy.consultando && itemActual() &&
     ["amanecer", "atardecer", "luna"].includes(hoy.pestana) && resultadoActual());
 }
 
-export async function guardarPlan() {
-  const salida = nuevaSalida();
-  if (!salida.plan) throw new Error("Plan no disponible");
-  salida.lugar = (salida.lugar.trim() || hoy.nombreLugar.trim() || coordenadas(hoy.lat, hoy.lon)).slice(0,120).trim();
-  salida.plan.lugar = salida.lugar;
-  salida.estado = "planificada";
-  return guardarPlanUnico(salida);
+export function soloCoordenadas(nombre) {
+  return /^\s*[+-]?\d+(?:\.\d+)?\s*,\s*[+-]?\d+(?:\.\d+)?\s*$/.test(nombre);
 }

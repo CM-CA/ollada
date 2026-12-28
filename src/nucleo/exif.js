@@ -35,18 +35,38 @@ export function datosDeToma(tags = {}) {
   return datos;
 }
 
+// WebP guarda EXIF en un bloque RIFF. Pasar solo su TIFF al lector local.
+async function exifWebp(foto) {
+  const bytes = new DataView(await foto.arrayBuffer());
+  let pos = 12;
+  while (pos + 8 <= bytes.byteLength) {
+    const tipo = bytes.getUint32(pos);
+    const tam = bytes.getUint32(pos + 4, true);
+    pos += 8;
+    if (pos + tam > bytes.byteLength) return null;
+    if (tipo === 0x45584946) { // EXIF
+      const prefijo = tam >= 6 && bytes.getUint32(pos) === 0x45786966 && bytes.getUint16(pos+4) === 0;
+      return bytes.buffer.slice(pos + (prefijo ? 6 : 0), pos + tam);
+    }
+    pos += tam + (tam % 2);
+  }
+  return null;
+}
+
 export async function leerExif(foto) {
-  if (foto.type !== "image/jpeg") return {};
+  if (!foto?.size) return {};
   try {
-    const { parse } = await import("exifr/dist/lite.esm.mjs");
-    const datos = await parse(foto, {
+    const { parse } = await import("exifr/dist/full.esm.mjs");
+    const origen = foto.type === "image/webp" ? await exifWebp(foto) : foto;
+    if (!origen) return {};
+    const datos = await parse(origen, {
       gps: false, reviveValues: false, translateValues: false,
       ifd0: {pick:["Make","Model"]},
       exif: {pick:["LensModel","FocalLength","FNumber","ExposureTime","ISO","DateTimeOriginal"]}
     });
     return datosDeToma(datos);
   } catch {
-    // Un JPEG sin etiquetas legibles sigue siendo una foto válida.
+    // Una foto sin etiquetas legibles sigue siendo válida.
     return {};
   }
 }

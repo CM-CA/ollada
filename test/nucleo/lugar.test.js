@@ -161,3 +161,10 @@ prueba("el mismo nombre breve en el mapa y en el plan, incluidos alias con comas
   assert.equal(L.nombreVisible("O Castro, muralla, oeste"), "O Castro, muralla, oeste");
   assert.equal(L.nombreVisible("42.23, -8.72"), "42.23, -8.72");
 });
+
+prueba("el nombre de la calle no incluye el portal ni se inventa una vía", () => {
+  assert.equal(Nominatim.calleDesdeRespuesta({address:{road:"Rúa de Venezuela",house_number:"23",city:"Vigo"}}),"Rúa de Venezuela, Vigo");
+  assert.equal(Nominatim.calleDesdeRespuesta({address:{road:[],city:"Vigo"}}),null);
+  assert.equal(Nominatim.calleDesdeRespuesta({address:{pedestrian:"Praza",town:"Praza"}}),"Praza");
+  assert.equal(Nominatim.calleDesdeRespuesta(null),null);
+});

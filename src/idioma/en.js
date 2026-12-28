@@ -179,7 +179,7 @@ export default {
   "aviso.priv3": "Your location (GPS) is read only with your browser’s permission. If you choose it as your photo spot, it is used to request the forecast and place name. On the map, “My location” shows your position without recording a route or changing the selected spot. Tracking pauses when you hide the app and stops when you leave the map.",
   "aviso.priv4": "To work, the app queries these services, which see your IP address like any website you visit:",
   "aviso.privOpenMeteo": "Open-Meteo (forecast, sea level and city search): receives the coordinates of the place and the text you type when you search for a city.",
-  "aviso.privOsm": "OpenStreetMap (name and map): receives the visible map area and, for name lookup, coordinates rounded to about 100 m and the app's language.",
+  "aviso.privOsm": "OpenStreetMap (name and map): receives the visible map area and, for city lookup, coordinates rounded to about 100 m and the app's language. Only tapping “Find street” sends the spot rounded to about 10 m.",
   "aviso.privGithub": "GitHub Pages, where the app is published, may log technical visits (such as the IP address) under its own policy.",
   "aviso.privCondiciones": "Terms and privacy",
   "aviso.dentroTitulo": "What is inside",
