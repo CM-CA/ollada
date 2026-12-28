@@ -29,7 +29,9 @@ ejecutar("diario", async ({ b, base }) => {
   ok(await p.inputValue("[name=fecha]") === "2026-11-19", "Conserva el día de la previsión");
   ok((await p.inputValue("[name=equipo]")).includes("Canon"), "Recupera el equipo");
   ok(await p.inputValue("[name=ajustes]") === "", "Las sugerencias no se dan por utilizadas");
+  await p.click("details.toma:last-of-type summary");
   const plan = await p.innerText("dialog .prevision");
+  await p.click("details.toma:first-of-type summary");
   ok(plan.includes("Nubes") && plan.includes("18:"), "Incluye tiempo y hora del evento");
   await ctx.setOffline(true);
   await p.fill("[name=objetivo]", "Mi objetivo");
@@ -85,6 +87,7 @@ ejecutar("diario", async ({ b, base }) => {
   await p.click("dialog .atras");
   ok(await p.isVisible(".registro canvas"), "Cancelar conserva la foto original");
   await p.click("header .editar");
+  await p.click("dialog .resumen");
   await p.fill("[name=fecha]", "2026-11-20");
   ok(await p.isVisible("dialog[open] [role=status]") && !await p.isVisible("dialog .prevision"), "Otro día desvincula la previsión");
   await p.fill("[name=fecha]", "2026-11-19");
@@ -124,6 +127,9 @@ ejecutar("diario", async ({ b, base }) => {
   await planificar.goto(base + "#/hoy");
   await planificar.waitForSelector(".veredicto");
   await planificar.getByTestId("guardar-plan-diario").click();
+  await planificar.waitForSelector(".guardar-plan .completar");
+  ok(planificar.url().endsWith("#/hoy") && await planificar.isVisible(".guardar-plan .agenda .ruta"), "Guarda y ofrece la ruta sin salir de Planificar");
+  await planificar.click(".marca .diario");
   await planificar.waitForSelector(".registro .fila");
   ok((await planificar.innerText(".fila")).includes("Planificada"), "Guarda la previsión desde Planificar sin necesitar foto");
   await planificar.click(".fila");

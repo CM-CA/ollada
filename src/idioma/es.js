@@ -180,7 +180,7 @@ export default {
   "aviso.priv3": "Tu ubicación (GPS) solo se lee si le das permiso al navegador. Si la eliges como punto fotográfico, se usa para consultar la previsión y el nombre del lugar. En el mapa, «Mi ubicación» muestra tu posición sin guardar el recorrido ni cambiar el punto elegido. El seguimiento se pausa al ocultar la app y termina al salir del mapa.",
   "aviso.priv4": "Para funcionar, la app consulta estos servicios, que ven tu dirección IP como cualquier web que visitas:",
   "aviso.privOpenMeteo": "Open-Meteo (previsión, nivel del mar y búsqueda de ciudades): recibe las coordenadas del lugar y el texto que escribes al buscar una ciudad.",
-  "aviso.privOsm": "OpenStreetMap (nombre del lugar y mapa): recibe el área visible del mapa y, para buscar el nombre, coordenadas redondeadas a unos 100 m y el idioma de la app.",
+  "aviso.privOsm": "OpenStreetMap (nombre del lugar y mapa): recibe el área visible del mapa y, para buscar la ciudad, coordenadas redondeadas a unos 100 m y el idioma de la app. Solo al pulsar «Buscar calle» se envía el punto redondeado a unos 10 m.",
   "aviso.privGithub": "GitHub Pages, donde se publica la app, puede registrar visitas técnicas (como la dirección IP) según su propia política.",
   "aviso.privCondiciones": "Condiciones y privacidad",
   "aviso.dentroTitulo": "Lo que lleva dentro",

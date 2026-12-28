@@ -17,3 +17,8 @@ test("no inventa una fecha o exposición cuando faltan datos", async () => {
   expect(await leerExif(new Blob(["sin etiquetas"], {type:"image/jpeg"}))).toEqual({});
   expect(await leerExif(new Blob([], {type:"image/png"}))).toEqual({});
 });
+
+test("una toma de móvil indica solo los datos disponibles, sin inferir el objetivo", () => {
+  expect(datosDeToma({Make:"Xiaomi",Model:"Redmi",FocalLength:6.25,FNumber:1.75,ISO:80}))
+    .toEqual({equipo:"Xiaomi Redmi",ajustes:"6.25 mm · f/1.75 · ISO 80"});
+});

@@ -4,7 +4,7 @@
 </script>
 
 <script>
-  import { onMount, onDestroy, untrack } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
   import { hoy, arrancar, elegirPestana, elegirDia } from "../estado/hoy.svelte.js";
   import Cabecera from "../componentes/Cabecera.svelte";
@@ -22,27 +22,8 @@
 
   import {resolverPlan} from "../nucleo/planMapa.js";
   import {txt} from "../nucleo/salida.js";
-  import { planDisponible, guardarPlan, anunciarGuardado } from "../estado/diario.js";
-
-  let presente = true;
-  onDestroy(() => { presente = false; });
-  let guardando = $state(false);
-  let errorPlan = $state("");
-  let disponible = $derived(planDisponible());
-  async function guardarEnDiario() {
-    if (guardando || !disponible) return;
-    guardando = true;
-    errorPlan = "";
-    try {
-      const resultado = await guardarPlan();
-      if (!presente) return;
-      anunciarGuardado(resultado);
-      location.hash = "#/diario";
-    } catch {
-      errorPlan = txt("No se pudo guardar la salida. Revisa el almacenamiento y vuelve a intentarlo.", "Could not save the outing. Check storage and try again.");
-    } finally { guardando = false; }
-  }
-
+  import { planDisponible } from "../estado/diario.js";
+  import SalidaPlan from "../componentes/SalidaPlan.svelte";
   let aviso=$state(null);
   $effect(()=>{
     const destino=resolverPlan(hoy.planMapa,hoy.listas,hoy.pestana);
@@ -78,20 +59,18 @@
     <Panel />
     {#if hoy.pestana==="luna"}<Dias />{/if}
 
+    {#if hoy.lugar}
+      {#if planDisponible()}
+        {#key hoy.pintado}
+          <SalidaPlan/>
+        {/key}
+      {:else}
+        <p role="status">{txt("Selecciona un lugar, una fecha y una escena con previsión.","Select a place, date and scene with a forecast.")}</p>
+      {/if}
+    {/if}
     {#if hoy.prev}
       <Reglas />
       {#if !hoy.sinConexion && !hoy.consultando}<p class="fuente">{hoy.estado} · <a href="https://open-meteo.com/">Open-Meteo</a></p>{/if}
-    {/if}
-    {#if hoy.lugar}
-      <section class="guardar-plan">
-        <button type="button" class="principal" data-testid="guardar-plan-diario"
-                disabled={guardando || !disponible} onclick={guardarEnDiario}>
-          {guardando ? txt("Guardando…","Saving…") : txt("Guardar salida en el diario","Save outing to journal")}
-        </button>
-        {#if errorPlan || !disponible}
-          <p role="status">{errorPlan || txt("Selecciona un lugar, una fecha y una escena con previsión.","Select a place, date and scene with a forecast.")}</p>
-        {/if}
-      </section>
     {/if}
   {/if}
   <details class="informacion">
@@ -101,10 +80,3 @@
     <PildoraAviso />
   </details>
 </div>
-
-<style>
-  .guardar-plan {margin:18px 0;padding:16px;border:1px solid var(--borde);border-radius:14px;background:var(--tarjeta)}
-  .guardar-plan button {width:100%;min-height:48px;font:inherit;font-weight:700;cursor:pointer}
-  .guardar-plan button:disabled {opacity:.6;cursor:not-allowed}
-  .guardar-plan p {margin:8px 0 0;color:var(--texto);font-size:.9rem}
-</style>
