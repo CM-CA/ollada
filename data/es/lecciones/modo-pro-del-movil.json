@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "movil",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "En el modo Pro eliges tú el tiempo, el ISO, el enfoque y el color. La apertura suele ser fija, así que la luz la reparten el tiempo y el ISO."
+      "texto": "La apertura del móvil suele ser fija. Si el modo Pro te permite elegir el tiempo y el ISO, usa el tiempo para controlar la luz que recoges y el ISO para ajustar la claridad."
     },
     {
       "tipo": "subtitulo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Se llama Pro o Manual y está entre los modos de la cámara. Tocas un mando y lo ajustas con una barra:"
+      "texto": "Busca Pro o Manual entre los modos de cámara. Los mandos disponibles dependen del móvil y de la lente elegida."
     },
     {
       "tipo": "lista",
@@ -36,7 +36,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Con la apertura fija, la luz se reparte entre el tiempo y el ISO: si alargas el tiempo al doble, puedes bajar el ISO a la mitad y la foto sale igual de clara, con menos grano. Y por eso, de día, un tiempo largo quema la foto."
+      "texto": "Prueba 1 s e ISO 200 y luego 2 s e ISO 100 con la misma luz y apertura. La segunda toma capta el doble de luz y conserva un brillo parecido. El movimiento deja una estela más larga. Haz la prueba al anochecer para evitar quemar las luces."
     },
     {
       "tipo": "subtitulo",

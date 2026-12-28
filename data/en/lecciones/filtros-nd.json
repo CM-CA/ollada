@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-23",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "idea",
@@ -37,11 +37,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Open Tools → ND filters. Set Unfiltered time to 1/125 s. Try ND8, then ND1000 ×1000. You’ll go from about 1/16 s to 8 s. Which would you choose for a misty sea?"
+      "texto": "In Tools → ND filters, set “Unfiltered time” to 1/125 s. ND8 gives 0.064 s, about 1/16 s. “ND1000 · ×1000” gives 8 s. If the manufacturer specifies 10 stops, choose ND1024 for 8.192 s. Use the factor that matches your filter."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Set up a tripod by the shore. Without the filter, compose, focus and set your exposure in manual mode with fixed ISO. Note the shutter speed and take a photo. Lock focus, fit the ND and set the calculated time. Use a 2 s self-timer and compare the water and rocks in both shots."
+      "texto": "Steady the camera, focus and take an unfiltered shot in M with a fixed ISO. Lock focus and fit the filter without shifting the camera. Change only the shutter speed and compare the water and rocks. On a phone without a filter, use the calculator to find which strength takes 1/125 s close to half a second."
     }
   ]
 }

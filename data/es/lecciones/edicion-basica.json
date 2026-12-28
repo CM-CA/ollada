@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,7 +56,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Snapseed es una app de edición de Google, gratuita, para Android y iPhone. Abre JPG y RAW, y su edición no es destructiva: guarda los pasos y puedes volver a cambiarlos. Los nombres de las herramientas y de los menús cambian según el móvil y la versión: si no encuentras una, búscala por lo que hace."
+      "texto": "Para este ejemplo puedes usar Snapseed u otro editor. Prueba primero con una copia JPEG. La compatibilidad con RAW depende del formato y del dispositivo. Si tu archivo no se abre, revela el original en un editor compatible y exporta una copia."
     },
     {
       "tipo": "parrafo",

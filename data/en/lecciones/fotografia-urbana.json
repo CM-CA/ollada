@@ -5,7 +5,7 @@
   "minutos": 6,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -39,7 +39,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "A wide angle fits the whole building or a small room, but it exaggerates tilted verticals: with it, tilt the camera even less."
+      "texto": "A wide-angle lens can fit more of the building in the frame with the camera level. Tilting upwards makes verticals converge. Try moving back or finding a higher viewpoint."
     },
     {
       "tipo": "subtitulo",
@@ -118,7 +118,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "It goes more unnoticed than a camera. To get closer, move yourself or use the zoom buttons, instead of pinching the screen. Turn on the grid to check that the lines are straight. On many phones, 0.5x is a wide angle and exaggerates tilted verticals: for a building, use 1x and step back. At night, with night mode, stay still: anything that moves can come out blurred."
+      "texto": "Turn on the phone grid and line up a vertical edge of the building with it. Compare 1× and 0.5× from the same spot, keeping the phone upright. Check the corners before choosing."
     },
     {
       "tipo": "pruebalo",

@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -77,7 +77,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Its strength is measured in [[paso-de-luz|stops]]: each stop halves the light, so it doubles the time. With a 6-stop filter, 1/8 s becomes 8 s. The more light, the stronger the filter: 3 to 6 stops in the soft light of dawn or dusk, and 10 or more in full sun. If it still comes out too bright, close the aperture more or use a stronger filter."
+      "texto": "In Tools → ND filters, check how 1/8 s becomes 8 s with ND64. That is six [[paso-de-luz|stops]] with aperture and ISO fixed. If you can already expose for several seconds without a filter, try that first. The ND filters lesson compares different strengths."
     },
     {
       "tipo": "subtitulo",
@@ -101,7 +101,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "One night, rest the camera on a wall or a tripod facing a street with cars and use the timer. Take a test with a high ISO and a short shutter speed, then the final photo with a low ISO and several seconds. Compare them: in the final one, the cars leave trails."
+      "texto": "From a safe spot, steady your camera and frame a lit street. In M, try 1/4 s at ISO 1600 and 4 s at ISO 100 at the same aperture. Compare light trails and buildings. If your phone only offers night mode, see which parts of the scene stay sharp."
     }
   ]
 }

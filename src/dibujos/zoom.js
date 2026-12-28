@@ -1,5 +1,5 @@
-// Dos formas de hacer zoom: los botones (0,5x, 1x, 3x), que en muchos móviles cambian de lente, y los dedos, que recortan una parte de la foto
-// y la amplían (zoom digital). Los números de los botones son un ejemplo, no los de ningún móvil en concreto.
+// Los botones ofrecen aumentos predefinidos y el gesto permite ajustarlos entre pasos.
+// El móvil puede cambiar de cámara o recortar la imagen con ambas formas de control.
 import { envolver, raya, texto, SUAVE, TINTA } from "./util.js";
 
 const panel = (x0, titulo, icono, lineas) => `${texto(x0 + 85, 26, 800, 19, TINTA, titulo, "middle")}

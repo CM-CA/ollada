@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17-2",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -52,7 +52,7 @@
         "A still subject: a tripod and the [[disparador|timer]], or a remote release, so you don't touch the camera.",
         "An insect or a flower in a breeze: a fast shutter speed and the camera held firmly. Up close, even a breeze shows a lot.",
         "Soft light, like on an overcast day. Early in the morning, insects tend to be calmer.",
-        "If the lens won't focus, you're closer than its minimum focusing distance: back off a little."
+        "If the lens struggles to focus, back up until the subject is sharp. Minimum focusing distance is measured from the sensor plane to the subject. The gap between the front of the lens and the subject is shorter."
       ]
     },
     {

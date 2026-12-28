@@ -2,10 +2,10 @@
   "id": "atardecer-y-amanecer",
   "titulo": "Sunset and sunrise",
   "resumen": "When to arrive, how to keep the sky from coming out white and what to put in front so the photo tells something.",
-  "minutos": 4,
+  "minutos": 3,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The Today screen gives you the time of sunset. Arrive 20 or 30 minutes earlier, to find your spot and get the camera ready calmly. And don't leave when the sun disappears: the sky often keeps changing color for a few minutes after. Sunrise works the other way around: the color comes before the sun rises."
+      "texto": "In Plan, choose a place, date and Sunrise or Sunset. Check the light timeline and the sunrise or sunset time. Arrive 20 to 30 minutes early. Colour can appear before sunrise or linger after sunset."
     },
     {
       "tipo": "subtitulo",
@@ -30,14 +30,14 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "In automatic, the camera measures the light of the whole scene, and the dark ground makes it brighten the photo: the sky comes out white and loses its color. To avoid it, lower the exposure with [[compensacion|exposure compensation]], the button or dial with +/-:"
+      "texto": "If the camera lifts dark foreground shadows and washes out the sky, try [[compensacion|exposure compensation]] in a mode that supports it, such as Av/A."
     },
     {
       "tipo": "lista",
       "items": [
-        "Start at -1.",
-        "If the sun's disk still comes out big and white, go down to -2.",
-        "The sun itself always comes out white: what has to keep its color is the sky around it."
+        "Take a first shot at 0 EV.",
+        "Try another at −1 EV with the same framing.",
+        "Compare the brightest clouds and the shadows. Keep the shot that shows the detail you wanted."
       ]
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "An empty sky is boring. With the sky well exposed, whatever is on the ground, like a tree, a boat or a person, comes out as a silhouette, and it usually looks great. Keep the horizon in the bottom third so the sky fills more of the photo. The compass in Today tells you where the sun sets."
+      "texto": "In Plan, read the Sun’s direction below the conditions. Degrees run clockwise from north. For example, 270° means west. Look for a silhouette and try placing the horizon in the lower third. The compass in Map → Moon tracks the Moon."
     },
     {
       "tipo": "parrafo",
@@ -59,21 +59,21 @@
     {
       "tipo": "lista",
       "items": [
-        "With a wide angle, or with a phone without zoom, the sun is a small dot: look for a foreground, like some rocks, a railing or a person.",
-        "With a telephoto, the sun comes out big and moves quickly across the frame: look for details, like a boat, a bird or layers of hills, and reframe every few minutes."
+        "With a wide-angle lens or your phone at 1×, include rocks or a railing in the foreground.",
+        "With a telephoto lens, isolate a boat or layers of hills against the coloured sky after sunset."
       ]
     },
     {
       "tipo": "parrafo",
-      "texto": "Never look at the sun through the viewfinder, and even less with a telephoto."
+      "texto": "Never look at the Sun through an optical viewfinder. For this exercise, keep the disc out of frame or wait until it sets. A regular photographic ND filter is unsuitable for solar viewing."
     },
     {
       "tipo": "subtitulo",
-      "texto": "The settings, in the Today recipe"
+      "texto": "Settings in Plan"
     },
     {
       "tipo": "parrafo",
-      "texto": "If you already use Av, Tv or manual mode, the Today recipe gives you the settings for your level and your lens; in manual, also the shutter speed for each stage of the light. When the sun sets, the light drops quickly: rest the camera on something steady. And if you want to keep going, the blue hour starts right away."
+      "texto": "With your gear set up, open “See recipe” in Plan. If you saved a lens focal length, try “Landscape” and “Detail”. Choose “Handheld” or “Tripod” to match your setup. The values are starting points. Check a test shot whenever the light changes."
     },
     {
       "tipo": "subtitulo",
@@ -81,11 +81,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Tap the sky next to the sun, not the sun, and lower the brightness until the colors don't wash out. To get closer to the sun, use the zoom buttons, not your fingers. After sunset, the phone will switch to night mode: keep it resting on something and don't move it."
+      "texto": "Tap a bright cloud and lower exposure until its colour returns. If your phone offers night mode during blue hour, steady it and wait until the capture finishes."
     },
     {
       "tipo": "pruebalo",
-      "texto": "Tomorrow, go out 20 minutes before sunset. With the same framing, take a photo with compensation at 0 and another at -1 (with a phone, one tapping the ground and another tapping the sky next to the sun). Compare them."
+      "texto": "After sunset, frame a boat or tree against the sky. Meter once on the clouds and once on the foreground. On a phone, tap each area before shooting. Which photo shows the clearest silhouette?"
     }
   ]
 }

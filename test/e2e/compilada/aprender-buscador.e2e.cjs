@@ -106,7 +106,7 @@ ejecutar("aprender-buscador", async ({ b, base }) => {
     await buscar(p, "iso");
     ok(await p.locator(RUTA).count() === 0, "al buscar, la ruta desaparece");
     const t = await p.locator("[data-testid=resultados-glosario]").innerText();
-    ok(/ISO/.test(t) && /sensibilidad a la luz/.test(t), "sale el término ISO con su definición: «" + t.replace(/\s+/g, " ").slice(0, 70) + "…»");
+    ok(/ISO/.test(t) && /sin captar más luz/.test(t), "sale el término ISO con su definición: «" + t.replace(/\s+/g, " ").slice(0, 70) + "…»");
     const r = await filas(p, RESULTADOS);
     ok(r.length > 5 && r.every((f) => /^Idea clave: .{10,}/.test(f.r)), r.length + " lecciones, cada una con su idea clave (" + (r[0] && r[0].r.slice(0, 60)) + "…)");
     ok(!r.some((f) => /\[\[|\]\]/.test(f.r)), "la idea clave sin marcas de términos");

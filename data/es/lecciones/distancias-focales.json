@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -50,7 +50,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Los números de arriba son de formato completo, el sensor grande. Con un sensor más pequeño, el mismo objetivo abarca menos: un 50 mm se ve como un 75 u 80 mm. Es el factor de recorte; fíjate en el «equivalente en formato completo»."
+      "texto": "Los ejemplos anteriores usan formato completo. En APS-C, multiplica la focal por el factor de recorte. Un 50 mm encuadra como un 75 mm con factor 1,5× o como un 80 mm con factor 1,6× en formato completo. Introduce la focal real de 50 mm en las herramientas de Ollada."
     },
     {
       "tipo": "subtitulo",
@@ -75,7 +75,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Con película, el [[filtro-uv|filtro UV]] servía para filtrar la luz ultravioleta; en una cámara digital ya no hace falta. Hoy es sobre todo una protección del cristal contra arañazos, polvo, arena y salpicaduras; contra un golpe fuerte sirve poco."
+      "texto": "Con película, el [[filtro-uv|filtro UV]] absorbía luz ultravioleta. En fotografía digital se usa sobre todo para proteger el cristal del polvo, la arena y las salpicaduras. Su protección frente a golpes fuertes es limitada."
     },
     {
       "tipo": "parrafo",
@@ -87,7 +87,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En muchos móviles, los números 0,5x, 1x, 2x o 3x son lentes con distancias focales distintas: el 0,5x es un gran angular y el 2x o el 3x, un tele corto. Cuáles tienes cambia de un modelo a otro: más en «El móvil: tocar, luz baja y zoom»."
+      "texto": "Los botones del móvil indican encuadres. El 1× suele usar la cámara principal y el 0,5× abarca más escena. El 2× puede usar un teleobjetivo o recortar la imagen del sensor principal. Compara el detalle con buena luz."
     },
     {
       "tipo": "pruebalo",

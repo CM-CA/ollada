@@ -1,11 +1,11 @@
 {
   "id": "toca-para-enfocar-y-exponer",
   "titulo": "The phone: tap, low light and zoom",
-  "resumen": "Where to tap and how much brightness, what to do in low light and how to get closer without losing quality.",
+  "resumen": "Tap to focus and adjust exposure, try night mode and compare detail at different zoom levels.",
   "minutos": 5,
   "para": "movil",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Tap what you want to see well and adjust the brightness. In low light, don't move the phone. And to get closer, use the zoom buttons."
+      "texto": "Tap the subject and adjust exposure in the preview. In low light, steady the phone. When zooming in, compare how much detail each setting preserves."
     },
     {
       "tipo": "subtitulo",
@@ -37,7 +37,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "After you tap, a brightness control appears. On iPhone and Pixel it is a sun icon next to the point you tapped: drag it up to brighten and down to darken. On other phones it is a similar control; if you don't see it, look for it in the camera settings. This is called [[compensacion|exposure compensation]]."
+      "texto": "After tapping the subject, look for the exposure control, often a sun icon or a slider. Move towards minus to darken or plus to brighten. This is [[compensacion|exposure compensation]]. Screen brightness only changes how you see the photo."
     },
     {
       "tipo": "parrafo",
@@ -71,27 +71,27 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "Zoom: buttons, not fingers"
+      "texto": "What happens when you zoom"
     },
     {
       "tipo": "dibujo",
       "id": "zoom",
-      "alt": "Two ways of zooming on a phone. The 0.5x, 1x and 3x buttons usually switch lenses. With your fingers, the phone crops part of the photo and enlarges it."
+      "alt": "Two ways to zoom. The 0.5×, 1× and 3× buttons offer preset views. Pinching lets you adjust magnification between them."
     },
     {
       "tipo": "parrafo",
-      "texto": "The numbers 0.5x, 1x, 2x or 3x in the camera are zoom buttons. On many phones each one switches lens: 0.5x is a wide angle and takes in more, 1x is the main lens, and 2x or 3x get closer with another lens. Which ones you have depends on your phone."
+      "texto": "1× is usually the main camera. 0.5× includes more of the scene. When you zoom in, the phone may switch cameras, crop the image or combine the two. It depends on the model and the light."
     },
     {
       "tipo": "parrafo",
-      "texto": "If you pinch the screen, or go past the last button, the phone uses [[zoom-digital|digital zoom]]: it crops part of the photo and enlarges it. It doesn't add detail, so the photo loses quality, although some phones hide it."
+      "texto": "Both buttons and pinching let you choose the magnification. When [[zoom-digital|digital zoom]] kicks in, you may lose fine detail, especially in dim light."
     },
     {
       "tipo": "lista",
       "items": [
-        "To get closer, tap the buttons: they use another lens.",
-        "If you are already on the last button and it isn't enough, get closer yourself, or take the photo without zoom and crop it later: it is the same, but with more control.",
-        "To fit more in, like a landscape or a street, try 0.5x if your phone has it."
+        "In good light, photograph a sign at 1× and 2× from the same spot.",
+        "Zoom in until the letters are the same size in both photos. Which one separates them better?",
+        "Repeat in low light. Would it help to move closer if you can?"
       ]
     },
     {

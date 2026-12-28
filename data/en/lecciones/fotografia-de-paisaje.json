@@ -1,11 +1,11 @@
 {
   "id": "fotografia-de-paisaje",
   "titulo": "Landscape and travel",
-  "resumen": "Three layers, the horizon on a third and everything sharp for a good landscape; and getting up early, another point of view and respect when you travel.",
-  "minutos": 4,
+  "resumen": "Choose a time, separate the layers and check sharpness from foreground to horizon.",
+  "minutos": 3,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "A landscape needs depth: something close, the horizon on a third and everything sharp. When you travel, get up early: there is better light and fewer people."
+      "texto": "To give a landscape depth, choose what to emphasise near and far. Side light helps separate the layers."
     },
     {
       "tipo": "subtitulo",
@@ -30,7 +30,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Put the horizon on the top or the bottom line of the grid, not in the middle. With a beautiful sky, keep it low and the sky will fill more of the photo; with a beautiful foreground, keep it high. The grid also helps you keep the horizon straight."
+      "texto": "Try the horizon in the lower third to emphasise the sky or the upper third to emphasise the ground. For a symmetrical reflection, try the centre too. Use the grid to keep the horizon level."
     },
     {
       "tipo": "subtitulo",
@@ -38,7 +38,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "In a landscape you want everything sharp, from the nearest to the farthest. If your camera has a landscape mode (a mountains icon), use it: it is made for that. If you already use Av, close the [[apertura|aperture]] to f/11 (more in “Modes: aperture, shutter speed and ISO”). With the aperture closed, less light comes in and the photo takes longer: rest the camera on something steady so it doesn't come out blurred."
+      "texto": "If you’re starting out, try your camera’s landscape mode. In Av/A, try an [[apertura|aperture]] of f/8. Zoom in to check the foreground and horizon. Compare with f/11. Steady the camera as exposures get longer. The hyperfocal lesson shows you where to focus."
     },
     {
       "tipo": "subtitulo",
@@ -46,7 +46,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Avoid the strong midday sun: it gives hard shadows and a lot of contrast. At the start and end of the day the light is softer and the sky has color: it is the [[hora-dorada|golden hour]], which Today marks for you in Sunrise and Sunset."
+      "texto": "In Plan → Sunrise, check when [[hora-dorada|golden hour]] ends. In Sunset, check when it starts. Compared with overhead midday light, low side light can help separate the layers. Use the Sun’s direction to choose a viewpoint."
     },
     {
       "tipo": "dibujo",
@@ -80,7 +80,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Pick a landscape with something close. Take a photo with the horizon in the middle and another with the horizon on a third and that something in the foreground. Compare which one has more depth."
+      "texto": "Find a view with a nearby rock and a distant background. Keep the horizon in the same part of the frame and take one shot at eye level and one near the ground. Which separates the layers better?"
     }
   ]
 }

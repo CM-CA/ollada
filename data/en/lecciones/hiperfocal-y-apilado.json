@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "camara",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "If you focus at infinity, you waste sharp zone. Focus a little closer, at the hyperfocal distance, and everything from half that distance to the horizon will be sharp."
+      "texto": "Focusing at the hyperfocal distance gives acceptable sharpness from about half that distance to the horizon. Check the image at the size you plan to view it."
     },
     {
       "tipo": "subtitulo",
@@ -22,11 +22,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "In front of and behind the point you focus on there's a zone that also comes out sharp: the depth of field. If you focus at infinity, that zone starts at a specific distance, the hyperfocal distance, and anything closer to you comes out blurry. If you focus right at the hyperfocal distance, the sharp zone runs from half that distance to the horizon."
+      "texto": "Depth of field is the area that looks acceptably sharp in front of and behind the focus point. At infinity focus, its near limit lies roughly at the hyperfocal distance. A longer focal length or wider aperture moves that distance farther away."
     },
     {
       "tipo": "parrafo",
-      "texto": "An example with the kit lens of an APS-C camera: at 18 mm and f/8, the hyperfocal distance is about 2 m. Focusing at infinity, it's sharp from 2 m; focusing at 2 m, from 1 m. With more zoom or a wider [[apertura|aperture]], the hyperfocal distance moves farther away."
+      "texto": "The drawing rounds the distances. In Tools → Hyperfocal, choose APS-C 1.6×, 18 mm and an [[apertura|aperture]] of f/8. Ollada estimates a hyperfocal distance of 2.18 m and a near limit of 1.09 m. For APS-C 1.5× the values are 2.04 m and 1.02 m."
     },
     {
       "tipo": "subtitulo",
@@ -35,15 +35,15 @@
     {
       "tipo": "lista",
       "items": [
-        "Put the camera in [[modo-av|Av]] at f/8. Stopping down further widens the sharp zone, but from f/11 on APS-C, or f/16 on full frame, the whole photo starts to lose sharpness: that's diffraction.",
-        "Look up your hyperfocal distance in a depth of field calculator; there are free apps.",
+        "Try [[modo-av|Av/A]] at f/8. Stopping down increases depth of field, but diffraction can reduce fine detail. Compare the same scene at f/8 and f/11.",
+        "Tap “Calculate hyperfocal distance” at the end of this lesson. Enter your sensor, the actual lens focal length and the aperture you plan to use.",
         "Autofocus on something at that distance and switch to [[enfoque-manual|manual focus]], so it doesn't change when you shoot.",
         "Shoot without touching the ring and zoom into the photo to check the closest thing and the horizon."
       ]
     },
     {
       "tipo": "parrafo",
-      "texto": "Without a calculator, focus at twice the distance of the closest thing: if a rock is 1 m away, focus at 2 m. If the horizon comes out soft, stop down a little."
+      "texto": "Without a calculator, try focusing at twice the distance to the nearest important object. This is an estimate. If the background is still soft, stop down a little and check both ends of the scene."
     },
     {
       "tipo": "subtitulo",
@@ -95,7 +95,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Find a landscape with something about a meter away, like a rock or a flower. With the camera at 18 mm and f/8, take one photo focused at infinity and another focused at 2 m. Zoom in on them: in which one is the foreground sharp? And the horizon?"
+      "texto": "For the 18 mm, f/8 example on APS-C 1.6×, find an object 1.3 m away and a distant horizon. Take one photo focused at infinity and one focused about 2.2 m away. Zoom in and compare near and far detail."
     }
   ]
 }

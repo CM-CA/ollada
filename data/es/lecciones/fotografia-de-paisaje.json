@@ -1,11 +1,11 @@
 {
   "id": "fotografia-de-paisaje",
   "titulo": "Paisaje y viajes",
-  "resumen": "Tres planos, el horizonte en un tercio y todo nítido para un buen paisaje; y madrugar, otro punto de vista y respeto cuando viajas.",
-  "minutos": 4,
+  "resumen": "Elige la hora, separa los planos y comprueba la nitidez desde el primer plano hasta el horizonte.",
+  "minutos": 3,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Un paisaje pide profundidad: algo cerca, el horizonte en un tercio y todo nítido. De viaje, madruga: hay mejor luz y menos gente."
+      "texto": "Para dar profundidad a un paisaje, elige qué quieres destacar cerca y lejos. La luz lateral ayuda a separar los planos."
     },
     {
       "tipo": "subtitulo",
@@ -30,7 +30,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Pon el horizonte sobre la línea de arriba o la de abajo de la cuadrícula, no en el medio. Con un cielo bonito, déjalo abajo y el cielo ocupará más foto; con un primer plano bonito, déjalo arriba. La cuadrícula también te ayuda a que el horizonte salga recto."
+      "texto": "Prueba el horizonte en el tercio inferior si te interesa el cielo o en el superior si te interesa el suelo. Si hay un reflejo simétrico, prueba también el centro. Usa la cuadrícula para nivelar la foto."
     },
     {
       "tipo": "subtitulo",
@@ -38,7 +38,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "En un paisaje se quiere nítido de lo más cercano a lo más lejano. Si tu cámara tiene modo paisaje (un icono de montañas), úsalo: está pensado para eso. Si ya usas Av, cierra la [[apertura|apertura]] a f/11 (más en «Modos: apertura, tiempo e ISO»). Con la apertura cerrada entra menos luz y la foto tarda más en hacerse: apoya la cámara en algo firme para que no salga movida."
+      "texto": "Si empiezas, prueba el modo paisaje de tu cámara. En Av/A, elige una [[apertura|apertura]] de f/8. Revisa el primer plano y el horizonte al ampliar. Compara con f/11. Usa un apoyo si el tiempo se alarga. En «Hiperfocal y apilado de enfoque» verás dónde enfocar."
     },
     {
       "tipo": "subtitulo",
@@ -46,7 +46,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Evita el sol fuerte del mediodía: da sombras duras y mucho contraste. Al principio y al final del día la luz es más suave y el cielo tiene color: es la [[hora-dorada|hora dorada]], que Hoy te marca en Amanecer y en Atardecer."
+      "texto": "En Planificar → Amanecer, mira a qué hora termina la [[hora-dorada|hora dorada]]. En Atardecer, mira cuándo empieza. Frente a la luz alta del mediodía, una luz lateral y baja puede ayudarte a separar los planos. Elige el punto de vista según la dirección del Sol."
     },
     {
       "tipo": "dibujo",
@@ -80,7 +80,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Elige un paisaje con algo cerca. Haz una foto con el horizonte en el medio y otra con el horizonte en un tercio y ese algo en primer plano. Compara cuál tiene más profundidad."
+      "texto": "Busca una vista con una roca cercana y un fondo lejano. Mantén el horizonte en el mismo sitio y haz una toma a la altura de los ojos y otra junto al suelo. ¿En cuál se separan mejor los planos?"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "minutos": 6,
   "para": "camara",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -93,7 +93,7 @@
     {
       "tipo": "lista",
       "items": [
-        "A black band on one side: the shutter speed is past the limit. Set it to 1/200 s or slower.",
+        "A dark band can mean you exceeded the flash sync speed. Try 1/125 s or a slower speed if your camera requires it.",
         "It doesn't fire: the transmitter and the flash have to be on the same channel and, if it works by light, the flash's sensor has to see the camera.",
         "It fires, but the photo comes out without its light: it went off early, with the camera's test flash. Put it in the mode that ignores it (S2 on many), or the camera's flash in manual.",
         "Half the face in black: the flash is too far to the side. Move it toward the camera or use the white card."
@@ -109,7 +109,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Put an apple on a table. Take one photo with the flash on the camera and another with the flash off the camera, at 45° and a little higher, at 1/16. Compare the depth. Then move the flash to twice the distance: how much darker does it come out?"
+      "texto": "Photograph an apple with manual flash at 1/16 power, first head-on and then at 45° from the same distance. Compare shadows. In dim ambient light with direct flash, double the flash distance without changing settings. The apple receives roughly two stops less flash light."
     }
   ]
 }

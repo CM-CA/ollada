@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -26,7 +26,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "To find out, check the [[histograma|histogram]]. If it touches both edges at once, there are black shadows and blown highlights: you need HDR. If it touches only one, correct the exposure. And if it touches neither, one photo in [[raw|RAW]] is enough: when editing you lower the highlights and lift the shadows. More in “RAW and color”."
+      "texto": "Check the [[histograma|histogram]] and zoom in on key areas. If holding detail in the window leaves the room too dark, try lifting the shadows in a [[raw|RAW]] file. If noise is excessive or details are missing, bracket for HDR."
     },
     {
       "tipo": "subtitulo",
@@ -64,7 +64,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The phone does it on its own: with each shot it combines several photos (automatic HDR), and that's why the sky and the shadows often already show at the same time. If the sky still blows out, tap the sky and lower the brightness. More in “The phone: tap, low light and zoom”."
+      "texto": "Many phones automatically blend exposures in high-contrast scenes. Check the edges of moving people and try again if you see double outlines."
     },
     {
       "tipo": "pruebalo",

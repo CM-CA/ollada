@@ -5,7 +5,7 @@
   "minutos": 6,
   "para": "camara",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Cada ajuste que deja pasar luz cambia algo más de la foto: la apertura, el fondo; el tiempo, el movimiento; y el ISO, el grano. Elige qué quieres controlar tú y deja lo demás a la cámara."
+      "texto": "Elige qué te interesa controlar. La apertura influye en el fondo, el tiempo en el movimiento y el ISO en la claridad de la imagen y el ruido visible, que suele llamarse grano."
     },
     {
       "tipo": "subtitulo",
@@ -22,14 +22,14 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La rueda de tu cámara decide quién elige tres ajustes: la [[apertura|apertura]], el [[velocidad|tiempo]] y el [[iso|ISO]]. Los tres controlan cuánta luz llega al sensor, pero cada uno cambia además otra cosa de la foto, y ese es su precio:"
+      "texto": "Con la rueda de modos repartes las decisiones entre la cámara y tú. La [[apertura|apertura]] y el [[velocidad|tiempo]] regulan cuánta luz recoge el sensor. El [[iso|ISO]] permite ajustar la claridad de la imagen con la luz que has captado."
     },
     {
       "tipo": "lista",
       "items": [
-        "Apertura (f/): cuánto se abre el objetivo. Abierta, como f/2,8, entra mucha luz y el fondo sale borroso; cerrada, como f/11, entra poca y todo sale nítido. Precio: el fondo.",
-        "Tiempo: cuánto rato recibe luz el sensor. Corto, como 1/500 s, congela el movimiento; largo, como 1 s, lo arrastra todo y, a pulso, mueve también la cámara. Precio: el movimiento.",
-        "ISO: la sensibilidad del sensor. Bajo, como 100, la foto sale limpia; alto, como 3200, ve más en la oscuridad, pero sale con grano. Precio: el grano."
+        "A f/2,8 entra más luz que a f/11. Con la misma focal y distancia de enfoque, a f/11 aumenta la zona que se ve nítida.",
+        "Con 1/500 s puedes congelar una carrera. Con 1 s los sujetos en movimiento dejan estelas. Apoya la cámara para mantener nítido el fondo.",
+        "Con la apertura y el tiempo fijos, subir de ISO 100 a 200 aclara la foto un paso. Al disparar con poca luz y un ISO alto, suele verse más ruido."
       ]
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Un [[paso-de-luz|paso]] de luz es el doble o la mitad de luz. Cada ajuste tiene su escala: de f/4 a f/2,8, de 1/60 s a 1/30 s o de ISO 200 a ISO 400 hay un paso más. Por eso se pueden cambiar entre sí: si abres la apertura un paso y acortas el tiempo a la mitad, la foto queda igual de clara."
+      "texto": "Abrir de f/4 a f/2,8 o pasar de 1/60 s a 1/30 s añade un [[paso-de-luz|paso]] de luz. Si abres un paso y reduces el tiempo a la mitad con el ISO fijo, mantienes la exposición. ¿Qué cambia en el fondo y en el movimiento?"
     },
     {
       "tipo": "subtitulo",
@@ -54,10 +54,10 @@
       "tipo": "lista",
       "items": [
         "Auto: la cámara decide todo.",
-        "P: la cámara elige la apertura y el tiempo; tú, el ISO.",
+        "En P, la cámara elige la apertura y el tiempo. En el dibujo se supone que fijas el ISO en P, Av, Tv y M.",
         "[[modo-av|Av]] (A en algunas cámaras): tú eliges la apertura, y con ella el fondo; la cámara elige el tiempo.",
         "[[modo-tv|Tv]] (S en algunas cámaras): tú eliges el tiempo, y con él el movimiento; la cámara elige la apertura.",
-        "[[modo-m|M]]: los tres los eliges tú. Tiene su propia lección, «El modo manual»."
+        "En [[modo-m|M]], eliges apertura y tiempo. También puedes fijar el ISO. Lo verás en «El modo manual»."
       ]
     },
     {
@@ -81,7 +81,7 @@
       "items": [
         "En Av con poca luz, la cámara alarga el tiempo y la foto sale movida. A pulso, no bajes de 1/(distancia focal × 1,5 o 1,6, según la marca) en una cámara APS-C, o de 1/distancia focal en formato completo: con 50 mm en APS-C, unos 1/80 s. Si no llegas, sube el ISO o apoya la cámara.",
         "En Tv con poca luz, si pides un tiempo muy corto, la cámara ya no puede abrir más y la foto sale oscura. Alarga el tiempo o sube el ISO.",
-        "El ISO automático, con un tope (por ejemplo, 3200), lo resuelve casi siempre: la cámara lo sube solo cuando falta luz y nunca pasa de ahí.",
+        "Si tu cámara admite ISO automático, puedes probarlo con un límite de 3200. Cuando lo alcance, vigila el tiempo y la exposición.",
         "Si la foto sale clara u oscura aunque los ajustes parezcan bien, la cámara se ha equivocado al medir: corrígelo con la [[compensacion|compensación]]."
       ]
     },
@@ -91,7 +91,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Mueve la apertura, el tiempo y el ISO y mira qué cambia: la luz que entra, el fondo, el movimiento y el grano. Cada casilla de un deslizador es un paso de luz."
+      "texto": "En el simulador, deja f/8 y 1/500 s y sube solo el ISO. Mira la claridad y el grano. Vuelve al inicio y cambia solo el tiempo. ¿Qué le pasa a la pelota?"
     },
     {
       "tipo": "simulador",
@@ -135,7 +135,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Un reto: pon la luz en «Interior» y busca una foto bien expuesta con el movimiento congelado, sin pasar de ISO 1600. ¿Qué tienes que pagar: fondo, movimiento o grano?"
+      "texto": "Elige «Interior» y prueba f/2, 1/250 s e ISO 1600. La pelota queda congelada. Pasa a f/4 y 1/60 s sin cambiar el ISO. ¿Qué ha ganado el fondo y qué ha perdido la pelota?"
     },
     {
       "tipo": "subtitulo",

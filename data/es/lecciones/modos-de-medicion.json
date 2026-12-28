@@ -2,10 +2,10 @@
   "id": "modos-de-medicion",
   "titulo": "Medir la luz y comprobarla",
   "resumen": "Qué parte de la foto mide la cámara, cómo corregirla con la compensación y cómo comprobar con el histograma que la luz es la que quieres.",
-  "minutos": 6,
+  "minutos": 5,
   "para": "camara",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -22,7 +22,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La cámara mide la luz de la escena y elige la exposición para que salga en un gris medio. Casi siempre acierta, pero no sabe qué estás fotografiando: la nieve le parece demasiado clara, así que la oscurece y la saca gris; algo muy oscuro le parece falto de luz, así que lo aclara de más."
+      "texto": "El exposímetro interpreta la luz que refleja la escena. La nieve puede quedar gris si la cámara intenta oscurecerla. Con un fondo muy oscuro puede ocurrir lo contrario. En automático la cámara ajusta la toma, mientras que en M con ISO fijo la lectura te sirve de guía."
     },
     {
       "tipo": "subtitulo",
@@ -37,7 +37,7 @@
       "items": [
         "Evaluativa (o matricial): mide toda la escena a la vez y suele ser la de fábrica. Vale para casi todo.",
         "Ponderada al centro: da más peso al centro. Va bien con un sujeto centrado, como un retrato.",
-        "Puntual: mide solo un punto pequeño, que en muchas cámaras sigue al punto de enfoque. Sirve cuando el sujeto y el fondo tienen luces muy distintas, como una cara a contraluz o la luna en un cielo oscuro. Pon el punto sobre lo que quieres bien expuesto, fija la exposición con el [[bloqueo-ae-af|bloqueo AE/AF]] y encuadra.",
+        "La puntual mide un área pequeña. Algunas cámaras la sitúan en el centro y otras la vinculan al punto de enfoque. Averigua dónde mide la tuya. Sitúa esa zona sobre el sujeto y, si vas a reencuadrar, usa el [[bloqueo-ae-af|bloqueo de exposición]].",
         "Parcial: como la puntual, pero con un área algo mayor. No todas las cámaras la tienen."
       ]
     },
@@ -54,7 +54,7 @@
       "items": [
         "Nieve, arena o una pared blanca: +1, o hasta +2.",
         "Un sujeto oscuro sobre un fondo oscuro: -1.",
-        "Un atardecer: -1, o hasta -2 si el disco del sol sale grande y blanco."
+        "Si las nubes al atardecer pierden color, prueba −1 EV y revisa las luces."
       ]
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "El histograma dice si a la foto le falta o le sobra luz, y a él no lo engañan ni el brillo de la pantalla ni la luz de la calle. Pulsa varias veces el botón de información (Info, Display o DISP, según la cámara) hasta que aparezca: lo verás al revisar la foto y, en muchas cámaras, también en la vista en directo. Si no lo encuentras, mira el manual de tu cámara."
+      "texto": "Al revisar una foto, pulsa Info, Display o DISP hasta que aparezca el histograma. En muchas cámaras también puedes verlo antes de disparar. El gráfico muestra cómo se reparten los tonos, incluso cuando cuesta ver la pantalla al sol."
     },
     {
       "tipo": "parrafo",
@@ -82,7 +82,7 @@
       "tipo": "lista",
       "items": [
         "Pegado a la izquierda: la foto está oscura. Pegado a la derecha: está clara.",
-        "Cortado contra un borde: se ha perdido detalle. A la derecha son luces quemadas, zonas blancas sin detalle; a la izquierda, sombras que se quedan en negro.",
+        "Si se acumulan tonos en un extremo, comprueba si se pierde detalle en zonas importantes. Una silueta puede quedar negra a propósito.",
         "No hay una forma correcta: una escena de noche tira a la izquierda y una playa con sol, a la derecha. Lo que importa es que no se pierda detalle donde lo quieres.",
         "Para corregirlo, mueve la compensación: hacia el - si se corta por la derecha y hacia el + si se corta por la izquierda. Haz otra foto y mira cómo se mueve el gráfico."
       ]
@@ -93,7 +93,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La pantalla cambia con su brillo y con la luz de alrededor: al sol, una foto bien expuesta parece oscura y, de noche, clara. El histograma no cambia con eso, así que fíate de él para decidir si falta o sobra luz, y de la pantalla, para componer y enfocar."
+      "texto": "El histograma de la cámara suele corresponder a la previsualización procesada. Al disparar en RAW puede quedar algo más de margen. Si ves luces quemadas o sombras sin detalle, amplía la zona que te importa antes de corregir la exposición."
     },
     {
       "tipo": "subtitulo",

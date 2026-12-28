@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "camara",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Si enfocas al infinito, desperdicias zona nítida. Enfoca algo más cerca, a la distancia hiperfocal, y saldrá nítido desde la mitad de esa distancia hasta el horizonte."
+      "texto": "La hiperfocal te ayuda a mantener una nitidez aceptable desde aproximadamente la mitad de esa distancia hasta el horizonte. Comprueba el resultado al tamaño al que vas a ver la foto."
     },
     {
       "tipo": "subtitulo",
@@ -22,11 +22,11 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Delante y detrás de donde enfocas hay una zona que también sale nítida: la profundidad de campo. Si enfocas al infinito, esa zona empieza en una distancia concreta, la hiperfocal, y lo que tengas más cerca sale borroso. Si enfocas justo en la hiperfocal, lo nítido va desde la mitad de esa distancia hasta el horizonte."
+      "texto": "La profundidad de campo es la zona que se ve suficientemente nítida delante y detrás del punto de enfoque. Cuando enfocas al infinito, su límite cercano está aproximadamente en la hiperfocal. Si usas una focal más larga o abres el diafragma, la hiperfocal se aleja."
     },
     {
       "tipo": "parrafo",
-      "texto": "Un ejemplo con el objetivo de kit de una cámara APS-C: a 18 mm y f/8, la hiperfocal está a unos 2 m. Enfocando al infinito, sale nítido desde 2 m; enfocando a 2 m, desde 1 m. Con más zoom o con la [[apertura|apertura]] más abierta, la hiperfocal se aleja."
+      "texto": "El dibujo redondea las distancias. En Herramientas → Hiperfocal, elige APS-C 1.6×, 18 mm y una [[apertura|apertura]] de f/8. Ollada estima 2,18 m de hiperfocal y un límite cercano de 1,09 m. Con APS-C 1.5×, los valores son 2,04 m y 1,02 m."
     },
     {
       "tipo": "subtitulo",
@@ -35,15 +35,15 @@
     {
       "tipo": "lista",
       "items": [
-        "Pon la cámara en [[modo-av|Av]], a f/8. Cerrar más agranda la zona nítida, pero desde f/11 en APS-C, o f/16 en formato completo, toda la foto empieza a perder nitidez: es la difracción.",
-        "Busca tu hiperfocal en una calculadora de profundidad de campo; hay apps gratis.",
+        "Prueba [[modo-av|Av/A]] a f/8. Al cerrar el diafragma aumenta la profundidad de campo, pero la difracción puede restar detalle fino. Compara la misma escena a f/8 y f/11.",
+        "Pulsa «Calcular la hiperfocal» al final de esta lección. Introduce el sensor, la focal real del objetivo y la apertura que vas a usar.",
         "Enfoca con el autoenfoque algo que esté a esa distancia y pasa a [[enfoque-manual|enfoque manual]], para que no cambie al disparar.",
         "Dispara sin tocar el aro y amplía la foto para revisar lo más cercano y el horizonte."
       ]
     },
     {
       "tipo": "parrafo",
-      "texto": "Sin calculadora, enfoca al doble de la distancia de lo más cercano: si una roca está a 1 m, enfoca a 2 m. Si el horizonte sale blando, cierra un poco la apertura."
+      "texto": "Sin calculadora, prueba a enfocar al doble de la distancia del primer plano importante. Es una aproximación. Si el fondo sigue borroso, cierra un poco el diafragma y comprueba ambos extremos."
     },
     {
       "tipo": "subtitulo",
@@ -95,7 +95,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Busca un paisaje con algo a un metro, como una roca o una flor. Con la cámara a 18 mm y f/8, haz una foto enfocada al infinito y otra enfocada a 2 m. Amplíalas: ¿en cuál sale nítido el primer plano? ¿Y el horizonte?"
+      "texto": "En el ejemplo de 18 mm y f/8 con APS-C 1.6×, busca un objeto a 1,3 m y un horizonte lejano. Haz una foto enfocando al infinito y otra enfocando a unos 2,2 m. Amplía ambas y compara los dos extremos."
     }
   ]
 }

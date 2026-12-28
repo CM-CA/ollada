@@ -9,7 +9,7 @@
   },
   "iso": {
     "termino": "ISO",
-    "texto": "Sensitivity to light. Low ISO (100) = clean photo but it needs more light or more time. High ISO (1600 or more) = lets you shoot in low light, but with more grain."
+    "texto": "A setting that affects image brightness. At the same aperture and shutter speed, going from ISO 100 to 200 brightens the image by one stop without collecting more light. In dim light noise can become more visible."
   },
   "velocidad": {
     "termino": "Shutter speed",
@@ -25,7 +25,7 @@
   },
   "modo-m": {
     "termino": "M (manual) mode",
-    "texto": "You choose everything: aperture, shutter speed and ISO. It's only worth it when the light doesn't change, like with the moon at night and the camera on a tripod."
+    "texto": "You choose aperture and shutter speed. With fixed ISO, all three settings stay put as you reframe. With Auto ISO, the camera can vary ISO."
   },
   "medicion": {
     "termino": "Metering",
@@ -49,15 +49,15 @@
   },
   "hora-dorada": {
     "termino": "Golden hour",
-    "texto": "The hour after sunrise and the hour before sunset, when the light is warm and soft."
+    "texto": "A period of low, often warm sunlight after sunrise or before sunset. Its length depends on the date and location."
   },
   "hora-azul": {
     "termino": "Blue hour",
-    "texto": "The stretch after sunset when the sky turns a deep blue before it gets completely dark."
+    "texto": "The period before sunrise or after sunset when the sky still has light and can turn a deep blue."
   },
   "paso-de-luz": {
     "termino": "Stop of light",
-    "texto": "Double or half the light. One stop more is double; one stop less is half. Going from f/4 to f/2.8, from 1/60 s to 1/30 s and from ISO 200 to ISO 400 each gives one more stop of light."
+    "texto": "One stop corresponds to doubling or halving exposure. Going from 1/60 s to 1/30 s collects twice as much light at the same aperture. Doubling ISO brightens the image by one stop without changing the amount of light captured."
   },
   "parasol": {
     "termino": "Lens hood",
@@ -73,7 +73,7 @@
   },
   "zoom-digital": {
     "termino": "Digital zoom",
-    "texto": "Cropping part of the photo and enlarging it. It adds no detail: the more it is enlarged, the blurrier or more pixelated it looks. It is the same as cropping afterwards in an editor. Optical zoom, on the other hand, uses a different lens. Careful: the magnifier on the camera screen, which enlarges what you see so you can focus, does not change the photo."
+    "texto": "Enlarges part of an image through cropping and processing. Fine detail may be lost. On a phone, a button or a pinch can activate it. The focus magnifier only enlarges the preview."
   },
   "regla-de-tercios": {
     "termino": "Rule of thirds",
@@ -93,7 +93,7 @@
   },
   "histograma": {
     "termino": "Histogram",
-    "texto": "A graph that shows how much of a photo is dark, medium and bright: shadows on the left and highlights on the right. If everything piles up against the left, the photo is dark; against the right, it is very bright."
+    "texto": "A chart of image tones. Shadows are on the left and highlights on the right. If tones pile up at one edge, check detail in areas that matter to you."
   },
   "verticales-convergentes": {
     "termino": "Converging verticals",

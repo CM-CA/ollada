@@ -35,13 +35,10 @@ const MARCAS = /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom)\b/;
 const REESCRITA = "2026-12-17";
 // La segunda revisión del día, la de la tanda 7: dibujos nuevos en Mascotas (la mascota y la fauna) y en Macro, que además lleva una foto del autor
 const TANDA_7 = "2026-12-17-2";
-// Las tres lecciones nuevas de la tanda 9 (lo opcional tras la 1.7.0): el modo Pro del móvil, el HDR y el polarizador; y las dos de la tanda 10,
-// del mismo día: la hiperfocal y el apilado de enfoque, y el flash fuera de la cámara
-const TANDA_9 = "2026-12-18";
-const TANDA_10 = "2026-12-18";
+const REVISION_CURSO = "2026-12-28";
 const titulosDeLecciones = () => Object.values(cargarDatos().lecciones.porId).map((x) => x.titulo);
 const citasDe = (texto) => titulosDeLecciones().filter((t) => texto.includes("«" + t + "»"));
-const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue, pies = [], revision = REESCRITA }) => {
+const conPlantilla = (l, { titulo, nivel, para = "todos", dibujos, marcas = MARCAS, sigue, pies = [], revision = REVISION_CURSO }) => {
   const texto = unida(l, titulo, dibujos, para, marcas);
   assert.equal(l.nivel, nivel, "nivel");
   const tipos = l.bloques.map((b) => b.tipo);
@@ -74,8 +71,8 @@ prueba("lecciones: Modos: apertura, tiempo e ISO (nivel medio: lo que da y cuest
   const l = cargarDatos().lecciones.porId["la-rueda-de-modos"];
   const texto = conPlantilla(l, { titulo: "Modos: apertura, tiempo e ISO", nivel: "defiendo", para: "camara", dibujos: ["exposicion", "modos"], pies: ["modos"], sigue: "Medir la luz y comprobarla" });
   assert.equal(l.bloques.filter((b) => b.tipo === "simulador").length, 1, "un simulador");
-  [/apertura/i, /tiempo/i, /ISO/, /fondo/i, /movimiento/i, /grano/i, /precio/i, /paso/i, /doble o la mitad/i, /rueda/i, /Auto/, /\bP\b/, /Av/, /Tv/, /\bM\b/, /«El modo manual»/,
-    /retrato/i, /paisaje/i, /congela/i, /1\/500 s/, /ISO automático/i, /tope/i, /a pulso/i, /distancia focal × 1,5 o 1,6/, /movida/i, /Interior/, /compensación/i, /modo Pro/i, /modo retrato/i
+  [/apertura/i, /tiempo/i, /ISO/, /fondo/i, /movimiento/i, /grano/i, /cuánta luz recoge el sensor/i, /paso/i, /reduces el tiempo a la mitad/i, /rueda/i, /Auto/, /\bP\b/, /Av/, /Tv/, /\bM\b/, /«El modo manual»/,
+    /retrato/i, /paisaje/i, /congela/i, /1\/500 s/, /ISO automático/i, /límite de 3200/i, /a pulso/i, /distancia focal × 1,5 o 1,6/, /movida/i, /Interior/, /compensación/i, /modo Pro/i, /modo retrato/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   // El manual y su ejemplo van a su lección
   assert.ok(!/Venus|f\/5,6|Si sale oscura o clara/.test(texto), "el ejemplo del manual va a «El modo manual»");
@@ -84,8 +81,8 @@ prueba("lecciones: Modos: apertura, tiempo e ISO (nivel medio: lo que da y cuest
 prueba("lecciones: El modo manual (nivel experto, nueva: cuándo compensa, paso a paso con el indicador, un ejemplo y cómo corregirlo)", () => {
   const l = cargarDatos().lecciones.porId["el-manual-de-verdad"];
   const texto = conPlantilla(l, { titulo: "El modo manual", nivel: "controlo", para: "camara", dibujos: ["medidor"], sigue: "El modo Pro del móvil" });
-  [/los tres/i, /la luz no cambia/i, /luna/i, /trípode/i, /reencuadr/i, /indicador/i, /marque 0/i, /histograma/i, /un paso/i, /un ejemplo, no una receta/i, /Venus/,
-    /f\/5,6/, /ISO 400/, /1 s/, /2 s/, /ISO a 800/, /f\/4/, /1\/2 s/, /ISO a 200/, /f\/8/, /ISO automático/i, /compensación/i, /modo Pro/i, /el tiempo doble/i
+  [/ISO fijo/i, /la luz no cambia/i, /luna/i, /trípode/i, /reencuadr/i, /indicador/i, /marque 0/i, /histograma/i, /un paso/i, /un ejemplo, no una receta/i, /Venus/,
+    /f\/5,6/, /ISO 400/, /1 s/, /2 s/, /ISO a 800/, /f\/4/, /1\/2 s/, /ISO a 200/, /f\/8/, /ISO automático/i, /compensación/i, /modo Pro/i, /duplica el tiempo/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   ["Canon EOS", "600D", "55 mm", "8°"].forEach((t) => assert.ok(!texto.includes(t), "el ejemplo no debe llevar «" + t + "»"));
 });
@@ -93,8 +90,8 @@ prueba("lecciones: El modo manual (nivel experto, nueva: cuándo compensa, paso 
 prueba("lecciones: Medir la luz y comprobarla (nivel medio: el tono medio, los modos de medición, la compensación y el histograma)", () => {
   const l = cargarDatos().lecciones.porId["modos-de-medicion"];
   const texto = conPlantilla(l, { titulo: "Medir la luz y comprobarla", nivel: "defiendo", para: "camara", dibujos: ["medicion", "histograma"], sigue: "Enfocar: automático y a mano" });
-  [/gris medio|tono medio/i, /nieve/i, /evaluativa/i, /ponderada al centro/i, /puntual/i, /parcial/i, /punto de enfoque/i, /contraluz/i, /bloqueo AE\/AF/i, /compensación/i, /\+1/, /-1/,
-    /vuelve a 0/i, /en M/, /Info/, /Display/, /manual de tu cámara/i, /vista en directo/i, /sombras/i, /luces/i, /izquierda/i, /derecha/i, /quemadas/i, /negro/i, /no hay una forma correcta/i,
+  [/gris medio|tono medio/i, /nieve/i, /evaluativa/i, /ponderada al centro/i, /puntual/i, /parcial/i, /punto de enfoque/i, /contraluz/i, /bloqueo de exposición/i, /compensación/i, /\+1/, /-1/,
+    /vuelve a 0/i, /en M/, /Info/, /Display/, /previsualización procesada/i, /antes de disparar/i, /sombras/i, /luces/i, /izquierda/i, /derecha/i, /quemadas/i, /negra/i, /no hay una forma correcta/i,
     /pantalla/i, /histograma/i, /toca/i, /brillo/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/blinkies|zebra|aviso de altas luces/i.test(texto), "los avisos de altas luces solo tienen una fuente");
@@ -113,7 +110,7 @@ prueba("lecciones: Objetivos, parasol y filtro UV (nivel medio: los milímetros,
   const l = cargarDatos().lecciones.porId["distancias-focales"];
   const texto = conPlantilla(l, { titulo: "Objetivos, parasol y filtro UV", nivel: "defiendo", dibujos: ["focales", "parasol"], sigue: "Luz difícil: contraluz, siluetas y flash" });
   [/milímetros/i, /gran angular/i, /24 mm/, /50 mm/, /85 mm/, /200 mm/, /perspectiva/i, /dónde te pones/i, /fondo/i, /zoom/i, /fijo/i, /formato completo/i, /factor de recorte/i,
-    /parasol/i, /reflejos/i, /filtro UV/i, /arena/i, /luna/i, /en muchos móviles/i, /0,5x/, /«El móvil: tocar, luz baja y zoom»/
+    /parasol/i, /reflejos/i, /filtro UV/i, /arena/i, /luna/i, /focal real/i, /0,5×/, /recortar la imagen del sensor principal/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(veces(texto, /sin (él|filtro)/i) <= 1, "lo de quitar el filtro de noche se dice una vez");
 });
@@ -121,8 +118,8 @@ prueba("lecciones: Objetivos, parasol y filtro UV (nivel medio: los milímetros,
 prueba("lecciones: Luz difícil: contraluz, siluetas y flash (nivel medio: ver al sujeto o la silueta, y el flash de relleno)", () => {
   const l = cargarDatos().lecciones.porId["contraluz-y-siluetas"];
   const texto = conPlantilla(l, { titulo: "Luz difícil: contraluz, siluetas y flash", nivel: "defiendo", dibujos: ["contraluz", "flash"], sigue: "Editar tus fotos" });
-  [/mucho más oscuro/i, /medición/i, /puntual/i, /compensación/i, /\+1/, /reflector/i, /silueta/i, /cielo/i, /forma clara/i, /sol bajo/i, /flash/i, /relleno/i, /techo/i, /1\/200/,
-    /museos/i, /cristal/i, /pañuelo/i, /toca/i, /baja el brillo/i, /automático/i, /modo noche/i
+  [/mucho más oscuro/i, /medición/i, /puntual/i, /compensación/i, /\+1/, /reflector/i, /silueta/i, /cielo/i, /forma clara/i, /sol bajo/i, /flash/i, /relleno/i, /techo/i, /velocidad de sincronización/i,
+    /museos/i, /cristal/i, /reducir su potencia/i, /toca/i, /baja el brillo/i, /automático/i, /modo noche/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   // El parasol tiene su casa en «Objetivos, parasol y filtro UV», y ya no hay un cajón de sastre
   assert.ok(!/parasol|Dos ajustes/i.test(texto), "el parasol va en Objetivos y no hay «Dos ajustes»");
@@ -132,7 +129,7 @@ prueba("lecciones: Editar tus fotos (nivel medio, nueva: un orden, cuándo parar
   const l = cargarDatos().lecciones.porId["edicion-basica"];
   const texto = conPlantilla(l, { titulo: "Editar tus fotos", nivel: "defiendo", dibujos: ["edicion"], marcas: MARCAS_SIN_IPHONE, sigue: "La luna" });
   [/copia/i, /RAW/, /recorta/i, /endereza/i, /histograma/i, /luces/i, /sombras/i, /contraste/i, /balance de blancos/i, /saturación/i, /nitidez/i, /halos/i, /naranja/i, /preajuste/i,
-    /Snapseed/, /gratuita/i, /no es destructiva/i, /cambian según/i, /Recortar y girar/, /Ajustar/, /Selectivo/, /Retrato/, /Suavizar piel/, /Aclarar ojos/, /Destacar rostro/, /Revelado RAW/,
+    /Snapseed/, /copia JPEG/i, /compatibilidad con RAW/i, /editor compatible/i, /Recortar y girar/, /Ajustar/, /Selectivo/, /Retrato/, /Suavizar piel/, /Aclarar ojos/, /Destacar rostro/, /Revelado RAW/,
     /porcelana/i, /se reconoce/i, /permiso/i, /Un ejemplo: editar un retrato/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   // Nada que caduque: ni la versión de la app ni los valores de un solo tutorial
@@ -142,7 +139,7 @@ prueba("lecciones: Editar tus fotos (nivel medio, nueva: un orden, cuándo parar
 prueba("lecciones: RAW y color (nivel experto: qué son, qué ganas con cada uno, cuál elegir y el balance de blancos)", () => {
   const l = cargarDatos().lecciones.porId["raw-y-jpeg"];
   const texto = conPlantilla(l, { titulo: "RAW y color", nivel: "controlo", dibujos: ["rawjpeg", "blancos"], sigue: "Horquillado y HDR" });
-  [/JPEG/, /RAW/, /sensor/i, /comprim/i, /negativo digital/i, /margen/i, /bandas/i, /ráfagas/i, /RAW\+JPEG/, /luz difícil/i, /balance de blancos/i, /bombilla/i, /sombra/i, /Kelvin/,
+  [/JPEG/, /RAW/, /sensor/i, /comprim/i, /negativo digital/i, /margen/i, /bandas/i, /ráfagas/i, /RAW\+JPEG/, /totalmente saturadas/i, /balance de blancos/i, /bombilla/i, /sombra/i, /Kelvin/,
     /luces mezcladas/i, /a propósito/i, /vuelve a automático|volver a automático/i, /al editar/i, /sin perder calidad/i, /modo Pro/i, /pesan/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   // La edición tiene su propia lección
@@ -162,9 +159,9 @@ prueba("lecciones: El modo manual y Editar tus fotos están en su nivel (experto
 prueba("lecciones: Ciudad y arquitectura (nivel medio: componer con lo que hay, verticales rectas, la luz de día, las luces de noche y las personas)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-urbana"];
   const texto = conPlantilla(l, { titulo: "Ciudad y arquitectura", nivel: "defiendo", dibujos: ["urbana", "arquitectura", "luces"], sigue: "Mascotas, fauna y deporte" });
-  [/líneas guía/i, /marco/i, /1\/200/, /f\/5,6/, /f\/8/, /ISO/, /hora dorada/i, /permiso/i, /niños/i, /borr/i, /pellizc/i, /esper/i, /hora azul/i, /compensación/i, /1\/100/, /estelas/i, /filtro UV/i, /brillo/i,
+  [/líneas guía/i, /marco/i, /1\/200/, /f\/5,6/, /f\/8/, /ISO/, /hora dorada/i, /permiso/i, /niños/i, /borr/i, /móvil vertical/i, /esper/i, /hora azul/i, /compensación/i, /1\/100/, /estelas/i, /filtro UV/i, /brillo/i,
     /Si te sale así/, /empieza por -1/i, /hasta -2/, /400 a 800/, /asesoramiento legal/i, /cambian de un país a otro/i,
-    /verticales convergentes/i, /a nivel/i, /aléjate/i, /margen/i, /recortar/i, /simetría/i, /patrones/i, /reflejos/i, /persona o un coche/i, /punto de vista/i, /nublado/i, /trípode/i, /gran angular/i, /0,5x/, /cuadrícula/i,
+    /verticales convergentes/i, /a nivel/i, /aléjate/i, /margen/i, /recortar/i, /simetría/i, /patrones/i, /reflejos/i, /persona o un coche/i, /punto de vista/i, /nublado/i, /trípode/i, /gran angular/i, /0,5×/, /cuadrícula/i,
     /en muchos móviles/i, /«Noche y larga exposición»/, /«Objetivos, parasol y filtro UV»/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/tilt|descentrable|ISO bajo/i.test(texto), "lo que tiene una sola fuente se queda fuera (objetivo descentrable, ISO bajo)");
@@ -184,7 +181,7 @@ prueba("lecciones: Mascotas, fauna y deporte (nivel medio: más rápido que el s
 
 prueba("lecciones: Macro (nivel medio: qué es, la franja nítida, que no se mueva nada y cómo acercarte sin objetivo macro)", () => {
   const l = cargarDatos().lecciones.porId["fotografia-macro"];
-  const texto = conPlantilla(l, { titulo: "Macro", nivel: "defiendo", dibujos: ["macro"], sigue: "Comida", revision: TANDA_7 });
+  const texto = conPlantilla(l, { titulo: "Macro", nivel: "defiendo", dibujos: ["macro"], sigue: "Comida" });
   // Una foto del autor, justo detrás de la franja finísima: la flor, de frente, cabe entera en la franja y el fondo se deshace (tanda 7)
   assert.deepEqual(fotosDe(l), ["flor-franja-nitida"], "la foto de la flor");
   const i = l.bloques.findIndex((b) => b.tipo === "foto");
@@ -201,7 +198,7 @@ prueba("lecciones: Comida (nivel medio, nueva: la luz de lado, el ángulo según
   const l = cargarDatos().lecciones.porId["fotografia-de-comida"];
   const texto = conPlantilla(l, { titulo: "Comida", nivel: "defiendo", dibujos: ["comida"], sigue: "Filtros ND: cómo controlar la luz" });
   [/la natural y suave/i, /ventana/i, /de lado/i, /sombras duras/i, /cartón/i, /desde arriba/i, /pizza/i, /45°/, /hamburguesa/i, /tarta/i, /enseguida/i, /fondo sencillo/i, /apaga el flash/i,
-    /bombillas/i, /balance de blancos/i, /trípode/i, /restaurante/i, /toca/i
+    /bombilla/i, /balance de blancos/i, /trípode/i, /restaurante/i, /toca/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
@@ -212,19 +209,19 @@ prueba("lecciones: Macro, Comida y Filtros ND cierran el nivel medio para todos"
   for (const idioma of ["es", "en"]) assert.ok(Object.keys(cargarDatos(carpetaDeIdioma(idioma)).lecciones.porId).includes("fotografia-de-comida"), idioma + ": Comida existe");
 });
 
-prueba("lecciones: Atardecer y amanecer (nivel principiante: llegar antes, que el cielo no salga blanco y algo delante; sin la luna)", () => {
+prueba("lecciones: Atardecer y amanecer (nivel principiante: llegar antes, que el cielo no salga blanco y algo delante; dirección solar en texto)", () => {
   const texto = conPlantilla(cargarDatos().lecciones.porId["atardecer-y-amanecer"], { titulo: "Atardecer y amanecer", nivel: "empiezo", dibujos: ["sol"], sigue: "Retrato y familia" });
-  [/Hoy/, /antes/i, /después/i, /al revés/i, /compensación/i, /-1/, /-2/, /toca el cielo/i, /baja el brillo/i, /silueta/i, /primer plano/i, /tercio/i,
-    /gran angular/i, /tele/i, /nunca mires al sol/i, /receta/i, /brújula/i, /hora azul/i, /apoya/i
+  [/Planificar/, /antes/i, /después/i, /franja de luz/i, /compensación/i, /0 EV/, /−1 EV/, /toca una nube/i, /baja la exposición/i, /silueta/i, /primer plano/i, /tercio/i,
+    /gran angular/i, /tele/i, /nunca mires al sol/i, /receta/i, /dirección del Sol/i, /270°/, /Mapa → Luna/, /hora azul/i, /apóyalo/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  // La luna tiene su propia lección, y las cifras de cada nivel están en las recetas de Hoy
+  // La luna tiene su propia lección, y las cifras de cada nivel están en las recetas de Planificar
   assert.ok(!/cráteres|luna llena|400 mm|1\/250 s|1\/300 s|medio grado/i.test(texto), "la luna y las cifras de manual ya no van aquí");
 });
 
-prueba("lecciones: La luna (nivel medio, nueva: medir solo la luna, ajustes de partida, el tele y el móvil)", () => {
+prueba("lecciones: La luna (nivel medio, nueva: mapa, hora y medición, ajustes de partida, el tele y el móvil)", () => {
   const texto = conPlantilla(cargarDatos().lecciones.porId["fotografiar-la-luna"], { titulo: "La luna", nivel: "defiendo", dibujos: ["luna"], sigue: "Ciudad y arquitectura" });
-  [/brillante/i, /cielo muy oscuro/i, /medición puntual/i, /elige una/i, /manual/i, /ISO 100/, /f\/11/, /1\/125 s/, /f\/8/, /1\/250 s/, /luna llena/i, /histograma/i, /cráteres/i,
-    /medio grado/i, /400 mm/, /recórtala|recorta/i, /enfoca a mano/i, /lupa/i, /luna creciente fina|luna fina/i, /luz de la Tierra/i, /toca la luna/i, /baja el brillo/i, /modo noche/i, /paisaje/i, /Hoy/
+  [/cielo oscuro/i, /si el círculo de medición incluye mucho cielo/i, /medición puntual/i, /elige una/i, /manual/i, /ISO 100/, /f\/11/, /1\/125 s/, /f\/8/, /1\/250 s/, /luna llena/i, /histograma/i, /cráteres/i,
+    /medio grado/i, /250 mm/, /cuarto creciente/i, /enfoca a mano/i, /lupa/i, /luna creciente fina|luna fina/i, /luz de la Tierra/i, /toca el disco/i, /baja la exposición/i, /modo noche/i, /paisaje/i, /Planificar → Luna/, /Ver mapa de la Luna/, /altura/i, /Mi ubicación/, /Volver al punto/, /día siguiente/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
@@ -236,7 +233,7 @@ prueba("lecciones: Noche y larga exposición (nivel experto: lo que se mueve se 
   [/sedoso/i, /estelas/i, /desaparecer/i, /nítido/i, /trípode/i, /temblor/i, /disparador remoto/i, /temporizador/i, /ISO lo más bajo posible/i, /f\/8/, /f\/11/, /luces fuertes se convierten en estrellas/i,
     /modo manual/i, /Bulb/, /30 segundos/i,
     /ISO alto/, /grano/i, /encuadre/i, /duplicarse/i, /autoenfoque/i, /a mano/i, /lupa/i, /luz lejana/i, /pasa a manual/i,
-    /filtro ND/i, /pasos/i, /1\/8 s/, /8 s/, /de 3 a 6/, /10 o más/, /pleno sol/i, /nublado/i, /atardecer/i, /filtro más fuerte/i,
+    /filtro ND/i, /pasos/i, /1\/8 s/, /8 s/, /Herramientas → Filtros ND/, /ND64/, /seis pasos/i, /1\/4 s a ISO 1600/, /4 s a ISO 100/,
     /movida/i, /quemada/i, /no bajaste el ISO/i, /brillo/i, /histograma/i, /izquierda/i,
     /en muchos móviles/i, /modo noche/i, /«Enfocar: automático y a mano»/, /«El móvil: tocar, luz baja y zoom»/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -248,11 +245,11 @@ prueba("lecciones: Noche y larga exposición (nivel experto: lo que se mueve se 
 prueba("lecciones: Estrellas (nivel experto, nueva: un cielo oscuro, la cámara quieta y enfocada en una estrella, los ajustes y qué hacer si sale mal; con el móvil)", () => {
   const l = cargarDatos().lecciones.porId["astrofotografia"];
   const texto = conPlantilla(l, { titulo: "Estrellas", nivel: "controlo", dibujos: ["astro"], sigue: "Hiperfocal y apilado de enfoque" });
-  [/cielo oscuro/i, /lejos de las luces/i, /despejada/i, /pronóstico/i, /luna nueva/i, /Hoy/, /Vía Láctea/, /luz roja/i,
-    /trípode/i, /disparador remoto/i, /temporizador/i, /autoenfoque/i, /a mano/i, /estrella más brillante/i, /planeta/i, /lupa/i, /más pequeño/i, /sin tocar el aro/i,
-    /gran angular/i, /f\/2,8/, /1600/, /3200/, /6400/, /modo manual/i, /10 a 20 segundos/i, /rayitas/i, /menos ancho/i, /RAW/, /balance de blancos/i,
-    /ampliada/i, /acorta el tiempo/i, /manchas/i, /sube el ISO/i,
-    /en muchos móviles/i, /modo noche/i, /modo astro/i, /apoya el móvil/i, /«Enfocar: automático y a mano»/, /«RAW y color»/
+  [/cielo oscuro/i, /lejos de las luces/i, /despejada/i, /pronóstico/i, /luna nueva/i, /Planificar → Luna/, /fracción iluminada/i, /Vía Láctea/, /luz roja/i,
+    /trípode/i, /disparador remoto/i, /temporizador/i, /autoenfoque/i, /enfoque manual/i, /estrella más brillante/i, /planeta/i, /lupa/i, /más pequeño/i, /sin tocar el aro/i,
+    /gran angular/i, /f\/3,5/, /1600/, /3200/, /6400/, /Herramientas → Estrellas/, /10,42 s/, /rayitas/i, /focal real/i, /RAW/, /balance de blancos/i,
+    /al ampliar/i, /acorta el tiempo/i, /hinchadas/i, /compara el ruido/i,
+    /en muchos móviles/i, /modo noche/i, /modo astro/i, /apoya el móvil/i, /revisa el enfoque/i, /«RAW y color»/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/regla de los|NPF|dos segundos|se adapta|adaptación|hiperfocal|microfibra|batería|momento del año/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera (regla de los 500, temporizador de 2 s, adaptación de la vista, hiperfocal)");
   assert.ok(!/filtro ND|Bulb|sedoso/i.test(texto), "la larga exposición tiene su lección");
@@ -286,7 +283,7 @@ prueba("lecciones: El encuadre: distancia, altura y formato (nivel experto, nuev
 
 prueba("lecciones: Composición avanzada: capas, espacio, color y formas (nivel experto, nueva)", () => {
   const l = cargarDatos().lecciones.porId["composicion-avanzada"];
-  const texto = conPlantilla(l, { titulo: "Composición avanzada: capas, espacio, color y formas", nivel: "controlo", dibujos: [], sigue: "La luz como herramienta: dirección y sombras" });
+  const texto = conPlantilla(l, { titulo: "Composición avanzada: capas, espacio, color y formas", nivel: "controlo", dibujos: [], sigue: "La luz como herramienta: dirección y sombras", revision: REESCRITA });
   assert.deepEqual(fotosDe(l), ["ria-capas", "isla-espacio"]);
   assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
   [/primer plano/i, /plano medio/i, /fondo/i, /profundidad/i, /no todas necesitan/i, /bruma/i, /más clara cuanto más lejos/i, /espacio negativo/i, /calma/i, /soledad/i,
@@ -297,7 +294,7 @@ prueba("lecciones: Composición avanzada: capas, espacio, color y formas (nivel 
 
 prueba("lecciones: La luz como herramienta: dirección y sombras (nivel experto, nueva: de frente, de lado y a contraluz, y las sombras que componen)", () => {
   const l = cargarDatos().lecciones.porId["la-luz-como-herramienta"];
-  const texto = conPlantilla(l, { titulo: "La luz como herramienta: dirección y sombras", nivel: "controlo", dibujos: [], sigue: "Tu mirada: series y estilo propio" });
+  const texto = conPlantilla(l, { titulo: "La luz como herramienta: dirección y sombras", nivel: "controlo", dibujos: [], sigue: "Tu mirada: series y estilo propio", revision: REESCRITA });
   assert.deepEqual(fotosDe(l), ["muralla-luz-lateral", "mirador-contraluz"]);
   assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
   [/de frente/i, /plana/i, /relieve/i, /de lado/i, /volumen/i, /textura/i, /piedra/i, /corteza/i, /contraluz/i, /silueta/i, /vienen hacia ti/i, /rodea al sujeto/i, /sol bajo/i,
@@ -309,7 +306,7 @@ prueba("lecciones: La luz como herramienta: dirección y sombras (nivel experto,
 
 prueba("lecciones: Tu mirada: series y estilo propio (nivel experto, nueva: qué es una serie, cómo hacerla y el estilo; la última de la ruta)", () => {
   const l = cargarDatos().lecciones.porId["tu-mirada"];
-  const texto = conPlantilla(l, { titulo: "Tu mirada: series y estilo propio", nivel: "controlo", dibujos: [], marcas: /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom|Photoshop|Instagram|VSCO|TikTok)\b/ });
+  const texto = conPlantilla(l, { titulo: "Tu mirada: series y estilo propio", nivel: "controlo", dibujos: [], marcas: /\b(Canon|Nikon|Sony|EOS|iPhone|Samsung|Lightroom|Photoshop|Instagram|VSCO|TikTok)\b/, revision: REESCRITA });
   assert.deepEqual(fotosDe(l), ["ria-serie"]);
   assert.equal(l.bloques[0].tipo, "foto", "empieza por su foto");
   assert.equal(siguienteEnRuta(cargarDatos(), "tu-mirada", null), null, "es la última de la ruta: no lleva «Siguiente»");
@@ -333,7 +330,7 @@ prueba("lecciones: las cuatro de PRO cierran el nivel experto, en el orden de la
 // Tanda 9 (18 dic 2026): tres lecciones nuevas de nivel experto, antes de Noche. El texto es el de la propuesta que aprobó el autor (la versión 2)
 prueba("lecciones: El modo Pro del móvil (nivel experto, solo móvil: qué eliges, la apertura fija, estelas paso a paso, si sale mal, cuándo no y sin modo Pro)", () => {
   const l = cargarDatos().lecciones.porId["modo-pro-del-movil"];
-  const texto = conPlantilla(l, { titulo: "El modo Pro del móvil", nivel: "controlo", para: "movil", dibujos: ["modopro"], marcas: MARCAS_SIN_IPHONE, sigue: "RAW y color", revision: TANDA_9 });
+  const texto = conPlantilla(l, { titulo: "El modo Pro del móvil", nivel: "controlo", para: "movil", dibujos: ["modopro"], marcas: MARCAS_SIN_IPHONE, sigue: "RAW y color" });
   [/modo Pro/, /Manual/, /barra/i, /30 segundos/, /grano/i, /kelvin/i, /más fría/i, /más cálida/i, /compensación/i, /RAW/, /suele ser fija/i, /la mitad/i, /el doble/i, /quema/i,
     /trípode con pinza/i, /temporizador/i, /ISO al mínimo/i, /50 o 100/, /4 s/, /farolas/i, /estelas/i, /Movida entera/i, /filtro ND/, /de pinza/i, /grano/i, /enfoque/i, /modo noche/i,
     /«El móvil: tocar, luz baja y zoom»/, /iPhone/, /app de cámara manual/i, /Live Photo/, /Larga exposición/, /tres segundos/i, /1 s/
@@ -342,18 +339,18 @@ prueba("lecciones: El modo Pro del móvil (nivel experto, solo móvil: qué elig
 
 prueba("lecciones: Horquillado y HDR (nivel experto: cuándo hace falta y el histograma, cómo se hace con la cámara, el modo HDR, fallos y el móvil)", () => {
   const l = cargarDatos().lecciones.porId["horquillado-y-hdr"];
-  const texto = conPlantilla(l, { titulo: "Horquillado y HDR", nivel: "controlo", dibujos: ["hdr"], sigue: "El polarizador", revision: TANDA_9 });
-  [/margen de luces/i, /blanco o negro/i, /ventana al sol/i, /histograma/i, /los dos bordes/i, /corrige la exposición/i, /RAW/, /bajas las luces/i, /subes las sombras/i, /«RAW y color»/,
+  const texto = conPlantilla(l, { titulo: "Horquillado y HDR", nivel: "controlo", dibujos: ["hdr"], sigue: "El polarizador" });
+  [/margen de luces/i, /blanco o negro/i, /ventana al sol/i, /histograma/i, /zonas importantes/i, /conservar detalle/i, /RAW/, /demasiado ruido/i, /levantar las sombras/i, /varias exposiciones/i,
     /trípode/i, /Av/, /f\/8/, /ISO 100/, /AEB/, /−2, 0 y \+2/, /disparador a 2 segundos/i, /editor/i, /modo HDR/, /JPEG/, /Fantasmas/, /escenas quietas/i, /Halos/,
-    /lo que viste/i, /no encajan/i, /HDR automático/i, /toca el cielo/i, /baja el brillo/i, /«El móvil: tocar, luz baja y zoom»/
+    /lo que viste/i, /no encajan/i, /combinan varias exposiciones/i, /automáticamente/i, /personas en movimiento/i, /dobles contornos/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
 prueba("lecciones: El polarizador (nivel experto: qué hace, dónde ponerse respecto al sol, cómo se usa, cuándo quitarlo y el móvil)", () => {
   const l = cargarDatos().lecciones.porId["polarizador"];
-  const texto = conPlantilla(l, { titulo: "El polarizador", nivel: "controlo", dibujos: ["polarizador", "angulosol"], sigue: "Noche y larga exposición", revision: TANDA_9 });
-  [/una dirección/i, /se enrosca/i, /reflejos/i, /escaparate/i, /cielo azul se oscurece/i, /nubes resaltan/i, /color gana fuerza/i, /no se puede quitar después/i, /ángulo recto/i,
-    /atardecer/i, /índice/i, /pulgar/i, /circular/i, /enfoque y la medición/i, /⌀/, /58 mm/, /No te pases/i, /de 1 a 2 pasos/i, /movida/i, /espejo/i, /poca luz/i, /gran angular/i,
+  const texto = conPlantilla(l, { titulo: "El polarizador", nivel: "controlo", dibujos: ["polarizador", "angulosol"], sigue: "Noche y larga exposición" });
+  [/una dirección/i, /se enrosca/i, /reflejos/i, /escaparate/i, /cielo azul se oscurece/i, /nubes resaltan/i, /color gana fuerza/i, /no se puede quitar después/i, /90°/i,
+    /dirección del sol/i, /superficie/i, /cuarto de vuelta/i, /circular/i, /enfoque y la medición/i, /⌀/, /58 mm/, /No te pases/i, /de 1 a 2 pasos/i, /movida/i, /espejo/i, /poca luz/i, /gran angular/i,
     /banda más oscura/i, /esquinas/i, /filtro UV/, /de pinza/i, /gafas de sol polarizadas/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
@@ -373,9 +370,9 @@ prueba("lecciones: las tres de la tanda 9 van en Experto antes de Noche, en su o
 // Tanda 10 (18 dic 2026): dos lecciones nuevas de nivel experto, solo de cámara, detrás de Estrellas. El texto es el de la propuesta que aprobó el autor
 prueba("lecciones: Hiperfocal y apilado de enfoque (nivel experto, solo cámara: qué es la hiperfocal, cómo se enfoca, el atajo, el apilado, si sale mal y el móvil)", () => {
   const l = cargarDatos().lecciones.porId["hiperfocal-y-apilado"];
-  const texto = conPlantilla(l, { titulo: "Hiperfocal y apilado de enfoque", nivel: "controlo", para: "camara", dibujos: ["hiperfocal", "apilado"], sigue: "Flash fuera de la cámara", revision: TANDA_10 });
-  [/profundidad de campo/i, /al infinito/i, /la mitad de esa distancia/i, /APS-C/, /18 mm y f\/8/, /unos 2 m/, /desde 1 m/, /se aleja/i, /Av/, /f\/11/, /f\/16/, /difracción/i,
-    /calculadora/i, /apps gratis/i, /autoenfoque/i, /enfoque manual/i, /amplía/i, /al doble/i, /cierra un poco/i, /pocos centímetros/i, /apilado de enfoque/i, /macro/i,
+  const texto = conPlantilla(l, { titulo: "Hiperfocal y apilado de enfoque", nivel: "controlo", para: "camara", dibujos: ["hiperfocal", "apilado"], sigue: "Flash fuera de la cámara" });
+  [/profundidad de campo/i, /al infinito/i, /la mitad de esa distancia/i, /APS-C/, /18 mm y f\/8/, /2,18 m/, /1,09 m/, /2,04 m/, /1,02 m/, /se aleja/i, /Av/, /f\/11/, /nitidez aceptable/i, /difracción/i,
+    /calculadora/i, /Herramientas → Hiperfocal/, /autoenfoque/i, /enfoque manual/i, /amplía/i, /al doble/i, /cierra un poco/i, /pocos centímetros/i, /apilado de enfoque/i, /macro/i,
     /trípode/i, /disparador a 2 segundos/i, /modo M/, /pise/i, /dos o tres fotos/i, /focus stacking/, /horquillado de enfoque/i, /foto pequeña/i, /algo más allá/i,
     /Vuelve a f\/8/, /dobles/i, /viento/i, /sensor tan pequeño/i, /modo macro/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
@@ -384,12 +381,12 @@ prueba("lecciones: Hiperfocal y apilado de enfoque (nivel experto, solo cámara:
 
 prueba("lecciones: Flash fuera de la cámara (nivel experto, solo cámara: por qué sacarlo, qué necesitas, cómo dispararlo, dónde ponerlo, los dos mandos y si sale mal)", () => {
   const l = cargarDatos().lecciones.porId["flash-fuera-de-la-camara"];
-  const texto = conPlantilla(l, { titulo: "Flash fuera de la cámara", nivel: "controlo", para: "camara", dibujos: ["flashfuera", "dosmandos"], sigue: "El encuadre: distancia, altura y formato", revision: TANDA_10 });
+  const texto = conPlantilla(l, { titulo: "Flash fuera de la cámara", nivel: "controlo", para: "camara", dibujos: ["flashfuera", "dosmandos"], sigue: "El encuadre: distancia, altura y formato" });
   [/de frente/i, /plana/i, /a un lado/i, /algo más alto/i, /dibujan su forma/i, /modo manual/i, /1\/1/, /1\/2, 1\/4, 1\/8/, /la mitad de luz/i, /pie de luz/i,
     /Por radio/, /zapata/i, /No hace falta que se vean/i, /inalámbrico/, /maestro/, /más básicas/i, /a pleno sol/i, /Por cable/, /45°/, /paraguas/i, /softbox/i,
     /«La luz: dura, suave, dorada y azul»/, /cartón blanco/i, /dos luces/i, /tan corto/i, /más rápido, más oscuro/i, /la cuarta parte/i, /dos pasos menos/i,
     /apertura y el ISO/i, /1\/200 s/, /«Luz difícil: contraluz, siluetas y flash»/, /oscurecer el cielo/i, /HSS/, /ISO a 100 o 200/, /1\/16/, /quemado/i,
-    /banda negra/i, /mismo canal/i, /destello de prueba/i, /S2/, /Media cara negra/i, /lámpara/i, /manzana/i, /al doble de distancia/i
+    /banda oscura/i, /mismo canal/i, /destello de prueba/i, /S2/, /Media cara negra/i, /lámpara/i, /manzana/i, /al doble de distancia/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/TTL|cortinilla|geles/i.test(texto), "lo que se queda fuera: el TTL a fondo, la cortinilla trasera y los geles");
 });
@@ -410,15 +407,15 @@ prueba("lecciones: las dos de la tanda 10 van en Experto detrás de Estrellas, e
 prueba("lecciones: El móvil: tocar, luz baja y zoom (nivel principiante: tres partes claras, una idea y una práctica; la luna, a su lección)", () => {
   const l = cargarDatos().lecciones.porId["toca-para-enfocar-y-exponer"];
   const texto = conPlantilla(l, { titulo: "El móvil: tocar, luz baja y zoom", nivel: "empiezo", para: "movil", dibujos: ["toca", "noche", "zoom"], marcas: /\b(Canon|EOS|Lightroom)\b/, sigue: "Atardecer y amanecer" });
-  [/toca/i, /brillo/i, /bloque/i, /según tu móvil/i, /modo noche/i, /quiet/i, /apoy/i, /temporizador/i, /flash/i, /0,5x/, /zoom digital/i, /recorta/i, /pellizc/i, /«La luna»/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
-  assert.ok(veces(texto, /pellizc/i) <= 2, "lo de no pellizcar se dice una vez, no tres");
+  [/toca/i, /brillo/i, /bloque/i, /según tu móvil/i, /modo noche/i, /quiet/i, /apoy/i, /temporizador/i, /flash/i, /0,5×/, /zoom digital/i, /recorta/i, /dos dedos/i, /«La luna»/].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
+  assert.ok(!/cada uno cambia de lente|usan otra lente/i.test(texto), "el botón de zoom no garantiza un cambio de lente");
 });
 
 prueba("lecciones: Composición (nivel principiante: el sujeto, los tercios, acercarse y mirar los bordes, las líneas y cuándo saltarse la regla)", () => {
   const l = cargarDatos().lecciones.porId["lo-basico-de-la-composicion"];
   const texto = conPlantilla(l, { titulo: "Composición", nivel: "empiezo", dibujos: ["composicion", "encuadre", "fuga"], sigue: "La luz: dura, suave, dorada y azul" });
   [/sujeto/i, /tercios/i, /cuadrícula/i, /horizonte/i, /cruce/i, /espacio libre/i, /fondo sencillo/i, /acércate/i, /bordes/i, /articulaciones/i, /vertical/i,
-    /líneas guía/i, /punto de fuga/i, /marco natural/i, /baja la cámara/i, /simétric/i, /a propósito/i, /0,5x/
+    /líneas guía/i, /punto de fuga/i, /marco natural/i, /baja la cámara/i, /simétric/i, /a propósito/i, /0,5×/
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(veces(texto, /activa la cuadrícula/i) <= 1, "lo de activar la cuadrícula se dice una vez");
 });
@@ -427,7 +424,7 @@ prueba("lecciones: La luz: dura, suave, dorada y azul (nivel principiante: cómo
   const l = cargarDatos().lecciones.porId["luz-dura-y-luz-suave"];
   const texto = conPlantilla(l, { titulo: "La luz: dura, suave, dorada y azul", nivel: "empiezo", dibujos: ["luzdura", "horas"], sigue: "El móvil: tocar, luz baja y zoom" });
   [/sombra/i, /tamaño/i, /mediodía/i, /nublado/i, /ventana/i, /cortina/i, /pared blanca/i, /retrato/i, /blanco y negro/i, /piel/i, /flash/i,
-    /hora dorada/i, /hora azul/i, /Hoy/, /balance de blancos/i, /apoya/i
+    /hora dorada/i, /hora azul/i, /Planificar → Amanecer/, /comienzo de la hora dorada/i, /final de la hora azul/i, /balance de blancos/i, /apoya/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
 });
 
@@ -452,7 +449,7 @@ prueba("lecciones: Retrato y familia (nivel principiante: luz suave, ojos nítid
   const l = cargarDatos().lecciones.porId["fotografia-de-retrato"];
   const texto = conPlantilla(l, { titulo: "Retrato y familia", nivel: "empiezo", dibujos: ["retrato", "familia"], sigue: "Paisaje y viajes" });
   [/ventana/i, /sombra/i, /nublado/i, /hora dorada/i, /sol fuerte/i, /ojo/i, /fondo sencillo/i, /aleja a la persona del fondo/i, /borroso/i, /modo retrato/i, /gran angular/i, /nariz/i,
-    /zoom/i, /altura de sus ojos/i, /habla/i, /niños/i, /patata/i, /jugar/i, /detalles/i, /manos/i, /divertido/i, /guarda la cámara/i, /pelo/i, /2x o 3x/, /la luz es la de arriba/i
+    /zoom/i, /altura de sus ojos/i, /habla/i, /niños/i, /patata/i, /jugar/i, /detalles/i, /manos/i, /divertido/i, /guarda la cámara/i, /pelo/i, /2×/, /la luz es la de arriba/i
   ].forEach((r) => assert.ok(r.test(texto), "no menciona " + r));
   assert.ok(!/ráfaga|1\/200|permiso de los padres|hambre|sueño/i.test(texto), "lo que tiene una sola fuente o no coincide se queda fuera");
   // El dibujo de los niños es de principiante: el niño juega, sin posar, y no pide un tiempo corto (es un ajuste del nivel medio)

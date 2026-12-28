@@ -5,7 +5,7 @@
   "minutos": 4,
   "para": "camara",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -56,7 +56,7 @@
     {
       "tipo": "lista",
       "items": [
-        "De noche, con estrellas, luna o luces lejanas: hay poca luz y poco contraste, y el autoenfoque se pierde.",
+        "Si el enfoque va y viene, prueba un borde con contraste. Si estás muy cerca, retrocede y comprueba la distancia mínima de enfoque del objetivo. Para las estrellas, usa la lupa y enfoca a mano.",
         "Muy de cerca, en [[macro|macro]]: a pocos centímetros la cámara duda.",
         "Detrás de un cristal o de una reja: suele enfocar lo que está delante.",
         "Cuando la cámara va adelante y atrás sin fijarse."

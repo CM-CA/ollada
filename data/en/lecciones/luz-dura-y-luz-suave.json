@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -27,9 +27,9 @@
     {
       "tipo": "lista",
       "items": [
-        "Its size, compared to the subject: the high sun, a flash or a bare bulb are small sources and give hard light; an overcast sky or a window are large sources and give soft light.",
-        "Its distance: the closer the light, the softer.",
-        "The time of day: the midday sun is hard; with the sun low, the light softens."
+        "What matters is how large the light source appears from the subject. A large nearby window casts softer shadows than a small direct flash.",
+        "Moving a diffused lamp closer makes it appear larger and softens the shadows.",
+        "At midday, a high Sun can cast short, hard shadows. A low Sun casts longer shadows. Under a clear sky their edges can still be sharp."
       ]
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The [[hora-dorada|golden hour]] is the hour after sunrise and the hour before sunset. The light is warm and soft, the shadows are long and the colors look richer. It works for almost everything: landscape, city, portrait."
+      "texto": "During [[hora-dorada|golden hour]], shortly after sunrise or before sunset, light is often warm and shadows stretch out. Its length depends on location and season."
     },
     {
       "tipo": "parrafo",
@@ -75,7 +75,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Both last between a few minutes and an hour, depending on the season and the place. The Today screen tells you when they start: in Sunset, “golden hour from…” and “blue hour until…”."
+      "texto": "In Plan → Sunrise, read the timeline from left to right. It shows the start of blue hour, sunrise and the end of golden hour. In Sunset you’ll see the start of golden hour, sunset and the end of blue hour."
     },
     {
       "tipo": "subtitulo",
@@ -99,7 +99,7 @@
     },
     {
       "tipo": "pruebalo",
-      "texto": "Check in Today when the golden hour starts and go out 20 minutes earlier. Take the same photo every 10 minutes until the sun sets and compare how the color and the shadows change."
+      "texto": "In Plan → Sunset, note the three times on the timeline. From the same spot, photograph a building at each time. Compare the colour of the walls, the shadows and the light in the windows."
     }
   ]
 }

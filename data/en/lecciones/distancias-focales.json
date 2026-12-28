@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "defiendo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -50,7 +50,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The numbers above are for full frame, the large sensor. With a smaller sensor, the same lens takes in less: a 50 mm looks like a 75 or 80 mm. That's the crop factor; look for the “full-frame equivalent”."
+      "texto": "The examples above assume full frame. For APS-C, multiply focal length by the crop factor. A 50 mm lens gives the view of a 75 mm lens on full frame at a 1.5× crop, or an 80 mm lens at 1.6×. Enter the actual 50 mm focal length in Ollada’s tools."
     },
     {
       "tipo": "subtitulo",
@@ -75,7 +75,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "With film, the [[filtro-uv|UV filter]] filtered out ultraviolet light; on a digital camera it's no longer needed. Today it's mainly protection for the glass against scratches, dust, sand and splashes; against a hard knock it doesn't help much."
+      "texto": "With film, a [[filtro-uv|UV filter]] absorbed ultraviolet light. In digital photography it is mainly used to protect the glass from dust, sand and spray. Protection against hard knocks is limited."
     },
     {
       "tipo": "parrafo",
@@ -87,7 +87,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "On many phones, the numbers 0.5x, 1x, 2x or 3x are lenses with different focal lengths: 0.5x is a wide angle and 2x or 3x, a short telephoto. Which ones you have changes from model to model: more in “The phone: tap, low light and zoom”."
+      "texto": "Phone zoom buttons indicate framing. The main camera usually provides 1× and 0.5× shows a wider view. The 2× option may use a telephoto lens or a crop from the main sensor. Compare detail in good light."
     },
     {
       "tipo": "pruebalo",

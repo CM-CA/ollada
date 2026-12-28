@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -79,7 +79,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "The grid is in the phone's camera settings. To get closer, move yourself or use the zoom buttons, not your fingers (more in “The phone: tap, low light and zoom”). The 0.5x, if your phone has it, takes in more: it stretches the lines and exaggerates the perspective. And a vertical photo looks good on a phone screen and on social media."
+      "texto": "Try 1× and 0.5× from the same spot. Then move closer with the wider lens until the subject fills the same space again. Notice how moving changes its size relative to the background."
     },
     {
       "tipo": "pruebalo",

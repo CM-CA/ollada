@@ -1,11 +1,11 @@
 {
   "id": "toca-para-enfocar-y-exponer",
   "titulo": "El móvil: tocar, luz baja y zoom",
-  "resumen": "Dónde tocar y cuánto brillo, qué hacer con poca luz y cómo acercarte sin perder calidad.",
+  "resumen": "Dónde tocar para enfocar y ajustar la exposición, cómo usar el modo noche y cómo comparar el detalle al hacer zoom.",
   "minutos": 5,
   "para": "movil",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -14,7 +14,7 @@
     },
     {
       "tipo": "idea",
-      "texto": "Toca lo que quieres ver bien y ajusta el brillo. Con poca luz, no muevas el móvil. Y para acercarte, usa los botones de zoom."
+      "texto": "Toca el sujeto y ajusta la exposición en la vista previa. Con poca luz, busca apoyo. Al acercar la imagen, compara el detalle que conserva cada aumento."
     },
     {
       "tipo": "subtitulo",
@@ -37,7 +37,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Tras tocar aparece un control de brillo. En iPhone y en Pixel es un icono de sol junto al punto que tocaste: arrástralo hacia arriba para aclarar y hacia abajo para oscurecer. En otros móviles es un control parecido; si no lo ves, búscalo en los ajustes de la cámara. A esto se le llama [[compensacion|compensación de exposición]]."
+      "texto": "Después de tocar el sujeto, busca el control de exposición, a menudo un sol o un deslizador. Muévelo hacia el signo menos para oscurecer o hacia el más para aclarar. Es la [[compensacion|compensación de exposición]]. El brillo de la pantalla solo cambia cómo ves la foto."
     },
     {
       "tipo": "parrafo",
@@ -71,27 +71,27 @@
     },
     {
       "tipo": "subtitulo",
-      "texto": "El zoom: botones, no dedos"
+      "texto": "Qué cambia al hacer zoom"
     },
     {
       "tipo": "dibujo",
       "id": "zoom",
-      "alt": "Dos formas de hacer zoom en el móvil. Los botones 0,5x, 1x y 3x suelen cambiar de lente. Con los dedos, el móvil recorta una parte de la foto y la amplía."
+      "alt": "Dos formas de hacer zoom. Los botones 0,5×, 1× y 3× ofrecen encuadres predefinidos. El gesto con dos dedos permite ajustar el aumento entre ellos."
     },
     {
       "tipo": "parrafo",
-      "texto": "Los números 0,5x, 1x, 2x o 3x de la cámara son botones de zoom. En muchos móviles cada uno cambia de lente: el 0,5x es un gran angular y mete más en la foto, el 1x es la lente principal y el 2x o el 3x acercan con otra lente. Cuáles tienes cambia según tu móvil."
+      "texto": "El 1× suele ser la cámara principal. El 0,5× abarca más escena. Para acercar la imagen, el móvil puede cambiar de cámara, recortar la imagen o combinar ambas cosas. Depende del modelo y de la luz."
     },
     {
       "tipo": "parrafo",
-      "texto": "Si pellizcas la pantalla, o pasas del último botón, el móvil hace [[zoom-digital|zoom digital]]: recorta una parte de la foto y la agranda. No añade detalle, así que la foto pierde calidad, aunque algunos móviles lo disimulan."
+      "texto": "Los botones y el gesto con dos dedos permiten elegir cuánto acercar. Si entra en juego el [[zoom-digital|zoom digital]], el detalle fino puede perderse, sobre todo con poca luz."
     },
     {
       "tipo": "lista",
       "items": [
-        "Para acercarte, toca los botones: usan otra lente.",
-        "Si ya estás en el último botón y no llegas, acércate tú o haz la foto sin zoom y recórtala después: es lo mismo, pero con más control.",
-        "Para meter más en la foto, como un paisaje o una calle, prueba el 0,5x si tu móvil lo tiene."
+        "Con buena luz, fotografía un cartel a 1× y 2× sin moverte.",
+        "Amplía las letras al mismo tamaño en las dos fotos. ¿Cuál las separa mejor?",
+        "Repite con poca luz y comprueba si te conviene acercarte físicamente cuando sea posible."
       ]
     },
     {

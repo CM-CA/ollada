@@ -5,7 +5,7 @@
   "minutos": 3,
   "para": "todos",
   "nivel": "controlo",
-  "revision": "2026-12-18",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -26,7 +26,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "Para saberlo, mira el [[histograma|histograma]]. Si toca a la vez los dos bordes, hay sombras negras y luces quemadas: hace falta HDR. Si toca solo uno, corrige la exposición. Y si no toca ninguno, basta una foto en [[raw|RAW]]: al editar bajas las luces y subes las sombras. Más en «RAW y color»."
+      "texto": "Mira el [[histograma|histograma]] y amplía las zonas importantes. Si al conservar detalle en la ventana el interior queda demasiado oscuro, prueba a levantar las sombras del [[raw|RAW]]. Si aparece demasiado ruido o faltan detalles, haz varias exposiciones para HDR."
     },
     {
       "tipo": "subtitulo",
@@ -64,7 +64,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "El móvil lo hace solo: en cada disparo junta varias fotos (el HDR automático), y por eso muchas veces ya se ven a la vez el cielo y la sombra. Si aun así se quema el cielo, toca el cielo y baja el brillo. Más en «El móvil: tocar, luz baja y zoom»."
+      "texto": "Muchos móviles combinan varias exposiciones automáticamente cuando detectan mucho contraste. Comprueba los bordes de las personas en movimiento y repite la foto si ves dobles contornos."
     },
     {
       "tipo": "pruebalo",

@@ -5,7 +5,7 @@
   "minutos": 5,
   "para": "todos",
   "nivel": "empiezo",
-  "revision": "2026-12-17",
+  "revision": "2026-12-28",
   "bloques": [
     {
       "tipo": "dibujo",
@@ -79,7 +79,7 @@
     },
     {
       "tipo": "parrafo",
-      "texto": "La cuadrícula está en los ajustes de la cámara del móvil. Para acercarte, muévete tú o usa los botones de zoom, no los dedos (más en «El móvil: tocar, luz baja y zoom»). El 0,5x, si tu móvil lo tiene, abarca más: alarga las líneas y exagera la perspectiva. Y la foto en vertical queda bien en la pantalla del móvil y en las redes."
+      "texto": "Prueba 1× y 0,5× sin moverte. Después acércate con el angular para que el sujeto vuelva a ocupar el mismo espacio. Observa cómo cambia su tamaño respecto al fondo al cambiar de posición."
     },
     {
       "tipo": "pruebalo",
