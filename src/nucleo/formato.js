@@ -51,4 +51,4 @@ function trozosDePlantilla(texto, valores, negrita = []) {
   return trozos;
 }
 
-export { hm, fechaEnZona, otraHora, pct, decimal, unida, mayus, minus, plantilla, trozosDePlantilla };
+export { conZona, hm, fechaEnZona, otraHora, pct, decimal, unida, mayus, minus, plantilla, trozosDePlantilla };

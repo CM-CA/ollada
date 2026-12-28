@@ -3,7 +3,7 @@ import { hoy, itemActual, resultadoActual, lunaActual, hmLugar } from "./hoy.sve
 import { config } from "./datos.js";
 import { cargar as cargarLugar, coordenadas } from "../nucleo/lugar.js";
 import { cargar as cargarPerfil } from "../nucleo/perfil.js";
-import { guardar } from "../proveedores/diario.js";
+import { guardarPlanUnico } from "../proveedores/diario.js";
 import { equipo, txt } from "../nucleo/salida.js";
 import { nombreCamara } from "../nucleo/consejosToma.js";
 import { horaCercana } from "../nucleo/comparacion.js";
@@ -54,10 +54,13 @@ export function nuevaSalida() {
 }
 
 // El aviso se consume una sola vez, al pasar de Planificar al diario.
-let guardada = false;
+let guardada = null;
+export function anunciarGuardado(resultado) {
+  guardada = resultado;
+}
 export function consumirAvisoGuardado() {
   const pendiente = guardada;
-  guardada = false;
+  guardada = null;
   return pendiente;
 }
 
@@ -72,6 +75,5 @@ export async function guardarPlan() {
   salida.lugar = (salida.lugar.trim() || hoy.nombreLugar.trim() || coordenadas(hoy.lat, hoy.lon)).slice(0,120).trim();
   salida.plan.lugar = salida.lugar;
   salida.estado = "planificada";
-  await guardar(salida);
-  guardada = true;
+  return guardarPlanUnico(salida);
 }

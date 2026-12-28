@@ -47,12 +47,12 @@ ejecutar("alpha", async ({ b, base }) => {
   await p.fill("#ciudad", "Lugo");
   await p.press("#ciudad", "Enter");
   await peticion;
+  const cancelada = p.waitForEvent("requestfailed", r => r.url().includes("name=Lugo"));
   await p.fill("#ciudad", "Vigo");
   await p.press("#ciudad", "Enter");
   await p.waitForSelector("#resultados button");
-  const fin = p.waitForEvent("requestfinished", r => r.url().includes("name=Lugo"));
+  ok((await cancelada).failure().errorText.includes("ABORTED"), "cancela la petición de la ciudad anterior");
   responder();
-  await fin;
   await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   ok((await p.innerText("#resultados")).includes("Vigo"), "la respuesta antigua no sustituye la búsqueda reciente");
   await p.locator("#resultados button").first().click();

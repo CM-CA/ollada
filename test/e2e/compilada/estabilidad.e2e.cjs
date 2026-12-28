@@ -1,0 +1,90 @@
+"use strict";
+const {nuevaPagina,ejecutar,PERFIL,LUGAR,ok}=require("../ayudas.cjs");
+
+ejecutar("estabilidad",async({b,base})=>{
+  const {p,ctx}=await nuevaPagina(b,{lugar:LUGAR,perfil:PERFIL,permisos:false,viewport:{width:320,height:740}});
+  p.setDefaultTimeout(7000);
+  let fallo=false;
+  await p.route("**/tile.openstreetmap.org/**",r=>r.fulfill({
+    contentType:"image/svg+xml",body:fallo?"":'<svg xmlns="http://www.w3.org/2000/svg"/>'
+  }));
+  await p.addInitScript(()=>{
+    navigator.geolocation.watchPosition=bien=>{
+      window.mover=latitude=>bien({coords:{latitude,longitude:-7.863,accuracy:12}});
+      return 1;
+    };
+    navigator.geolocation.clearWatch=()=>{};
+  });
+  await p.goto(base+"#/mapa?modo=luna");
+  await p.click(".busca .ubicacion");
+  await p.fill("#ciudad","Vigo");
+  await p.press("#ciudad","Enter");
+  await p.locator("#resultados button").first().click();
+  await p.waitForFunction(()=>document.querySelector(".lunar small")?.textContent.includes("local"));
+  const hora=()=>p.innerText('.horas button[aria-pressed="true"]');
+  const flecha=()=>p.getAttribute(".orbita g","transform");
+  const centrada=()=>p.evaluate(()=>{
+    const mapa=document.querySelector(".mapa").getBoundingClientRect();
+    const arco=document.querySelector(".orbita").getBoundingClientRect();
+    return Math.abs(mapa.x+mapa.width/2-arco.x-arco.width/2)<2 &&
+      Math.abs(mapa.y+mapa.height/2-arco.y-arco.height/2)<2;
+  });
+  const segunda=p.locator(".horas button").nth(1);
+  await segunda.click();
+  const elegida=await hora(),direccion=await flecha();
+  await p.click(".mapa .gps");
+  await p.waitForFunction(()=>!!window.mover);
+  await p.evaluate(()=>window.mover(42.335));
+  await p.waitForSelector(".punto-azul");
+  ok(await centrada(),"Tras buscar Vigo y centrar en Ourense la Luna queda en el punto azul");
+  ok(await flecha()!==direccion && (await p.innerText(".subtitulo")).includes("Mi ubicación"),"Se recalcula para el GPS y se identifica el origen");
+  await segunda.click();
+  const gps=await hora();
+  await p.click(".modo");
+  await p.click(".modo");
+  ok(await centrada() && (await p.innerText(".subtitulo")).includes("Mi ubicación"),"Al reactivar Luna se mantiene el GPS");
+  const mapa=await p.locator(".mapa").boundingBox();
+  await p.mouse.move(mapa.x+75,mapa.y+130);
+  await p.mouse.down();
+  await p.mouse.move(mapa.x+95,mapa.y+130,{steps:4});
+  await p.mouse.up();
+  ok(!await centrada() && (await p.innerText(".subtitulo")).includes("Mi ubicación"),"Arrastrar conserva la referencia GPS");
+  await p.click(".mapa .gps");
+  await p.evaluate(()=>window.mover(42.3351));
+  ok(await centrada() && await hora()===gps,"El seguimiento mantiene la hora elegida");
+  fallo=true;
+  await p.click(".zoom button:last-child");
+  await p.waitForSelector(".sinMapa");
+  fallo=false;
+  await p.evaluate(()=>window.dispatchEvent(new Event("online")));
+  await p.waitForSelector(".mapa:not(.sinMapa) img:visible");
+  ok(await centrada() && await hora()===gps,"Se recupera el mapa sin perder el seguimiento");
+  await p.click(".centrar");
+  ok(await centrada() && await hora()===elegida && await flecha()===direccion,"Volver al punto recupera el gráfico del plan");
+  ok((await p.innerText(".subtitulo")).includes("Vigo") && p.llamadas.nominatim===0,"La posición GPS no sustituye al lugar buscado");
+  await p.click(".busca .ubicacion");
+  await p.fill("#ciudad","Vigo");
+  await p.click(".ficha .primaria");
+  await p.waitForSelector(".veredicto");
+  ok(!await p.isVisible("#selector") && (await p.innerText("#nombreLugar")).includes("Vigo"),"Planificar aquí cierra el buscador");
+  const guardar=()=>p.getByTestId("guardar-plan-diario").click();
+  const volver=()=>p.click('nav a[href="#/hoy"]');
+  await guardar();
+  await p.click(".registro .fila");
+  await p.click("header .editar");
+  await p.fill("[name=notas]","Encuadrar desde el mirador");
+  await p.click("dialog[open] [type=submit]");
+  await p.waitForSelector(".notas");
+  await volver();
+  await guardar();
+  await p.getByText(/ya estaba guardada/).waitFor();
+  ok(await p.locator(".registro .fila").count()===1,"Repetir el guardado conserva una sola ficha");
+  await p.getByRole("button",{name:"Ver salida",exact:true}).click();
+  ok(await p.innerText(".notas")==="Encuadrar desde el mirador","Se conservan las notas al repetir el guardado");
+  await volver();
+  await p.click("#tab-atardecer");
+  await guardar();
+  await p.locator(".registro .fila").nth(1).waitFor();
+  ok(await p.locator(".registro .fila").count()===2 && !p.errores.length,"Otra escena crea una salida distinta. "+p.errores.join(", "));
+  await ctx.close();
+});

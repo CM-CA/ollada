@@ -10,7 +10,8 @@
   import Mareas from './Mareas.svelte';
   import SelectorLugar from './SelectorLugar.svelte';
   const plan=new URLSearchParams(location.hash.split("?")[1]);
-  const semana=semanaMapa(plan.get("inicio")??listaActual()[0]?.fecha, plan.get("fecha")??itemActual()?.fecha);
+  const diaBase=new Date();
+  const semana=semanaMapa(plan.get("inicio")??listaActual()[0]?.fecha, plan.get("fecha")??itemActual()?.fecha,diaBase);
   let zoomPlan=$state(12), dia=$state(semana.dia), fallo=$state(false);
   let intento=$state(0);
   let favoritos=$state([].concat(leer('lugares',[])).filter(l=>Number.isFinite(l?.lat)&&Number.isFinite(l?.lon)&&Math.abs(l.lat)<=90&&Math.abs(l.lon)<=180).map(l=>({lat:l.lat,lon:l.lon,nombre:typeof l.nombre==='string'&&l.nombre.trim()?l.nombre.slice(0,120):coordenadas(l.lat,l.lon)})));
@@ -22,14 +23,11 @@
   import {getMoonIllumination} from 'suncalc';
   import {destinoMapa} from '../nucleo/planMapa.js';
   import {trayectoria} from '../nucleo/trayectoria.js';
-  import {hm} from '../nucleo/formato.js';
+  import {hm,conZona} from '../nucleo/formato.js';
   import {locale} from '../idioma/index.js';
   let lunar=$state(plan.get('modo')==='luna'||(hoy.pestanaElegida&&hoy.pestana==='luna'));
-  const horaMapa=hora=>hm(+hora,hoy.prev?.zona);
-  const horaCorta=$derived(new Intl.DateTimeFormat(locale,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:hoy.prev?.zona||undefined}));
-  let paso=$state(0);
   function fecha(i){
-    const d=new Date();
+    const d=new Date(diaBase);
     d.setHours(12,0,0,0);
     d.setDate(d.getDate()+i);
     return d;
@@ -41,25 +39,13 @@
     }
   });
   const instante=$derived(plan.has("hora") && plan.get('fecha')===destinoMapa(fecha(dia),true).dia ? Number(plan.get('hora')) : null);
-  const puntos=$derived(lunar&&l?trayectoria(fecha(dia),l.lat,l.lon,hoy.prev,instante):[]);
   const lugar=$derived(l && (nombreVisible(favoritos[indice]?.nombre||hoy.nombreLugar)||coordenadas(l.lat,l.lon)));
   const enLuna=$derived(lunar && !!l);
-  let horas=$state();
-  const actual=$derived(puntos[paso]||puntos[0]);
-  $effect(()=>{paso=Math.max(0,puntos.findIndex(p=>+p.hora===instante))});
-  $effect(()=>{
-    const boton=horas?.children[paso];
-    if(!boton) return;
-    if(boton.offsetLeft < horas.scrollLeft) horas.scrollLeft=boton.offsetLeft;
-    else if(boton.offsetLeft+boton.offsetWidth>horas.scrollLeft+horas.clientWidth)
-      horas.scrollLeft=boton.offsetLeft+boton.offsetWidth-horas.clientWidth;
-  });
-
   import {proyectar,desplazar,distanciaX,teselasDeVista,radioPrecision,zoomUbicacion} from '../nucleo/cartografia.js';
   let vista=$state(null), gesto=null, movido=false;
   import {seguirGps} from '../proveedores/gps.js';
 
-  // Solo cambia la vista del mapa. El pin, la Luna y la previsión siguen ligados a l.
+  // El seguimiento nunca reemplaza el punto fotográfico ni solicita otra previsión.
   let activo=$state(false), visible=$state(!document.hidden);
   let ubicacion=$state.raw(null), errorGps=$state("");
   const vistaActual=$derived(vista?.origen===l ? vista : null);
@@ -81,12 +67,13 @@
     cancelarGpsPendiente();
     errorGps="";
     activo=true;
-    vista={origen:l,seguir:true,zoom:ubicacion ? zoomUbicacion(ubicacion) : null};
+    vista={origen:l,gps:true,seguir:true,zoom:ubicacion ? zoomUbicacion(ubicacion) : null};
   }
   function detener(codigo){
     activo=false;
     ubicacion=null;
-    if(vistaActual?.seguir || vistaActual?.zoom!=null) vista=null;
+    seleccionGps=null;
+    if(vistaActual?.gps) vista=null;
     errorGps=errores[codigo] ?? "";
   }
   $effect(()=>{
@@ -108,6 +95,48 @@
   const x=$derived(pos.x),y=$derived(pos.y);
   const pin=$derived(l?proyectar(l,n):pos);
   const azul=$derived(ubicacion && proyectar(ubicacion,n));
+  // La consulta GPS es temporal. La órbita y la brújula comparten observador
+  // y horario, sin aplicar la zona del destino a la ubicación del teléfono.
+  const desdeGps=$derived(enLuna && !!vistaActual?.gps && !!ubicacion);
+  const observador=$derived(desdeGps ? ubicacion : l);
+  const prevision=$derived(desdeGps ? null : hoy.prev);
+  const origen=$derived(desdeGps ? azul : pin);
+  const horaMapa=hora=>hm(+hora,prevision?.zona);
+  const horaCorta=$derived(conZona(prevision?.zona,z=>new Intl.DateTimeFormat(locale,{
+    hour:"2-digit",minute:"2-digit",hourCycle:"h23",...z
+  })));
+  const puntos=$derived(enLuna ? trayectoria(fecha(dia),observador.lat,observador.lon,prevision,instante) : []);
+  let horas=$state(), seleccionPlan=$state.raw(null), seleccionGps=$state.raw(null);
+  const paso=$derived.by(()=>{
+    const seleccion=desdeGps && seleccionGps?.lugar===l && seleccionGps.dia===dia ? seleccionGps : seleccionPlan;
+    if(seleccion?.dia===dia && seleccion.lugar===l){
+      // La salida y la puesta varían unos segundos entre lecturas GPS.
+      const indice=puntos.findIndex(p=>+p.hora===seleccion.hora);
+      if(indice>=0)return indice;
+      if(seleccion.indice<puntos.length)return seleccion.indice;
+    }
+    return Math.max(0,puntos.findIndex(p=>+p.hora===instante));
+  });
+  const actual=$derived(puntos[paso]);
+  function elegirHora(indice){
+    const seleccion={dia,lugar:l,indice,hora:+puntos[indice].hora};
+    if(desdeGps) seleccionGps=seleccion;
+    else seleccionPlan=seleccion;
+  }
+  $effect(()=>{
+    const boton=horas?.children[paso];
+    if(!boton) return;
+    if(boton.offsetLeft < horas.scrollLeft) horas.scrollLeft=boton.offsetLeft;
+    else if(boton.offsetLeft+boton.offsetWidth>horas.scrollLeft+horas.clientWidth)
+      horas.scrollLeft=boton.offsetLeft+boton.offsetWidth-horas.clientWidth;
+  });
+
+  let faltanTeselas=false;
+  function reintentarMapa(){
+    faltanTeselas=false;
+    sinMapa=false;
+    intento++;
+  }
   const columna=$derived(Math.floor(x)),fila=$derived(Math.floor(y));
   const teselas=$derived(teselasDeVista(pos,ancho,alto,n));
   function iniciar(e){
@@ -122,12 +151,11 @@
     if(!movido&&Math.hypot(dx,dy)<7)return;
     movido=true;
     sinMapa=false;
-    vista={origen:l,punto:desplazar(gesto.pos,dx,dy,n),zoom:vistaActual?.zoom};
+    vista={origen:l,gps:vistaActual?.gps,punto:desplazar(gesto.pos,dx,dy,n),zoom:vistaActual?.zoom};
   }
   function terminar(e){if(gesto?.id===e.pointerId)gesto=null}
   function favorito(f){
     vista=null;lista=false;
-    if(hoy.selectorAbierto)alternarSelector();
     fijarLugar(f.lat,f.lon,f.nombre,'busqueda');
   }
   const indice=$derived(favoritos.findIndex(a=>a.lat===l?.lat&&a.lon===l?.lon));
@@ -148,10 +176,11 @@
     const r=e.currentTarget.getBoundingClientRect();
     if(movido||sinMapa)return;
     const {lat,lon}=desplazar(pos,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2,n);
-    vista=null;
+    vista=null;lista=false;
     fijarLugar(lat,lon,coordenadas(lat,lon),'busqueda');
   }
 </script>
+<svelte:window ononline={()=>{if(faltanTeselas || sinMapa)reintentarMapa()}}/>
 <svelte:document onvisibilitychange={visibilidad}/>
 {#snippet gps()}
   <button class="gps" class:activo={siguiendo} onclick={localizar} aria-label={txt("Mi ubicación","My location")}>
@@ -163,7 +192,7 @@
   </button>
 {/snippet}
 {#snippet cambiarModo()}
-  {#if l}<button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;vista=null}}>
+  {#if l}<button class="modo" aria-pressed={lunar} onclick={()=>{lunar=!lunar;if(!vistaActual?.gps)vista=null}}>
     <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 -9 A9 9 0 1 0 9 3 A8 8 0 0 1 2 -9"/></svg>
     {txt('Luna','Moon')}
   </button>{/if}
@@ -172,7 +201,7 @@
   <div class="encabezado">
     {@render cambiarModo()}
     <button class="subtitulo" onclick={async()=>{lista=false;alternarSelector();await tick();document.getElementById("ciudad")?.focus()}}>
-      {lugar}　·　{fecha(dia).toLocaleDateString(locale,{day:"numeric",month:"short"})}
+      {desdeGps ? txt("Mi ubicación","My location") : lugar}　·　{fecha(dia).toLocaleDateString(locale,{day:"numeric",month:"short"})}
     </button>
   </div>
 {/if}
@@ -184,7 +213,7 @@
   <div class="seguimiento">
     <div>
       {#if ubicacion}
-        <strong>{txt("Precisión","Accuracy")} ±{distancia(ubicacion.precision)}</strong>
+        {#if !enLuna}<strong>{txt("Precisión","Accuracy")} ±{distancia(ubicacion.precision)}</strong>{/if}
         {#if l}<span>{txt("Distancia al punto","Distance to pin")} · {distancia(distanciaKm(ubicacion,l)*1000)}</span>{/if}
       {:else}
         <span role="status">{txt("Buscando tu ubicación…","Finding your location…")}</span>
@@ -209,13 +238,13 @@
       {#each teselas.columnas as a (a)}
         {#each teselas.filas as b (b)}
           {#if b>=0&&b<n}
-            <img onload={e=>{e.currentTarget.style.visibility="";if(a===columna&&b===fila)sinMapa=false}} onerror={e=>{e.currentTarget.style.visibility="hidden";if(a===columna&&b===fila)sinMapa=true}} src={'https://tile.openstreetmap.org/'+zoom+'/'+(((a%n)+n)%n)+'/'+b+'.png'} alt="" width="256" height="256" style:left={'calc(50% + '+((a-x)*256)+'px)'} style:top={'calc(50% + '+((b-y)*256)+'px)'}/>
+            <img onload={e=>{e.currentTarget.style.visibility="";if(a===columna&&b===fila)sinMapa=false}} onerror={e=>{faltanTeselas=true;e.currentTarget.style.visibility="hidden";if(a===columna&&b===fila)sinMapa=true}} src={'https://tile.openstreetmap.org/'+zoom+'/'+(((a%n)+n)%n)+'/'+b+'.png'} alt="" width="256" height="256" style:left={'calc(50% + '+((a-x)*256)+'px)'} style:top={'calc(50% + '+((b-y)*256)+'px)'}/>
           {/if}
         {/each}
       {/each}
       {/key}
       {#if lunar && actual}
-        <svg class="orbita" aria-hidden="true" viewBox="-100 -100 200 200" style:left={'calc(50% + '+distanciaX(pin.x,x,n)+'px)'} style:top={'calc(50% + '+((pin.y-y)*256)+'px)'}>
+        <svg class="orbita" aria-hidden="true" viewBox="-100 -100 200 200" style:left={'calc(50% + '+distanciaX(origen.x,x,n)+'px)'} style:top={'calc(50% + '+((origen.y-y)*256)+'px)'}>
           <circle r="80" fill="none" stroke="#ffd170" stroke-dasharray="2.4 3.4"/>
           <g transform={'rotate('+actual.azimuth+')'} fill="#ffce65" stroke="#ffce65">
             <path d="M0 0 V-68" stroke-width="1.5"/><path d="M-3 -65 L0 -71 L3 -65Z"/>
@@ -258,12 +287,8 @@
     {#if l && vistaActual}<button class="centrar" onclick={()=>vista=null}>{txt('Volver al punto','Recenter')}</button>{/if}
     {#if !enLuna}{@render cambiarModo()}{:else}
       {@render gps()}
-      {#if activo}
-        <button class="exactitud" onclick={()=>detener()} title={txt("Detener GPS","Stop GPS")}>
-          {ubicacion?txt("Precisión","Accuracy")+" ±"+distancia(ubicacion.precision):txt("Buscando…","Finding…")} ×
-        </button>
-      {:else if errorGps}
-        <span class="exactitud">{errorGps}</span>
+      {#if ubicacion}
+        <span class="exactitud">{txt("Precisión","Accuracy")} ±{distancia(ubicacion.precision)}</span>
       {/if}
     {/if}
     <span class="norte" aria-hidden="true"><svg width="18" height="19" viewBox="0 0 18 19"><path d="M9 0 17 19 9 14 1 19Z" fill="white"/></svg>N</span>
@@ -278,13 +303,13 @@
           <div class="horas" bind:this={horas}>
             {#each puntos as punto,i}
               {@const etiqueta=punto.tipo==='sale'?txt('Salida','Rise'):punto.tipo==='puesta'?txt('Puesta','Set'):punto.tipo==='plan'?txt('Plan','Plan'):''}
-              <button aria-pressed={actual===punto} title={etiqueta} aria-label={etiqueta+" "+horaMapa(punto.hora)+(punto.siguiente?txt(" día siguiente"," next day"):"")} onclick={()=>paso=i}>
+              <button aria-pressed={actual===punto} title={etiqueta} aria-label={etiqueta+" "+horaMapa(punto.hora)+(punto.siguiente?txt(" día siguiente"," next day"):"")} onclick={()=>elegirHora(i)}>
                 {horaCorta.format(punto.hora)}{#if punto.siguiente}<sup>+1</sup>{/if}
               </button>
             {/each}
           </div>
           <Brujula {actual}/>
-          <small>{txt('Elige una hora para ver hacia dónde mirar.','Choose a time to see where to look.')} {hoy.prev?.zona?txt("Hora local del lugar.","Local time at this location."):txt("Hora del dispositivo.","Device time.")}{puntos.some(p=>p.siguiente)?txt(' ⁺¹ Día siguiente.',' ⁺¹ Next day.'):''}</small>
+          <small>{txt('Elige una hora para ver hacia dónde mirar.','Choose a time to see where to look.')} {prevision?.zona?txt("Hora local del lugar.","Local time at this location."):txt("Hora del dispositivo.","Device time.")}{puntos.some(p=>p.siguiente)?txt(' ⁺¹ Día siguiente.',' ⁺¹ Next day.'):''}</small>
         {:else}
           <p>{txt('La Luna no aparece sobre el horizonte esta noche.','The Moon stays below the horizon tonight.')}</p>
         {/if}
@@ -308,7 +333,7 @@
     {/key}</details>{/if}
     {#if sinMapa}
       <p role="status">{txt('No se pudo cargar el mapa. Puedes buscar por nombre.','Map unavailable. Search by name.')}</p>
-      <button onclick={()=>{intento++;sinMapa=false;vista=null}}>{txt("Reintentar","Try again")}</button>
+      <button onclick={reintentarMapa}>{txt("Reintentar","Try again")}</button>
     {:else}
       <small>{txt('Arrastra para explorar o toca para cambiar el punto.','Drag to explore or tap to switch places.')}</small>
     {/if}
@@ -319,9 +344,9 @@
     </select>
   <details class="mareas-plegadas" bind:open={mareasAbiertas}>
     <summary>{txt("Mareas","Tides")}</summary>
-    {#if mareasAbiertas}<Mareas lugar={l} {dia} {lunar} zona={hoy.prev?.zona}/>{/if}
+    {#if mareasAbiertas}<Mareas lugar={l} fecha={fecha(dia)} {lunar} zona={hoy.prev?.zona}/>{/if}
   </details>
-  <a class="primaria" href="#/hoy">{txt('Planificar aquí','Plan here')}</a>
+  <a class="primaria" href="#/hoy">{desdeGps ? txt("Planificar en ","Plan in ")+lugar : txt('Planificar aquí','Plan here')}</a>
   </section>
   {:else}
     <p class="ficha">{sinMapa ? txt("Mapa no disponible. Busca un lugar por nombre.","Map unavailable. Search for a place by name.") :
@@ -354,15 +379,16 @@
   .mapa .gps{right:9px;top:10px;color:#44a6ff;width:44px;height:44px;display:grid;place-items:center;padding:0}
   .mapa .gps svg{width:26px;height:26px}
   .mapa .gps.activo{border-color:#44a6ff}
-  .mapa .exactitud{left:8px;bottom:12px;font-size:.85rem;max-width:90%;padding:5px 8px;min-height:30px;color:white}
+  .mapa .exactitud{left:8px;bottom:15px;font-size:.85rem;max-width:42%;padding:5px 8px;min-height:30px;color:white}
+  .mapa-lunar .centrar{bottom:15px;left:auto;right:8px;max-width:51%;padding:5px 8px}
   .mapa-lunar .zoom{top:65px;gap:0;overflow:hidden}
   .mapa-lunar .zoom button{border:0;border-radius:0;background:transparent;font-size:25px}
   .mapa-lunar .zoom button+button{border-top:1px solid var(--linea)}
   .horas{display:flex;position:relative;overflow-x:auto;border:1px solid var(--borde);border-radius:12px;padding:2px;margin:10px 0;scrollbar-width:thin}
-  .horas button{padding:0;flex:0 0 25%;background:transparent;border:0;border-right:1px solid var(--linea);border-radius:0;font:650 clamp(.93rem,4.5vw,1.14rem) var(--cuerpo)}
+  .horas button{padding:0;flex:0 0 max(25%,4.5rem);background:transparent;border:0;border-right:1px solid var(--linea);border-radius:0;font:650 clamp(.93rem,4.5vw,1.14rem) var(--cuerpo)}
   .horas button[aria-pressed=true]{background:var(--acento);border-radius:8px;color:#0c0920;font-weight:800}
   .horas sup{font-size:.61em;margin-left:2px}
-  .ficha .lunar small{margin:28px 4px 14px}
+  .ficha .lunar small{margin:14px 4px}
   .espacio-mapa.mapa-lunar{margin-top:12px}
   @media(min-width:740px) and (min-height:480px){
     .mapa-lunar .mapa{height:clamp(310px,calc(100svh - 215px),610px)}
@@ -403,7 +429,7 @@
   .nombre .castro{width:55px}
   .mareas-plegadas{margin-top:10px;border-top:1px solid var(--linea)}
   .ficha details summary{padding:9px 0}
-  .ficha .primaria{color:var(--fondo);margin-top:14px}
+  .ficha .primaria{overflow-wrap:anywhere;color:var(--fondo);margin-top:14px}
   .mapa{container-type:size;position:relative;overflow:hidden;background:var(--gris-fondo)}
   .centrar{position:absolute;bottom:51px;left:10px;font-size:.88rem}
 
