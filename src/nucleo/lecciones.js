@@ -31,6 +31,22 @@ export function nivelDeInicio(config, perfil) {
   return respondido && niveles.some((n) => n.id === perfil.nivel) ? perfil.nivel : niveles[0].id;
 }
 
+// La portada avanza desde el nivel elegido. Las lecciones anteriores siguen disponibles
+// para consulta, pero no hacen retroceder la recomendación al completar un nivel.
+export function recomendacion(niveles, inicio, vista) {
+  const desde = Math.max(0, niveles.findIndex(n => n.id === inicio));
+  const ruta = niveles.slice(desde).filter(n => n.lecciones.length);
+  if (!ruta.length) return null;
+  for (const nivel of ruta) {
+    const leccion = nivel.lecciones.find(l => !vista(l.id));
+    if (leccion) {
+      const empezado = nivel !== ruta[0] || nivel.lecciones.some(l => vista(l.id));
+      return {nivel, leccion, accion: empezado ? "continuar" : "empezar"};
+    }
+  }
+  return {nivel: ruta[0], leccion: ruta[0].lecciones[0], accion: "repasar"};
+}
+
 // «Siguiente»: la lección que va detrás en la ruta y sirve para el equipo de la persona, con su nivel y si es de otro nivel; null en la última
 // (o con un id que no está en la ruta). Desde una lección de otro equipo, abierta con el buscador, también lleva a la siguiente que sí sirve.
 export function siguienteEnRuta(config, id, equipo) {

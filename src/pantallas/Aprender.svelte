@@ -1,9 +1,10 @@
 <script>
   import {txt} from '../nucleo/salida.js';
+  import { portada } from "../portadas/index.js";
   import { onMount } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
   import { config } from "../estado/datos.js";
-  import { rutaPorNiveles, nivelDeInicio, textoNivel, textoProgreso, textoResultados, textoSinResultados } from "../nucleo/lecciones.js";
+  import { rutaPorNiveles, nivelDeInicio, recomendacion, etiquetaMinutos, textoNivel, textoProgreso, textoResultados, textoSinResultados } from "../nucleo/lecciones.js";
   import {hoy} from "../estado/hoy.svelte.js";
   import * as Perfil from "../nucleo/perfil.js";
   import { buscar } from "../nucleo/busqueda.js";
@@ -33,10 +34,13 @@
   const alTeclear = (e) => { if (e.key === "Enter") e.currentTarget.blur(); };
 
   onMount(() => { window.scrollTo(0, 0); titulo.focus(); ponerTitulo(indice.titulo); });
-  const todas=niveles.flatMap(n=>n.lecciones);
-  const curso=niveles.find(n=>n.id===miNivel)??niveles[0];
-  const siguiente=$derived(curso.lecciones.find(l=>!leccionVista(l.id))??todas.find(l=>!leccionVista(l.id))??todas[0]);
-  const vistasTotal=$derived(niveles.reduce((s,n)=>s+vistasDe(n),0));
+
+  const paso = $derived(recomendacion(niveles, miNivel, leccionVista));
+  const acciones = {
+    empezar: txt("Empezar", "Get started"),
+    continuar: txt("Continuar", "Continue"),
+    repasar: txt("Repasar", "Review")
+  };
 </script>
 
 <div class="pagina">
@@ -50,15 +54,25 @@
     {/if}
   </div>
 
-  {#if !resultado.activa && siguiente}
-    <a class="continuar" href={"#/aprender/"+siguiente.id}>
-      <div class="olas" aria-hidden="true"></div>
+  {#if !resultado.activa && paso}
+    <a class="continuar" href={"#/aprender/"+paso.leccion.id}>
+      <img class="imagen-curso" src={portada(paso.leccion.id)} alt=""/>
       <span class="avance">
-        <span class="iniciar">{vistasTotal===todas.length?txt("Repasar","Review"):vistasTotal?txt("Continuar","Continue"):txt("Empezar","Get started")}</span>
-        <span>{Math.round(vistasTotal*100/todas.length)} %</span>
+        <span>{paso.nivel.titulo}</span>
+        <span class="duracion">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>
+          </svg>
+          {etiquetaMinutos(config, paso.leccion.minutos)}
+        </span>
       </span>
-      <b>{siguiente.titulo}</b>
-      <progress class="avanceBarra" aria-label={indice.titulo} value={vistasTotal} max={todas.length}></progress>
+      <b>{paso.leccion.titulo}</b>
+      <span class="iniciar">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        </svg>
+        {acciones[paso.accion]}
+      </span>
     </a>
   {/if}
   {#if resultado.activa}
@@ -82,7 +96,7 @@
     {#each niveles as n (n.id)}
       {@const vistas = vistasDe(n)}
       {@const novedad = novedadDe(n)}
-      <details class="nivel" open={false} data-nivel={n.id}>
+      <details class="nivel" class:propio={n.id===miNivel} open={false} data-nivel={n.id}>
         <summary>
           <span class="nivel-cab">
             <span class="nivel-num">{textoNivel(config, n.numero)}</span>
@@ -109,17 +123,25 @@
 
 <style>
 .buscador{margin-bottom:14px}
-.continuar{position:relative;display:grid;min-height:156px;align-content:end;gap:10px;padding:18px;border-radius:16px;isolation:isolate;overflow:hidden;text-decoration:none;color:white;background:#1a2539;margin:0 0 18px}
-.olas{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#060d20fa,#08142990 72%,#14254042),url('../portadas/curso.webp') 50% 23.7% / 324.05% auto}
-.continuar b{font-size:clamp(1.28rem,4vw,1.65rem);line-height:1.18}
-.avance{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:750;color:#efe6ff;line-height:1.2}
-.iniciar{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.avanceBarra{width:100%;display:block;height:6px;border:none;border-radius:6px;overflow:hidden;accent-color:var(--acento);margin:2px 0 0}
-.avanceBarra::-webkit-progress-bar{background:#ffffff55}
-.avanceBarra::-webkit-progress-value{background:var(--acento)}
+.continuar{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:12px;padding:16px;border-radius:16px;isolation:isolate;overflow:hidden;text-decoration:none;color:white;background:#1a2539;margin:0 0 18px}
+.imagen-curso,.continuar::before{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.imagen-curso{object-fit:cover;object-position:right bottom;z-index:-2}
+.continuar::before{content:"";background:linear-gradient(65deg,#060d20f2,#081429ad 70%,#142540aa)}
+.continuar b{font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.2;text-wrap:balance}
+.avance{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;font-weight:700;line-height:1.25}
+.duracion,.iniciar{display:flex;align-items:center;justify-content:center;gap:7px}
+.duracion{font-size:.94rem}
+.iniciar{min-height:48px;color:var(--fondo);background:var(--acento);border-radius:12px;font-weight:800;line-height:1.25;padding:10px}
+.continuar:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.continuar:hover .iniciar{background:#d6bcff}
+.continuar svg{flex:none}
 details.nivel>summary{border-color:var(--linea)}
+details.propio>summary{border-color:var(--acento)}
+.nivel-progreso{flex-wrap:wrap;row-gap:4px}
 .nivel-t{font-size:1.23rem;font-weight:750}
 .nivel-sub{font-size:.94rem}
 .nivel-tuyo{background:var(--lila);color:var(--acento)}
-@media(max-width:350px){.continuar{padding:14px}}
+@media(max-width:350px){.continuar{padding-inline:14px}}
+/* Las fotos de las lecciones llevan la firma en la parte inferior derecha. */
+.continuar{padding-bottom:clamp(25px,3.8vw,34px)}
 </style>

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { it } from "vitest";
 import { cargarDeDisco as cargarDatos } from "../../scripts/datos-de-disco.mjs";
-import { rutaPorNiveles, nivelDeInicio, siguienteEnRuta, todasLasLecciones, leccionPorId, etiquetaMinutos, etiquetaPara, textoSinResultados, textoProgreso, textoResultados, textoNivel, textoSiguienteNivel } from "../../src/nucleo/lecciones.js";
+import { rutaPorNiveles, nivelDeInicio, recomendacion, siguienteEnRuta, todasLasLecciones, leccionPorId, etiquetaMinutos, etiquetaPara, textoSinResultados, textoProgreso, textoResultados, textoNivel, textoSiguienteNivel } from "../../src/nucleo/lecciones.js";
 
 const prueba = it;
 
@@ -153,4 +153,36 @@ prueba("lecciones: el mensaje sin resultados repite la consulta, pero recortada 
   const largo = textoSinResultados(c, "x".repeat(500));
   assert.ok(largo.includes("«" + "x".repeat(60) + "…»"), "con más, recortada y con puntos suspensivos");
   assert.ok(largo.length < 200, "el mensaje no crece con la consulta (" + largo.length + ")");
+});
+
+prueba("la portada recomienda desde el nivel elegido y según el equipo", () => {
+  const config = cargarDatos();
+  for (const equipo of ["camara", "movil", null]) {
+    const niveles = rutaPorNiveles(config, equipo);
+    for (const [i, nivel] of niveles.entries()) {
+      const vistas = new Set();
+      const paso = () => recomendacion(niveles, nivel.id, id => vistas.has(id));
+      assert.equal(paso().accion, "empezar");
+      for (const tramo of niveles.slice(i)) {
+        for (const fila of tramo.lecciones) {
+          const actual = paso();
+          assert.equal(actual.nivel.id, tramo.id);
+          assert.equal(actual.leccion.id, fila.id);
+          assert.equal(actual.accion, vistas.size ? "continuar" : "empezar");
+          vistas.add(fila.id);
+        }
+      }
+      assert.equal(paso().accion, "repasar");
+      assert.equal(paso().leccion.id, nivel.lecciones[0].id);
+      vistas.delete(nivel.lecciones[0].id);
+      assert.equal(paso().leccion.id, nivel.lecciones[0].id);
+    }
+  }
+});
+
+prueba("la portada omite niveles vacíos y tolera una ruta sin lecciones", () => {
+  const niveles = rutaPorNiveles(cargarDatos(), "camara");
+  niveles[0].lecciones = [];
+  assert.equal(recomendacion(niveles, "empiezo", () => false).nivel.id, "defiendo");
+  assert.equal(recomendacion([], "empiezo", () => false), null);
 });

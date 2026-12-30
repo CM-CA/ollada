@@ -197,18 +197,29 @@
     {txt('Luna','Moon')}
   </button>{/if}
 {/snippet}
+{#snippet guardarLugar()}
+  <button aria-pressed={indice>=0} aria-label={indice<0?txt("Guardar lugar","Save place"):txt("Quitar de favoritos","Remove favorite")} onclick={marcar}>
+    <svg width="22" height="24" viewBox="0 0 24 24" fill={indice>=0?'currentColor':'none'} stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 22V3H19V22L12 17Z"/></svg>
+  </button>
+{/snippet}
 {#if enLuna}
   <div class="encabezado">
     {@render cambiarModo()}
-    <button class="subtitulo" onclick={async()=>{lista=false;alternarSelector();await tick();document.getElementById("ciudad")?.focus()}}>
-      {desdeGps ? txt("Mi ubicación","My location") : lugar}　·　{fecha(dia).toLocaleDateString(locale,{day:"numeric",month:"short"})}
-    </button>
+    <div class="nombre">
+      <h2 aria-live="polite"><button class="subtitulo" aria-expanded={hoy.selectorAbierto} onclick={async()=>{lista=false;alternarSelector();await tick();document.getElementById("ciudad")?.focus()}}>
+        {desdeGps ? txt("Mi ubicación","My location") : lugar}
+      </button></h2>
+      {#if !desdeGps}{@render guardarLugar()}{/if}
+    </div>
   </div>
 {/if}
 <div class="busca">
-<button class="ubicacion" aria-expanded={hoy.selectorAbierto} onclick={()=>{lista=false;alternarSelector()}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{txt('Buscar','Search')}</button>
+  <button class="ubicacion" aria-expanded={hoy.selectorAbierto} onclick={()=>{lista=false;alternarSelector()}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>{txt('Buscar','Search')}</button>
   {#if !enLuna}{@render gps()}{/if}
-<button aria-expanded={lista} aria-label={txt('Lugares guardados','Saved places')} onclick={()=>{if(hoy.selectorAbierto)alternarSelector();lista=!lista}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 21V3H19V21L12 16Z"/></svg></button></div>
+  <button aria-expanded={lista} aria-label={txt('Lugares guardados','Saved places')} onclick={()=>{if(hoy.selectorAbierto)alternarSelector();lista=!lista}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5h9M3 11h7M3 17h7M15 4h6v15l-3-3-3 3Z"/></svg>
+    {#if enLuna}{txt("Guardados","Saved")}{/if}
+  </button>
+</div>
 {#if activo}
   <div class="seguimiento">
     <div>
@@ -297,17 +308,42 @@
   </div>
   {#if l}
   <section class="ficha">
+    {#if !enLuna || desdeGps}
+      <div class="nombre">
+        {#if Math.abs(l.lat-42.23094)<.0025 && Math.abs(l.lon+8.72546)<.003}<div class="castro" aria-hidden="true"></div>{/if}
+        <h2 aria-live="polite">{lugar}</h2>
+        {@render guardarLugar()}
+      </div>
+    {/if}
+    {#if enLuna && actual}
+      <div class="horas" bind:this={horas}>
+        {#each puntos as punto,i}
+          {@const etiqueta=punto.tipo==='sale'?txt('Salida','Rise'):punto.tipo==='puesta'?txt('Puesta','Set'):punto.tipo==='plan'?txt('Plan','Plan'):''}
+          <button aria-pressed={actual===punto} title={etiqueta} aria-label={etiqueta+" "+horaMapa(punto.hora)+(punto.siguiente?txt(" día siguiente"," next day"):"")} onclick={()=>elegirHora(i)}>
+            {horaCorta.format(punto.hora)}{#if punto.siguiente}<sup>+1</sup>{/if}
+          </button>
+        {/each}
+      </div>
+    {/if}
+    <div class="planificar">
+      <div class="calendario">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/>
+        </svg>
+        <span aria-hidden="true">{fecha(dia).toLocaleDateString(locale,{day:"numeric",month:"short"})}</span>
+        <select class="fecha-mapa" aria-label={txt('Fecha del mapa','Map date')} bind:value={dia}>
+          {#each semana.dias as i}
+            <option value={i}>{lunar?txt('Noche del ','Night of '):''}{fecha(i).toLocaleDateString(locale,{weekday:lunar?undefined:'long',day:'numeric',month:'long'})}</option>
+          {/each}
+        </select>
+      </div>
+      <a class="primaria" href="#/hoy">
+        {vistaActual?.gps ? txt("Planificar en ","Plan in ")+lugar : txt('Planificar aquí','Plan here')}
+      </a>
+    </div>
     {#if lunar}
       <section class="lunar">
         {#if actual}
-          <div class="horas" bind:this={horas}>
-            {#each puntos as punto,i}
-              {@const etiqueta=punto.tipo==='sale'?txt('Salida','Rise'):punto.tipo==='puesta'?txt('Puesta','Set'):punto.tipo==='plan'?txt('Plan','Plan'):''}
-              <button aria-pressed={actual===punto} title={etiqueta} aria-label={etiqueta+" "+horaMapa(punto.hora)+(punto.siguiente?txt(" día siguiente"," next day"):"")} onclick={()=>elegirHora(i)}>
-                {horaCorta.format(punto.hora)}{#if punto.siguiente}<sup>+1</sup>{/if}
-              </button>
-            {/each}
-          </div>
           <Brujula {actual}/>
           <small>{txt('Elige una hora para ver hacia dónde mirar.','Choose a time to see where to look.')} {prevision?.zona?txt("Hora local del lugar.","Local time at this location."):txt("Hora del dispositivo.","Device time.")}{puntos.some(p=>p.siguiente)?txt(' ⁺¹ Día siguiente.',' ⁺¹ Next day.'):''}</small>
         {:else}
@@ -315,13 +351,6 @@
         {/if}
       </section>
     {/if}
-    <div class="nombre">
-      {#if Math.abs(l.lat-42.23094)<.0025 && Math.abs(l.lon+8.72546)<.003}<div class="castro" aria-hidden="true"></div>{/if}
-      <h2 aria-live="polite">{lugar}</h2>
-      <button aria-pressed={indice>=0} aria-label={indice<0?txt("Guardar lugar","Save place"):txt("Quitar de favoritos","Remove favorite")} onclick={marcar}>
-        <svg width="22" height="24" viewBox="0 0 24 24" fill={indice>=0?'currentColor':'none'} stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 22V3H19V22L12 17Z"/></svg>
-      </button>
-    </div>
     {#if indice>=0}<details><summary>{txt('Editar nombre','Rename')}</summary>
     {#key favoritos[indice]}
       <form class="alias" onsubmit={renombrar}>
@@ -337,16 +366,10 @@
     {:else}
       <small>{txt('Arrastra para explorar o toca para cambiar el punto.','Drag to explore or tap to switch places.')}</small>
     {/if}
-    <select class="fecha-mapa" aria-label={txt('Fecha del mapa','Map date')} bind:value={dia}>
-      {#each semana.dias as i}
-        <option value={i}>{lunar?txt('Noche del ','Night of '):''}{fecha(i).toLocaleDateString(locale,{weekday:lunar?undefined:'long',day:'numeric',month:'long'})}</option>
-      {/each}
-    </select>
   <details class="mareas-plegadas" bind:open={mareasAbiertas}>
     <summary>{txt("Mareas","Tides")}</summary>
     {#if mareasAbiertas}<Mareas lugar={l} fecha={fecha(dia)} {lunar} zona={hoy.prev?.zona}/>{/if}
   </details>
-  <a class="primaria" href="#/hoy">{desdeGps ? txt("Planificar en ","Plan in ")+lugar : txt('Planificar aquí','Plan here')}</a>
   </section>
   {:else}
     <p class="ficha">{sinMapa ? txt("Mapa no disponible. Busca un lugar por nombre.","Map unavailable. Search for a place by name.") :
@@ -359,12 +382,22 @@
 <style>
   .orbita{position:absolute;width:min(78cqw,76cqh,370px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 2px #091427)}
   .modo{position:absolute;top:10px;left:64px;display:flex;align-items:center;gap:6px;border-radius:22px;background:#141a28;color:#fff;padding:6px 15px;min-height:44px}
-  .modo[aria-pressed=true],.horas button[aria-pressed=true]{background:#c9dcff;color:#122342;border-color:#accaff}
-  .ficha .fecha-mapa{margin:10px 0;width:100%;font-size:.98rem;padding-inline:12px;border-color:var(--linea)}
+  .planificar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .calendario,.ficha .primaria{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:0;border-radius:12px}
+  .calendario{position:relative;flex:1 1 6.7rem;gap:6px;padding:6px;background:var(--accion-fondo);color:var(--accion-texto);border:1px solid var(--accion-borde);font-size:.95rem;font-weight:700}
+  .calendario svg{flex:none}
+  .calendario:focus-within{outline:3px solid var(--acento);outline-offset:2px}
+  /* La fecha abre el selector nativo con los nombres completos de los siete días. */
+  .calendario .fecha-mapa{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  @media(forced-colors:active){.calendario .fecha-mapa{opacity:1}.calendario span,.calendario svg{display:none}}
+  .ficha .primaria{flex:2 1 9.5rem;overflow-wrap:anywhere;color:var(--fondo);padding:10px;font-size:1.04rem}
+  .encabezado .nombre{margin:2px 0 6px}
+  .encabezado .nombre h2{line-height:1.2}
+  .encabezado .nombre .subtitulo{display:block;width:100%;color:var(--texto);font-size:1rem;font-weight:650;text-align:left;background:none;border:0;padding:4px 6px;overflow-wrap:anywhere}
+  .encabezado .nombre .subtitulo::after{content:"";display:inline-block;margin:0 0 3px 10px;width:7px;height:7px;border:solid var(--acento);border-width:0 2px 2px 0;transform:rotate(45deg)}
   .encabezado .modo{top:11px;right:13px;left:auto;min-width:110px;justify-content:center;gap:10px;font-weight:700;border-radius:11px;background:var(--acento);border:0;color:#100b20}
-  .encabezado .subtitulo{font-size:.98rem;color:var(--suave);text-align:left;background:none;border:0;padding:2px 6px 9px;min-height:32px;overflow-wrap:anywhere}
   .mapa-lunar .ficha{padding:0 2px 12px;border:0;background:none;margin:0}
-  .mapa-lunar .mapa{margin:0;border-radius:12px;border:1px solid var(--linea);height:clamp(245px,48svh,545px)}
+  .mapa-lunar .mapa{margin:0;border-radius:12px;border:1px solid var(--linea);height:clamp(245px,calc(100svh - 445px),500px)}
   .mapa-lunar .mapa img{filter:invert(1) hue-rotate(192deg) saturate(.62) brightness(.9) contrast(.74)}
   .mapa-lunar .plano:before{content:"";position:absolute;inset:0;z-index:1;background:#0d2b583d;pointer-events:none}
   .mapa-lunar .orbita,.mapa-lunar .posicion,.mapa-lunar .norte,.mapa-lunar .credito,.mapa-lunar .centrar,.mapa-lunar .sitio{z-index:1}
@@ -386,7 +419,7 @@
   .mapa-lunar .zoom button+button{border-top:1px solid var(--linea)}
   .horas{display:flex;position:relative;overflow-x:auto;border:1px solid var(--borde);border-radius:12px;padding:2px;margin:10px 0;scrollbar-width:thin}
   .horas button{padding:0;flex:0 0 max(25%,4.5rem);background:transparent;border:0;border-right:1px solid var(--linea);border-radius:0;font:650 clamp(.93rem,4.5vw,1.14rem) var(--cuerpo)}
-  .horas button[aria-pressed=true]{background:var(--acento);border-radius:8px;color:#0c0920;font-weight:800}
+  .horas button[aria-pressed=true]{background:var(--lila);border-radius:8px;color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--acento);font-weight:800}
   .horas sup{font-size:.61em;margin-left:2px}
   .ficha .lunar small{margin:14px 4px}
   .espacio-mapa.mapa-lunar{margin-top:12px}
@@ -407,7 +440,7 @@
   .busca button{justify-content:center;gap:6px;padding:8px;min-width:44px}
   .busca svg{flex-shrink:0}
   .busca .ubicacion{flex:1 1 auto;font-weight:700;color:var(--accion-texto);background:var(--accion-fondo);border-color:var(--accion-borde)}
-  .busca .ubicacion[aria-expanded=true]{border-color:var(--acento);background:var(--lila);color:var(--texto)}
+  .busca button[aria-expanded=true]{border-color:var(--acento);background:var(--lila);color:var(--texto)}
   .busca .gps{flex:1 1 auto;font-size:.96rem}
   .busca .gps svg{color:#2676d9}
   .busca .gps.activo{color:white;background:#1257ae;border-color:#1257ae}
@@ -421,6 +454,7 @@
   .posicion{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .punto-azul{filter:drop-shadow(0 1px 2px #001c5666)}
   .nombre button{color:var(--acento);border:0}
+  .nombre button[aria-pressed=true]{background:var(--lila);color:var(--acento)}
   .castro{flex:none;width:24%;aspect-ratio:1.23;background:url('../portadas/plan.webp') 38.3% 84.9% / 897% auto;border-radius:8px}
   .ficha small{display:block;color:var(--suave);margin-bottom:6px}
   .nombre h2{overflow-wrap:anywhere;flex:1;margin:0;min-width:0}
@@ -430,7 +464,6 @@
   .nombre .castro{width:55px}
   .mareas-plegadas{margin-top:10px;border-top:1px solid var(--linea)}
   .ficha details summary{padding:9px 0}
-  .ficha .primaria{overflow-wrap:anywhere;color:var(--fondo);margin-top:14px}
   .mapa{container-type:size;position:relative;overflow:hidden;background:var(--gris-fondo)}
   .centrar{position:absolute;bottom:51px;left:10px;font-size:.88rem}
 
