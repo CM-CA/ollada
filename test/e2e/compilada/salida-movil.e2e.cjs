@@ -33,7 +33,7 @@ ejecutar("salida-movil",async({b,base})=>{
   ok(consulta.get("lat")==="42.2328" && consulta.get("zoom")==="17","Consulta el punto redondeado y omite el portal");
   await p.getByTestId("guardar-plan-diario").click();
   await p.click(".completar");
-  ok(!await p.inputValue("dialog [name=equipo]") && (await p.textContent(".tipos [aria-pressed=true]")).trim()==="Móvil" && !await p.locator("dialog [name=objetivo]").count(),"No mezcla los ejemplos de réflex con el móvil");
+  ok(!await p.locator("dialog [name=equipo]").count() && (await p.textContent(".tipos [aria-pressed=true]")).trim()==="Móvil" && !await p.locator("dialog [name=objetivo]").count(),"No mezcla los ejemplos de réflex con el móvil");
   await p.click("dialog .resumen");
   await p.fill("dialog [name=lugar]","Mirador de prueba");
   await p.click("dialog .resumen");
@@ -42,7 +42,7 @@ ejecutar("salida-movil",async({b,base})=>{
   await foto.setInputFiles(await imagen(p,true));
   await p.waitForSelector(".exif");
   const ajustes="7 mm · f/1.8 · 1/125 s · ISO 200";
-  ok(await exposicion(p)==="7|1.8|1/125|200" && await p.inputValue("dialog [name=equipo]")==="Apple iPhone 14 Pro","La imagen completa modelo, apertura, focal, velocidad e ISO");
+  ok(await exposicion(p)==="7|1.8|1/125|200","La imagen completa apertura, focal, velocidad e ISO");
   await foto.setInputFiles(await imagen(p,false));
   await p.getByText(/No se pudieron leer/).waitFor();
   ok(await exposicion(p)==="|||","Una copia sin etiquetas no hereda los ajustes de otra toma");
@@ -52,6 +52,7 @@ ejecutar("salida-movil",async({b,base})=>{
   await p.click("dialog [type=submit]");
   await p.getByText(/Realizada/).waitFor();
   ok(p.url().endsWith("#/hoy") && (await p.innerText(".guardar-plan")).includes(ajustes),"La salida terminada se ve en Planificar");
+  ok((await p.innerText(".guardar-plan .resumen-toma")).includes("Apple iPhone 14 Pro"),"El modelo se conserva desde la foto");
   await p.click(".marca .diario");
   await p.click(".registro .fila");
   const ruta=new URL(await p.getAttribute(".agenda .ruta","href"));
@@ -60,7 +61,7 @@ ejecutar("salida-movil",async({b,base})=>{
   await p.click("header .editar");
   await foto.setInputFiles(await imagen(p,false));
   await p.getByText(/No se pudieron leer/).waitFor();
-  ok(await exposicion(p)==="|||" && !await p.inputValue("dialog [name=equipo]"),"Tampoco se arrastran ajustes de una foto previamente guardada");
+  ok(await exposicion(p)==="|||","Tampoco se arrastran ajustes de una foto previamente guardada");
   await p.click("dialog .atras");
   ok((await p.innerText(".registro")).includes(ajustes),"Cancelar conserva la toma original");
   await p.click("header .editar");

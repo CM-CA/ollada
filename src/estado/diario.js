@@ -8,16 +8,14 @@ import { nombreCamara } from "../nucleo/consejosToma.js";
 import { horaCercana } from "../nucleo/comparacion.js";
 import { fechaLugar } from "../nucleo/dias.js";
 import { referenciaPlan, horaDelPlan } from "../nucleo/referenciaPlan.js";
-import { rangosDe } from "../nucleo/optica.js";
 import { ajustesDeToma } from "../nucleo/toma.js";
 
 export function equipoDelPerfil() {
   const perfil = hoy.perfil || cargarPerfil(config.perfil);
-  if (!perfil.respondidas.includes("equipo")) return {tipo:"", modelo:"", objetivos:[]};
-  if (perfil.equipo !== "camara") return {tipo:"movil", modelo:txt("Móvil","Phone"), objetivos:[]};
+  if (!perfil.respondidas.includes("equipo")) return {tipo:"", modelo:""};
+  if (perfil.equipo !== "camara") return {tipo:"movil", modelo:txt("Móvil","Phone")};
   const detalle = equipo(perfil);
-  return {tipo:"camara", modelo:nombreCamara(config,perfil,detalle).slice(0,100),
-    objetivos:rangosDe(perfil,detalle).map(r=>r.texto.replace("-","–")+" mm")};
+  return {tipo:"camara", modelo:nombreCamara(config,perfil,detalle).slice(0,100)};
 }
 
 export function nuevaSalida() {

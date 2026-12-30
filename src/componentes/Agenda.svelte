@@ -119,6 +119,8 @@
   summary,.ruta,.crear,button{padding:12px 0;font-weight:700;color:var(--acento);cursor:pointer}
   .ruta,.crear,button,.opcion{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
   .ruta,.crear{text-decoration:none}
+  .ruta{padding:10px 12px;border-radius:12px;color:var(--accion-texto);background:var(--accion-fondo);border:1px solid var(--accion-borde);margin-block:10px}
+  .ruta svg{flex:none}
   .crear{border-radius:12px;background:var(--acento);color:var(--fondo)}
   details+details,.calendar{border-top:1px solid var(--linea)}
   label{display:block;margin-block:10px;font-weight:600}

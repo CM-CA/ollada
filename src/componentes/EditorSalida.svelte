@@ -32,9 +32,8 @@
   const fechaReal = $derived(ficha.fechaToma && ficha.fechaToma !== ficha.fecha ? fechaVisible(ficha.fechaToma) : "");
   const tipo = $derived(ficha.dispositivo || tipoEquipo(ficha.plan?.equipo) || perfil.tipo || "camara");
   const movil = $derived(tipo==="movil");
-  const lentes = [...new Set(perfil.objetivos)];
   const tituloTipo = $derived(movil ? txt("Móvil","Phone") : txt("Cámara","Camera"));
-  const resumenToma = $derived([ficha.equipo || (ficha.dispositivo && tituloTipo),ficha.objetivo,fechaReal,ficha.hora,ficha.ajustes].filter(Boolean).join(" · "));
+  const resumenToma = $derived([ficha.dispositivo && tituloTipo,fechaReal,ficha.hora,ficha.ajustes].filter(Boolean).join(" · "));
   const deEquipo = ["dispositivo","equipo","objetivo","ajustes"];
   let alternativas = {};
   let borrador = $state.raw(untrack(()=>foto));
@@ -323,22 +322,6 @@
               {txt("Móvil","Phone")}
             </button>
           </div>
-          <label>{txt("Modelo","Model")}<input name="equipo" maxlength="100" bind:value={ficha.equipo} placeholder={txt("Opcional","Optional")}/></label>
-          {#if !movil}
-            {#if modeloReal(perfil.modelo) && perfil.tipo==="camara" && !ficha.equipo}
-              <button type="button" class="opcion" onclick={()=>ficha.equipo=perfil.modelo}>{txt("Usar","Use")} {perfil.modelo}</button>
-            {/if}
-            <label>{txt("Objetivo","Lens")}<input name="objetivo" maxlength="100" bind:value={ficha.objetivo} placeholder={txt("Opcional","Optional")}/></label>
-            {#if lentes.length}
-              <div class="lentes">
-                {#each lentes as lente}
-                  <button type="button" class="opcion" aria-pressed={ficha.objetivo===lente} onclick={()=>ficha.objetivo=lente}>{lente}</button>
-                {/each}
-              </div>
-            {/if}
-          {:else if ficha.objetivo}
-            <small>{ficha.objetivo}</small>
-          {/if}
           <div class="par">
             {#if ficha.plan || actual?.fechaToma}
               <label>{txt("Fecha de toma","Shot date")}<input type="date" name="fechaToma" min="1900-01-01" max="9999-12-31" bind:value={ficha.fechaToma}/></label>
@@ -378,17 +361,16 @@
 
 <style>
   .cuando:not([hidden]) {display:grid;gap:12px;min-width:0}
-  .resumen {display:flex;align-items:center;text-align:left;gap:8px;justify-content:space-between;padding:12px;border:1px solid var(--linea);border-radius:12px;background:var(--tarjeta);color:var(--texto)}
+  .resumen {display:flex;flex-wrap:wrap;align-items:center;text-align:left;gap:8px;justify-content:space-between;padding:12px;border:1px solid var(--linea);border-radius:12px;background:var(--tarjeta);color:var(--texto)}
   .resumen span {min-width:0}
+  .resumen span:first-child {flex:1 1 11rem}
   .resumen span:last-child {color:var(--acento);flex-shrink:0}
   .exif {color:var(--suave);margin-top:-6px}
   .captura {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:12px}
   .tipos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--tarjeta)}
   .tipos button {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;border-radius:10px;padding:6px;color:var(--suave);background:none;border:none}
-  .tipos button[aria-pressed=true] {color:var(--fondo);background:var(--acento)}
+  .tipos button[aria-pressed=true] {font-weight:750}
   .opcion {width:fit-content;padding:6px 12px;border:1px solid var(--borde);border-radius:12px;background:transparent;color:var(--acento);font-size:.94rem}
-  .opcion[aria-pressed=true] {background:var(--lila);border-color:var(--acento)}
-  .lentes {display:flex;gap:6px;flex-wrap:wrap}
   .diferencias {display:grid;gap:6px}
   .datos-toma {border-bottom:1px solid var(--linea)}
   .datos-toma summary small {font-weight:400;margin-top:6px}
@@ -414,7 +396,7 @@
   dialog {color:var(--texto);background:var(--fondo);border:1px solid var(--linea);border-radius:18px;padding:0;width:min(100%,33rem);max-width:100%;max-height:94dvh;overscroll-behavior:contain}
   dialog::backdrop {background:#040916c9}
   form.registro {padding-bottom:12px;max-height:93dvh;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
-  .contenido {display:grid;grid-template-columns:minmax(0,1fr);gap:13px;align-content:start;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px;scroll-padding:8px}
+  .contenido {display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:13px;align-content:start;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px;scroll-padding:8px}
   form.registro header {padding:10px 16px 5px}
   form .grande {max-height:28dvh}
   .par {display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}
@@ -460,10 +442,10 @@
   }
   .acciones-foto input::file-selector-button { cursor: pointer }
   .acciones-foto label:focus-within { outline: 3px solid var(--acento); outline-offset: 3px }
-  .acciones-foto > .elegir-foto { color: var(--acento) }
+  .acciones-foto > .elegir-foto { color:var(--accion-texto);background:var(--accion-fondo);border-color:var(--accion-borde) }
   .foto-diario:not(.con-foto) .elegir-foto {
     padding: .8rem;
-    border: 1px dashed var(--suave);
+    font-weight:750;
     border-radius: 14px;
     font-size: 1.08rem;
   }

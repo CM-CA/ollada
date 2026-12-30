@@ -56,17 +56,15 @@
     {/if}
     {#if hoy.pestana!=="luna"}<Dias />{/if}
     <SinPrevision />
-    <Panel />
+    <SalidaPlan>
+      {#snippet children(accionSalida)}
+        <Panel {accionSalida} />
+      {/snippet}
+    </SalidaPlan>
     {#if hoy.pestana==="luna"}<Dias />{/if}
 
-    {#if hoy.lugar}
-      {#if planDisponible()}
-        {#key hoy.pintado}
-          <SalidaPlan/>
-        {/key}
-      {:else}
-        <p role="status">{txt("Selecciona un lugar, una fecha y una escena con previsión.","Select a place, date and scene with a forecast.")}</p>
-      {/if}
+    {#if hoy.lugar && !planDisponible()}
+      <p role="status">{txt("Selecciona un lugar, una fecha y una escena con previsión.","Select a place, date and scene with a forecast.")}</p>
     {/if}
     {#if hoy.prev}
       <Reglas />

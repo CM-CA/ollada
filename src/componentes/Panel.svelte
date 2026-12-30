@@ -9,6 +9,7 @@
   // Cada motor de cálculo tiene su panel: sirve para cualquier género que use ese motor
   const PANELES = { "puntos-ventana": PanelPuntos, "mejor-hora-nocturna": PanelNocturno };
 
+  let { accionSalida } = $props();
   const g = $derived(generoActual());
   const lista = $derived(listaActual());
   // Lo que oye el lector de pantalla al cambiar de pestaña o de día: una frase, no el panel entero (que se lee bajando por él)
@@ -27,7 +28,7 @@
     {#key hoy.pintado}
       {#if lista.length}
         {@const Contenido = PANELES[g.motor]}
-        <Contenido {g} item={lista[indiceActual()]} />
+        <Contenido {accionSalida} {g} item={lista[indiceActual()]} />
       {:else}
         <p>{t("panel.sinPrevision")}</p>
       {/if}
