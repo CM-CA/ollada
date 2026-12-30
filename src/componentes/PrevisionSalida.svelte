@@ -16,11 +16,12 @@
         <div><dt>{txt("Viento","Wind")}</dt><dd>{unidad(plan.viento,"km/h")}</dd></div>
       </dl>
     {/if}
+    {#if plan.equipo}<small>{txt("Equipo previsto","Planned gear")}</small><div>{[plan.equipo,plan.objetivo].filter(Boolean).join(" · ")}</div>{/if}
     {#if plan.sugerencia}<small>{txt("Ajustes sugeridos","Suggested settings")}</small><div>{plan.sugerencia}</div>{/if}
   </div>
 <style>
   p {color:var(--acento);font-weight:700;margin:5px 0 10px}
-  small {display:block;color:var(--suave);font-size:.92rem}
+  small {margin-top:8px;display:block;color:var(--suave);font-size:.92rem}
   strong {font-size:1.16rem;font-weight:800}
   .prevision dl {display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}
   .prevision dt {font-size:.85rem;color:var(--suave)}

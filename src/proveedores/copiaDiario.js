@@ -26,8 +26,16 @@ function validar(s) {
     equipo:cadena(s.equipo,100), objetivo:cadena(s.objetivo,100), ajustes:cadena(s.ajustes,150),
     notas:cadena(s.notas,4000), favorita:s.favorita, foto:s.foto, plan:null
   };
+  if (s.dispositivo === "camara" || s.dispositivo === "movil") fila.dispositivo = s.dispositivo;
+  if (s.fechaToma) {
+    const dia = cadena(s.fechaToma,10);
+    comprobar(/^\d{4}-\d\d-\d\d$/.test(dia) && dia >= "1900-01-01" &&
+      Number.isFinite(Date.parse(dia)) && new Date(dia).toISOString().startsWith(dia));
+    fila.fechaToma = dia;
+  }
+  if (s.foto && s.ajustesFoto) fila.ajustesFoto = cadena(s.ajustesFoto,150);
   if (s.foto && Array.isArray(s.deFoto)) {
-    const campos = ["equipo","objetivo","hora","ajustes"].filter(k=>fila[k] && s.deFoto.includes(k));
+    const campos = ["equipo","objetivo","hora","ajustes","fechaToma","dispositivo"].filter(k=>fila[k] && s.deFoto.includes(k));
     if (campos.length) fila.deFoto = campos;
   }
   if (s.estado === "planificada" || s.estado === "realizada") fila.estado = s.estado;
@@ -42,6 +50,9 @@ function validar(s) {
       titulo:cadena(p.titulo,500), hora:cadena(p.hora,32), sugerencia:cadena(p.sugerencia,200),
       guardada:p.guardada === true
     };
+    for (const clave of ["equipo","objetivo"]) {
+      if (p[clave] != null) fila.plan[clave] = cadena(p[clave],100);
+    }
     for (const clave of ["nubes","lluvia","viento"]) {
       comprobar(p[clave] == null || Number.isFinite(p[clave]));
       fila.plan[clave] = p[clave] ?? null;

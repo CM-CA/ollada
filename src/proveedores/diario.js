@@ -85,11 +85,11 @@ export function buscarPlan(salida, crear = false) {
       }
       const ficha = cursor.value;
       const otro = ficha.plan;
-      if (ficha.estado === "planificada" && otro?.punto && plan.punto &&
+      if ((ficha.estado === "planificada" || ficha.estado === "realizada") && otro?.punto && plan.punto &&
           otro.punto.lat === plan.punto.lat && otro.punto.lon === plan.punto.lon &&
           otro.fecha === plan.fecha && otro.escena === plan.escena &&
           otro.instante === plan.instante && (plan.instante != null || otro.hora === plan.hora) &&
-          otro.sugerencia === plan.sugerencia && ficha.equipo === salida.equipo) {
+          otro.sugerencia === plan.sugerencia && (otro.equipo ?? ficha.equipo) === (plan.equipo ?? salida.equipo)) {
         respuesta.result = {fila:ficha, existente:true};
         return;
       }
