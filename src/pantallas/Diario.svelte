@@ -3,6 +3,8 @@
   import { soloEquipoPrevisto } from "../nucleo/captura.js";
   import { onMount, tick } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
+  import Borradores from "../componentes/Borradores.svelte";
+  import { borrarBorradoresDe } from "../proveedores/borradores.js";
   import EditorSalida from "../componentes/EditorSalida.svelte";
   import PrevisionSalida from "../componentes/PrevisionSalida.svelte";
   import { txt } from "../nucleo/salida.js";
@@ -194,11 +196,13 @@
     errorBorrado = "";
     try {
       await borrar(actual);
+      try { await borrarBorradoresDe(id); }
+      catch { errorBorrado = txt("No se pudo retirar el borrador local.","Could not remove the local draft."); }
       confirmacion.close();
       entradas = entradas.filter(e => e.id !== id);
       if (!entradas.length) soloFavoritas = false;
       volver();
-      aviso = txt("Salida eliminada.","Outing deleted.");
+      aviso = errorBorrado || txt("Salida eliminada.","Outing deleted.");
     } catch (causa) {
       if (causa instanceof ConflictoSalida) {
         confirmacion.close();
@@ -224,6 +228,11 @@
       <button class="editar" onclick={editar} disabled={ocupado}>{txt("Editar","Edit")}</button>
     {/if}
   </header>
+  {#if !editando}
+    {#key actual?.id}
+      <Borradores salida={actual} alGuardar={guardadaEnDiario} alCancelar={conflicto=>{if(conflicto) actualizarDiario();}}/>
+    {/key}
+  {/if}
   {#if aviso}<small role="status">{aviso}</small>{/if}
   {#if actual}
     {#if actual.foto && foto}{#key foto}<canvas class="grande" use:pintar={foto} aria-label={actual.lugar}></canvas>{/key}{/if}
@@ -261,8 +270,8 @@
       <h2 id="titulo-borrar">{txt("¿Eliminar esta salida?", "Delete this outing?")}</h2>
       <p id="dato-borrar">{[actual.lugar, fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"}), actual.fechaToma && actual.fechaToma !== actual.fecha ? "" : actual.hora, escenas[actual.escena]].filter(Boolean).join(" · ")}</p>
       <p id="aviso-borrar">{actual.foto
-        ? txt("También se borrará la foto del diario. Esta acción no se puede deshacer.","The photo will also be removed from the journal. This cannot be undone.")
-        : txt("Esta acción no se puede deshacer.","This cannot be undone.")}</p>
+        ? txt("También se borrarán la foto y los borradores de esta salida. Esta acción no se puede deshacer.","The photo and drafts for this outing will also be deleted. This cannot be undone.")
+        : txt("También se borrarán los borradores de esta salida. Esta acción no se puede deshacer.","Drafts for this outing will also be deleted. This cannot be undone.")}</p>
       {#if errorBorrado}<p role="alert">{errorBorrado}</p>{/if}
       <div>
         <button type="button" disabled={ocupado} onclick={()=>confirmacion.close()}>{txt("Cancelar","Cancel")}</button>
