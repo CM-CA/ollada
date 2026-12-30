@@ -91,9 +91,16 @@ ejecutar("pwa", async ({ b, base }) => {
   const fotosDeLeccion = fs.readdirSync(path.join(__dirname, "..", "..", "..", "src", "fotos")).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5));
   const esFotoDeLeccion = (ruta) => fotosDeLeccion.some((id) => new RegExp("^" + id + "-[A-Za-z0-9_-]+\\.webp$").test(path.basename(ruta)));
   const propios = archivos.filter((a) => !esFotoDeLeccion(a));
-  const portadas = propios.filter(a => /^(canon-|nikon-|sony-|curso-|faro-|noche-|plan-|luna-[^0-9]|sol-)/.test(path.basename(a)));
+  // Aprender usa la portada de la lección. No se debe descargar además la antigua imagen de curso.
+  const esperadas = ["faro", "noche", "plan", "luna", "sol",
+    ...["canon", "nikon", "sony"].flatMap(marca => ["camara", "kit-18-55", "tele-70-300"].map(tipo => marca + "-" + tipo))];
+  const nombre = archivo => path.basename(archivo).replace(/-[a-zA-Z0-9_-]{8}\.webp$/, "");
+  const portadas = propios.filter(a => esperadas.includes(nombre(a)));
+  const faltan = esperadas.filter(id => !portadas.some(a => nombre(a) === id));
+  ok(!faltan.length && portadas.length === esperadas.length, "Portadas y fotos de equipo sin duplicados. Faltan " + (faltan.join(", ") || "0"));
+  ok(!propios.some(a => nombre(a) === "curso"), "Aprender reutiliza las fotos de las lecciones");
   const pesoPortadas = portadas.reduce((sum, a) => sum + fs.statSync(a).size, 0);
-  ok(portadas.length === 15 && pesoPortadas < 750000, "15 portadas y fotos del equipo en WebP, menos de 750 kB: " + pesoPortadas);
+  ok(pesoPortadas < 750000, portadas.length + " portadas y fotos del equipo en WebP, menos de 750 kB: " + pesoPortadas);
   const total = propios.filter(a => !portadas.includes(a)).reduce((suma, a) => suma + fs.statSync(a).size, 0);
   ok(archivos.length - propios.length === fotosDeLeccion.length, fotosDeLeccion.length + " fotos de lecciones, contadas aparte (" + (archivos.length - propios.length) + " en dist/)");
   ok(propios.length - portadas.length >= 18 && total < 150000, propios.length + " archivos .woff2 y .webp, " + total + " bytes (límite 150 000)");
