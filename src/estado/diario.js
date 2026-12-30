@@ -8,7 +8,17 @@ import { nombreCamara } from "../nucleo/consejosToma.js";
 import { horaCercana } from "../nucleo/comparacion.js";
 import { fechaLugar } from "../nucleo/dias.js";
 import { referenciaPlan, horaDelPlan } from "../nucleo/referenciaPlan.js";
+import { rangosDe } from "../nucleo/optica.js";
 import { ajustesDeToma } from "../nucleo/toma.js";
+
+export function equipoDelPerfil() {
+  const perfil = hoy.perfil || cargarPerfil(config.perfil);
+  if (!perfil.respondidas.includes("equipo")) return {tipo:"", modelo:"", objetivos:[]};
+  if (perfil.equipo !== "camara") return {tipo:"movil", modelo:txt("Móvil","Phone"), objetivos:[]};
+  const detalle = equipo(perfil);
+  return {tipo:"camara", modelo:nombreCamara(config,perfil,detalle).slice(0,100),
+    objetivos:rangosDe(perfil,detalle).map(r=>r.texto.replace("-","–")+" mm")};
+}
 
 export function nuevaSalida() {
   const ahora = new Date();
@@ -22,8 +32,7 @@ export function nuevaSalida() {
   const salida = {
     id: crypto.randomUUID(), creada: Date.now(), fecha: item?.fecha || local, escena,
     lugar: lugar?.nombre || "", notas: "", ajustes: "", favorita: false, hora: "", objetivo: "", foto: false,
-    equipo: !perfil.respondidas.includes("equipo") ? "" :
-      camara ? nombreCamara(config,perfil,detalle) : txt("Móvil","Phone"),
+    equipo:"",
     plan: null
   };
   if (!item || escena === "otra") return salida;
@@ -44,6 +53,8 @@ export function nuevaSalida() {
     : instante ? hmLugar(instante) + (fechaLugar(+instante,hoy.prev) > item.fecha ? " (+1)" : "") : "";
   salida.plan = {
     ...referencia,
+    equipo:equipoDelPerfil().modelo,
+    objetivo:toma ? toma.rango.texto.replace("-","–")+" mm" : "",
     fecha: salida.fecha, escena, lugar: salida.lugar, titulo: r.titulo, guardada: !!hoy.sinConexion,
     hora,
     nubes: meteo?.total, lluvia: meteo?.prob, viento: meteo?.viento,

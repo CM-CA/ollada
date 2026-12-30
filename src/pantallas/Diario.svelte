@@ -1,4 +1,6 @@
 <script>
+  import ResumenToma from "../componentes/ResumenToma.svelte";
+  import { soloEquipoPrevisto } from "../nucleo/captura.js";
   import { onMount, tick } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
   import EditorSalida from "../componentes/EditorSalida.svelte";
@@ -225,17 +227,15 @@
   {#if aviso}<small role="status">{aviso}</small>{/if}
   {#if actual}
     {#if actual.foto && foto}{#key foto}<canvas class="grande" use:pintar={foto} aria-label={actual.lugar}></canvas>{/key}{/if}
-    <p class="meta">{fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"})}{actual.hora ? " · "+actual.hora : ""} · {escenas[actual.escena]}{estadoSalida(actual)}</p>
-    {#if actual.equipo}<strong>{actual.equipo}</strong>{/if}
-    {#if actual.objetivo}<p>{actual.objetivo}</p>{/if}
-    {#if actual.ajustes}<p>{actual.ajustes}</p>
-    {:else if actual.foto}<small>{txt("Sin ajustes de captura registrados.","No capture settings recorded.")}</small>{/if}
+    <p class="meta">{fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"})} · {escenas[actual.escena]}{estadoSalida(actual)}</p>
+    <ResumenToma salida={actual}/>
+    {#if actual.notas}<p class="notas">{actual.notas}</p>{/if}
     {#if !actual.foto}
       <button class="principal" onclick={editar} disabled={ocupado}>{txt("Añadir foto","Add photo")}</button>
     {/if}
     {#if actual.plan}
       <section>
-        <PrevisionSalida plan={actual.plan}/>
+        <PrevisionSalida plan={soloEquipoPrevisto(actual) ? {...actual.plan,equipo:actual.equipo} : actual.plan}/>
         {#if actual.plan.punto}
           {@const plan = actual.plan}
           <details class="punto-plan">
@@ -254,13 +254,12 @@
         {/if}
       </section>
     {/if}
-    {#if actual.notas}<p class="notas">{actual.notas}</p>{/if}
     {#key actual.id}<Agenda salida={actual} escena={escenas[actual.escena]}/>{/key}
     <button type="button" class="borrar" aria-haspopup="dialog" disabled={ocupado} onclick={pedirBorrado}>{txt("Eliminar salida","Delete outing")}</button>
     <dialog class="confirmar-borrado" bind:this={confirmacion} aria-labelledby="titulo-borrar" aria-describedby="dato-borrar aviso-borrar"
             oncancel={e=>{ if (ocupado) e.preventDefault(); }}>
       <h2 id="titulo-borrar">{txt("¿Eliminar esta salida?", "Delete this outing?")}</h2>
-      <p id="dato-borrar">{[actual.lugar, fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"}), actual.hora, escenas[actual.escena]].filter(Boolean).join(" · ")}</p>
+      <p id="dato-borrar">{[actual.lugar, fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"}), actual.fechaToma && actual.fechaToma !== actual.fecha ? "" : actual.hora, escenas[actual.escena]].filter(Boolean).join(" · ")}</p>
       <p id="aviso-borrar">{actual.foto
         ? txt("También se borrará la foto del diario. Esta acción no se puede deshacer.","The photo will also be removed from the journal. This cannot be undone.")
         : txt("Esta acción no se puede deshacer.","This cannot be undone.")}</p>

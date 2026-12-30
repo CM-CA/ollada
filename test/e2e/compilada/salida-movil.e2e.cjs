@@ -1,4 +1,5 @@
 "use strict";
+const exposicion = async p => (await Promise.all(["focal","apertura","tiempo","iso"].map(k=>p.inputValue("dialog [name="+k+"]")))).join("|");
 const {nuevaPagina,ejecutar,PERFIL,LUGAR,ok}=require("../ayudas.cjs");
 
 // Archivo de prueba con etiquetas EXIF de un móvil, sin GPS.
@@ -32,7 +33,7 @@ ejecutar("salida-movil",async({b,base})=>{
   ok(consulta.get("lat")==="42.2328" && consulta.get("zoom")==="17","Consulta el punto redondeado y omite el portal");
   await p.getByTestId("guardar-plan-diario").click();
   await p.click(".completar");
-  ok(await p.inputValue("dialog [name=equipo]")==="Móvil" && !await p.locator("dialog [name=objetivo]").count(),"No mezcla los ejemplos de réflex con el móvil");
+  ok(!await p.inputValue("dialog [name=equipo]") && (await p.textContent(".tipos [aria-pressed=true]")).trim()==="Móvil" && !await p.locator("dialog [name=objetivo]").count(),"No mezcla los ejemplos de réflex con el móvil");
   await p.click("dialog .resumen");
   await p.fill("dialog [name=lugar]","Mirador de prueba");
   await p.click("dialog .resumen");
@@ -41,10 +42,10 @@ ejecutar("salida-movil",async({b,base})=>{
   await foto.setInputFiles(await imagen(p,true));
   await p.waitForSelector(".exif");
   const ajustes="7 mm · f/1.8 · 1/125 s · ISO 200";
-  ok(await p.inputValue("dialog [name=ajustes]")===ajustes && await p.inputValue("dialog [name=equipo]")==="Apple iPhone 14 Pro","La imagen completa modelo, apertura, focal, velocidad e ISO");
+  ok(await exposicion(p)==="7|1.8|1/125|200" && await p.inputValue("dialog [name=equipo]")==="Apple iPhone 14 Pro","La imagen completa modelo, apertura, focal, velocidad e ISO");
   await foto.setInputFiles(await imagen(p,false));
   await p.getByText(/No se pudieron leer/).waitFor();
-  ok(!await p.inputValue("dialog [name=ajustes]"),"Una copia sin etiquetas no hereda los ajustes de otra toma");
+  ok(await exposicion(p)==="|||","Una copia sin etiquetas no hereda los ajustes de otra toma");
   await foto.setInputFiles(await imagen(p,true));
   await p.waitForSelector(".exif");
   ok(await p.$eval("dialog[open]",d=>d.scrollWidth<=d.clientWidth),"Edición sin desplazamiento lateral a 320 px");
@@ -59,9 +60,23 @@ ejecutar("salida-movil",async({b,base})=>{
   await p.click("header .editar");
   await foto.setInputFiles(await imagen(p,false));
   await p.getByText(/No se pudieron leer/).waitFor();
-  ok(!await p.inputValue("dialog [name=ajustes]") && !await p.inputValue("dialog [name=equipo]"),"Tampoco se arrastran ajustes de una foto previamente guardada");
+  ok(await exposicion(p)==="|||" && !await p.inputValue("dialog [name=equipo]"),"Tampoco se arrastran ajustes de una foto previamente guardada");
   await p.click("dialog .atras");
   ok((await p.innerText(".registro")).includes(ajustes),"Cancelar conserva la toma original");
+  await p.click("header .editar");
+  await p.click(".datos-toma summary");
+  await p.fill("dialog [name=iso]","640");
+  await p.click("dialog [type=submit]");
+  await p.waitForSelector("dialog[open]",{state:"detached"});
+  await p.click("header .editar");
+  await foto.setInputFiles(await imagen(p,false));
+  await p.getByText(/No se pudieron leer/).waitFor();
+  ok(await exposicion(p)==="|||640","Una corrección manual de ISO se conserva sin arrastrar el resto de ajustes EXIF");
+  await foto.setInputFiles(await imagen(p,true));
+  await p.waitForSelector(".exif");
+  ok(await exposicion(p)==="7|1.8|1/125|640","Los datos de la siguiente foto completan solo las casillas vacías");
+  await p.click(".diferencias button");
+  ok(await exposicion(p)==="7|1.8|1/125|200","Aceptar expresamente el ISO de la foto sustituye el dato manual");
   ok(!p.errores.length,"Sin errores de navegador "+p.errores.join(", "));
   await ctx.close();
 });

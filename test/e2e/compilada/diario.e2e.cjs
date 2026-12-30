@@ -1,4 +1,5 @@
 "use strict";
+const exposicion = async p => (await Promise.all(["focal","apertura","tiempo","iso"].map(k=>p.inputValue("dialog [name="+k+"]")))).join("|");
 const fs = require("node:fs/promises");
 const { nuevaPagina, ejecutar, ok, PERFIL, LUGAR } = require("../ayudas.cjs");
 
@@ -27,12 +28,12 @@ ejecutar("diario", async ({ b, base }) => {
   await p.waitForSelector("dialog[open]");
   ok(await p.inputValue("[name=lugar]") === LUGAR.nombre, "Conserva el lugar planificado");
   ok(await p.inputValue("[name=fecha]") === "2026-11-19", "Conserva el día de la previsión");
-  ok((await p.inputValue("[name=equipo]")).includes("Canon"), "Recupera el equipo");
-  ok(await p.inputValue("[name=ajustes]") === "", "Las sugerencias no se dan por utilizadas");
-  await p.click("details.toma:last-of-type summary");
+  ok(!await p.inputValue("[name=equipo]"), "El equipo previsto no se da por utilizado");
+  ok(await exposicion(p) === "|||", "Las sugerencias no se dan por utilizadas");
+  await p.click(".prevista summary");
   const plan = await p.innerText("dialog .prevision");
-  await p.click("details.toma:first-of-type summary");
-  ok(plan.includes("Nubes") && plan.includes("18:"), "Incluye tiempo y hora del evento");
+  await p.click(".datos-toma summary");
+  ok(plan.includes("Canon") && plan.includes("Nubes") && plan.includes("18:"), "Incluye tiempo y hora del evento");
   await ctx.setOffline(true);
   await p.fill("[name=objetivo]", "Mi objetivo");
   const selector = p.locator('dialog[open] input[accept="image/*"]');
@@ -41,7 +42,7 @@ ejecutar("diario", async ({ b, base }) => {
   await elegir.setFiles({...jpeg, name:"sin-tipo", mimeType:"application/octet-stream"});
   await p.waitForSelector("dialog canvas");
   ok(await p.inputValue("[name=equipo]") === "Canon EOS 600D" && await p.inputValue("[name=hora]") === "18:08", "Lee modelo y hora sin conexión");
-  ok(await p.inputValue("[name=ajustes]") === "35 mm · f/8 · 1/125 s · ISO 200", "Lee los ajustes de la toma");
+  ok(await exposicion(p) === "35|8|1/125|200", "Lee los ajustes de la toma");
   ok(await p.inputValue("[name=objetivo]") === "Mi objetivo", "Respeta el objetivo escrito a mano");
   await p.getByText("Usar los datos de la foto").click();
   ok(await p.inputValue("[name=objetivo]") === "EF-S 18-55mm", "Permite aplicar los datos de la foto");
@@ -61,6 +62,7 @@ ejecutar("diario", async ({ b, base }) => {
   ok(fichero.suggestedFilename().endsWith(".ollada") && copia.length > 1000, "Copia con foto");
   const indice = JSON.parse(copia.subarray(4,4+copia.readUInt32BE(0)).toString("utf8"));
   const planGuardado = indice.salidas[0].plan;
+  ok(planGuardado.equipo.includes("Canon") && planGuardado.objetivo && indice.salidas[0].dispositivo === "camara" && indice.salidas[0].fechaToma === "2026-11-19", "La copia distingue el equipo del plan y la toma real");
   ok(planGuardado?.punto?.lat === LUGAR.lat && planGuardado?.punto?.lon === LUGAR.lon &&
      planGuardado?.zona === "Europe/Madrid" && planGuardado?.instante === Date.parse("2026-11-19T17:10:00Z"),
     "La copia conserva el punto, la zona y el instante del plan independientemente de la hora EXIF");

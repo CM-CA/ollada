@@ -1,4 +1,5 @@
 <script>
+  import ResumenToma from "./ResumenToma.svelte";
   import { tick, untrack } from "svelte";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
@@ -88,13 +89,13 @@
   {#if aviso}<div role="status">{aviso}</div>{/if}
   {#if guardada}
     <h2 tabindex="-1" bind:this={titulo}>{guardada.lugar}</h2>
-    <p>{escenas[guardada.escena]} · {fecha} {horaDelPlan(guardada.plan)} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
-    {#if guardada.ajustes}<p>{guardada.ajustes}</p>{/if}
+    <p>{escenas[guardada.escena]} · {fecha}{guardada.estado !== "realizada" ? " "+horaDelPlan(guardada.plan) : ""} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
+    <ResumenToma salida={guardada}/>
     {#if guardada.notas}<p class="notas">{guardada.notas}</p>{/if}
     <button class="principal completar" type="button" disabled={ocupado} onclick={editar}>
-      {guardada.foto ? txt("Editar salida","Edit outing") : txt("Añadir foto o notas","Add photo or notes")}
+      {guardada.estado === "realizada" ? txt("Editar salida","Edit outing") : txt("Añadir foto o notas","Add photo or notes")}
     </button>
-    {#if !guardada.foto}
+    {#if guardada.estado !== "realizada"}
       <Agenda salida={guardada} escena={escenas[guardada.escena]}/>
     {/if}
   {:else}

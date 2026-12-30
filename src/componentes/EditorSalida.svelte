@@ -2,15 +2,41 @@
   import { onMount, untrack } from "svelte";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
-  import { nuevaSalida, soloCoordenadas } from "../estado/diario.js";
+  import { equipoDelPerfil, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
   import { prepararFoto, guardar, pintar, ConflictoSalida } from "../proveedores/diario.js";
   import { leerExif } from "../nucleo/exif.js";
+  import AjustesCaptura from "./AjustesCaptura.svelte";
+  import { modeloReal, tipoEquipo, soloEquipoPrevisto, combinarAjustes, revisarAjustes } from "../nucleo/captura.js";
   import { coincide } from "../nucleo/referenciaPlan.js";
   import PrevisionSalida from "./PrevisionSalida.svelte";
   import NombreSalida from "./NombreSalida.svelte";
 
   let { actual, foto, alGuardar, alCancelar } = $props();
-  let ficha = $state(untrack(()=>actual ? { hora:"", objetivo:"", favorita:false, ...actual } : nuevaSalida()));
+  const perfil = equipoDelPerfil();
+  function borradorInicial() {
+    const salida = actual ? structuredClone(actual) : nuevaSalida();
+    // Una ficha anterior al editor guardaba el equipo previsto en la toma.
+    if (salida.plan && salida.plan.equipo == null) {
+      if (soloEquipoPrevisto(salida)) {
+        salida.plan.equipo = salida.equipo;
+        salida.equipo = "";
+      }
+    }
+    const dispositivo = salida.dispositivo || tipoEquipo(salida.equipo);
+    return {hora:"",objetivo:"",favorita:false,fechaToma:"",...salida,dispositivo,equipo:modeloReal(salida.equipo)};
+  }
+  let ficha = $state(untrack(borradorInicial));
+  let realizada = $state(null);
+  const completada = $derived(realizada ?? (actual?.estado === "realizada" || !!(ficha.ajustes || ficha.hora || ficha.fechaToma)));
+  const fechaVisible = dia => dia && new Date(dia+"T12:00:00").toLocaleDateString(locale,{dateStyle:"medium"});
+  const fechaReal = $derived(ficha.fechaToma && ficha.fechaToma !== ficha.fecha ? fechaVisible(ficha.fechaToma) : "");
+  const tipo = $derived(ficha.dispositivo || tipoEquipo(ficha.plan?.equipo) || perfil.tipo || "camara");
+  const movil = $derived(tipo==="movil");
+  const lentes = [...new Set(perfil.objetivos)];
+  const tituloTipo = $derived(movil ? txt("Móvil","Phone") : txt("Cámara","Camera"));
+  const resumenToma = $derived([ficha.equipo || (ficha.dispositivo && tituloTipo),ficha.objetivo,fechaReal,ficha.hora,ficha.ajustes].filter(Boolean).join(" · "));
+  const deEquipo = ["dispositivo","equipo","objetivo","ajustes"];
+  let alternativas = {};
   let borrador = $state.raw(untrack(()=>foto));
   let ocupado = $state(false), preparando = $state(false), conflicto = $state(false);
   let error = $state(""), errorFoto = $state("");
@@ -18,19 +44,28 @@
   let exif = $state.raw(null);
   // Al sustituir una foto guardada, retirar solo los valores que procedían del archivo.
   // Los datos corregidos a mano y la fecha del plan se conservan.
-  const camposFoto = ["equipo","objetivo","hora","ajustes"];
-  let autocompletados = untrack(()=>Object.fromEntries(
-    camposFoto.filter(k=>actual?.deFoto?.includes(k)).map(k=>[k,{anterior:"",valor:ficha[k]}])
-  ));
+  const camposFoto = [...deEquipo,"hora","fechaToma"];
+  let autocompletados = $state(untrack(()=>{
+    const origen = Object.fromEntries(camposFoto.filter(k=>actual?.deFoto?.includes(k)).map(k=>[k,{anterior:"",valor:ficha[k]}]));
+    if (actual?.ajustesFoto) origen.ajustes = {anterior:"",valor:actual.ajustesFoto};
+    return origen;
+  }));
+  function procedencia() {
+    const origen = autocompletados.ajustes;
+    return revisarAjustes(ficha.ajustes,origen?.valor,origen?.anterior);
+  }
+  function difiere([k,v]) {
+    return k==="ajustes" ? combinarAjustes(ficha.ajustes,v,true).texto !== ficha.ajustes : ficha[k]!==v;
+  }
   const originales = untrack(()=>({
-    equipo: !actual || (actual.estado === "planificada" && !actual.foto) ? ficha.equipo : null,
     fecha: !actual && !ficha.plan ? ficha.fecha : null
   }));
-  const movil = $derived(/^(m[oó]vil|phone|mobile|smartphone|celular)$/i.test(ficha.equipo.trim()));
+  const pendiente = $derived(exif && Object.entries(exif).some(difiere));
+  const leidos = $derived(procedencia().deFoto || camposFoto.some(k=>autocompletados[k]?.valor && ficha[k]===autocompletados[k].valor));
   const planValido = $derived(ficha.plan && coincide(ficha.plan, ficha));
   let detalles = $state(false);
   let revisar = $state(untrack(()=>!actual?.plan?.punto || soloCoordenadas(ficha.lugar)));
-  const fecha = $derived(ficha.fecha && new Date(ficha.fecha+"T12:00:00").toLocaleDateString(locale,{dateStyle:"medium"}));
+  const fecha = $derived(fechaVisible(ficha.fecha));
   let buscando = $state(false);
   const fallo = txt("No se pudo guardar. Comprueba el espacio disponible.","Could not save. Check the available storage.");
   const nueva = txt("Nueva salida","New outing");
@@ -52,10 +87,31 @@
     if (ficha.plan?.punto) ficha.plan.lugar = nombre;
   }
 
+  function cambiarTipo(nuevo) {
+    if (tipo===nuevo) { ficha.dispositivo=nuevo; return; }
+    // Guardar ambos borradores solo mientras el editor está abierto. Al diario va el activo.
+    alternativas[tipo] = Object.fromEntries(deEquipo.map(k=>[k,{valor:ficha[k],origen:autocompletados[k]}]));
+    for (const k of deEquipo) {
+      const dato = alternativas[nuevo]?.[k];
+      ficha[k] = dato?.valor || "";
+      if (dato?.origen) autocompletados[k] = dato.origen;
+      else delete autocompletados[k];
+    }
+    ficha.dispositivo=nuevo;
+  }
+
   function quitarFoto() {
     errorFoto = "";
     for (const [k,dato] of Object.entries(autocompletados)) {
-      if (ficha[k] === dato.valor) ficha[k] = dato.anterior;
+      if (k==="ajustes") ficha.ajustes = procedencia().manual;
+      else if (ficha[k] === dato.valor) ficha[k] = dato.anterior;
+    }
+    for (const alternativa of Object.values(alternativas)) {
+      for (const [k,dato] of Object.entries(alternativa)) {
+        if (k==="ajustes" && dato.origen) dato.valor = revisarAjustes(dato.valor,dato.origen.valor,dato.origen.anterior).manual;
+        else if (dato.origen && dato.valor === dato.origen.valor) dato.valor = dato.origen.anterior;
+        delete dato.origen;
+      }
     }
     autocompletados = {};
     exif = null;
@@ -65,7 +121,18 @@
   }
 
   function completar(datos, reemplazar = false) {
+    const distinto = datos.dispositivo && datos.dispositivo !== tipo;
+    const manual = deEquipo.some(k=>ficha[k] && !autocompletados[k]);
+    if (distinto && reemplazar) cambiarTipo(datos.dispositivo);
     for (const [k,valor] of Object.entries(datos)) {
+      if (distinto && manual && !reemplazar && deEquipo.includes(k)) continue;
+      if (k==="ajustes") {
+        const anterior = procedencia().manual;
+        const {texto,origen} = combinarAjustes(ficha.ajustes,valor,reemplazar);
+        if (origen) autocompletados.ajustes = {anterior,valor:origen};
+        ficha.ajustes = texto;
+        continue;
+      }
       if (ficha[k] === valor) continue;
       if (!reemplazar && ficha[k] && ficha[k] !== originales[k]) continue;
       autocompletados[k] = {anterior:autocompletados[k]?.anterior ?? ficha[k], valor};
@@ -90,12 +157,14 @@
       const etiquetas = await leerExif(datos.original);
       // Solo sustituir la foto anterior cuando la nueva ya esté lista.
       quitarFoto();
+      if ((ficha.plan || actual?.fechaToma) && etiquetas.fecha) {
+        etiquetas.fechaToma = etiquetas.fecha;
+        delete etiquetas.fecha;
+      }
+      const dispositivo = tipoEquipo(etiquetas.equipo);
+      if (dispositivo) etiquetas.dispositivo = dispositivo;
       exif = etiquetas;
       completar(etiquetas);
-      if (!etiquetas.equipo && originales.equipo && ficha.equipo === originales.equipo && !movil) {
-        // El equipo previsto no identifica al autor de una foto sin modelo.
-        completar({equipo:""});
-      }
       borrador = datos.foto;
       ficha.miniatura = datos.miniatura;
       ficha.foto = true;
@@ -136,12 +205,20 @@
       const datos = $state.snapshot(ficha);
       datos.lugar = datos.lugar.trim();
       if (planValido) datos.plan.lugar = datos.lugar;
+      if (!datos.fechaToma) delete datos.fechaToma;
+      if (!datos.dispositivo && (datos.equipo || datos.objetivo || datos.ajustes)) datos.dispositivo=tipo;
+      if (!datos.dispositivo) delete datos.dispositivo;
       const deFoto = camposFoto.filter(k=>datos.foto && datos[k] && autocompletados[k]?.valor === datos[k]);
+      const origen = procedencia().deFoto;
+      if (datos.foto && origen && origen!==datos.ajustes) datos.ajustesFoto = origen;
+      else delete datos.ajustesFoto;
       if (deFoto.length) datos.deFoto = deFoto;
       else delete datos.deFoto;
-      if (datos.estado === "planificada" && datos.foto) datos.estado = "realizada";
+      if (datos.foto || completada) datos.estado = "realizada";
+      else if (planValido) datos.estado = "planificada";
+      else delete datos.estado;
       if (!planValido) datos.plan = null;
-      if (!datos.plan && datos.estado === "planificada") delete datos.estado;
+
       const fila = await guardar(datos, borrador === foto ? null : borrador, actual);
       edicion.close();
       alGuardar(fila, borrador);
@@ -161,6 +238,35 @@
         <h2 id="titulo-salida">{actual ? txt("Editar salida","Edit outing") : nueva}</h2>
         <button type="button" class="estrella" aria-label={favorita} aria-pressed={ficha.favorita} onclick={()=>ficha.favorita=!ficha.favorita}>{ficha.favorita ? "★" : "☆"}</button>
       </header>
+      <div class="contenido">
+      {#if actual?.plan?.punto}
+        <button class="resumen" type="button" aria-expanded={revisar} onclick={()=>revisar=!revisar} disabled={revisar && (!ficha.lugar.trim() || !ficha.fecha || buscando)}>
+          <span><strong>{ficha.lugar}</strong><small>{escenas[ficha.escena]} · {fecha}</small></span>
+          <span>{revisar ? txt("Cerrar","Close") : txt("Editar","Edit")}</span>
+        </button>
+      {/if}
+      <div class="cuando" hidden={!revisar}>
+      <NombreSalida nombre={ficha.lugar} punto={ficha.plan?.punto} alCambiar={nombrar} bind:buscando/>
+      <div class="par">
+        <label>{txt("Fecha","Date")}<input type="date" name="fecha" required min="1900-01-01" max="9999-12-31" bind:value={ficha.fecha}></label>
+
+        <label>{txt("Escena","Scene")}
+          <select name="escena" bind:value={ficha.escena}>
+            {#each Object.entries(escenas) as [id,nombre]}<option value={id}>{nombre}</option>{/each}
+          </select>
+        </label>
+      </div>
+      </div>
+      {#if planValido}
+        <details class="toma prevista">
+          <summary>{txt("Plan original","Original plan")}</summary>
+          <PrevisionSalida plan={ficha.plan}/>
+        </details>
+      {:else if ficha.plan}
+        <p role="status">{txt("Al guardar estos cambios se desvinculará la previsión original.","Saving these changes will detach the original forecast.")}</p>
+      {:else}
+        <small>{txt("Sin previsión asociada. Puedes guardar la salida igualmente.","No linked forecast. You can still save the outing.")}</small>
+      {/if}
       {#if ficha.foto && borrador}
         {#key borrador}<canvas class="grande" use:pintar={borrador} aria-label={txt("Foto elegida","Selected photo")}></canvas>{/key}
       {/if}
@@ -181,9 +287,10 @@
         {#if preparando}<div role="status">{txt("Preparando foto…","Preparing photo…")}</div>{/if}
         {#if errorFoto}<div role="alert">{errorFoto}</div>{/if}
         <div class="ayuda-foto">
-          <small id="formatos-foto">{txt("JPG, PNG o WebP · Hasta 25 MB","JPG, PNG or WebP · Up to 25 MB")}</small>
+
           <details bind:this={ayudaFoto}>
-            <summary>{txt("¿No se abre la galería?","Gallery not opening?")}</summary>
+            <summary>{txt("Opciones de foto","Photo options")}</summary>
+            <small id="formatos-foto">{txt("JPG, PNG o WebP · Hasta 25 MB","JPG, PNG or WebP · Up to 25 MB")}</small>
             <div class="alternativas-foto">
               <div class="acciones-foto">
                 <label>{txt("Elegir archivo","Choose file")}
@@ -197,65 +304,70 @@
           </details>
         </div>
       </div>
-      {#if exif}
-        {#if Object.keys(exif).length}
-          <small class="exif">{txt("Datos de la foto","Photo details")} · {Object.values(exif).join(" · ")}</small>
-          {#if Object.entries(exif).some(([k,v])=>ficha[k]!==v)}
-            <button type="button" onclick={()=>completar(exif,true)}>{txt("Usar los datos de la foto","Use photo details")}</button>
-          {/if}
-        {/if}
-        {#if !exif.ajustes}
-          <small role="status">{txt("No se pudieron leer los ajustes. Prueba con la foto original de la galería o añádelos a mano.","Could not read the settings. Try the original from your gallery or enter them manually.")}</small>
-        {/if}
+      {#if exif && !exif.ajustes}
+        <small role="status">{txt("No se pudieron leer los ajustes. Puedes anotarlos en Datos de la toma.","Could not read the settings. You can enter them in Capture details.")}</small>
       {/if}
-      {#if actual?.plan?.punto}
-        <button class="resumen" type="button" aria-expanded={revisar} onclick={()=>revisar=!revisar} disabled={revisar && (!ficha.lugar.trim() || !ficha.fecha || buscando)}>
-          <span><strong>{ficha.lugar}</strong><small>{escenas[ficha.escena]} · {fecha} {ficha.hora}</small></span>
-          <span>{revisar ? txt("Cerrar","Close") : txt("Editar","Edit")}</span>
-        </button>
-      {/if}
-      <div class="cuando" hidden={!revisar}>
-      <NombreSalida nombre={ficha.lugar} punto={ficha.plan?.punto} alCambiar={nombrar} bind:buscando/>
-      <div class="par">
-        <label>{txt("Fecha","Date")}<input type="date" name="fecha" required min="1900-01-01" max="9999-12-31" bind:value={ficha.fecha}></label>
-        <label>{txt("Hora","Time")}<input type="time" name="hora" bind:value={ficha.hora}></label>
-      </div>
-      <div class="par">
-        <label>{txt("Escena","Scene")}
-          <select name="escena" bind:value={ficha.escena}>
-            {#each Object.entries(escenas) as [id,nombre]}<option value={id}>{nombre}</option>{/each}
-          </select>
-        </label>
-      </div>
-      </div>
-      <label>{txt("Notas","Notes")}<textarea name="notas" rows="2" maxlength="4000" bind:value={ficha.notas} placeholder={txt("¿Qué luz encontraste?","What was the light like?")}></textarea></label>
       <details class="toma datos-toma" bind:open={detalles}>
-        <summary>{txt("Datos de la toma","Capture details")}{ficha.equipo ? " · "+ficha.equipo : ""}</summary>
-        <label>{txt("Cámara o móvil","Camera or phone")}<input name="equipo" maxlength="100" bind:value={ficha.equipo} placeholder={txt("Modelo opcional","Optional model")}></label>
-        {#if !movil && !exif?.equipo}
-          <button type="button" class="editar" onclick={()=>ficha.equipo=txt("Móvil","Phone")}>{txt("La hice con el móvil","Taken with my phone")}</button>
-        {/if}
-        {#if !movil || ficha.objetivo}
-          <label>{txt("Objetivo","Lens")}<input name="objetivo" maxlength="100" bind:value={ficha.objetivo}></label>
-        {/if}
-        <label>{txt("Ajustes utilizados","Actual settings")}<input name="ajustes" maxlength="150" bind:value={ficha.ajustes} placeholder={txt("Opcional","Optional")}></label>
-      </details>
-      {#if planValido}
-        <details class="toma prevista">
-          <summary>{txt("Previsión y ajustes previstos","Forecast and planned settings")}</summary>
-        <section>
-          <PrevisionSalida plan={ficha.plan}/>
-          {#if ficha.plan.sugerencia && !borrador && !movil && !ficha.ajustes}
-            <button type="button" class="editar" onclick={()=>{ficha.ajustes=ficha.plan.sugerencia; detalles=true;}}>{txt("Usé estos ajustes","I used these settings")}</button>
+        <summary>
+          {txt("Datos de la toma","Capture details")}
+          {#if !detalles && resumenToma}<small>{resumenToma}</small>{/if}
+        </summary>
+        <div class="captura">
+          <div class="tipos" role="group" aria-label={txt("Dispositivo utilizado","Device used")}>
+            <button type="button" aria-pressed={!movil} onclick={()=>cambiarTipo("camara")}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v13H2V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+              {txt("Cámara","Camera")}
+            </button>
+            <button type="button" aria-pressed={movil} onclick={()=>cambiarTipo("movil")}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg>
+              {txt("Móvil","Phone")}
+            </button>
+          </div>
+          <label>{txt("Modelo","Model")}<input name="equipo" maxlength="100" bind:value={ficha.equipo} placeholder={txt("Opcional","Optional")}/></label>
+          {#if !movil}
+            {#if modeloReal(perfil.modelo) && perfil.tipo==="camara" && !ficha.equipo}
+              <button type="button" class="opcion" onclick={()=>ficha.equipo=perfil.modelo}>{txt("Usar","Use")} {perfil.modelo}</button>
+            {/if}
+            <label>{txt("Objetivo","Lens")}<input name="objetivo" maxlength="100" bind:value={ficha.objetivo} placeholder={txt("Opcional","Optional")}/></label>
+            {#if lentes.length}
+              <div class="lentes">
+                {#each lentes as lente}
+                  <button type="button" class="opcion" aria-pressed={ficha.objetivo===lente} onclick={()=>ficha.objetivo=lente}>{lente}</button>
+                {/each}
+              </div>
+            {/if}
+          {:else if ficha.objetivo}
+            <small>{ficha.objetivo}</small>
           {/if}
-        </section>
-        </details>
-      {:else if ficha.plan}
-        <p role="status">{txt("Esta previsión corresponde a otro lugar, día o escena. Si guardas, se quitará de la ficha.","The forecast is for another place, date or scene. Saving will remove it.")}</p>
-      {:else}
-        <small>{txt("Sin previsión asociada. Puedes guardar la salida igualmente.","No linked forecast. You can still save the outing.")}</small>
+          <div class="par">
+            {#if ficha.plan || actual?.fechaToma}
+              <label>{txt("Fecha de toma","Shot date")}<input type="date" name="fechaToma" min="1900-01-01" max="9999-12-31" bind:value={ficha.fechaToma}/></label>
+            {/if}
+            <label>{txt("Hora de toma","Shot time")}<input type="time" name="hora" bind:value={ficha.hora}/></label>
+          </div>
+          <AjustesCaptura valor={ficha.ajustes} cambiar={v=>ficha.ajustes=v}/>
+          {#if planValido && ficha.plan.sugerencia && !movil && !ficha.ajustes && !exif?.ajustes}
+            <button type="button" class="opcion" onclick={()=>ficha.ajustes=ficha.plan.sugerencia}>
+              {txt("Usé los ajustes del plan","I used the planned settings")}
+            </button>
+          {/if}
+        </div>
+      </details>
+      {#if leidos}
+        <small class="exif">{txt("Datos leídos de la foto","Details read from photo")}</small>
+      {/if}
+      {#if pendiente}
+        <div class="diferencias">
+          <small>{txt("La foto indica","The photo reports")} · {Object.entries(exif).filter(par=>par[0]!=="dispositivo" && difiere(par)).map(([,v])=>v).join(" · ") || exif.equipo}</small>
+          <button type="button" class="opcion" onclick={()=>completar(exif,true)}>{txt("Usar los datos de la foto","Use photo details")}</button>
+        </div>
+      {/if}
+      <label>{txt("Notas","Notes")}<textarea name="notas" rows="2" maxlength="4000" bind:value={ficha.notas} placeholder={txt("¿Qué luz encontraste?","What was the light like?")}></textarea></label>
+      {#if planValido && !ficha.foto}
+        <label class="realizada"><input type="checkbox" checked={completada} onchange={e=>realizada=e.currentTarget.checked}/>{txt("Salida realizada","Outing completed")}</label>
       {/if}
       {#if error}<p role="alert">{error}</p>{/if}
+      </div>
       {#if conflicto}
         <button type="button" class="principal" onclick={cancelar}>{txt("Volver al diario","Back to journal")}</button>
       {:else}
@@ -269,38 +381,50 @@
   .resumen {display:flex;align-items:center;text-align:left;gap:8px;justify-content:space-between;padding:12px;border:1px solid var(--linea);border-radius:12px;background:var(--tarjeta);color:var(--texto)}
   .resumen span {min-width:0}
   .resumen span:last-child {color:var(--acento);flex-shrink:0}
-  .exif {color:var(--texto);background:var(--tarjeta);border-radius:12px;padding:12px}
+  .exif {color:var(--suave);margin-top:-6px}
+  .captura {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:12px}
+  .tipos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--tarjeta)}
+  .tipos button {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;border-radius:10px;padding:6px;color:var(--suave);background:none;border:none}
+  .tipos button[aria-pressed=true] {color:var(--fondo);background:var(--acento)}
+  .opcion {width:fit-content;padding:6px 12px;border:1px solid var(--borde);border-radius:12px;background:transparent;color:var(--acento);font-size:.94rem}
+  .opcion[aria-pressed=true] {background:var(--lila);border-color:var(--acento)}
+  .lentes {display:flex;gap:6px;flex-wrap:wrap}
+  .diferencias {display:grid;gap:6px}
+  .datos-toma {border-bottom:1px solid var(--linea)}
+  .datos-toma summary small {font-weight:400;margin-top:6px}
+  .realizada {display:flex;align-items:center;gap:10px;min-height:44px}
+  .registro label.realizada input {min-height:20px;width:20px;height:20px;margin:0;accent-color:var(--acento)}
+
   .registro {overflow-wrap:anywhere;line-height:1.4}
   .registro header {display:flex;align-items:center;gap:6px}
   .registro h2 {margin:0;flex:1;font-size:clamp(1.43rem,6.6vw,2rem);line-height:1.12}
   button {min-height:44px;font-weight:650}
-  .atras,.editar,.estrella {background:none;border:0;padding:4px;color:var(--acento)}
+  .atras,.estrella {background:none;border:0;padding:4px;color:var(--acento)}
   .atras {font:2.5rem/1 var(--cuerpo);min-width:44px;margin-left:-10px;color:var(--texto)}
   .estrella {color:#ffd58b;font-size:1.55rem;min-width:44px}
   .estrella[aria-pressed=false] {color:var(--suave)}
-  .principal {position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2;width:100%;min-height:50px;border:none;border-radius:13px;font-size:1.1rem;font-weight:800;background:var(--acento);color:var(--fondo);box-shadow:0 16px 0 4px var(--fondo)}
+  .principal {margin:0 16px;min-height:50px;border:none;border-radius:13px;font-size:1.1rem;font-weight:800;background:var(--acento);color:var(--fondo)}
   .principal:disabled {opacity:.65}
   small {display:block;color:var(--suave);font-size:.92rem}
   .grande {display:block;width:100%;height:auto;object-fit:contain;background:var(--tarjeta);border-radius:14px}
   .toma {border-top:1px solid var(--linea)}
   .toma summary {padding:12px 0;color:var(--acento);font-weight:650;cursor:pointer}
-  .toma label {display:block;margin-bottom:10px}
+  .toma label {display:block}
   [role=alert] {color:var(--rojo)}
-  dialog {scroll-padding:66px 0 74px}
   dialog {color:var(--texto);background:var(--fondo);border:1px solid var(--linea);border-radius:18px;padding:0;width:min(100%,33rem);max-width:100%;max-height:94dvh;overscroll-behavior:contain}
   dialog::backdrop {background:#040916c9}
-  form.registro {padding:0 16px 18px;display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
-  form.registro header {position:sticky;top:0;background:var(--fondo);margin:0;padding:10px 0 5px;z-index:1}
-  form.registro section {margin:0}
+  form.registro {padding-bottom:12px;max-height:93dvh;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .contenido {display:grid;grid-template-columns:minmax(0,1fr);gap:13px;align-content:start;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px;scroll-padding:8px}
+  form.registro header {padding:10px 16px 5px}
   form .grande {max-height:28dvh}
-  .par {display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.25rem),1fr))}
+  .par {display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}
   label {font-size:.95rem;font-weight:650}
   label {min-width:0}
   label :is(input:not([type=file]),textarea,select) {display:block;font:400 1rem/1.35 var(--cuerpo);min-width:0;width:100%;min-height:44px;margin-top:4px;padding:10px 8px;border-radius:10px;color:var(--texto);border:1px solid var(--borde);background:var(--tarjeta);color-scheme:dark}
   label ::placeholder {color:var(--suave);opacity:1}
   @media(max-width:34rem) {
     dialog {max-height:100dvh;height:100dvh;border:0;border-radius:0}
-    form.registro {padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+    form.registro {height:100%;max-height:100dvh;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   }
 
   /* Selección nativa de fotos del diario */
@@ -338,8 +462,7 @@
   .acciones-foto label:focus-within { outline: 3px solid var(--acento); outline-offset: 3px }
   .acciones-foto > .elegir-foto { color: var(--acento) }
   .foto-diario:not(.con-foto) .elegir-foto {
-    flex-direction: column;
-    padding: 1rem;
+    padding: .8rem;
     border: 1px dashed var(--suave);
     border-radius: 14px;
     font-size: 1.08rem;
