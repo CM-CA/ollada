@@ -98,13 +98,13 @@
     {/each}
 
     {#if id==="filtros-nd"}
-      <a class="primaria" href="#/herramientas/nd">{txt("Calcular el tiempo con filtro ND","Calculate ND exposure time")}</a>
+      <a class="primaria practicar" href="#/herramientas/nd">{txt("Calcular el tiempo con filtro ND","Calculate ND exposure time")}</a>
     {:else if id==="astrofotografia"}
-      <a class="primaria" href="#/herramientas/estrellas">{txt("Calcular el tiempo sin trazas","Calculate shutter speed for stars")}</a>
+      <a class="primaria practicar" href="#/herramientas/estrellas">{txt("Calcular el tiempo sin trazas","Calculate shutter speed for stars")}</a>
     {:else if id==="hiperfocal-y-apilado"}
-      <a class="primaria" href="#/herramientas/hiperfocal">{txt("Calcular la hiperfocal","Calculate hyperfocal distance")}</a>
+      <a class="primaria practicar" href="#/herramientas/hiperfocal">{txt("Calcular la hiperfocal","Calculate hyperfocal distance")}</a>
     {/if}
-    <div class="marcar-vista">
+    <div class="marcar-vista" class:pendiente={!leccionVista(id)}>
       {#if leccionVista(id)}<span class="marca-vista" data-testid="leccion-vista"><span aria-hidden="true">✓</span>{etiquetas.vista}</span>{/if}
       <button type="button" data-accion="marcar-vista" onclick={() => cambiarVista(id)}>
         {leccionVista(id) ? etiquetas.quitarVista : etiquetas.marcarVista}
@@ -122,3 +122,7 @@
     {/if}
   {/if}
 </div>
+
+<style>
+  .practicar{color:var(--accion-texto);background:var(--accion-fondo);border:1px solid var(--accion-borde)}
+</style>
