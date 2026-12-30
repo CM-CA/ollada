@@ -118,6 +118,15 @@
     return Math.max(0,puntos.findIndex(p=>+p.hora===instante));
   });
   const actual=$derived(puntos[paso]);
+  // Explorar la órbita o volver con Atrás no cambia la hora de la salida.
+  // Una lectura desde el GPS no corresponde necesariamente al punto de la foto.
+  const usarHora=$derived(enLuna && !vistaActual?.gps && prevision?.zona && actual &&
+    seleccionPlan?.dia===dia && seleccionPlan.lugar===l && seleccionPlan.hora===+actual.hora);
+  function planificar(hora){
+    hoy.horaMapa=lunar && l && !vistaActual?.gps ? {
+      fecha:destinoMapa(fecha(dia),true).dia,lat:l.lat,lon:l.lon,zona:prevision?.zona,hora
+    } : null;
+  }
   function elegirHora(indice){
     const seleccion={dia,lugar:l,indice,hora:+puntos[indice].hora};
     if(desdeGps) seleccionGps=seleccion;
@@ -337,9 +346,16 @@
           {/each}
         </select>
       </div>
-      <a class="primaria" href="#/hoy">
-        {vistaActual?.gps ? txt("Planificar en ","Plan in ")+lugar : txt('Planificar aquí','Plan here')}
+      <a class="primaria" href="#/hoy" onclick={()=>planificar(usarHora ? +actual.hora : null)}>
+        {#if usarHora}
+          {txt("Usar las ","Use ")}{horaMapa(actual.hora)}{actual.siguiente ? " ⁺¹" : ""}
+        {:else}
+          {vistaActual?.gps ? txt("Planificar en ","Plan in ")+lugar : txt('Planificar aquí','Plan here')}
+        {/if}
       </a>
+      {#if usarHora}
+        <a class="recomendada" href="#/hoy" onclick={()=>planificar(null)}>{txt("Usar hora recomendada","Use recommended time")}</a>
+      {/if}
     </div>
     {#if lunar}
       <section class="lunar">
@@ -383,6 +399,7 @@
   .orbita{position:absolute;width:min(78cqw,76cqh,370px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 2px #091427)}
   .modo{position:absolute;top:10px;left:64px;display:flex;align-items:center;gap:6px;border-radius:22px;background:#141a28;color:#fff;padding:6px 15px;min-height:44px}
   .planificar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .recomendada{flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--acento);font-weight:700}
   .calendario,.ficha .primaria{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:0;border-radius:12px}
   .calendario{position:relative;flex:1 1 6.7rem;gap:6px;padding:6px;background:var(--accion-fondo);color:var(--accion-texto);border:1px solid var(--accion-borde);font-size:.95rem;font-weight:700}
   .calendario svg{flex:none}

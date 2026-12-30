@@ -47,6 +47,7 @@ export async function fijarLugar(lat, lon, nombre, origen) {
   cerrarSelector();
   const mia = ++peticion;
   hoy.planMapa = null;
+  hoy.horaMapa = null;
   hoy.lugar = { lat, lon, nombre: nombre || null, origen };
   hoy.nombreLugar = nombre || t("lugar.tuUbicacion");
   consultar(lat, lon);

@@ -1,3 +1,4 @@
+import { margenValido } from "../nucleo/agenda.js";
 import { mismaSalida, puntoDeSalida } from "../nucleo/referenciaPlan.js";
 
 // Las fotos se leen por separado. El historial solo necesita las miniaturas.
@@ -25,9 +26,9 @@ async function operar(modo, tarea, anterior = null) {
       tx.onabort = () => reject(tx.error);
       const salidas = tx.objectStore("salidas");
       const fotos = tx.objectStore("fotos");
-      function ejecutar() {
+      function ejecutar(vigente) {
         try {
-          const solicitud = tarea(salidas, fotos);
+          const solicitud = tarea(salidas, fotos, vigente);
           tx.oncomplete = () => resolve(solicitud?.result);
         } catch (error) {
           tx.abort();
@@ -44,7 +45,7 @@ async function operar(modo, tarea, anterior = null) {
           reject(new ConflictoSalida());
           return;
         }
-        ejecutar();
+        ejecutar(lectura.result);
       };
     });
   } finally { db.close(); }
@@ -75,12 +76,22 @@ function buscarCoincidencias(salidas, salida, terminar) {
   };
 }
 
+// El margen es independiente de las notas del editor. Una edición abierta
+// conserva su revisión y al guardarse recoge el margen más reciente.
+export function guardarMargen(salida,margen) {
+  if (!margenValido(margen)) throw new RangeError("Margen no válido");
+  return operar("readwrite", (salidas, fotos, vigente)=>{
+    salidas.put({...vigente,margen});
+  }, salida);
+}
+
 export class SalidaRepetida extends Error {}
 
 export async function guardar(salida, foto, anterior = null, permitirOtra = false) {
   const fila = {...salida, revision:crypto.randomUUID()};
   let repetida = false;
-  await operar("readwrite", (salidas, fotos) => {
+  await operar("readwrite", (salidas, fotos, vigente) => {
+    if (vigente?.margen!=null) fila.margen = vigente.margen;
     function escribir() {
       if (foto) fotos.put(foto, fila.id);
       else if (anterior?.foto && !fila.foto) fotos.delete(fila.id);

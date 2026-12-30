@@ -85,6 +85,7 @@ export default {
   // Lo que oye el lector de pantalla al cambiar de pestaña o de día (src/nucleo/avisoPanel.js)
   "aviso.panel": "{genero}, {dia}: {veredicto}.",
   "aviso.panelConDato": "{genero}, {dia}: {veredicto}. {dato}.",
+  "aviso.horaElegida": "Hora elegida, {fecha} a las {hora}",
   "aviso.mejorHora": "Mejor hora, las {hora}, con nubes al {nubes}",
 
   // La luz de hoy

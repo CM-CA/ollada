@@ -42,7 +42,7 @@
   <Avisos lista={r.avisos} />
   {#if luz}<LuzDeHoy {item} {principio} {fin} {alAmanecer} {luz} />{/if}
   {@render accionSalida()}
-  <Condiciones {r} hora={item.evento} inicio={principio?.getTime() ?? item.evento} />
+  <Condiciones hora={item.evento} />
   <div class="brujula direccion-sol">
     <p><Plantilla texto={g.textoBrujula} valores={{ direccion: unida(palabra), grados: Math.round(az) }} negrita={["direccion"]} /></p>
   </div>
