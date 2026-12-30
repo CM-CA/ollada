@@ -406,7 +406,8 @@
   .busca{gap:7px;flex-wrap:wrap}
   .busca button{justify-content:center;gap:6px;padding:8px;min-width:44px}
   .busca svg{flex-shrink:0}
-  .busca .ubicacion{flex:1 1 auto;font-weight:500}
+  .busca .ubicacion{flex:1 1 auto;font-weight:700;color:var(--accion-texto);background:var(--accion-fondo);border-color:var(--accion-borde)}
+  .busca .ubicacion[aria-expanded=true]{border-color:var(--acento);background:var(--lila);color:var(--texto)}
   .busca .gps{flex:1 1 auto;font-size:.96rem}
   .busca .gps svg{color:#2676d9}
   .busca .gps.activo{color:white;background:#1257ae;border-color:#1257ae}
@@ -464,5 +465,9 @@
     .ficha{margin:0;border:1px solid var(--borde);border-radius:16px;padding:16px;min-width:0}
 
     .horas{margin-top:0}
+  }
+  @container(max-width:16rem) {
+    .encabezado {display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+    .encabezado .modo {position:static;max-width:100%}
   }
 </style>

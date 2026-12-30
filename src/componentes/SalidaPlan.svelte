@@ -3,22 +3,24 @@
   import { tick, untrack } from "svelte";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
-  import { nuevaSalida, soloCoordenadas } from "../estado/diario.js";
+  import { hoy } from "../estado/hoy.svelte.js";
+  import { planDisponible, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
   import { buscarPlan, leerFoto } from "../proveedores/diario.js";
   import { horaDelPlan } from "../nucleo/referenciaPlan.js";
   import Agenda from "./Agenda.svelte";
   import EditorSalida from "./EditorSalida.svelte";
   import NombreSalida from "./NombreSalida.svelte";
 
+  let { children } = $props();
   const escenas = {amanecer:txt("Amanecer","Sunrise"),atardecer:txt("Atardecer","Sunset"),luna:txt("Luna","Moon")};
-  const propuesta = $derived(nuevaSalida());
-  let guardada = $state.raw(null), foto = $state.raw(null);
-  let editando = $state(false), ocupado = $state(false), buscando = $state(false);
+  const propuesta = $derived(planDisponible() ? nuevaSalida() : null);
+  let guardada = $state.raw(null), edicion = $state.raw(null);
+  let nombrando = $state(false), ocupado = $state(false), buscando = $state(false);
   let nombre = $state(null), error = $state(""), aviso = $state("");
   let titulo = $state(), turno = 0;
-  const inicial = $derived(soloCoordenadas(propuesta.lugar) ? "" : propuesta.lugar);
+  const inicial = $derived(!propuesta || soloCoordenadas(propuesta.lugar) ? "" : propuesta.lugar);
   const lugar = $derived(nombre ?? inicial);
-  const fecha = $derived(new Date(propuesta.fecha+"T12:00:00").toLocaleDateString(locale,{day:"numeric",month:"short"}));
+  const fecha = $derived(propuesta ? new Date(propuesta.fecha+"T12:00:00").toLocaleDateString(locale,{day:"numeric",month:"short"}) : "");
   const fallo = txt("No se pudo acceder al diario. Revisa el almacenamiento y vuelve a intentarlo.","Cannot access the journal. Check storage and try again.");
 
   // Recuperar el plan al volver sin crear otra ficha ni leer fotos completas.
@@ -34,15 +36,27 @@
       if (turno === actual) error = fallo;
     } finally { if (turno === actual) ocupado = false; }
   }
+  // Un cambio de escena o de previsión no descarta el nombre escrito para ese punto.
+  $effect(()=>{
+    void hoy.lugar;
+    nombre = null;
+    nombrando = false;
+  });
   $effect(()=>{
     const salida = propuesta;
+    buscando = false;
+    if (!salida) {
+      guardada = null;
+      ocupado = false;
+      return;
+    }
     untrack(()=>recuperar(salida));
     return ()=>{ turno++; };
   });
 
   async function guardar(evento) {
     evento.preventDefault();
-    if (ocupado || buscando) return;
+    if (!propuesta || ocupado || buscando) return;
     if (!lugar.trim()) {
       error = txt("Escribe un nombre o busca la calle.","Enter a name or find the street.");
       return;
@@ -67,14 +81,18 @@
     error = "";
     const actual = turno;
     try {
-      foto = guardada.foto ? await leerFoto(guardada) : null;
-      if (turno === actual) editando = true;
+      const salida = guardada;
+      const foto = salida.foto ? await leerFoto(salida) : null;
+      if (turno === actual) edicion = {salida,foto};
     } catch { if (turno === actual) error = fallo; }
     finally { if (turno === actual) ocupado = false; }
   }
   function actualizado(fila) {
-    editando = false;
-    foto = null;
+    edicion = null;
+    if (guardada?.id !== fila.id) {
+      if (propuesta) recuperar(propuesta);
+      return;
+    }
     if (!fila.plan) {
       guardada = null;
       aviso = txt("Cambios guardados en el diario. Este plan queda disponible.","Journal updated. This plan is available again.");
@@ -85,44 +103,73 @@
   }
 </script>
 
-<section class="guardar-plan" aria-label={txt("Salida fotográfica","Photo outing")}>
-  {#if aviso}<div role="status">{aviso}</div>{/if}
-  {#if guardada}
-    <h2 tabindex="-1" bind:this={titulo}>{guardada.lugar}</h2>
-    <p>{escenas[guardada.escena]} · {fecha}{guardada.estado !== "realizada" ? " "+horaDelPlan(guardada.plan) : ""} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
-    <ResumenToma salida={guardada}/>
-    {#if guardada.notas}<p class="notas">{guardada.notas}</p>{/if}
-    <button class="principal completar" type="button" disabled={ocupado} onclick={editar}>
-      {guardada.estado === "realizada" ? txt("Editar salida","Edit outing") : txt("Añadir foto o notas","Add photo or notes")}
-    </button>
-    {#if guardada.estado !== "realizada"}
-      <Agenda salida={guardada} escena={escenas[guardada.escena]}/>
-    {/if}
-  {:else}
-    <form onsubmit={guardar}>
-      <h2>{escenas[propuesta.escena]} · {fecha} {horaDelPlan(propuesta.plan)}</h2>
-      <fieldset disabled={ocupado}>
-        <NombreSalida nombre={lugar} punto={propuesta.plan.punto} alCambiar={v=>{nombre=v;error="";}} bind:buscando/>
-      </fieldset>
-      <button class="principal" type="submit" data-testid="guardar-plan-diario" disabled={ocupado || buscando}>
-        {txt("Guardar salida en el diario","Save outing to journal")}
-      </button>
-    </form>
+<!-- El editor vive fuera del panel que se vuelve a crear al actualizar la previsión. -->
+{@render children(accionSalida)}
+
+{#snippet accionSalida()}
+  {#if propuesta}
+    <section class="guardar-plan" class:conFicha={!!guardada} aria-label={txt("Salida fotográfica","Photo outing")}>
+      {#if aviso}<div role="status">{aviso}</div>{/if}
+      {#if guardada}
+        <h2 tabindex="-1" bind:this={titulo}>{guardada.lugar}</h2>
+        <p>{escenas[guardada.escena]} · {fecha}{guardada.estado !== "realizada" ? " "+horaDelPlan(guardada.plan) : ""} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
+        <ResumenToma salida={guardada}/>
+        {#if guardada.notas}<p class="notas">{guardada.notas}</p>{/if}
+        <button class="principal completar" type="button" disabled={ocupado} onclick={editar}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          {guardada.estado === "realizada" ? txt("Editar salida","Edit outing") : txt("Añadir foto o notas","Add photo or notes")}
+        </button>
+        {#if guardada.estado !== "realizada"}
+          <Agenda salida={guardada} escena={escenas[guardada.escena]}/>
+        {/if}
+      {:else}
+        <form onsubmit={guardar}>
+          {#if nombrando || !inicial}
+            <fieldset disabled={ocupado}>
+              <NombreSalida nombre={lugar} punto={propuesta.plan.punto} alCambiar={v=>{nombre=v;error="";}} bind:buscando/>
+            </fieldset>
+          {:else if nombre && nombre !== inicial}
+            <p>{nombre}</p>
+          {/if}
+          <div class="acciones">
+            <button class="principal" type="submit" data-testid="guardar-plan-diario" disabled={ocupado || buscando}
+              aria-label={txt("Guardar salida en el diario","Save outing to journal")}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5ZM8.5 9.5h7M12 6v7"/></svg>
+              {txt("Guardar salida","Save outing")}
+            </button>
+            {#if inicial}
+              {@const editarNombre = txt("Editar nombre o buscar calle","Edit name or find street")}
+              <button type="button" class="renombrar" title={editarNombre} aria-label={editarNombre} aria-expanded={nombrando} disabled={ocupado || buscando}
+                onclick={()=>{nombrando=!nombrando;if(!lugar.trim()) nombre=null;error="";}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 5-1L21 7l-4-4L4 16ZM14 6l4 4"/></svg>
+              </button>
+            {/if}
+          </div>
+        </form>
+      {/if}
+      {#if error}<p role="alert">{error}</p>{/if}
+    </section>
   {/if}
-  {#if error}<p role="alert">{error}</p>{/if}
-</section>
-{#if editando}
-  <EditorSalida actual={guardada} {foto} alGuardar={actualizado}
-    alCancelar={conflicto=>{editando=false;foto=null;if(conflicto) recuperar(propuesta);}}/>
+{/snippet}
+
+{#if edicion}
+  <EditorSalida actual={edicion.salida} foto={edicion.foto} alGuardar={actualizado}
+    alCancelar={conflicto=>{edicion=null;if(conflicto && propuesta) recuperar(propuesta);}}/>
 {/if}
 
 <style>
-  .guardar-plan {margin:18px 0;padding:16px;border:1px solid var(--borde);border-radius:16px;background:var(--tarjeta);overflow-wrap:anywhere}
-  fieldset {border:0;padding:0;margin:0;min-width:0}
+  .guardar-plan {margin:12px 0;overflow-wrap:anywhere}
+  .conFicha {padding:14px;border:1px solid var(--borde);border-radius:16px;background:var(--tarjeta)}
+  .acciones {display:flex;gap:8px}
+  .acciones .principal {flex:1;min-width:0;margin:0}
+  .renombrar {flex:none;width:48px;display:grid;place-items:center;border:1px solid var(--accion-borde);border-radius:12px;color:var(--accion-texto);background:var(--accion-fondo);cursor:pointer}
+  .renombrar[aria-expanded=true] {border-color:var(--acento);background:var(--lila)}
+  fieldset {border:0;padding:0;margin:0 0 12px;min-width:0}
+  svg {flex:none}
   h2 {margin:0 0 12px;font-size:1.28rem;line-height:1.24}
-  .principal {width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--acento);color:var(--fondo);font:700 1rem var(--cuerpo);cursor:pointer}
+  .principal {display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--acento);color:var(--fondo);font:700 1rem var(--cuerpo);cursor:pointer}
   .principal:disabled {opacity:.65}
-  [role=status] {color:var(--acento);font-weight:700;margin-bottom:8px}
+  [role=status] {color:var(--diario);font-weight:700;margin-bottom:8px}
   p {margin:6px 0;line-height:1.4;color:var(--suave)}
   .notas {white-space:pre-line;max-height:6em;overflow:auto;color:var(--texto)}
   [role=alert] {color:var(--rojo)}

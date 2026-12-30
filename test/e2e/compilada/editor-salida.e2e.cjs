@@ -13,16 +13,16 @@ ejecutar("editor-salida",async({b,base})=>{
   await p.click(".datos-toma summary");
   const campo=k=>p.locator("dialog [name="+k+"]");
   const boton=name=>p.getByRole("button",{name,exact:true}).click();
-  await boton("Usar Canon EOS 600D");
-  await boton("55–250 mm");
+  ok(!await campo("equipo").count() && !await campo("objetivo").count() && !await p.locator(".captura").getByRole("button",{name:/Usar Canon|55–250 mm/}).count(),"Cámara no pide repetir el equipo ni elegir sugerencias");
+
   await campo("focal").fill("250");
   await boton("Móvil");
-  ok(!await campo("objetivo").count() && !await campo("focal").inputValue() && !await campo("equipo").inputValue(),"El móvil no arrastra ni la cámara ni el teleobjetivo");
-  await campo("equipo").fill("Pixel 9");
+  ok(!await campo("objetivo").count() && !await campo("focal").inputValue() && !await campo("equipo").count(),"El móvil no arrastra los datos de la cámara");
+  await campo("iso").fill("320");
   await boton("Cámara");
-  ok(await campo("objetivo").inputValue()==="55–250 mm" && await campo("focal").inputValue()==="250" && await campo("equipo").inputValue()==="Canon EOS 600D","Volver a Cámara recupera el borrador");
+  ok(await campo("focal").inputValue()==="250" && !await campo("iso").inputValue(),"Volver a Cámara recupera el borrador");
   await boton("Móvil");
-  ok(await campo("equipo").inputValue()==="Pixel 9","Recupera también el borrador del móvil");
+  ok(await campo("iso").inputValue()==="320","Recupera también el borrador del móvil");
   await campo("fechaToma").fill("2026-11-20");
   await campo("hora").fill("06:37");
   await campo("tiempo").fill("1/0");
@@ -36,7 +36,7 @@ ejecutar("editor-salida",async({b,base})=>{
   await p.click("dialog [type=submit]");
   await p.getByText(/Realizada/).waitFor();
   const resumen=await p.innerText(".guardar-plan .resumen-toma");
-  ok(resumen.includes("20 nov") && resumen.includes("06:37") && resumen.includes("Pixel 9") && resumen.includes("f/1,8 · 1/125 s · ISO 400") && !resumen.includes("250"),"Planificar muestra solo los datos reales del móvil y el día siguiente");
+  ok(resumen.includes("20 nov") && resumen.includes("06:37") && resumen.includes("Móvil") && resumen.includes("f/1,8 · 1/125 s · ISO 400") && !resumen.includes("250"),"Planificar muestra solo los datos reales del móvil y el día siguiente");
   await p.reload();
   await p.click("#tab-luna");
   await p.waitForSelector(".completar");

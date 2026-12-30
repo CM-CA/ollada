@@ -17,7 +17,7 @@
   import DatosPrevision from "./DatosPrevision.svelte";
 
   // Género de «mejor hora de la noche» (luna): fase, salida y puesta, y las horas con la luna alta
-  let { g, item } = $props();
+  let { g, item, accionSalida } = $props();
 
   const lunaDia = $derived(lunaActual());
   const fase = $derived(g.fases[lunaDia.faseId]);
@@ -61,6 +61,7 @@
   </dl>
   {/if}
 </section>
+{@render accionSalida()}
 {#if !casiNueva}<Receta {g} nivel={r.nivel} iluminacion={lunaDia.fraccion} {imagenLuna} />{/if}
 <a class="ir-luna" href={enlace}>
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>

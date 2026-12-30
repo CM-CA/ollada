@@ -352,10 +352,17 @@
 <style>
   .registro {overflow-wrap:anywhere;line-height:1.4}
   .registro header {display:flex;align-items:center;gap:6px;margin:0 0 14px}
-  .registro header h1 {margin:0;flex:1;font-size:clamp(1.43rem,6.6vw,2rem);font-weight:800;line-height:1.12;letter-spacing:-.03em}
+  .registro header {flex-wrap:wrap}
+  .registro header h1 {margin:0;flex:1 0 min(100%,7rem);font-size:clamp(1.43rem,6.6vw,2rem);font-weight:800;line-height:1.12;letter-spacing:-.03em}
+  .registro:has(.editar) {container-type:inline-size}
+  @container (max-width:19rem) {
+    .registro header:has(.editar) h1 {order:4;flex-basis:100%}
+    .registro header .estrella {margin-left:auto}
+  }
   .registro button,.atras {min-height:44px;font-weight:650}
   .atras,.editar,.borrar {background:none;border:0;padding:4px;color:var(--acento)}
   .atras {display:grid;place-content:center;text-decoration:none;color:var(--texto);font:2.5rem/1 var(--cuerpo);min-width:44px;margin-left:-10px}
+  .registro header .editar {padding:6px 10px;border-radius:10px;border:1px solid var(--accion-borde);background:var(--accion-fondo);color:var(--accion-texto)}
   .registro .principal {width:100%;min-height:50px;border:none;border-radius:13px;font-size:1.16rem;font-weight:800;background:var(--acento);color:var(--fondo)}
   .registro small {display:block;color:var(--suave);font-size:.92rem}
   .registro h2 {font-size:1.23rem;margin:20px 0 10px;color:var(--acento)}

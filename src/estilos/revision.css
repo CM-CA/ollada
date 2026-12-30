@@ -79,3 +79,13 @@ main select:not([multiple]){appearance:none;padding-right:2.45rem!important;back
 .panel .veredicto p,.panel .brujula,.panel .consejo{font-size:1rem}
 .luz-de-hoy .horas,.panel .condiciones dt{font-size:.875rem}
 @media(min-width:380px){body .nav-inferior a,body .nav-inferior a[aria-current=page]{font-size:clamp(.83rem,3.55vw,.93rem)}}
+
+/* Acceso al diario, botones de apoyo y selección actual. */
+:root{--diario:#75e1d3;--accion-fondo:#192844;--accion-borde:#637fa8;--accion-texto:#d5e6ff}
+body main #tabs button[aria-selected=true],
+body main .tipos button[aria-pressed=true],
+body main .encabezado .modo[aria-pressed=true] {
+  background:var(--lila);color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--acento);
+}
+body main .tipos button[aria-pressed=true] svg,
+body main #tabs button[aria-selected=true] svg {color:var(--acento)}

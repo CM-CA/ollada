@@ -5,14 +5,8 @@ body:has(.plan-lunar,.mapa-lunar) {
   --fondo:#080f1d;--tarjeta:#101929;--borde:#62738e;--texto:#fcfbff;--suave:#c5cddd;--acento:#caaafc;
   --linea:#43506a;--display:"Young Serif",Georgia,serif;
 }
-main:has(.plan-lunar,.mapa-lunar)>.marca{padding:7px 12px 6px 16px;gap:8px}
-main:has(.plan-lunar,.mapa-lunar) .marca .logo{font:400 1.75rem/1.1 var(--display);gap:8px}
-main:has(.plan-lunar,.mapa-lunar) .marca .logo img{width:37px;height:37px}
-main:has(.plan-lunar,.mapa-lunar) .marca .diario{gap:7px;font-size:1.04rem;font-weight:600}
-main:has(.plan-lunar,.mapa-lunar) .marca .diario:after{content:"";height:26px;margin-left:8px;border-right:1px solid var(--borde)}
 main:has(.plan-lunar,.mapa-lunar) .marca .abrir{color:var(--texto)}
 body:has(.plan-lunar,.mapa-lunar) .nav-inferior{background:#090f1b;gap:1px;padding-block:5px calc(5px + env(safe-area-inset-bottom))}
-body:has(.plan-lunar,.mapa-lunar) .nav-inferior a[aria-current=page]{box-shadow:none;background:var(--acento);color:#110f21}
 main:has(.plan-lunar) .cabecera{padding-inline:10px}
 main:has(.plan-lunar) .panorama{min-height:clamp(132px,min(53vw,23svh),275px);border:1px solid var(--linea);border-radius:16px}
 main:has(.plan-lunar) .cielo{object-position:center 73%}
@@ -51,12 +45,9 @@ main:has(.plan-lunar) #tabs [data-tab=luna] svg{fill:none;stroke:currentColor}
 .plan-lunar details.receta>summary{display:flex;align-items:center;gap:10px;color:var(--texto);min-height:46px;padding:5px 0;font-size:1.05rem}
 .plan-lunar details.receta>summary:after{content:"";border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);width:9px;height:9px;margin:0 4px 4px auto}
 .plan-lunar details.receta[open]>summary:after{transform:rotate(225deg)}
-.ir-luna{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--acento);border-radius:12px;min-height:50px;color:#0c0920;font-weight:800;text-decoration:none;margin:12px 0 22px;font-size:1.15rem}
+.ir-luna{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accion-fondo);border:1px solid var(--accion-borde);border-radius:12px;min-height:50px;color:var(--accion-texto);font-weight:800;text-decoration:none;margin:12px 0 22px;font-size:1.15rem}
 .informe-luna{padding:15px;margin-bottom:12px}
 @media(max-width:360px) {
- main:has(.plan-lunar,.mapa-lunar)>.marca{gap:1px;padding-inline:9px}
- main:has(.plan-lunar,.mapa-lunar) .marca .logo{font-size:1.43rem}
- main:has(.plan-lunar,.mapa-lunar) .marca .diario{font-size:.92rem}
  .ficha-luna{padding-inline:11px}
 }
 main:has(.plan-lunar) #tabs button{flex-direction:row;gap:6px}
@@ -65,3 +56,16 @@ main:has(.plan-lunar) .panorama:after{background:linear-gradient(65deg,#070c18cc
 main:has(.plan-lunar) .cielo{object-position:center 95%;filter:brightness(1.14)}
 main:has(.mapa-lunar) .pagina.nueva{position:relative;padding:10px 9px 24px}
 main:has(.mapa-lunar) .pagina.nueva>h1{font:400 2.08rem/1.16 var(--display);margin:0 7.5rem 0 6px}
+
+.pagina.nueva:has(.mapa-lunar){container-type:inline-size}
+@container(max-width:16rem){
+  main:has(.mapa-lunar) .pagina.nueva>h1{margin-inline-end:0}
+}
+@media(max-height:750px){
+  main:has(.plan-lunar) .panorama{min-height:clamp(115px,18svh,135px)}
+  .ficha-luna .luna-cab img{height:56px}
+  .ficha-luna .hora-foto,.ficha-luna dl.sale{padding-block:7px}
+}
+@media(max-width:22rem){
+  main:has(.plan-lunar) .cabecera h1{font-size:min(2rem,10vw)}
+}

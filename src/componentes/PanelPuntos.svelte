@@ -16,7 +16,7 @@
   import Plantilla from "./Plantilla.svelte";
 
   // Género de «puntos en una ventana de horas» (atardecer): nota por factores y capas de nubes
-  let { g, item } = $props();
+  let { g, item, accionSalida } = $props();
 
   const r = $derived(resultadoDe(g, item));
   const sol = $derived(diaDe(item.fecha, hoy.lat, hoy.lon, hoy.prev).sol);
@@ -41,6 +41,7 @@
   <Veredicto nivel={r.nivel} titulo={r.titulo} nota={t("puntos.nota", { total: r.total })} puntos={r.total} texto={resumenSalida(r)} />
   <Avisos lista={r.avisos} />
   {#if luz}<LuzDeHoy {item} {principio} {fin} {alAmanecer} {luz} />{/if}
+  {@render accionSalida()}
   <Condiciones {r} hora={item.evento} inicio={principio?.getTime() ?? item.evento} />
   <div class="brujula direccion-sol">
     <p><Plantilla texto={g.textoBrujula} valores={{ direccion: unida(palabra), grados: Math.round(az) }} negrita={["direccion"]} /></p>

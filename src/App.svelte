@@ -59,7 +59,19 @@
 <NavInferior />
 
 <style>
-  .marca a.diario {gap:5px;font-weight:650;font-size:.95rem;color:var(--suave);padding:0 6px}
-  .marca a.diario[aria-current],.marca a.diario:hover {color:var(--acento)}
-  @media(max-width:19rem){.diario span{display:none}}
+  /* Diario es un destino. El lila sólido se reserva para la acción principal. */
+  main .marca {flex-wrap:wrap;row-gap:5px}
+  .marca .logo {min-width:0;overflow-wrap:anywhere}
+  .marca a.diario {
+    background:var(--diario);color:#08252a;border:2px solid transparent;
+    border-radius:14px;gap:7px;min-height:44px;padding:6px 13px;
+    font:750 1rem/1.15 var(--cuerpo);overflow-wrap:anywhere;
+  }
+  .marca a.diario:hover {background:#aaf3e9}
+  .marca a.diario[aria-current] {color:var(--diario);border-color:currentColor;background:#103139}
+  .marca a.diario:focus-visible {outline-color:var(--diario)}
+  .marca a.diario svg {flex:none}
+  @media(max-width:360px) {
+    .marca a.diario {gap:5px;padding-inline:9px}
+  }
 </style>
