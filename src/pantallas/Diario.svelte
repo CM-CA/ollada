@@ -1,5 +1,6 @@
 <script>
   import ResumenToma from "../componentes/ResumenToma.svelte";
+  import { puntoDeSalida, claveAgenda } from "../nucleo/referenciaPlan.js";
   import { soloEquipoPrevisto } from "../nucleo/captura.js";
   import { onMount, tick } from "svelte";
   import { ponerTitulo } from "../estado/titulo.js";
@@ -30,6 +31,7 @@
   const fallo = txt("No se pudo acceder al diario. Revisa el espacio libre y los permisos de almacenamiento.","Cannot access the journal. Check storage permissions and free space.");
   let entradas = $state.raw([]);
   let actual = $state.raw(null);
+  const punto = $derived(puntoDeSalida(actual));
   let editando = $state(false);
   let foto = $state.raw(null);
   let titulo;
@@ -242,28 +244,30 @@
     {#if !actual.foto}
       <button class="principal" onclick={editar} disabled={ocupado}>{txt("Añadir foto","Add photo")}</button>
     {/if}
-    {#if actual.plan}
+    {#if actual.plan || punto}
       <section>
-        <PrevisionSalida plan={soloEquipoPrevisto(actual) ? {...actual.plan,equipo:actual.equipo} : actual.plan}/>
-        {#if actual.plan.punto}
+        {#if actual.plan}
+          <PrevisionSalida plan={soloEquipoPrevisto(actual) ? {...actual.plan,equipo:actual.equipo} : actual.plan}/>
+        {/if}
+        {#if punto}
           {@const plan = actual.plan}
           <details class="punto-plan">
             <summary>{txt("Datos del punto fotográfico","Photo spot details")}</summary>
-            <div>{plan.punto.lat.toFixed(6)}, {plan.punto.lon.toFixed(6)}</div>
-            {#if plan.instante != null && plan.zona}
+            <div>{punto.lat.toFixed(6)}, {punto.lon.toFixed(6)}</div>
+            {#if plan?.instante != null && plan.zona}
               {@const instante = new Date(plan.instante)}
               <time datetime={instante.toISOString()}>
                 {instante.toLocaleString(locale,{timeZone:plan.zona,dateStyle:"medium",timeStyle:"short"})}
               </time>
               <small>{plan.zona}</small>
-            {:else if plan.zona}
+            {:else if plan?.zona}
               <small>{plan.zona}</small>
             {/if}
           </details>
         {/if}
       </section>
     {/if}
-    {#key actual.id}<Agenda salida={actual} escena={escenas[actual.escena]}/>{/key}
+    {#key claveAgenda(actual)}<Agenda salida={actual} escena={escenas[actual.escena]}/>{/key}
     <button type="button" class="borrar" aria-haspopup="dialog" disabled={ocupado} onclick={pedirBorrado}>{txt("Eliminar salida","Delete outing")}</button>
     <dialog class="confirmar-borrado" bind:this={confirmacion} aria-labelledby="titulo-borrar" aria-describedby="dato-borrar aviso-borrar"
             oncancel={e=>{ if (ocupado) e.preventDefault(); }}>
@@ -354,7 +358,7 @@
 </div>
 
 {#if editando}
-  <EditorSalida {actual} {foto} alGuardar={guardadaEnDiario}
+  <EditorSalida {actual} {foto} {entradas} alGuardar={guardadaEnDiario}
     alCancelar={conflicto=>{editando=false; if (conflicto) actualizarDiario();}}/>
 {/if}
 

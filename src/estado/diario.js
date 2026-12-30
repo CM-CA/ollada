@@ -18,9 +18,12 @@ export function equipoDelPerfil() {
   return {tipo:"camara", modelo:nombreCamara(config,perfil,detalle).slice(0,100)};
 }
 
-export function nuevaSalida() {
+export function fechaLocal() {
   const ahora = new Date();
-  const local = new Date(+ahora - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  return new Date(+ahora - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+export function nuevaSalida() {
   const perfil = hoy.perfil || cargarPerfil(config.perfil);
   const detalle = equipo(perfil);
   const lugar = hoy.lugar || cargarLugar();
@@ -28,7 +31,7 @@ export function nuevaSalida() {
   const item = hoy.vistaLista && hoy.prev && !hoy.consultando ? itemActual() : null;
   const escena = item && ["atardecer","amanecer","luna"].includes(hoy.pestana) ? hoy.pestana : "otra";
   const salida = {
-    id: crypto.randomUUID(), creada: Date.now(), fecha: item?.fecha || local, escena,
+    id: crypto.randomUUID(), creada: Date.now(), fecha: item?.fecha || fechaLocal(), escena,
     lugar: lugar?.nombre || "", notas: "", ajustes: "", favorita: false, hora: "", objetivo: "", foto: false,
     equipo:"",
     plan: null

@@ -39,6 +39,10 @@ function validar(s) {
     if (campos.length) fila.deFoto = campos;
   }
   if (s.estado === "planificada" || s.estado === "realizada") fila.estado = s.estado;
+  if (s.punto != null) {
+    comprobar(s.plan == null);
+    fila.punto = referenciaPlan({punto:s.punto}, {desdeCopia:true}).punto;
+  }
   if (s.plan != null) {
     const p = s.plan;
     const referencia = referenciaPlan(p, {desdeCopia:true});

@@ -1,9 +1,10 @@
 <script>
   import { txt } from "../nucleo/salida.js";
+  import { puntoDeSalida } from "../nucleo/referenciaPlan.js";
   import { locale } from "../idioma/index.js";
   import { comoLlegar, destino, horario, enlaceCalendar, archivoCalendar } from "../nucleo/agenda.js";
   let {salida, escena} = $props();
-  const punto = $derived(destino(salida.plan?.punto));
+  const punto = $derived(destino(puntoDeSalida(salida)));
   // Un pin sin alias puede tener como nombre las propias coordenadas.
   const nombre = $derived(/^\s*[+-]?\d+(?:\.\d+)?\s*,\s*[+-]?\d+(?:\.\d+)?\s*$/.test(salida.lugar)
     ? txt("Punto fotográfico","Photo spot") : salida.lugar);
