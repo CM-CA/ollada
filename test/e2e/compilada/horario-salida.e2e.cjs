@@ -41,6 +41,11 @@ ejecutar("horario-salida",async({b,base})=>{
   const ics=await fs.readFile(await evento.path(),"utf8");
   const [inicio,fin]=fechas.split("/");
   ok(ics.includes("DTSTART:"+inicio) && ics.includes("DTEND:"+fin),"El archivo y Google Calendar coinciden");
+  // Simular que la pestaña se recarga antes de abrir la base de datos.
+  await p.evaluate(()=>{
+    const abrir=indexedDB.open.bind(indexedDB);
+    indexedDB.open=(nombre,...args)=>nombre==="ollada-diario" ? {} : abrir(nombre,...args);
+  });
   await p.fill(campo,"0");
   await p.reload();
   await p.click(".fila");

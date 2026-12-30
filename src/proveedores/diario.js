@@ -18,7 +18,17 @@ function abrir() {
 
 export class ConflictoSalida extends Error {}
 
-async function operar(modo, tarea, anterior = null) {
+// Recuperar primero una escritura interrumpida por una recarga. Solo se
+// conserva el último cambio de la pestaña, sin fotos, notas ni coordenadas.
+const claveMargen = "ollada:margen-pendiente";
+let recuperacion;
+async function operar(...args) {
+  recuperacion ??= recuperarMargen();
+  await recuperacion;
+  return transaccion(...args);
+}
+
+async function transaccion(modo, tarea, anterior = null) {
   const db = await abrir();
   try {
     return await new Promise((resolve, reject) => {
@@ -78,11 +88,42 @@ function buscarCoincidencias(salidas, salida, terminar) {
 
 // El margen es independiente de las notas del editor. Una edición abierta
 // conserva su revisión y al guardarse recoge el margen más reciente.
-export function guardarMargen(salida,margen) {
+function retirarPendiente(texto) {
+  try {
+    if (sessionStorage.getItem(claveMargen)===texto) sessionStorage.removeItem(claveMargen);
+  } catch { /* La base sigue disponible aunque se bloquee el almacenamiento de sesión. */ }
+}
+
+async function aplicarMargen(cambio, recuperando=false) {
+  await transaccion("readwrite", (salidas, fotos, vigente)=>{
+    // Una pestaña restaurada no debe deshacer un cambio más reciente.
+    if (recuperando && vigente.fechaMargen > cambio.fechaMargen) return;
+    salidas.put({...vigente,margen:cambio.margen,fechaMargen:cambio.fechaMargen});
+  }, cambio);
+}
+
+async function recuperarMargen() {
+  let texto;
+  try {
+    texto = sessionStorage.getItem(claveMargen);
+    if (!texto) return;
+    const cambio = JSON.parse(texto);
+    if (typeof cambio?.id==="string" && margenValido(cambio.margen) && Number.isSafeInteger(cambio.fechaMargen)) {
+      await aplicarMargen(cambio,true);
+    }
+  } catch (error) {
+    if (!(error instanceof ConflictoSalida || error instanceof SyntaxError)) return;
+  }
+  retirarPendiente(texto);
+}
+
+export async function guardarMargen(salida,margen) {
   if (!margenValido(margen)) throw new RangeError("Margen no válido");
-  return operar("readwrite", (salidas, fotos, vigente)=>{
-    salidas.put({...vigente,margen});
-  }, salida);
+  const cambio = {id:salida.id,revision:salida.revision,margen,fechaMargen:Date.now()};
+  const texto = JSON.stringify(cambio);
+  try { sessionStorage.setItem(claveMargen,texto); } catch { /* Se guarda en IndexedDB. */ }
+  try { await aplicarMargen(cambio); }
+  finally { retirarPendiente(texto); }
 }
 
 export class SalidaRepetida extends Error {}
