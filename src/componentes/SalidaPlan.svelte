@@ -8,6 +8,7 @@
   import { buscarPlan, leerFoto } from "../proveedores/diario.js";
   import { horaDelPlan } from "../nucleo/referenciaPlan.js";
   import Agenda from "./Agenda.svelte";
+  import Borradores from "./Borradores.svelte";
   import EditorSalida from "./EditorSalida.svelte";
   import NombreSalida from "./NombreSalida.svelte";
 
@@ -36,11 +37,27 @@
       if (turno === actual) error = fallo;
     } finally { if (turno === actual) ocupado = false; }
   }
-  // Un cambio de escena o de previsión no descarta el nombre escrito para ese punto.
+  // Antes de crear la ficha, el alias solo pertenece a este punto y a esta pestaña.
+  const claveNombre = $derived(hoy.lugar && "luz-y-foto:alias:" + hoy.lugar.lat + "," + hoy.lugar.lon);
+  function cambiarNombre(valor) {
+    nombre = valor;
+    error = "";
+    try {
+      if (valor) sessionStorage.setItem(claveNombre,valor);
+      else sessionStorage.removeItem(claveNombre);
+    } catch { /* Se sigue editando en memoria. */ }
+  }
   $effect(()=>{
-    void hoy.lugar;
+    const clave = claveNombre;
     nombre = null;
     nombrando = false;
+    try {
+      const texto = clave && sessionStorage.getItem(clave);
+      if (texto) {
+        nombre = texto.slice(0,120);
+        nombrando = true;
+      }
+    } catch { /* Sin acceso al almacenamiento de sesión. */ }
   });
   $effect(()=>{
     const salida = propuesta;
@@ -66,7 +83,9 @@
     error = "";
     try {
       const salida = {...propuesta,lugar:lugar.trim(),plan:{...propuesta.plan,lugar:lugar.trim()}};
+      const clave = claveNombre;
       const {fila,existente} = await buscarPlan(salida,true);
+      try { sessionStorage.removeItem(clave); } catch { /* El plan ya está guardado. */ }
       if (actual !== turno) return;
       guardada = fila;
       aviso = existente ? txt("Esta salida ya estaba guardada.","This outing was already saved.") : txt("Salida guardada","Outing saved");
@@ -104,6 +123,9 @@
 </script>
 
 <!-- El editor vive fuera del panel que se vuelve a crear al actualizar la previsión. -->
+{#if !edicion}
+  <Borradores soloUltimo alGuardar={actualizado} alCancelar={conflicto=>{if(conflicto && propuesta) recuperar(propuesta);}}/>
+{/if}
 {@render children(accionSalida)}
 
 {#snippet accionSalida()}
@@ -126,7 +148,7 @@
         <form onsubmit={guardar}>
           {#if nombrando || !inicial}
             <fieldset disabled={ocupado}>
-              <NombreSalida nombre={lugar} punto={propuesta.plan.punto} alCambiar={v=>{nombre=v;error="";}} bind:buscando/>
+              <NombreSalida nombre={lugar} punto={propuesta.plan.punto} alCambiar={cambiarNombre} bind:buscando/>
             </fieldset>
           {:else if nombre && nombre !== inicial}
             <p>{nombre}</p>
@@ -140,7 +162,7 @@
             {#if inicial}
               {@const editarNombre = txt("Editar nombre o buscar calle","Edit name or find street")}
               <button type="button" class="renombrar" title={editarNombre} aria-label={editarNombre} aria-expanded={nombrando} disabled={ocupado || buscando}
-                onclick={()=>{nombrando=!nombrando;if(!lugar.trim()) nombre=null;error="";}}>
+                onclick={()=>{nombrando=!nombrando;if(!lugar.trim()) cambiarNombre(null);error="";}}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 5-1L21 7l-4-4L4 16ZM14 6l4 4"/></svg>
               </button>
             {/if}

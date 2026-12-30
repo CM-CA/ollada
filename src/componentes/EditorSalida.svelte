@@ -4,6 +4,7 @@
   import { locale } from "../idioma/index.js";
   import { equipoDelPerfil, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
   import { prepararFoto, guardar, pintar, ConflictoSalida } from "../proveedores/diario.js";
+  import { escribirBorrador } from "../proveedores/borradores.js";
   import { leerExif } from "../nucleo/exif.js";
   import AjustesCaptura from "./AjustesCaptura.svelte";
   import { modeloReal, tipoEquipo, soloEquipoPrevisto, combinarAjustes, revisarAjustes } from "../nucleo/captura.js";
@@ -11,7 +12,7 @@
   import PrevisionSalida from "./PrevisionSalida.svelte";
   import NombreSalida from "./NombreSalida.svelte";
 
-  let { actual, foto, alGuardar, alCancelar } = $props();
+  let { actual, foto, alGuardar, alCancelar, recuperar = null } = $props();
   const perfil = equipoDelPerfil();
   function borradorInicial() {
     const salida = actual ? structuredClone(actual) : nuevaSalida();
@@ -25,8 +26,9 @@
     const dispositivo = salida.dispositivo || tipoEquipo(salida.equipo);
     return {hora:"",objetivo:"",favorita:false,fechaToma:"",...salida,dispositivo,equipo:modeloReal(salida.equipo)};
   }
-  let ficha = $state(untrack(borradorInicial));
-  let realizada = $state(null);
+  const previo = untrack(()=>recuperar);
+  let ficha = $state(previo?.ficha ?? untrack(borradorInicial));
+  let realizada = $state(previo?.realizada ?? null);
   const completada = $derived(realizada ?? (actual?.estado === "realizada" || !!(ficha.ajustes || ficha.hora || ficha.fechaToma)));
   const fechaVisible = dia => dia && new Date(dia+"T12:00:00").toLocaleDateString(locale,{dateStyle:"medium"});
   const fechaReal = $derived(ficha.fechaToma && ficha.fechaToma !== ficha.fecha ? fechaVisible(ficha.fechaToma) : "");
@@ -35,16 +37,16 @@
   const tituloTipo = $derived(movil ? txt("Móvil","Phone") : txt("Cámara","Camera"));
   const resumenToma = $derived([ficha.dispositivo && tituloTipo,fechaReal,ficha.hora,ficha.ajustes].filter(Boolean).join(" · "));
   const deEquipo = ["dispositivo","equipo","objetivo","ajustes"];
-  let alternativas = {};
+  let alternativas = previo?.alternativas ?? {};
   let borrador = $state.raw(untrack(()=>foto));
   let ocupado = $state(false), preparando = $state(false), conflicto = $state(false);
   let error = $state(""), errorFoto = $state("");
   let edicion, galeria = $state(), ayudaFoto = $state(), zonaFoto = $state();
-  let exif = $state.raw(null);
+  let exif = $state.raw(previo?.exif ?? null);
   // Al sustituir una foto guardada, retirar solo los valores que procedían del archivo.
   // Los datos corregidos a mano y la fecha del plan se conservan.
   const camposFoto = [...deEquipo,"hora","fechaToma"];
-  let autocompletados = $state(untrack(()=>{
+  let autocompletados = $state(previo?.autocompletados ?? untrack(()=>{
     const origen = Object.fromEntries(camposFoto.filter(k=>actual?.deFoto?.includes(k)).map(k=>[k,{anterior:"",valor:ficha[k]}]));
     if (actual?.ajustesFoto) origen.ajustes = {anterior:"",valor:actual.ajustesFoto};
     return origen;
@@ -56,14 +58,14 @@
   function difiere([k,v]) {
     return k==="ajustes" ? combinarAjustes(ficha.ajustes,v,true).texto !== ficha.ajustes : ficha[k]!==v;
   }
-  const originales = untrack(()=>({
+  const originales = previo?.originales ?? untrack(()=>({
     fecha: !actual && !ficha.plan ? ficha.fecha : null
   }));
   const pendiente = $derived(exif && Object.entries(exif).some(difiere));
   const leidos = $derived(procedencia().deFoto || camposFoto.some(k=>autocompletados[k]?.valor && ficha[k]===autocompletados[k].valor));
   const planValido = $derived(ficha.plan && coincide(ficha.plan, ficha));
-  let detalles = $state(false);
-  let revisar = $state(untrack(()=>!actual?.plan?.punto || soloCoordenadas(ficha.lugar)));
+  let detalles = $state(previo?.detalles ?? false);
+  let revisar = $state(previo?.revisar ?? untrack(()=>!actual?.plan?.punto || soloCoordenadas(ficha.lugar)));
   const fecha = $derived(fechaVisible(ficha.fecha));
   let buscando = $state(false);
   const fallo = txt("No se pudo guardar. Comprueba el espacio disponible.","Could not save. Check the available storage.");
@@ -71,12 +73,55 @@
   const favorita = txt("Salida favorita","Favorite outing");
   const escenas = { amanecer: txt("Amanecer","Sunrise"), atardecer: txt("Atardecer","Sunset"), luna: txt("Luna","Moon"), otra: txt("Otra","Other") };
 
+  // La edición nunca escribe en el diario hasta que se pulsa Guardar salida.
+  const clave = previo?.clave ?? crypto.randomUUID();
+  const base = untrack(()=>actual ? {...actual,miniatura:null} : null);
+  const imagenInicial = untrack(()=>foto);
+  let token = previo?.token ?? null, ultimaImagen = imagenInicial;
+  let ultimoGuardado = Promise.resolve(), terminado = false;
+  let falloBorrador = $state(false), protegido = $state(!!previo);
+  const avisoFallo = txt("No se pudo conservar el borrador. Guarda la salida antes de salir.",
+    "Could not keep the draft. Save the outing before leaving.");
+
+  if (!previo && !base && soloCoordenadas(ficha.lugar) && ficha.plan?.punto) nombrar("");
+  function datosEdicion() {
+    const {miniatura, ...campos} = ficha;
+    const datos = $state.snapshot(campos);
+    return {ficha:datos,realizada,exif,autocompletados:$state.snapshot(autocompletados),
+      alternativas:$state.snapshot(alternativas),originales};
+  }
+  const inicio = JSON.stringify(datosEdicion());
+  let anterior = inicio;
+  $effect(()=>{
+    const datos = datosEdicion();
+    const texto = JSON.stringify(datos);
+    const imagen = borrador;
+    if (terminado || (anterior===texto && imagen===ultimaImagen)) return;
+    anterior = texto;
+    const limpio = !previo && texto===inicio && imagen===imagenInicial;
+    const adjunto = imagen && (!token || imagen!==ultimaImagen) ? {foto:imagen,miniatura:ficha.miniatura} : null;
+    const fila = limpio ? null : {...datos,clave,base,token:crypto.randomUUID(),modificado:Date.now(),
+      revisar,detalles,fotoCambiada:imagen!==imagenInicial || !!previo?.fotoCambiada};
+    ultimaImagen = imagen;
+    const escritura = escribirBorrador(clave,token,fila,adjunto);
+    token = fila?.token ?? null;
+    ultimoGuardado = escritura.then(()=>{
+      if ((fila?.token ?? null) === token) protegido = !!fila;
+    }).catch(()=>{ falloBorrador = true; });
+  });
   onMount(()=>{
-    if (!actual && soloCoordenadas(ficha.lugar) && ficha.plan?.punto) nombrar("");
     edicion.showModal();
   });
-  function cancelar() {
+  async function cancelar() {
     if (ocupado) return;
+    ocupado = true;
+    await ultimoGuardado;
+    if (falloBorrador && !confirm(txt("No se pudo conservar el borrador. ¿Salir y perder los cambios?",
+      "Could not keep the draft. Leave and lose your changes?"))) {
+      ocupado = false;
+      return;
+    }
+    terminado = true;
     edicion.close();
     alCancelar(conflicto);
   }
@@ -88,7 +133,7 @@
 
   function cambiarTipo(nuevo) {
     if (tipo===nuevo) { ficha.dispositivo=nuevo; return; }
-    // Guardar ambos borradores solo mientras el editor está abierto. Al diario va el activo.
+    // El borrador conserva ambos dispositivos. Al diario va el activo.
     alternativas[tipo] = Object.fromEntries(deEquipo.map(k=>[k,{valor:ficha[k],origen:autocompletados[k]}]));
     for (const k of deEquipo) {
       const dato = alternativas[nuevo]?.[k];
@@ -218,7 +263,14 @@
       else delete datos.estado;
       if (!planValido) datos.plan = null;
 
-      const fila = await guardar(datos, borrador === foto ? null : borrador, actual);
+      const imagen = borrador !== foto || previo?.fotoCambiada ? borrador : null;
+      const fila = await guardar(datos, imagen, actual);
+      terminado = true;
+      await ultimoGuardado;
+      if (token) {
+        // Si hay otra versión en otra pestaña, no eliminarla ni repetir el guardado.
+        try { await escribirBorrador(clave,token,null); } catch { /* La ficha ya está confirmada. */ }
+      }
       edicion.close();
       alGuardar(fila, borrador);
     } catch (causa) {
@@ -233,11 +285,14 @@
 <dialog bind:this={edicion} aria-labelledby="titulo-salida" oncancel={e=>{e.preventDefault();cancelar();}}>
   <form onsubmit={guardarFicha} onpaste={pegarFoto} class="registro">
       <header>
-        <button type="button" class="atras" aria-label={txt("Cancelar","Cancel")} onclick={cancelar}>‹</button>
+        <button type="button" class="atras" aria-label={txt("Volver","Back")} onclick={cancelar}>‹</button>
         <h2 id="titulo-salida">{actual ? txt("Editar salida","Edit outing") : nueva}</h2>
-        <button type="button" class="estrella" aria-label={favorita} aria-pressed={ficha.favorita} onclick={()=>ficha.favorita=!ficha.favorita}>{ficha.favorita ? "★" : "☆"}</button>
+        <button type="button" class="estrella" aria-label={favorita} disabled={ocupado} aria-pressed={ficha.favorita} onclick={()=>ficha.favorita=!ficha.favorita}>{ficha.favorita ? "★" : "☆"}</button>
       </header>
-      <div class="contenido">
+      <div class="contenido" inert={ocupado && !preparando}>
+      {#if falloBorrador}
+        <small role="alert">{avisoFallo}</small>
+      {/if}
       {#if actual?.plan?.punto}
         <button class="resumen" type="button" aria-expanded={revisar} onclick={()=>revisar=!revisar} disabled={revisar && (!ficha.lugar.trim() || !ficha.fecha || buscando)}>
           <span><strong>{ficha.lugar}</strong><small>{escenas[ficha.escena]} · {fecha}</small></span>
@@ -349,6 +404,9 @@
       {#if planValido && !ficha.foto}
         <label class="realizada"><input type="checkbox" checked={completada} onchange={e=>realizada=e.currentTarget.checked}/>{txt("Salida realizada","Outing completed")}</label>
       {/if}
+      {#if protegido && !falloBorrador}
+        <small class="protegido">{txt("Borrador en este dispositivo","Draft on this device")}</small>
+      {/if}
       {#if error}<p role="alert">{error}</p>{/if}
       </div>
       {#if conflicto}
@@ -360,6 +418,7 @@
 </dialog>
 
 <style>
+  .protegido {color:var(--diario);font-size:.92rem}
   .cuando:not([hidden]) {display:grid;gap:12px;min-width:0}
   .resumen {display:flex;flex-wrap:wrap;align-items:center;text-align:left;gap:8px;justify-content:space-between;padding:12px;border:1px solid var(--linea);border-radius:12px;background:var(--tarjeta);color:var(--texto)}
   .resumen span {min-width:0}
