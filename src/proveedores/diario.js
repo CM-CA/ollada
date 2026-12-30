@@ -1,3 +1,5 @@
+import { mismaSalida, puntoDeSalida } from "../nucleo/referenciaPlan.js";
+
 // Las fotos se leen por separado. El historial solo necesita las miniaturas.
 // La ficha y su foto siempre se escriben o se eliminan en la misma transacción.
 function abrir() {
@@ -55,46 +57,59 @@ export const borrar = salida => operar("readwrite", (salidas, fotos) => {
   fotos.delete(salida.id);
   salidas.delete(salida.id);
 }, salida);
-export async function guardar(salida, foto, anterior = null) {
+// Consultar y decidir dentro de la misma transacción evita duplicados
+// cuando dos pestañas guardan el mismo plan a la vez.
+function buscarCoincidencias(salidas, salida, terminar) {
+  const fichas = [];
+  const lectura = salidas.openCursor();
+  lectura.onsuccess = () => {
+    const cursor = lectura.result;
+    if (!cursor) {
+      fichas.sort((a,b)=>b.creada-a.creada || a.id.localeCompare(b.id));
+      terminar(fichas);
+      return;
+    }
+    const ficha = cursor.value;
+    if (mismaSalida(ficha,salida)) fichas.push(ficha);
+    cursor.continue();
+  };
+}
+
+export class SalidaRepetida extends Error {}
+
+export async function guardar(salida, foto, anterior = null, permitirOtra = false) {
   const fila = {...salida, revision:crypto.randomUUID()};
+  let repetida = false;
   await operar("readwrite", (salidas, fotos) => {
-    if (foto) fotos.put(foto, fila.id);
-    else if (anterior?.foto && !fila.foto) fotos.delete(fila.id);
-    if (anterior) salidas.put(fila);
-    else salidas.add(fila);
+    function escribir() {
+      if (foto) fotos.put(foto, fila.id);
+      else if (anterior?.foto && !fila.foto) fotos.delete(fila.id);
+      if (anterior) salidas.put(fila);
+      else salidas.add(fila);
+    }
+    if (!permitirOtra && puntoDeSalida(fila) && !mismaSalida(fila, anterior)) {
+      buscarCoincidencias(salidas, fila, fichas=>{
+        if (fichas.some(f=>f.id!==fila.id)) repetida = true;
+        else escribir();
+      });
+    } else escribir();
   }, anterior);
+  if (repetida) throw new SalidaRepetida();
   return fila;
 }
 
-// Dos pestañas pueden guardar a la vez. Comprobar y crear en la misma
-// transacción conserva las notas, fotos y revisiones de la primera ficha.
 export function buscarPlan(salida, crear = false) {
-  const plan = salida.plan;
   return operar(crear ? "readwrite" : "readonly", salidas => {
-    const respuesta = {result:null};
-    const lectura = salidas.openCursor();
-    lectura.onsuccess = () => {
-      const cursor = lectura.result;
-      if (!cursor) {
-        if (crear) {
-          const fila = {...salida, estado:"planificada", revision:crypto.randomUUID()};
-          salidas.add(fila);
-          respuesta.result = {fila, existente:false};
-        }
-        return;
+    const respuesta = {};
+    buscarCoincidencias(salidas, salida, fichas=>{
+      const existente = fichas.length > 0;
+      if (!existente && crear) {
+        const fila = {...salida, estado:"planificada", revision:crypto.randomUUID()};
+        salidas.add(fila);
+        fichas.push(fila);
       }
-      const ficha = cursor.value;
-      const otro = ficha.plan;
-      if ((ficha.estado === "planificada" || ficha.estado === "realizada") && otro?.punto && plan.punto &&
-          otro.punto.lat === plan.punto.lat && otro.punto.lon === plan.punto.lon &&
-          otro.fecha === plan.fecha && otro.escena === plan.escena &&
-          otro.instante === plan.instante && (plan.instante != null || otro.hora === plan.hora) &&
-          otro.sugerencia === plan.sugerencia && (otro.equipo ?? ficha.equipo) === (plan.equipo ?? salida.equipo)) {
-        respuesta.result = {fila:ficha, existente:true};
-        return;
-      }
-      cursor.continue();
-    };
+      respuesta.result = {fichas, existente};
+    });
     return respuesta;
   });
 }

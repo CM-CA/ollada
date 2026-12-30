@@ -1,5 +1,5 @@
 import { it, expect, vi } from "vitest";
-import { referenciaPlan, horaDelPlan, coincide } from "../../src/nucleo/referenciaPlan.js";
+import { referenciaPlan, horaDelPlan, coincide, mismaSalida, puntoDeSalida } from "../../src/nucleo/referenciaPlan.js";
 import { restaurarCopia } from "../../src/proveedores/copiaDiario.js";
 import { incorporar } from "../../src/proveedores/diario.js";
 
@@ -47,9 +47,9 @@ it("no deduce horas, zonas ni puntos ausentes", () => {
   expect(horaDelPlan({hora:"8:20 PM"})).toBe("8:20 PM");
 });
 
-function archivo(p,fecha=plan.fecha) {
+function archivo(p,fecha=plan.fecha,extra={}) {
   const fila = {id:"00000000-0000-4000-8000-000000000001", creada:1, lugar:plan.lugar, escena:plan.escena,
-    fecha, equipo:"", objetivo:"", ajustes:"", notas:"", foto:false, favorita:false, plan:p, bytes:0};
+    fecha, equipo:"", objetivo:"", ajustes:"", notas:"", foto:false, favorita:false, plan:p, bytes:0, ...extra};
   const json = new TextEncoder().encode(JSON.stringify({formato:"ollada-diario-1",salidas:[fila]}));
   const cabecera = new DataView(new ArrayBuffer(4));
   cabecera.setUint32(0,json.length);
@@ -77,4 +77,27 @@ it.each([{punto:{lat:91,lon:0}},{punto:{lat:5,lon:181}},{punto:{lat:null,lon:0}}
   incorporar.mockClear();
   await expect(restaurarCopia(archivo({...plan,...cambio}))).rejects.toThrow();
   expect(incorporar).not.toHaveBeenCalled();
+});
+
+it("identifica por punto, noche y escena sin depender de la previsión ni del equipo",()=>{
+  const antes = {fecha:"2027-01-01",escena:"luna",plan,estado:"realizada"};
+  const otra = {fecha:plan.fecha,escena:"luna",plan:{...plan,equipo:"Móvil",sugerencia:"Otra",instante:plan.instante+60000}};
+  const movida = {fecha:plan.fecha,escena:"luna",punto:plan.punto,plan:null};
+  expect(mismaSalida(antes,otra)).toBe(true);
+  expect(mismaSalida(movida,otra)).toBe(true);
+  expect(mismaSalida(antes,{...movida,fecha:"2027-01-01"})).toBe(false);
+  expect(mismaSalida(antes,{...movida,escena:"amanecer"})).toBe(false);
+  expect(mismaSalida(antes,{...movida,punto:{...plan.punto,lat:42.23}})).toBe(false);
+  expect(mismaSalida(antes,{...movida,punto:null})).toBe(false);
+  expect(mismaSalida(movida,null)).toBe(false);
+});
+
+it("recupera un punto sin previsión y descarta datos extra del GPS",async()=>{
+  await restaurarCopia(archivo(null,"2027-01-02",{estado:"planificada",punto:{...plan.punto,precision:7}}));
+  const [{fila}] = incorporar.mock.lastCall[0];
+  expect(puntoDeSalida(fila)).toEqual(plan.punto);
+  expect(fila.plan).toBeNull();
+  expect(fila.estado).toBe("planificada");
+  await expect(restaurarCopia(archivo(null,plan.fecha,{punto:{lat:100,lon:2}}))).rejects.toThrow();
+  await expect(restaurarCopia(archivo(plan,plan.fecha,{punto:{lat:41,lon:2}}))).rejects.toThrow();
 });

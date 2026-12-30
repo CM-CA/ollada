@@ -1,21 +1,29 @@
 <script>
   import { onMount, untrack } from "svelte";
-  import { txt } from "../nucleo/salida.js";
+  import { leer, txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
-  import { equipoDelPerfil, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
-  import { prepararFoto, guardar, pintar, ConflictoSalida } from "../proveedores/diario.js";
+  import { equipoDelPerfil, fechaLocal, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
+  import { prepararFoto, guardar, pintar, ConflictoSalida, SalidaRepetida } from "../proveedores/diario.js";
   import { escribirBorrador } from "../proveedores/borradores.js";
   import { leerExif } from "../nucleo/exif.js";
   import AjustesCaptura from "./AjustesCaptura.svelte";
   import { modeloReal, tipoEquipo, soloEquipoPrevisto, combinarAjustes, revisarAjustes } from "../nucleo/captura.js";
-  import { coincide } from "../nucleo/referenciaPlan.js";
+  import { cargar as lugarPlanificado } from "../nucleo/lugar.js";
+  import { coincide, mismaSalida, puntoDeSalida, referenciaPlan } from "../nucleo/referenciaPlan.js";
   import PrevisionSalida from "./PrevisionSalida.svelte";
   import NombreSalida from "./NombreSalida.svelte";
 
-  let { actual, foto, alGuardar, alCancelar, recuperar = null } = $props();
+  let { actual, foto, alGuardar, alCancelar, entradas = [], recuperar = null } = $props();
   const perfil = equipoDelPerfil();
   function borradorInicial() {
     const salida = actual ? structuredClone(actual) : nuevaSalida();
+    // Nueva salida no debe copiar la ruta de un plan que ya tiene ficha.
+    if (!actual && entradas.some(f=>mismaSalida(f,salida))) {
+      salida.plan = null;
+      salida.lugar = "";
+      salida.escena = "otra";
+      salida.fecha = fechaLocal();
+    }
     // Una ficha anterior al editor guardaba el equipo previsto en la toma.
     if (salida.plan && salida.plan.equipo == null) {
       if (soloEquipoPrevisto(salida)) {
@@ -29,7 +37,10 @@
   const previo = untrack(()=>recuperar);
   let ficha = $state(previo?.ficha ?? untrack(borradorInicial));
   let realizada = $state(previo?.realizada ?? null);
-  const completada = $derived(realizada ?? (actual?.estado === "realizada" || !!(ficha.ajustes || ficha.hora || ficha.fechaToma)));
+  const punto = $derived(puntoDeSalida(ficha));
+  const conPlan = $derived(!!(punto || ficha.plan || actual?.estado || actual?.plan));
+  const tomaNueva = $derived(["ajustes","hora","fechaToma"].some(k=>ficha[k] && ficha[k]!==actual?.[k]));
+  const completada = $derived(realizada ?? (actual?.estado === "realizada" || tomaNueva));
   const fechaVisible = dia => dia && new Date(dia+"T12:00:00").toLocaleDateString(locale,{dateStyle:"medium"});
   const fechaReal = $derived(ficha.fechaToma && ficha.fechaToma !== ficha.fecha ? fechaVisible(ficha.fechaToma) : "");
   const tipo = $derived(ficha.dispositivo || tipoEquipo(ficha.plan?.equipo) || perfil.tipo || "camara");
@@ -63,9 +74,12 @@
   }));
   const pendiente = $derived(exif && Object.entries(exif).some(difiere));
   const leidos = $derived(procedencia().deFoto || camposFoto.some(k=>autocompletados[k]?.valor && ficha[k]===autocompletados[k].valor));
-  const planValido = $derived(ficha.plan && coincide(ficha.plan, ficha));
+  // Las fichas antiguas pueden tener la fecha de la toma de madrugada.
+  // Al elegir otro día manualmente se cambia la noche del plan.
+  const planValido = $derived(ficha.plan && (ficha.fecha===ficha.plan.fecha || ficha.fecha===actual?.fecha)
+    && coincide(ficha.plan, ficha));
   let detalles = $state(previo?.detalles ?? false);
-  let revisar = $state(previo?.revisar ?? untrack(()=>!actual?.plan?.punto || soloCoordenadas(ficha.lugar)));
+  let revisar = $state(previo?.revisar ?? untrack(()=>!puntoDeSalida(actual) || soloCoordenadas(ficha.lugar)));
   const fecha = $derived(fechaVisible(ficha.fecha));
   let buscando = $state(false);
   const fallo = txt("No se pudo guardar. Comprueba el espacio disponible.","Could not save. Check the available storage.");
@@ -83,7 +97,7 @@
   const avisoFallo = txt("No se pudo conservar el borrador. Guarda la salida antes de salir.",
     "Could not keep the draft. Save the outing before leaving.");
 
-  if (!previo && !base && soloCoordenadas(ficha.lugar) && ficha.plan?.punto) nombrar("");
+  if (!previo && !base && soloCoordenadas(ficha.lugar) && puntoDeSalida(ficha)) nombrar("");
   function datosEdicion() {
     const {miniatura, ...campos} = ficha;
     const datos = $state.snapshot(campos);
@@ -129,6 +143,21 @@
   function nombrar(nombre) {
     ficha.lugar = nombre;
     if (ficha.plan?.punto) ficha.plan.lugar = nombre;
+  }
+
+  const elegido = lugarPlanificado();
+  const favoritos = leer("lugares",[]);
+  const destinos = [elegido,...(Array.isArray(favoritos) ? favoritos : [])].filter(l=>
+    l && typeof l.nombre==="string" && l.nombre.trim() && l.nombre.length<=120 &&
+    Number.isFinite(l.lat) && Math.abs(l.lat)<=90 && Number.isFinite(l.lon) && Math.abs(l.lon)<=180)
+    .filter((l,i,todos)=>todos.findIndex(p=>p.lat===l.lat && p.lon===l.lon)===i);
+  let cambiando = $state(false);
+  function cambiarPunto(destino) {
+    ficha.plan = null;
+    if (destino) ficha.punto = referenciaPlan({punto:destino}).punto;
+    else delete ficha.punto;
+    ficha.lugar = destino?.nombre ?? "";
+    cambiando = false;
   }
 
   function cambiarTipo(nuevo) {
@@ -201,7 +230,7 @@
       const etiquetas = await leerExif(datos.original);
       // Solo sustituir la foto anterior cuando la nueva ya esté lista.
       quitarFoto();
-      if ((ficha.plan || actual?.fechaToma) && etiquetas.fecha) {
+      if ((conPlan || actual?.fechaToma) && etiquetas.fecha) {
         etiquetas.fechaToma = etiquetas.fecha;
         delete etiquetas.fecha;
       }
@@ -243,7 +272,9 @@
       error = txt("Indica el lugar de la salida.","Enter a location.");
       return;
     }
-    if (ficha.plan && !planValido && !confirm(txt("La previsión es de otra salida. ¿Guardar sin ella?","The forecast belongs to another outing. Save without it?"))) return;
+    if (ficha.plan && !planValido && !confirm(punto
+      ? txt("Se conservará la ruta. ¿Guardar sin la previsión ni la hora del plan anterior?","Keep the route and save without the previous forecast and event time?")
+      : txt("La previsión es de otra salida. ¿Guardar sin ella?","The forecast belongs to another outing. Save without it?"))) return;
     ocupado = true;
     try {
       const datos = $state.snapshot(ficha);
@@ -259,12 +290,22 @@
       if (deFoto.length) datos.deFoto = deFoto;
       else delete datos.deFoto;
       if (datos.foto || completada) datos.estado = "realizada";
-      else if (planValido) datos.estado = "planificada";
+      else if (conPlan) datos.estado = "planificada";
       else delete datos.estado;
-      if (!planValido) datos.plan = null;
+      if (!planValido) {
+        if (datos.plan?.punto) datos.punto = datos.plan.punto;
+        datos.plan = null;
+      }
 
       const imagen = borrador !== foto || previo?.fotoCambiada ? borrador : null;
-      const fila = await guardar(datos, imagen, actual);
+      let fila;
+      try { fila = await guardar(datos, imagen, actual); }
+      catch (causa) {
+        if (!(causa instanceof SalidaRepetida)) throw causa;
+        if (!confirm(txt("Ya hay una salida en ese punto para la misma fecha y escena. ¿Guardar ambas por separado?",
+          "An outing already exists for this spot, date and scene. Save both separately?"))) return;
+        fila = await guardar(datos, imagen, actual, true);
+      }
       terminado = true;
       await ultimoGuardado;
       if (token) {
@@ -293,14 +334,41 @@
       {#if falloBorrador}
         <small role="alert">{avisoFallo}</small>
       {/if}
-      {#if actual?.plan?.punto}
+      {#if puntoDeSalida(actual)}
         <button class="resumen" type="button" aria-expanded={revisar} onclick={()=>revisar=!revisar} disabled={revisar && (!ficha.lugar.trim() || !ficha.fecha || buscando)}>
           <span><strong>{ficha.lugar}</strong><small>{escenas[ficha.escena]} · {fecha}</small></span>
           <span>{revisar ? txt("Cerrar","Close") : txt("Editar","Edit")}</span>
         </button>
       {/if}
       <div class="cuando" hidden={!revisar}>
-      <NombreSalida nombre={ficha.lugar} punto={ficha.plan?.punto} alCambiar={nombrar} bind:buscando/>
+      {#key punto}
+        <NombreSalida nombre={ficha.lugar} {punto} alCambiar={nombrar} bind:buscando/>
+      {/key}
+      {#if punto || destinos.length}
+        <div class="destino">
+          {#if punto}<small>{txt("Renombrar conserva la ruta.","Renaming keeps the route.")}</small>{/if}
+          <button type="button" class="opcion cambiar-punto" disabled={buscando} aria-expanded={cambiando} onclick={()=>cambiando=!cambiando}>
+            {punto ? txt("Cambiar punto","Change spot") : txt("Elegir punto","Choose spot")}
+          </button>
+        </div>
+        {#if cambiando}
+          <div class="destinos">
+            {#if ficha.plan}<small>{txt("Al cambiar de punto se quitarán la previsión y la hora anteriores.","Changing spots removes the previous forecast and time.")}</small>{/if}
+            {#each destinos as destino}
+              {#if destino.lat!==punto?.lat || destino.lon!==punto?.lon}
+                <button type="button" class="opcion" disabled={buscando} onclick={()=>cambiarPunto(destino)}>
+                  {destino===elegido ? txt("Planificar","Plan") : "★"} · {destino.nombre}
+                </button>
+              {/if}
+            {/each}
+            {#if punto}
+              <button type="button" class="opcion sin-punto" disabled={buscando} onclick={()=>cambiarPunto(null)}>
+                {txt("Escribir otro lugar sin ruta","Enter another place without a route")}
+              </button>
+            {/if}
+          </div>
+        {/if}
+      {/if}
       <div class="par">
         <label>{txt("Fecha","Date")}<input type="date" name="fecha" required min="1900-01-01" max="9999-12-31" bind:value={ficha.fecha}></label>
 
@@ -317,7 +385,9 @@
           <PrevisionSalida plan={ficha.plan}/>
         </details>
       {:else if ficha.plan}
-        <p role="status">{txt("Al guardar estos cambios se desvinculará la previsión original.","Saving these changes will detach the original forecast.")}</p>
+        <p role="status">{punto
+          ? txt("Se mantiene la ruta. La previsión y la hora anteriores ya no corresponden a esta salida.","The route stays. The old forecast and time no longer match this outing.")
+          : txt("Al guardar estos cambios se desvinculará la previsión original.","Saving these changes will detach the original forecast.")}</p>
       {:else}
         <small>{txt("Sin previsión asociada. Puedes guardar la salida igualmente.","No linked forecast. You can still save the outing.")}</small>
       {/if}
@@ -378,7 +448,7 @@
             </button>
           </div>
           <div class="par">
-            {#if ficha.plan || actual?.fechaToma}
+            {#if conPlan || actual?.fechaToma}
               <label>{txt("Fecha de toma","Shot date")}<input type="date" name="fechaToma" min="1900-01-01" max="9999-12-31" bind:value={ficha.fechaToma}/></label>
             {/if}
             <label>{txt("Hora de toma","Shot time")}<input type="time" name="hora" bind:value={ficha.hora}/></label>
@@ -401,7 +471,7 @@
         </div>
       {/if}
       <label>{txt("Notas","Notes")}<textarea name="notas" rows="2" maxlength="4000" bind:value={ficha.notas} placeholder={txt("¿Qué luz encontraste?","What was the light like?")}></textarea></label>
-      {#if planValido && !ficha.foto}
+      {#if conPlan && !ficha.foto}
         <label class="realizada"><input type="checkbox" checked={completada} onchange={e=>realizada=e.currentTarget.checked}/>{txt("Salida realizada","Outing completed")}</label>
       {/if}
       {#if protegido && !falloBorrador}
@@ -418,6 +488,10 @@
 </dialog>
 
 <style>
+  .destino {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .destinos {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .destinos button,.destino button {min-height:44px;max-width:100%;overflow-wrap:anywhere}
+  .destinos button {text-align:left;width:100%}
   .protegido {color:var(--diario);font-size:.92rem}
   .cuando:not([hidden]) {display:grid;gap:12px;min-width:0}
   .resumen {display:flex;flex-wrap:wrap;align-items:center;text-align:left;gap:8px;justify-content:space-between;padding:12px;border:1px solid var(--linea);border-radius:12px;background:var(--tarjeta);color:var(--texto)}

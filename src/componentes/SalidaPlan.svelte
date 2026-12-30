@@ -6,7 +6,7 @@
   import { hoy } from "../estado/hoy.svelte.js";
   import { planDisponible, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
   import { buscarPlan, leerFoto } from "../proveedores/diario.js";
-  import { horaDelPlan } from "../nucleo/referenciaPlan.js";
+  import { horaDelPlan, mismaSalida, claveAgenda } from "../nucleo/referenciaPlan.js";
   import Agenda from "./Agenda.svelte";
   import Borradores from "./Borradores.svelte";
   import EditorSalida from "./EditorSalida.svelte";
@@ -15,7 +15,13 @@
   let { children } = $props();
   const escenas = {amanecer:txt("Amanecer","Sunrise"),atardecer:txt("Atardecer","Sunset"),luna:txt("Luna","Moon")};
   const propuesta = $derived(planDisponible() ? nuevaSalida() : null);
-  let guardada = $state.raw(null), edicion = $state.raw(null);
+  let fichas = $state.raw([]), elegida = $state(""), edicion = $state.raw(null);
+  const guardada = $derived(fichas.length===1 ? fichas[0] : fichas.find(f=>f.id===elegida));
+  const formato = new Intl.DateTimeFormat(locale,{dateStyle:"short",timeStyle:"short"});
+  function mostrar(lista) {
+    fichas = lista;
+    if (!lista.some(f=>f.id===elegida)) elegida = "";
+  }
   let nombrando = $state(false), ocupado = $state(false), buscando = $state(false);
   let nombre = $state(null), error = $state(""), aviso = $state("");
   let titulo = $state(), turno = 0;
@@ -27,12 +33,12 @@
   // Recuperar el plan al volver sin crear otra ficha ni leer fotos completas.
   async function recuperar(salida) {
     const actual = ++turno;
-    guardada = null;
+    fichas = [];
     aviso = error = "";
     ocupado = true;
     try {
       const resultado = await buscarPlan(salida);
-      if (turno === actual) guardada = resultado?.fila ?? null;
+      if (turno === actual) mostrar(resultado.fichas);
     } catch {
       if (turno === actual) error = fallo;
     } finally { if (turno === actual) ocupado = false; }
@@ -63,7 +69,7 @@
     const salida = propuesta;
     buscando = false;
     if (!salida) {
-      guardada = null;
+      fichas = [];
       ocupado = false;
       return;
     }
@@ -84,10 +90,10 @@
     try {
       const salida = {...propuesta,lugar:lugar.trim(),plan:{...propuesta.plan,lugar:lugar.trim()}};
       const clave = claveNombre;
-      const {fila,existente} = await buscarPlan(salida,true);
+      const {fichas:lista,existente} = await buscarPlan(salida,true);
       try { sessionStorage.removeItem(clave); } catch { /* El plan ya está guardado. */ }
       if (actual !== turno) return;
-      guardada = fila;
+      mostrar(lista);
       aviso = existente ? txt("Esta salida ya estaba guardada.","This outing was already saved.") : txt("Salida guardada","Outing saved");
       await tick();
       titulo?.focus({preventScroll:true});
@@ -112,11 +118,11 @@
       if (propuesta) recuperar(propuesta);
       return;
     }
-    if (!fila.plan) {
-      guardada = null;
-      aviso = txt("Cambios guardados en el diario. Este plan queda disponible.","Journal updated. This plan is available again.");
+    if (!mismaSalida(fila,propuesta)) {
+      mostrar(fichas.filter(f=>f.id!==fila.id));
+      aviso = txt("Salida actualizada en el diario. Ya no corresponde a este plan.","Outing updated in the journal. It no longer matches this plan.");
     } else {
-      guardada = fila;
+      fichas = fichas.map(f=>f.id===fila.id ? fila : f);
       aviso = txt("Cambios guardados","Changes saved");
     }
   }
@@ -130,11 +136,22 @@
 
 {#snippet accionSalida()}
   {#if propuesta}
-    <section class="guardar-plan" class:conFicha={!!guardada} aria-label={txt("Salida fotográfica","Photo outing")}>
+    <section class="guardar-plan" class:conFicha={fichas.length>0} aria-label={txt("Salida fotográfica","Photo outing")}>
       {#if aviso}<div role="status">{aviso}</div>{/if}
+      {#if fichas.length>1}
+        <label class="elegir">
+          {txt("Hay varias salidas para este plan","Several outings match this plan")}
+          <select bind:value={elegida} disabled={ocupado}>
+            <option value="">{txt("Elige una salida","Choose an outing")}</option>
+            {#each fichas as ficha,i (ficha.id)}
+              <option value={ficha.id}>{i+1} · {ficha.lugar} · {ficha.notas?.trim().slice(0,60) || formato.format(ficha.creada)}</option>
+            {/each}
+          </select>
+        </label>
+      {/if}
       {#if guardada}
         <h2 tabindex="-1" bind:this={titulo}>{guardada.lugar}</h2>
-        <p>{escenas[guardada.escena]} · {fecha}{guardada.estado !== "realizada" ? " "+horaDelPlan(guardada.plan) : ""} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
+        <p>{escenas[guardada.escena]} · {fecha}{guardada.estado !== "realizada" && guardada.plan ? " "+horaDelPlan(guardada.plan) : ""} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
         <ResumenToma salida={guardada}/>
         {#if guardada.notas}<p class="notas">{guardada.notas}</p>{/if}
         <button class="principal completar" type="button" disabled={ocupado} onclick={editar}>
@@ -142,9 +159,9 @@
           {guardada.estado === "realizada" ? txt("Editar salida","Edit outing") : txt("Añadir foto o notas","Add photo or notes")}
         </button>
         {#if guardada.estado !== "realizada"}
-          <Agenda salida={guardada} escena={escenas[guardada.escena]}/>
+          {#key claveAgenda(guardada)}<Agenda salida={guardada} escena={escenas[guardada.escena]}/>{/key}
         {/if}
-      {:else}
+      {:else if !fichas.length}
         <form onsubmit={guardar}>
           {#if nombrando || !inicial}
             <fieldset disabled={ocupado}>
@@ -182,6 +199,8 @@
 <style>
   .guardar-plan {margin:12px 0;overflow-wrap:anywhere}
   .conFicha {padding:14px;border:1px solid var(--borde);border-radius:16px;background:var(--tarjeta)}
+  .elegir {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;color:var(--diario);font-weight:700;margin-bottom:12px}
+  .elegir select {min-width:0;width:100%;min-height:46px;color:var(--texto);background:var(--fondo);font:inherit;border:1px solid var(--borde);border-radius:10px;padding:8px}
   .acciones {display:flex;gap:8px}
   .acciones .principal {flex:1;min-width:0;margin:0}
   .renombrar {flex:none;width:48px;display:grid;place-items:center;border:1px solid var(--accion-borde);border-radius:12px;color:var(--accion-texto);background:var(--accion-fondo);cursor:pointer}

@@ -19,6 +19,8 @@ ejecutar("borradores-movil",async({b,base})=>{
   await p.waitForSelector(".completar");
   await p.click(".marca .diario");
   await p.click(".registro .principal");
+  ok(await p.inputValue("dialog [name=lugar]")==="" && !await p.isVisible("dialog .prevista"),"Una nueva ficha no hereda un plan ya guardado");
+  await p.fill("dialog [name=lugar]","Segunda salida");
   const notas="dialog textarea";
   await p.fill(notas,"Foto de prueba");
   const bytes=await p.evaluate(()=>document.createElement("canvas").toDataURL("image/jpeg").split(",")[1]);

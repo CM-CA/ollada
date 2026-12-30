@@ -1,4 +1,4 @@
-// El punto de la foto y el instante del fenómeno pertenecen al plan.
+// Una previsión es una referencia histórica. Su destino puede sobrevivir a un cambio de fecha.
 // No toman la posición en directo del mapa ni la hora EXIF de una foto posterior.
 import { fechaEnZona, hm } from "./formato.js";
 
@@ -44,4 +44,24 @@ export function horaDelPlan(plan) {
   if (plan.instante == null || !plan.zona) return plan.hora;
   const dia = fechaEnZona(plan.instante, plan.zona);
   return hm(plan.instante, plan.zona) + (dia > plan.fecha ? " (+1)" : "");
+}
+
+// Con previsión se respeta el formato original. Si cambia el día o la escena,
+// solo se traslada el destino a la ficha, sin arrastrar la hora ni el tiempo.
+export function puntoDeSalida(salida) {
+  return salida?.plan?.punto ?? salida?.punto;
+}
+
+// El día del plan identifica también las noches lunares que pasan de medianoche.
+// El alias, el equipo y las recomendaciones pueden cambiar durante una salida.
+export function mismaSalida(a,b) {
+  const p = puntoDeSalida(a), q = puntoDeSalida(b);
+  return !!p && !!q && p.lat === q.lat && p.lon === q.lon &&
+    (a.plan?.fecha ?? a.fecha) === (b.plan?.fecha ?? b.fecha) && a.escena === b.escena;
+}
+
+// Reiniciar los campos manuales de la agenda solo si cambia el destino o la cita.
+export function claveAgenda(salida) {
+  const punto = puntoDeSalida(salida);
+  return JSON.stringify([salida.id, salida.fecha, salida.escena, punto?.lat, punto?.lon, salida.plan?.instante]);
 }
