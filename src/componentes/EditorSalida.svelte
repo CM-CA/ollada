@@ -39,8 +39,8 @@
   let realizada = $state(previo?.realizada ?? null);
   const punto = $derived(puntoDeSalida(ficha));
   const conPlan = $derived(!!(punto || ficha.plan || actual?.estado || actual?.plan));
-  const tomaNueva = $derived(["ajustes","hora","fechaToma"].some(k=>ficha[k] && ficha[k]!==actual?.[k]));
-  const completada = $derived(realizada ?? (actual?.estado === "realizada" || tomaNueva));
+  const hayToma = $derived(!!(ficha.ajustes?.trim() || ficha.hora || ficha.fechaToma));
+  const completada = $derived(hayToma || (realizada ?? actual?.estado === "realizada"));
   const fechaVisible = dia => dia && new Date(dia+"T12:00:00").toLocaleDateString(locale,{dateStyle:"medium"});
   const fechaReal = $derived(ficha.fechaToma && ficha.fechaToma !== ficha.fecha ? fechaVisible(ficha.fechaToma) : "");
   const tipo = $derived(ficha.dispositivo || tipoEquipo(ficha.plan?.equipo) || perfil.tipo || "camara");
@@ -472,7 +472,8 @@
       {/if}
       <label>{txt("Notas","Notes")}<textarea name="notas" rows="2" maxlength="4000" bind:value={ficha.notas} placeholder={txt("¿Qué luz encontraste?","What was the light like?")}></textarea></label>
       {#if conPlan && !ficha.foto}
-        <label class="realizada"><input type="checkbox" checked={completada} onchange={e=>realizada=e.currentTarget.checked}/>{txt("Salida realizada","Outing completed")}</label>
+        <label class="realizada"><input type="checkbox" checked={completada} disabled={hayToma} onchange={e=>realizada=e.currentTarget.checked}/>{txt("Salida realizada","Outing completed")}</label>
+        {#if hayToma}<small>{txt("Los datos de la toma confirman la salida.","Capture details confirm the outing.")}</small>{/if}
       {/if}
       {#if protegido && !falloBorrador}
         <small class="protegido">{txt("Borrador en este dispositivo","Draft on this device")}</small>

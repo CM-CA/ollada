@@ -1,4 +1,6 @@
 <script>
+  import { escenaDeCampo } from "../estado/diario.js";
+  import { config } from "../estado/datos.js";
   import solFoto from "../portadas/sol.webp";
   import nocheFoto from "../portadas/noche.webp";
   import amanecerFoto from "../portadas/faro.webp";
@@ -10,12 +12,13 @@
   import { t } from "../idioma/index.js";
   import Lugar from "./Lugar.svelte";
 
-  // El cielo depende de la pestaña y del semáforo del día elegido. Mientras no hay previsión se decide por la hora (la del lugar, o la del
+  // El cielo depende de la pestaña y del semáforo del día elegido. Mientras no hay elección se decide por la hora (la del lugar, o la del
   // dispositivo si aún no se sabe).
   // Los cielos de noche llevan la luna de la noche elegida, con su fase real (si esa noche no tiene datos, no hay luna).
+  const genero = $derived(hoy.sinPrevision ? config.generos[escenaDeCampo()] : generoActual());
   const cielo = $derived(elegirCielo({
-    motor: generoActual()?.motor ?? null,
-    evento: generoActual()?.evento ?? null,
+    motor: genero?.motor ?? null,
+    evento: genero?.evento ?? null,
     nivel: resultadoActual()?.nivel ?? null,
     hora: horaLugar(hoy.ahora || Date.now(), hoy.prev) // la hora del lugar; sin previsión, la del dispositivo
   }));
