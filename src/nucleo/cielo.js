@@ -37,3 +37,16 @@ export function indiceFaseLuna(fase) {
   if (typeof fase !== "number" || !Number.isFinite(fase)) return 0;
   return Math.round((((fase % 1) + 1) % 1) * 16) % 16;
 }
+
+// Disco lunar vectorial de radio 10. El meridiano iluminado se dibuja como
+// una elipse para que el marcador del mapa funcione sin cargar imágenes.
+export function discoLunar({ fraction, phase }) {
+  const luz = Number.isFinite(fraction) ? Math.max(0, Math.min(1, fraction)) : 0;
+  const reflejar = phase > .5;
+  if (luz <= .001) return { trazado:"", reflejar };
+  if (luz >= .999) return { trazado:"M0 -10 A10 10 0 1 1 0 10 A10 10 0 1 1 0 -10 Z", reflejar };
+  const semieje = 10 * Math.abs(2*luz-1);
+  const terminador = semieje < .001 ? "L0 -10" :
+    `A${semieje.toFixed(3)} 10 0 0 ${luz>.5?1:0} 0 -10`;
+  return {trazado:"M0 -10 A10 10 0 0 1 0 10 "+terminador+" Z", reflejar};
+}

@@ -18,8 +18,7 @@
   const l=$derived(hoy.lugar);
   import Brujula from './Brujula.svelte';
   import {orientacion} from '../estado/orientacion.svelte.js';
-  import {indiceFaseLuna} from '../nucleo/cielo.js';
-  import {LUNAS} from '../imagenes/cielos.js';
+  import {discoLunar} from '../nucleo/cielo.js';
   import {getMoonIllumination} from 'suncalc';
   import {destinoMapa} from '../nucleo/planMapa.js';
   import {trayectoria} from '../nucleo/trayectoria.js';
@@ -118,6 +117,7 @@
     return Math.max(0,puntos.findIndex(p=>+p.hora===instante));
   });
   const actual=$derived(puntos[paso]);
+  const fase=$derived(actual ? discoLunar(getMoonIllumination(actual.hora)) : null);
   // Explorar la órbita o volver con Atrás no cambia la hora de la salida.
   // Una lectura desde el GPS no corresponde necesariamente al punto de la foto.
   const usarHora=$derived(enLuna && !vistaActual?.gps && prevision?.zona && actual &&
@@ -273,8 +273,10 @@
             <circle cx={punto.x} cy={punto.y} r="2.2" fill="#ffcd75"/>
           {/each}
           <g transform={'translate('+actual.x+' '+actual.y+')'} style="filter:drop-shadow(0 0 5px #ffbd52)">
-            <circle r="8" fill="#142137"/>
-            <image x="-11" y="-11" width="22" height="22" href={LUNAS[indiceFaseLuna(getMoonIllumination(actual.hora).phase)]}/>
+            <circle class="disco-lunar" r="10" fill="#142137" stroke="#ffe8aa" stroke-width="1"/>
+            {#if fase?.trazado}
+              <path d={fase.trazado} transform={fase.reflejar?"scale(-1 1)":undefined} fill="#fff1c8"/>
+            {/if}
           </g>
         </svg>
       {/if}
