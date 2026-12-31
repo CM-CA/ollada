@@ -84,6 +84,7 @@ export default {
   // What a screen reader hears when the tab or the day changes (src/nucleo/avisoPanel.js)
   "aviso.panel": "{genero}, {dia}: {veredicto}.",
   "aviso.panelConDato": "{genero}, {dia}: {veredicto}. {dato}.",
+  "aviso.horaElegida": "Selected time, {fecha} at {hora}",
   "aviso.mejorHora": "Best time, {hora}, with {nubes} cloud cover",
 
   // Today's light

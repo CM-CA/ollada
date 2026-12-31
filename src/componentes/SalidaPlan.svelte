@@ -3,9 +3,11 @@
   import { tick, untrack } from "svelte";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
-  import { hoy } from "../estado/hoy.svelte.js";
-  import { planDisponible, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
-  import { buscarPlan, leerFoto } from "../proveedores/diario.js";
+  import { hoy, resultadoActual } from "../estado/hoy.svelte.js";
+  import { llegadaSugerida } from "../nucleo/comparacion.js";
+  import { fechaEnZona, hm } from "../nucleo/formato.js";
+  import { planDisponible, seleccionLunar, nuevaSalida, soloCoordenadas } from "../estado/diario.js";
+  import { buscarPlan, leerFoto, guardar as guardarFicha, ConflictoSalida } from "../proveedores/diario.js";
   import { horaDelPlan, mismaSalida, claveAgenda } from "../nucleo/referenciaPlan.js";
   import Agenda from "./Agenda.svelte";
   import Borradores from "./Borradores.svelte";
@@ -17,6 +19,10 @@
   const propuesta = $derived(planDisponible() ? nuevaSalida() : null);
   let fichas = $state.raw([]), elegida = $state(""), edicion = $state.raw(null);
   const guardada = $derived(fichas.length===1 ? fichas[0] : fichas.find(f=>f.id===elegida));
+  const llegada = $derived(propuesta?.plan.zona && !hoy.sinConexion &&
+    llegadaSugerida(resultadoActual(),propuesta.plan.instante,hoy.ahora));
+  const alternativa = $derived(guardada && guardada.estado!=="realizada" && seleccionLunar() &&
+    propuesta?.plan.instante!=null && propuesta.plan.instante!==guardada.plan?.instante);
   const formato = new Intl.DateTimeFormat(locale,{dateStyle:"short",timeStyle:"short"});
   function mostrar(lista) {
     fichas = lista;
@@ -100,6 +106,25 @@
     } catch { if (actual === turno) error = fallo; }
     finally { if (actual === turno) ocupado = false; }
   }
+  function actualizarMargen(ficha,margen) {
+    fichas = fichas.map(f=>f.id===ficha.id && f.revision===ficha.revision ? {...f,margen} : f);
+  }
+  async function cambiarHora() {
+    if (!alternativa || ocupado) return;
+    const actual = ++turno;
+    ocupado = true;
+    aviso = error = "";
+    try {
+      const plan = {...propuesta.plan,lugar:guardada.lugar};
+      const fila = await guardarFicha({...guardada,plan},null,guardada);
+      if (turno===actual) actualizado(fila);
+    } catch (causa) {
+      if (turno===actual && causa instanceof ConflictoSalida) {
+        await recuperar(propuesta);
+        aviso = txt("La salida cambió en otra pestaña. Revisa la hora.","Outing changed in another tab. Check the time.");
+      } else if (turno===actual) error=fallo;
+    } finally { if (turno===actual) ocupado=false; }
+  }
   async function editar() {
     if (ocupado) return;
     ocupado = true;
@@ -132,7 +157,7 @@
 {#if !edicion}
   <Borradores soloUltimo alGuardar={actualizado} alCancelar={conflicto=>{if(conflicto && propuesta) recuperar(propuesta);}}/>
 {/if}
-{@render children(accionSalida)}
+{@render children(accionSalida,guardada?.plan ?? propuesta?.plan)}
 
 {#snippet accionSalida()}
   {#if propuesta}
@@ -151,7 +176,7 @@
       {/if}
       {#if guardada}
         <h2 tabindex="-1" bind:this={titulo}>{guardada.lugar}</h2>
-        <p>{escenas[guardada.escena]} · {fecha}{guardada.estado !== "realizada" && guardada.plan ? " "+horaDelPlan(guardada.plan) : ""} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
+        <p>{escenas[guardada.escena]} · {fecha} · {guardada.estado === "realizada" ? txt("Realizada","Completed") : txt("Planificada","Planned")}</p>
         <ResumenToma salida={guardada}/>
         {#if guardada.notas}<p class="notas">{guardada.notas}</p>{/if}
         <button class="principal completar" type="button" disabled={ocupado} onclick={editar}>
@@ -159,7 +184,12 @@
           {guardada.estado === "realizada" ? txt("Editar salida","Edit outing") : txt("Añadir foto o notas","Add photo or notes")}
         </button>
         {#if guardada.estado !== "realizada"}
-          {#key claveAgenda(guardada)}<Agenda salida={guardada} escena={escenas[guardada.escena]}/>{/key}
+          {#if alternativa}
+            <button type="button" class="cambiar-hora" disabled={ocupado} onclick={cambiarHora}>
+              {txt("Cambiar la foto a las ","Change photo time to ")}{horaDelPlan(propuesta.plan)}
+            </button>
+          {/if}
+          {#key claveAgenda(guardada)}<Agenda alMargen={actualizarMargen} salida={guardada} escena={escenas[guardada.escena]}/>{/key}
         {/if}
       {:else if !fichas.length}
         <form onsubmit={guardar}>
@@ -185,6 +215,14 @@
             {/if}
           </div>
         </form>
+        {#if llegada}
+          {@const zona = propuesta.plan.zona}
+          <p class="llegada">{txt("Llegada","Arrival")} · <b>{hm(llegada,zona)}</b>
+            {#if fechaEnZona(llegada,zona)!==propuesta.fecha}
+              ({new Date(llegada).toLocaleDateString(locale,{day:"numeric",month:"short",timeZone:zona})})
+            {/if}
+          </p>
+        {/if}
       {/if}
       {#if error}<p role="alert">{error}</p>{/if}
     </section>
@@ -201,6 +239,8 @@
   .conFicha {padding:14px;border:1px solid var(--borde);border-radius:16px;background:var(--tarjeta)}
   .elegir {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;color:var(--diario);font-weight:700;margin-bottom:12px}
   .elegir select {min-width:0;width:100%;min-height:46px;color:var(--texto);background:var(--fondo);font:inherit;border:1px solid var(--borde);border-radius:10px;padding:8px}
+  .llegada b {color:var(--diario)}
+  .cambiar-hora {display:block;width:100%;margin-top:8px;min-height:44px;background:var(--accion-fondo);color:var(--accion-texto);border:1px solid var(--accion-borde);border-radius:12px;font-weight:700}
   .acciones {display:flex;gap:8px}
   .acciones .principal {flex:1;min-width:0;margin:0}
   .renombrar {flex:none;width:48px;display:grid;place-items:center;border:1px solid var(--accion-borde);border-radius:12px;color:var(--accion-texto);background:var(--accion-fondo);cursor:pointer}

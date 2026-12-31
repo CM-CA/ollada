@@ -1,5 +1,7 @@
 // Cada acción externa parte de una salida concreta, nunca del GPS ni del último mapa.
 const minuto = 60000;
+export const margenInicial = 30;
+export const margenValido = m => Number.isInteger(m) && m>=0 && m<=1440;
 const utc = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g,"");
 
 export function destino(punto) {
@@ -15,8 +17,10 @@ export function comoLlegar(lugar) {
 
 export function horario(instante, margen, prepararse, salir) {
   const tiempos = [margen,prepararse,salir];
-  if (!Number.isFinite(instante) || tiempos.some(v => !Number.isInteger(v) || v<0 || v>1440)) return null;
+  if (!Number.isFinite(instante) || !tiempos.every(margenValido)) return null;
   if (prepararse && salir && prepararse<=salir) return null;
+  // La órbita usa segundos. La cita y sus avisos usan el minuto que se muestra.
+  instante = Math.floor(instante/minuto)*minuto;
   const inicio = instante - margen*minuto;
   const avisos = [prepararse,salir].map(m => m ? inicio-m*minuto : null);
   const fin = instante+30*minuto;

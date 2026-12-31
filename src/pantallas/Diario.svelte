@@ -186,6 +186,11 @@
     aviso = guardada;
     enfocar();
   }
+  function actualizarMargen(ficha,margen) {
+    const aplicar = s=>s?.id===ficha.id && s.revision===ficha.revision ? {...s,margen} : s;
+    actual = aplicar(actual);
+    entradas = entradas.map(aplicar);
+  }
   function pedirBorrado() {
     if (!actual || ocupado || confirmacion.open) return;
     errorBorrado = "";
@@ -267,7 +272,7 @@
         {/if}
       </section>
     {/if}
-    {#key claveAgenda(actual)}<Agenda salida={actual} escena={escenas[actual.escena]}/>{/key}
+    {#key claveAgenda(actual)}<Agenda alMargen={actualizarMargen} salida={actual} escena={escenas[actual.escena]}/>{/key}
     <button type="button" class="borrar" aria-haspopup="dialog" disabled={ocupado} onclick={pedirBorrado}>{txt("Eliminar salida","Delete outing")}</button>
     <dialog class="confirmar-borrado" bind:this={confirmacion} aria-labelledby="titulo-borrar" aria-describedby="dato-borrar aviso-borrar"
             oncancel={e=>{ if (ocupado) e.preventDefault(); }}>

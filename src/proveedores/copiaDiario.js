@@ -1,3 +1,4 @@
+import { margenValido } from "../nucleo/agenda.js";
 import { coincide, referenciaPlan } from "../nucleo/referenciaPlan.js";
 import { instantanea, incorporar, miniaturaDeCopia, listarIds } from "./diario.js";
 
@@ -39,6 +40,10 @@ function validar(s) {
     if (campos.length) fila.deFoto = campos;
   }
   if (s.estado === "planificada" || s.estado === "realizada") fila.estado = s.estado;
+  if (s.margen != null) {
+    comprobar(margenValido(s.margen));
+    fila.margen = s.margen;
+  }
   if (s.punto != null) {
     comprobar(s.plan == null);
     fila.punto = referenciaPlan({punto:s.punto}, {desdeCopia:true}).punto;
@@ -54,6 +59,8 @@ function validar(s) {
       titulo:cadena(p.titulo,500), hora:cadena(p.hora,32), sugerencia:cadena(p.sugerencia,200),
       guardada:p.guardada === true
     };
+    if (p.horaElegida === true && fila.escena==="luna" && referencia.instante!=null && referencia.zona)
+      fila.plan.horaElegida = true;
     for (const clave of ["equipo","objetivo"]) {
       if (p[clave] != null) fila.plan[clave] = cadena(p[clave],100);
     }

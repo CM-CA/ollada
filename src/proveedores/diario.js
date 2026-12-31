@@ -1,3 +1,4 @@
+import { margenValido } from "../nucleo/agenda.js";
 import { mismaSalida, puntoDeSalida } from "../nucleo/referenciaPlan.js";
 
 // Las fotos se leen por separado. El historial solo necesita las miniaturas.
@@ -17,7 +18,17 @@ function abrir() {
 
 export class ConflictoSalida extends Error {}
 
-async function operar(modo, tarea, anterior = null) {
+// Recuperar primero una escritura interrumpida por una recarga. Solo se
+// conserva el último cambio de la pestaña, sin fotos, notas ni coordenadas.
+const claveMargen = "ollada:margen-pendiente";
+let recuperacion;
+async function operar(...args) {
+  recuperacion ??= recuperarMargen();
+  await recuperacion;
+  return transaccion(...args);
+}
+
+async function transaccion(modo, tarea, anterior = null) {
   const db = await abrir();
   try {
     return await new Promise((resolve, reject) => {
@@ -25,9 +36,9 @@ async function operar(modo, tarea, anterior = null) {
       tx.onabort = () => reject(tx.error);
       const salidas = tx.objectStore("salidas");
       const fotos = tx.objectStore("fotos");
-      function ejecutar() {
+      function ejecutar(vigente) {
         try {
-          const solicitud = tarea(salidas, fotos);
+          const solicitud = tarea(salidas, fotos, vigente);
           tx.oncomplete = () => resolve(solicitud?.result);
         } catch (error) {
           tx.abort();
@@ -44,7 +55,7 @@ async function operar(modo, tarea, anterior = null) {
           reject(new ConflictoSalida());
           return;
         }
-        ejecutar();
+        ejecutar(lectura.result);
       };
     });
   } finally { db.close(); }
@@ -75,12 +86,53 @@ function buscarCoincidencias(salidas, salida, terminar) {
   };
 }
 
+// El margen es independiente de las notas del editor. Una edición abierta
+// conserva su revisión y al guardarse recoge el margen más reciente.
+function retirarPendiente(texto) {
+  try {
+    if (sessionStorage.getItem(claveMargen)===texto) sessionStorage.removeItem(claveMargen);
+  } catch { /* La base sigue disponible aunque se bloquee el almacenamiento de sesión. */ }
+}
+
+async function aplicarMargen(cambio, recuperando=false) {
+  await transaccion("readwrite", (salidas, fotos, vigente)=>{
+    // Una pestaña restaurada no debe deshacer un cambio más reciente.
+    if (recuperando && vigente.fechaMargen > cambio.fechaMargen) return;
+    salidas.put({...vigente,margen:cambio.margen,fechaMargen:cambio.fechaMargen});
+  }, cambio);
+}
+
+async function recuperarMargen() {
+  let texto;
+  try {
+    texto = sessionStorage.getItem(claveMargen);
+    if (!texto) return;
+    const cambio = JSON.parse(texto);
+    if (typeof cambio?.id==="string" && margenValido(cambio.margen) && Number.isSafeInteger(cambio.fechaMargen)) {
+      await aplicarMargen(cambio,true);
+    }
+  } catch (error) {
+    if (!(error instanceof ConflictoSalida || error instanceof SyntaxError)) return;
+  }
+  retirarPendiente(texto);
+}
+
+export async function guardarMargen(salida,margen) {
+  if (!margenValido(margen)) throw new RangeError("Margen no válido");
+  const cambio = {id:salida.id,revision:salida.revision,margen,fechaMargen:Date.now()};
+  const texto = JSON.stringify(cambio);
+  try { sessionStorage.setItem(claveMargen,texto); } catch { /* Se guarda en IndexedDB. */ }
+  try { await aplicarMargen(cambio); }
+  finally { retirarPendiente(texto); }
+}
+
 export class SalidaRepetida extends Error {}
 
 export async function guardar(salida, foto, anterior = null, permitirOtra = false) {
   const fila = {...salida, revision:crypto.randomUUID()};
   let repetida = false;
-  await operar("readwrite", (salidas, fotos) => {
+  await operar("readwrite", (salidas, fotos, vigente) => {
+    if (vigente?.margen!=null) fila.margen = vigente.margen;
     function escribir() {
       if (foto) fotos.put(foto, fila.id);
       else if (anterior?.foto && !fila.foto) fotos.delete(fila.id);

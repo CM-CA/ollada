@@ -9,7 +9,7 @@ import { hm } from "../../nucleo/formato.js";
 
 export const hoy = $state({
   // lugar
-  planMapa: null, lugar: null, nombreLugar: "", selectorAbierto: false, mensajeLugar: "", resultados: [],
+  planMapa: null, horaMapa: null, lugar: null, nombreLugar: "", selectorAbierto: false, mensajeLugar: "", resultados: [],
   // previsión
   estado: "", vistaLista: false, pintado: 0, prev: null, lat: 0, lon: 0, ahora: 0, listas: null, pestana: null, indice: 0, pestanaElegida: false,
   // consultando: hay una petición en curso. sinConexion: no se pudo actualizar y se enseña la previsión guardada ({ cuando, hace }).

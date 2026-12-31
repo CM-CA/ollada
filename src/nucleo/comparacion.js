@@ -1,3 +1,5 @@
+import { horario, margenInicial } from "./agenda.js";
+
 export function horaCercana(horas,evento) {
   let mejor=null, margen=1800000;
   for(const hora of horas){
@@ -28,9 +30,9 @@ export function mejorDia(dias, ahora) {
 }
 
 // Se refiere al plan seleccionado, nunca a la sugerencia de otro día.
-export function llegadaSugerida(r, inicio, ahora) {
+export function llegadaSugerida(r, instante, ahora, margen=margenInicial) {
   if (!r || r.tormenta || r.motivoVeto || r.sinUtiles || !["verde","ambar"].includes(r.nivel)) return null;
-  const llegada = inicio - 15*60000;
+  const llegada = horario(instante,margen,0,0)?.inicio;
   return Number.isFinite(llegada) && llegada>ahora ? llegada : null;
 }
 

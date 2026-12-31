@@ -101,3 +101,15 @@ it("recupera un punto sin previsión y descarta datos extra del GPS",async()=>{
   await expect(restaurarCopia(archivo(null,plan.fecha,{punto:{lat:100,lon:2}}))).rejects.toThrow();
   await expect(restaurarCopia(archivo(plan,plan.fecha,{punto:{lat:41,lon:2}}))).rejects.toThrow();
 });
+
+it("restaura la hora elegida y el margen sin convertir cero en el valor inicial",async()=>{
+  for (const margen of [0,45,1440]) {
+    await restaurarCopia(archivo({...plan,horaElegida:true},plan.fecha,{margen}));
+    const [{fila}] = incorporar.mock.lastCall[0];
+    expect(fila.margen).toBe(margen);
+    expect(fila.plan).toMatchObject({...plan,horaElegida:true});
+  }
+  for (const margen of [-1,1.5,1441,"30"]) {
+    await expect(restaurarCopia(archivo(plan,plan.fecha,{margen}))).rejects.toThrow();
+  }
+});

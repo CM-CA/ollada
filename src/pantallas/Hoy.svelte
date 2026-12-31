@@ -57,8 +57,8 @@
     {#if hoy.pestana!=="luna"}<Dias />{/if}
     <SinPrevision />
     <SalidaPlan>
-      {#snippet children(accionSalida)}
-        <Panel {accionSalida} />
+      {#snippet children(accionSalida,planSalida)}
+        <Panel {accionSalida} {planSalida} />
       {/snippet}
     </SalidaPlan>
     {#if hoy.pestana==="luna"}<Dias />{/if}

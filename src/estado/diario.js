@@ -23,6 +23,14 @@ export function fechaLocal() {
   return new Date(+ahora - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
+// Una elección del mapa solo es válida para el destino, zona y noche de origen.
+export function seleccionLunar() {
+  const m = hoy.horaMapa;
+  if (!m || hoy.pestana!=="luna" || m.fecha!==itemActual()?.fecha ||
+      m.lat!==hoy.lugar?.lat || m.lon!==hoy.lugar?.lon || !m.zona || m.zona!==hoy.prev?.zona) return null;
+  return m;
+}
+
 export function nuevaSalida() {
   const perfil = hoy.perfil || cargarPerfil(config.perfil);
   const detalle = equipo(perfil);
@@ -40,7 +48,8 @@ export function nuevaSalida() {
   const r = resultadoActual();
   if (!r) return salida;
   const luna = escena === "luna";
-  const instante = luna ? r.mejorHora : item.evento;
+  const elegida = seleccionLunar()?.hora;
+  const instante = luna ? (elegida ?? r.mejorHora) : item.evento;
   const meteo = instante ? horaCercana(hoy.prev.horas, instante) : null;
   const iluminacion = luna ? lunaActual().fraccion : 1;
   const toma = camara ? ajustesDeToma(perfil,detalle,escena,hoy,iluminacion) : null;
@@ -54,6 +63,7 @@ export function nuevaSalida() {
     : instante ? hmLugar(instante) + (fechaLugar(+instante,hoy.prev) > item.fecha ? " (+1)" : "") : "";
   salida.plan = {
     ...referencia,
+    ...(elegida!=null ? {horaElegida:true} : {}),
     equipo:equipoDelPerfil().modelo,
     objetivo:toma ? toma.rango.texto.replace("-","–")+" mm" : "",
     fecha: salida.fecha, escena, lugar: salida.lugar, titulo: r.titulo, guardada: !!hoy.sinConexion,

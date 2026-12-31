@@ -2,9 +2,10 @@ import {test,expect} from 'vitest';
 import {llegadaSugerida} from '../../src/nucleo/comparacion.js';
 const inicio=Date.UTC(2026,11,26,17);
 const ahora=inicio-3600000;
-test('la llegada se calcula a partir de la luz del día elegido',()=>{
-  expect(llegadaSugerida({nivel:'verde'},inicio,ahora)).toBe(inicio-900000);
-  expect(llegadaSugerida({nivel:'ambar'},inicio+86400000,ahora)).toBe(inicio+86400000-900000);
+test('la llegada se calcula desde la foto, con el mismo margen de la agenda',()=>{
+  expect(llegadaSugerida({nivel:'verde'},inicio,ahora)).toBe(inicio-1800000);
+  expect(llegadaSugerida({nivel:'verde'},inicio,ahora,45)).toBe(inicio-2700000);
+  expect(llegadaSugerida({nivel:'ambar'},inicio+86400000,ahora)).toBe(inicio+86400000-1800000);
 });
 test('nunca sugiere horas pasadas ni una salida con tormenta o sin datos',()=>{
   for(const r of [null,{nivel:'rojo'},{nivel:'ambar',tormenta:true},{nivel:'verde',sinUtiles:true}]){

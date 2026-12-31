@@ -1,34 +1,58 @@
 <script>
+  import { untrack } from "svelte";
+  import { guardarMargen } from "../proveedores/diario.js";
+  import { hm, fechaEnZona } from "../nucleo/formato.js";
   import { txt } from "../nucleo/salida.js";
   import { puntoDeSalida } from "../nucleo/referenciaPlan.js";
   import { locale } from "../idioma/index.js";
-  import { comoLlegar, destino, horario, enlaceCalendar, archivoCalendar } from "../nucleo/agenda.js";
-  let {salida, escena} = $props();
+  import { comoLlegar, destino, horario, margenInicial, margenValido, enlaceCalendar, archivoCalendar } from "../nucleo/agenda.js";
+  let {salida, escena, alMargen} = $props();
   const punto = $derived(destino(puntoDeSalida(salida)));
   // Un pin sin alias puede tener como nombre las propias coordenadas.
   const nombre = $derived(/^\s*[+-]?\d+(?:\.\d+)?\s*,\s*[+-]?\d+(?:\.\d+)?\s*$/.test(salida.lugar)
     ? txt("Punto fotográfico","Photo spot") : salida.lugar);
   const conocido = $derived(Number.isFinite(salida.plan?.instante) && !!salida.plan?.zona);
   const zona = $derived(conocido ? salida.plan.zona : Intl.DateTimeFormat().resolvedOptions().timeZone);
-  const fechaHora = $derived(new Intl.DateTimeFormat(locale,{timeZone:zona,dateStyle:"medium",timeStyle:"short"}));
-  const cuando = t => fechaHora.format(t);
+  const fechaHora = $derived(new Intl.DateTimeFormat(locale,{timeZone:zona,dateStyle:"medium"}));
+  const cuando = t => fechaHora.format(t)+", "+hm(t,zona);
   const etiquetas = [txt("Prepararse","Get ready"),txt("Salir","Leave")];
   const manual = $state({lugar:"",fecha:null,hora:""});
   // Solo proponemos el día de la ficha. Una hora EXIF no es una cita.
   const fechaPropuesta = $derived(manual.fecha ?? salida.fecha);
   const lugarManual = $derived(manual.lugar.trim());
   let incluirPunto = $state(false), incluirToma = $state(false);
-  let margen = $state(30), opciones = $state([60,30]), minutos = $state([90,45]);
+  const diaHora = t => {
+    const fecha = fechaEnZona(t,zona);
+    const dia = fecha===salida.fecha ? "" : new Date(t).toLocaleDateString(locale,{day:"numeric",month:"short",timeZone:zona})+" · ";
+    return dia + hm(t,zona);
+  };
+  let escritura=0, falloMargen=$state(false);
+  let margen = $state(untrack(()=>salida.margen ?? margenInicial)), opciones = $state([60,30]), minutos = $state([90,45]);
+  async function cambiarMargen(e) {
+    const valor = e.currentTarget.valueAsNumber;
+    margen = Number.isFinite(valor) ? valor : undefined;
+    if (!margenValido(valor)) return;
+    const turno = ++escritura;
+    const ficha = salida;
+    try {
+      await guardarMargen(ficha,valor);
+      if (turno===escritura) {
+        falloMargen=false;
+        alMargen(ficha,valor);
+      }
+    } catch { if (turno===escritura) falloMargen=true; }
+  }
   let anterior = $state(false);
   const anticipacion = i => opciones[i]===-1 ? (minutos[i] || null) : opciones[i];
   const horaManual = $derived(fechaPropuesta && manual.hora ? new Date(fechaPropuesta+"T"+manual.hora) : null);
   const instante = $derived(conocido ? salida.plan.instante : horaManual &&
     horaManual.getHours()===Number(manual.hora.slice(0,2)) ? +horaManual : null);
+  const cita = $derived(horario(instante,margen,0,0));
   const h = $derived(horario(instante,margen,anticipacion(0),anticipacion(1)));
   const evento = $derived.by(()=>{
     if (!h) return null;
     const lugar = incluirPunto && punto ? punto : nombre;
-    const detalle = [txt("Foto","Photo")+" · "+cuando(instante)+" ("+zona+")",
+    const detalle = [txt("Foto","Photo")+" · "+cuando(h.instante)+" ("+zona+")",
       ...h.avisos.map((t,i)=> t==null ? "" : etiquetas[i]+" · "+cuando(t)+" (−"+anticipacion(i)+" min)"),
       incluirToma && salida.plan?.sugerencia].filter(Boolean).join("\n");
     return {id:salida.id, titulo:escena+" · "+nombre, lugar, detalle, horario:h, zona, etiquetas};
@@ -58,6 +82,15 @@
 </script>
 
 <section class="agenda" aria-label={txt("Organizar salida","Organise outing")}>
+  {#if cita && salida.estado!=="realizada"}
+    <dl class="cita">
+      <div><dt>{txt("Llegada","Arrival")}</dt><dd class="llegada">{diaHora(cita.inicio)}</dd></div>
+      <div><dt>{txt("Foto","Photo")}</dt><dd>{diaHora(cita.instante)}</dd></div>
+    </dl>
+  {/if}
+  {#if falloMargen}
+    <p role="alert">{txt("No se guardó el margen. Vuelve a abrir la salida y revisa los cambios.","Could not save the margin. Reopen the outing and review changes.")}</p>
+  {/if}
   {#if punto}
     <a class="ruta" href={comoLlegar(punto)} target="_blank" rel="noopener noreferrer">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M9 15v-4h7m-3-3 3 3-3 3"/></svg>
@@ -80,7 +113,7 @@
       <label>{txt("Hora de la foto","Photo time")}<input type="time" bind:value={manual.hora}/></label>
     {/if}
     <label>{txt("Llegar antes de la foto (min)","Arrive before the photo (min)")}
-      <input type="number" min="0" max="1440" step="1" bind:value={margen}/>
+      <input type="number" min="0" max="1440" step="1" value={margen} oninput={cambiarMargen}/>
     </label>
     {#each etiquetas as etiqueta,i}
       <label>{etiqueta} · {txt("antes de llegar","before arrival")}
@@ -117,6 +150,11 @@
 </section>
 <style>
   .agenda{margin-block:18px;border-block:1px solid var(--linea);font-size:1rem}
+  .cita{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;padding:10px 0;border-block:1px solid var(--linea);text-align:center}
+  .cita div+div{border-left:1px solid var(--linea)}
+  .cita dt{color:var(--suave);font-size:.92rem}
+  .cita dd{margin:2px 0 0;font-weight:700}
+  .cita .llegada{color:var(--diario)}
   summary,.ruta,.crear,button{padding:12px 0;font-weight:700;color:var(--acento);cursor:pointer}
   .ruta,.crear,button,.opcion{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
   .ruta,.crear{text-decoration:none}

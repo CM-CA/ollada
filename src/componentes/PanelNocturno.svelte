@@ -17,7 +17,7 @@
   import DatosPrevision from "./DatosPrevision.svelte";
 
   // Género de «mejor hora de la noche» (luna): fase, salida y puesta, y las horas con la luna alta
-  let { g, item, accionSalida } = $props();
+  let { g, item, accionSalida, planSalida } = $props();
 
   const lunaDia = $derived(lunaActual());
   const fase = $derived(g.fases[lunaDia.faseId]);
@@ -31,8 +31,10 @@
   const dias = $derived(listaActual());
   // La indicación, el mapa y la agenda deben referirse al mismo instante.
   const recomendado = $derived(conHoras && Number.isFinite(r.mejorHora));
-  const momento = $derived(casiNueva ? null : recomendado ?
-    {t:r.mejorHora,...posicionLuna(r.mejorHora,hoy.lat,hoy.lon)} :
+  const horaPlan = $derived(planSalida?.instante ?? (recomendado ? r.mejorHora : null));
+  const personalizada = $derived(planSalida?.horaElegida || (horaPlan!=null && horaPlan!==r.mejorHora));
+  const momento = $derived(casiNueva ? null : horaPlan!=null ?
+    {t:horaPlan,...posicionLuna(horaPlan,hoy.lat,hoy.lon)} :
     momentoDeLaLuna({inicio:item.inicio,fin:item.fin,ahora:hoy.ahora,mejorHora:null,lat:hoy.lat,lon:hoy.lon}));
   const enlace = $derived("#/mapa?fecha="+item.fecha+"&inicio="+dias[0].fecha+"&modo=luna"+(momento?"&hora="+momento.t:""));
 </script>
@@ -44,7 +46,7 @@
   </div>
   {#if momento}
     <div class="hora-foto">
-      {recomendado?txt("Hora recomendada","Recommended time"):txt("Hora de referencia","Reference time")}
+      {personalizada ? txt("Hora elegida","Selected time") : recomendado?txt("Hora recomendada","Recommended time"):txt("Hora de referencia","Reference time")}
       <strong>{horaNoche(momento.t)}</strong>
     </div>
   {/if}
@@ -70,7 +72,7 @@
 <div class="informe-luna">
   <Veredicto nivel={r.nivel} titulo={r.titulo} texto={r.resumen} />
   <Avisos lista={r.avisos} />
-  {#if conHoras}<Condiciones {r} fecha={item.fecha} hora={r.mejorHora} />{/if}
+  {#if horaPlan!=null}<Condiciones hora={horaPlan} />{/if}
   {#if leccionSinLuna}
     <a class="aprende-por-que" id="sinLuna" href="#/aprender/{leccionSinLuna.id}">
       <span><span class="apq-t">{g.casiNueva.enlace}</span><span class="apq-s">{leccionSinLuna.titulo} · {etiquetaMinutos(config, leccionSinLuna.minutos)}</span></span>
