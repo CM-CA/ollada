@@ -60,7 +60,7 @@
 
 <style>
   /* Diario es un destino. El lila sólido se reserva para la acción principal. */
-  main .marca {flex-wrap:wrap;row-gap:5px}
+  main .marca {flex-wrap:wrap;row-gap:5px;container-type:inline-size}
   .marca .logo {min-width:0;overflow-wrap:anywhere}
   .marca a.diario {
     background:var(--diario);color:#08252a;border:2px solid transparent;
@@ -71,6 +71,10 @@
   .marca a.diario[aria-current] {color:var(--diario);border-color:currentColor;background:#103139}
   .marca a.diario:focus-visible {outline-color:var(--diario)}
   .marca a.diario svg {flex:none}
+  @container(max-width:13rem) {
+    .marca .logo {flex-basis:100%;justify-content:flex-start}
+    .marca a.diario {flex:1}
+  }
   @media(max-width:360px) {
     .marca a.diario {gap:5px;padding-inline:9px}
   }

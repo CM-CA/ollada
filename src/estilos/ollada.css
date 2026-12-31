@@ -94,8 +94,8 @@ main h2,main h3,.nueva h2,.panel .veredicto .titulo{font-weight:750}
 #tabs button[aria-selected=true],.nueva .accion,.primaria{background:var(--acento);color:#110f21;font-weight:750}
 #tabs button:before{content:none}
 @media(max-width:355px){#tabs button svg{display:none}}
-body .nav-inferior{background:#0b111efa;display:grid;grid-template-columns:1.14fr .8fr .9fr 1.62fr 1.14fr;gap:0;border-top:1px solid #495265}
-body .nav-inferior a,body .nav-inferior a[aria-current=page]{padding:6px 0;min-width:0;font:550 clamp(.75rem,3.3vw,.93rem) var(--cuerpo);box-shadow:none;background:none}
+body .nav-inferior{background:#0b111e;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,3.2rem),1fr));gap:2px;border-top:1px solid #495265;container-type:inline-size;max-height:42svh;overflow-y:auto}
+body .nav-inferior a,body .nav-inferior a[aria-current=page]{padding:6px 2px;min-width:0;font:550 .85rem/1.2 var(--cuerpo);box-shadow:none;background:none}
 .nav-inferior svg{stroke-width:1.65}
 .primaria{display:block;width:100%;padding:12px 5px;text-align:center;border-radius:10px;text-decoration:none}
 html{--alto-nav:calc(74px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--alto-nav) + 18px)}
@@ -113,12 +113,11 @@ body .nav-inferior a[aria-current=page]{color:var(--acento);background:var(--lil
 @media(max-width:390px){#tabs button{flex-direction:column;gap:2px;min-height:48px}}
 @media(min-width:740px){
   main:has(.espacio-mapa){max-width:1120px}
-  body .nav-inferior{grid-template-columns:repeat(5,minmax(0,1fr))}
   body .nav-inferior a{flex-direction:row;gap:7px;min-height:54px}
   .panorama{max-height:300px;width:100%}
 }
 @media(max-height:480px) and (orientation:landscape){
-  body .nav-inferior a{flex-direction:row;min-height:44px;gap:5px;font-size:.8rem}
+  body .nav-inferior a{flex-direction:row;min-height:44px;gap:5px;font-size:.85rem}
   .nav-inferior svg{width:20px;height:20px}
   .panorama{max-height:145px;width:100%}
 }
@@ -130,3 +129,22 @@ main button:focus-visible,main a:focus-visible,main summary:focus-visible,.nav-i
 .marca .acceso-instalar{min-height:44px;padding:8px 14px;border:1px solid var(--borde);border-radius:11px;color:var(--acento);background:var(--tarjeta);font-weight:650;font-size:.9rem}
 .instalar{scroll-margin-top:12px}
 .instalar .instalar-estado{font-weight:650;border-top:1px solid var(--borde);padding-top:12px}
+
+/* Los nombres completos siguen en el DOM. Las dos etiquetas largas se abrevian
+   cuando la barra dispone de poco ancho relativo al tamaño de letra. */
+@container(max-width:29rem){
+  .nav-inferior .etiqueta-nav[data-breve]{font-size:0}
+  .nav-inferior .etiqueta-nav[data-breve]::after{content:attr(data-breve);font-size:.85rem}
+}
+.nav-inferior .etiqueta-nav{overflow-wrap:normal;hyphens:auto}
+.nav-inferior a[aria-current=page]{border:1px solid var(--acento)}
+
+/* Al ampliar texto, los destinos y las escenas ocupan más de una fila.
+   Los dos nombres largos disponen de una columna adicional cuando falta espacio. */
+@container(max-width:19rem){
+  .nav-inferior a:last-child{grid-column:span 2}
+}
+#tabs{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.5rem),1fr));grid-auto-flow:row;container-type:inline-size}
+@container(max-width:13.5rem){
+  #tabs button:last-child{grid-column:1/-1}
+}

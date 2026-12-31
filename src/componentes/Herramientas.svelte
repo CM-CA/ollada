@@ -165,8 +165,8 @@
   .calculo .optica .medida input[type=number]{padding-right:2.8em;appearance:textfield}
   .medida input::-webkit-inner-spin-button{appearance:none}
   .abierta{border-color:var(--acento)}
-  button.abrir{background:none;display:grid;grid-template-columns:38px minmax(0,1fr) 18px;gap:12px;width:100%;border:0;text-align:left;align-items:center;font-size:.95rem;font-weight:450;padding:16px}
-  .abrir b{display:block;font-size:1.26rem;margin-bottom:4px}
+  button.abrir{background:none;display:grid;grid-template-columns:32px minmax(0,1fr) 18px;gap:9px;width:100%;border:0;text-align:left;align-items:center;font-size:.95rem;font-weight:450;padding:16px}
+  .abrir b{display:block;font-size:1.26rem;margin-bottom:4px;overflow-wrap:anywhere}
   .calculo{padding:10px 16px 16px;border-top:1px solid var(--borde)}
   .nota{margin:10px 0;color:var(--suave);line-height:1.45}
   .nota b{color:var(--texto)}
@@ -181,7 +181,7 @@
   .focales>span{display:block;color:var(--suave);margin-bottom:8px;font-size:.95rem}
   .choices{display:flex;flex-wrap:wrap;gap:8px}
   .choices button,.restaurar{min-height:44px;padding:8px 12px;font-size:.9rem}
-  .choices button[aria-pressed=true]{border-color:var(--acento);color:var(--acento)}
+  .choices button[aria-pressed=true]{border-color:var(--acento);color:var(--texto);background:var(--lila);box-shadow:inset 0 0 0 1px var(--acento);font-weight:750}
   .restaurar{display:block;margin:8px 0}
   fieldset{margin:0;padding:0;border:none;min-width:0}
 </style>

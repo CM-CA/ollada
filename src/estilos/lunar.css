@@ -1,12 +1,4 @@
-/* La ficha y el mapa comparten la tipografía, barra e identidad de la vista nocturna. */
-body:has(.plan-lunar,.mapa-lunar) {
-  color-scheme:dark;--verde:#78d9a3;--verde-fondo:#173a2b;--ambar:#f5c867;--ambar-fondo:#3a2f17;
-  --rojo:#f7a199;--rojo-fondo:#40201f;--gris:#a8afcb;--gris-fondo:#232c47;--lila:#362857;
-  --fondo:#080f1d;--tarjeta:#101929;--borde:#62738e;--texto:#fcfbff;--suave:#c5cddd;--acento:#caaafc;
-  --linea:#43506a;--display:"Young Serif",Georgia,serif;
-}
-main:has(.plan-lunar,.mapa-lunar) .marca .abrir{color:var(--texto)}
-body:has(.plan-lunar,.mapa-lunar) .nav-inferior{background:#090f1b;gap:1px;padding-block:5px calc(5px + env(safe-area-inset-bottom))}
+/* La escena lunar conserva sus gráficos y composición; comparte el tema general de Ollada. */
 main:has(.plan-lunar) .cabecera{padding-inline:10px}
 main:has(.plan-lunar) .panorama{min-height:clamp(132px,min(53vw,23svh),275px);border:1px solid var(--linea);border-radius:16px}
 main:has(.plan-lunar) .cielo{object-position:center 73%}
@@ -16,15 +8,7 @@ main:has(.plan-lunar) .luna-cielo{display:block;position:static;width:100%;heigh
 .astro.llena:after{content:"";position:absolute;inset:10.5%;border-radius:50%;background:url('../portadas/luna.webp') 45% 0 / 170% auto;filter:grayscale(1) contrast(.75) brightness(1.35);mix-blend-mode:multiply}
 .cabecera[data-cielo="noche-cubierta"] .astro:after{opacity:.4}
 main:has(.plan-lunar) .cabecera .fila{padding:10px 16px 3px}
-main:has(.plan-lunar) .cabecera h1{font:400 clamp(2rem,8.7vw,2.7rem)/1.08 var(--display)}
-main:has(.plan-lunar) .lugar{font-size:1.04rem;font-weight:550;min-height:40px}
-main:has(.plan-lunar) .flecha{display:none}
 main:has(.plan-lunar) .cuerpo{padding-inline:12px}
-main:has(.plan-lunar) #tabs{border-color:var(--borde);background:var(--fondo);margin:12px 0 2px;padding:2px;grid-template-columns:1fr 1fr 1fr}
-main:has(.plan-lunar) #tabs button{font:500 clamp(.87rem,3.98vw,1.08rem) var(--cuerpo);min-height:44px}
-main:has(.plan-lunar) #tabs [aria-selected=true]{font-weight:750}
-main:has(.plan-lunar) #tabs button:not([data-tab=luna]) svg{display:none}
-main:has(.plan-lunar) #tabs [data-tab=luna] svg{fill:none;stroke:currentColor}
 .panel.plan-lunar{border:0;padding:0;background:none;margin:0;overflow-wrap:anywhere}
 .dia-lunar{display:flex;align-items:center;justify-content:space-between;text-align:center;min-height:clamp(46px,6svh,64px);padding-inline:5px;font-size:1.04rem}
 .dia-lunar strong:first-letter,.ficha-luna dd:first-letter,.ficha-luna h2:first-letter{text-transform:uppercase}
@@ -33,7 +17,7 @@ main:has(.plan-lunar) #tabs [data-tab=luna] svg{fill:none;stroke:currentColor}
 .ficha-luna,.informe-luna{background:linear-gradient(115deg,#121c2d,#0c1424);border:1px solid var(--borde);border-radius:15px;padding:0 15px}
 .ficha-luna .luna-cab{margin:0;gap:14px;padding-block:clamp(5px,.82svh,10px)}
 .ficha-luna .luna-cab img{display:block;height:clamp(58px,9svh,86px);width:auto}
-.ficha-luna h2.luna-nombre{font:400 clamp(1.38rem,5.25vw,1.7rem)/1.16 var(--display);margin:0}
+.ficha-luna h2.luna-nombre{font:400 clamp(1.38rem,5.25vw,1.7rem)/1.16 "Young Serif", Georgia, serif;margin:0}
 .ficha-luna .luna-detalle{font-size:1.02rem}
 .hora-foto,.ficha-luna dl.sale{border-top:1px solid var(--linea);padding-block:clamp(8px,1.3svh,15px);margin:0}
 .hora-foto,.ficha-luna dl.sale dt{font:650 .99rem/1.2 var(--cuerpo);color:var(--suave)}
@@ -50,22 +34,18 @@ main:has(.plan-lunar) #tabs [data-tab=luna] svg{fill:none;stroke:currentColor}
 @media(max-width:360px) {
  .ficha-luna{padding-inline:11px}
 }
-main:has(.plan-lunar) #tabs button{flex-direction:row;gap:6px}
-main:has(.plan-lunar) #tabs button:first-child{border-right:1px solid var(--borde);border-radius:12px 0 0 12px}
 main:has(.plan-lunar) .panorama:after{background:linear-gradient(65deg,#070c18cc,transparent 58%)}
 main:has(.plan-lunar) .cielo{object-position:center 95%;filter:brightness(1.14)}
 main:has(.mapa-lunar) .pagina.nueva{position:relative;padding:10px 9px 24px}
-main:has(.mapa-lunar) .pagina.nueva>h1{font:400 2.08rem/1.16 var(--display);margin:0 7.5rem 0 6px}
 
+main:has(.mapa-lunar) .pagina.nueva>h1{margin:0 7.5rem 0 6px}
 .pagina.nueva:has(.mapa-lunar){container-type:inline-size}
 @container(max-width:16rem){
   main:has(.mapa-lunar) .pagina.nueva>h1{margin-inline-end:0}
 }
+
 @media(max-height:750px){
   main:has(.plan-lunar) .panorama{min-height:clamp(115px,18svh,135px)}
   .ficha-luna .luna-cab img{height:56px}
   .ficha-luna .hora-foto,.ficha-luna dl.sale{padding-block:7px}
-}
-@media(max-width:22rem){
-  main:has(.plan-lunar) .cabecera h1{font-size:min(2rem,10vw)}
 }
