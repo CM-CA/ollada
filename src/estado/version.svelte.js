@@ -21,6 +21,7 @@ const HUELLA_PROPIA = typeof __OLLADA_APP__ === "undefined" ? null : __OLLADA_AP
 let esperando = null;      // el service worker nuevo, a la espera de que se pulse «Actualizar»
 let consultado = null;     // el service worker en espera al que ya se le ha preguntado (para no preguntar dos veces por el mismo)
 let recargando = false;
+let recargaDisponible = false; // otra pestaña ya activó la nueva versión
 
 export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
   if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
@@ -32,6 +33,7 @@ export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
     if (navigator.serviceWorker.controller?.scriptURL === urlPropia) version.sinConexion = "lista";
   };
   comprobarControl();
+  let controlador = navigator.serviceWorker.controller;
 
   const avisarSiHayNuevo = (reg) => {
     // Solo es una actualización si la página la controla el service worker ACTIVO de este mismo registro y hay otro esperando.
@@ -50,10 +52,18 @@ export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
 
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     comprobarControl();
-    // También salta en la primera instalación (el service worker toma el control): solo se recarga si se pidió actualizar
-    if (!version.actualizando || recargando) return;
-    recargando = true;
-    location.reload();
+    const anterior = controlador;
+    controlador = navigator.serviceWorker.controller;
+    if (recargando) return;
+    if (version.actualizando) {
+      recargando = true;
+      location.reload();
+    } else if (anterior?.scriptURL === urlPropia && controlador?.scriptURL === urlPropia && anterior !== controlador) {
+      // Otra pestaña actualizó. No recargar esta: puede estar editando una salida.
+      esperando = null;
+      recargaDisponible = true;
+      version.nueva = true;
+    }
   });
 
   return navigator.serviceWorker.register(base + "sw.js", { scope: base }).then((reg) => {
@@ -83,6 +93,12 @@ export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
 }
 
 export function actualizar() {
+  if (recargaDisponible) {
+    version.actualizando = true;
+    recargando = true;
+    location.reload();
+    return;
+  }
   if (!esperando) return;
   version.actualizando = true;
   esperando.postMessage({ tipo: "saltar-espera" });
