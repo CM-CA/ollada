@@ -18,6 +18,7 @@
   const firma=$derived(({nikon:'NIKKOR',canon:'Canon',sony:'Sony'})[p.marca]||'');
 </script>
 <div class="gear">
+  <button class="editar" onclick={()=>abrirAsistente(false)}>{configurado?t("equipo.editar"):txt("Configurar paso a paso","Set up step by step")}</button>
   {#if !configurado}
     <p>{txt("Elige tu cámara o móvil para adaptar los ajustes y las calculadoras a tu equipo.","Choose your camera or phone to personalise settings and calculators.")}</p>
   {:else if p.equipo==='camara'}
@@ -59,7 +60,7 @@
         {/if}
         <span>{o.id==='kit'?txt('Objetivo de kit','Kit lens'):o.id==='tele'?txt('Teleobjetivo','Telephoto'):o.texto}
         {#if d[o.id]}<br/><span class="mm">{d[o.id]} mm</span>{/if}
-        {#if imagen}<small class="firma">{firma}</small>{/if}</span>
+        {#if imagen}<small class="firma">{firma}</small>{:else}<small class="firma">{txt("Ilustración","Illustration")}</small>{/if}</span>
       </div>
     {/each}
   {:else}
@@ -75,7 +76,6 @@
     </dl>
   {/if}
   {#if hoy.equipoAviso}<p role="status">{hoy.equipoAviso}</p>{/if}
-  <button class="editar" onclick={()=>abrirAsistente(false)}>{configurado?t("equipo.editar"):txt("Configurar paso a paso","Set up step by step")}</button>
 </div>
 <style>
 .gear p{color:var(--suave);line-height:1.35}
@@ -87,7 +87,7 @@
 .gear .objetivo{display:grid;grid-template-columns:clamp(64px,18vw,86px) minmax(0,1fr);align-items:center;text-align:left;width:100%;gap:16px;background:none;border:0;border-top:1px solid var(--linea);border-radius:0;padding:12px 0;font-size:1.05rem}
 .lente,.sin-foto{display:grid;place-items:center;justify-self:center;width:100%;max-width:118px;aspect-ratio:1;object-fit:contain;border-radius:12px;background:#0c1320}
 .gear .sin-foto svg{height:auto;max-width:82%;background:none;color:var(--suave)}
-.gear .editar{margin:12px 0;width:100%;background:var(--acento);color:var(--fondo);border-color:var(--acento)}
+.gear .editar{margin:0 0 14px;min-height:48px;width:100%;background:var(--acento);color:var(--fondo);border-color:var(--acento)}
 .gear .camara{display:grid;grid-template-columns:43% minmax(0,1fr);align-items:center;padding:12px;gap:14px;border:1px solid var(--linea);border-radius:16px;background:linear-gradient(120deg,#1d273b,#141e2d)}
 .gear .camara svg{max-height:130px}
 .gear .camara h2{margin:0;font:750 clamp(1.13rem,5vw,1.65rem)/1.16 var(--cuerpo)}

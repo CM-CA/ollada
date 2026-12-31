@@ -52,7 +52,6 @@ details.informacion .pie{margin:0}
   .luz-de-hoy .horas b{font-size:1.35rem}
 }
 @media(max-width:360px){
-  body .nav-inferior a,body .nav-inferior a[aria-current=page]{font-size:.69rem}
   .panel{padding:12px}
   main>.marca,.pagina,.cuerpo,.cabecera{padding-inline:12px}
   .cabecera .fila{padding-inline:12px}
@@ -78,7 +77,6 @@ main select:not([multiple]){appearance:none;padding-right:2.45rem!important;back
 .selector:not([hidden]){margin-bottom:15px}
 .panel .veredicto p,.panel .brujula,.panel .consejo{font-size:1rem}
 .luz-de-hoy .horas,.panel .condiciones dt{font-size:.875rem}
-@media(min-width:380px){body .nav-inferior a,body .nav-inferior a[aria-current=page]{font-size:clamp(.83rem,3.55vw,.93rem)}}
 
 /* Acceso al diario, botones de apoyo y selección actual. */
 :root{--diario:#75e1d3;--accion-fondo:#192844;--accion-borde:#637fa8;--accion-texto:#d5e6ff}

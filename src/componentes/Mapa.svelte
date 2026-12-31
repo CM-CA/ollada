@@ -18,8 +18,7 @@
   const l=$derived(hoy.lugar);
   import Brujula from './Brujula.svelte';
   import {orientacion} from '../estado/orientacion.svelte.js';
-  import {indiceFaseLuna} from '../nucleo/cielo.js';
-  import {LUNAS} from '../imagenes/cielos.js';
+  import {discoLunar} from '../nucleo/cielo.js';
   import {getMoonIllumination} from 'suncalc';
   import {destinoMapa} from '../nucleo/planMapa.js';
   import {trayectoria} from '../nucleo/trayectoria.js';
@@ -118,6 +117,7 @@
     return Math.max(0,puntos.findIndex(p=>+p.hora===instante));
   });
   const actual=$derived(puntos[paso]);
+  const fase=$derived(actual ? discoLunar(getMoonIllumination(actual.hora)) : null);
   // Explorar la órbita o volver con Atrás no cambia la hora de la salida.
   // Una lectura desde el GPS no corresponde necesariamente al punto de la foto.
   const usarHora=$derived(enLuna && !vistaActual?.gps && prevision?.zona && actual &&
@@ -273,8 +273,10 @@
             <circle cx={punto.x} cy={punto.y} r="2.2" fill="#ffcd75"/>
           {/each}
           <g transform={'translate('+actual.x+' '+actual.y+')'} style="filter:drop-shadow(0 0 5px #ffbd52)">
-            <circle r="8" fill="#142137"/>
-            <image x="-11" y="-11" width="22" height="22" href={LUNAS[indiceFaseLuna(getMoonIllumination(actual.hora).phase)]}/>
+            <circle class="disco-lunar" r="10" fill="#142137" stroke="#ffe8aa" stroke-width="1"/>
+            {#if fase?.trazado}
+              <path d={fase.trazado} transform={fase.reflejar?"scale(-1 1)":undefined} fill="#fff1c8"/>
+            {/if}
           </g>
         </svg>
       {/if}
@@ -319,7 +321,6 @@
   <section class="ficha">
     {#if !enLuna || desdeGps}
       <div class="nombre">
-        {#if Math.abs(l.lat-42.23094)<.0025 && Math.abs(l.lon+8.72546)<.003}<div class="castro" aria-hidden="true"></div>{/if}
         <h2 aria-live="polite">{lugar}</h2>
         {@render guardarLugar()}
       </div>
@@ -472,13 +473,11 @@
   .punto-azul{filter:drop-shadow(0 1px 2px #001c5666)}
   .nombre button{color:var(--acento);border:0}
   .nombre button[aria-pressed=true]{background:var(--lila);color:var(--acento)}
-  .castro{flex:none;width:24%;aspect-ratio:1.23;background:url('../portadas/plan.webp') 38.3% 84.9% / 897% auto;border-radius:8px}
   .ficha small{display:block;color:var(--suave);margin-bottom:6px}
   .nombre h2{overflow-wrap:anywhere;flex:1;margin:0;min-width:0}
   .ficha{position:relative;background:var(--tarjeta);border-radius:20px 20px 0 0;border-top:1px solid var(--borde);padding:10px 16px 18px;margin:-20px -16px 0}
   .nombre{margin-bottom:6px}
   .nombre h2{font-size:1.21rem}
-  .nombre .castro{width:55px}
   .mareas-plegadas{margin-top:10px;border-top:1px solid var(--linea)}
   .ficha details summary{padding:9px 0}
   .mapa{container-type:size;position:relative;overflow:hidden;background:var(--gris-fondo)}
