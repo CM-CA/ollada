@@ -52,18 +52,18 @@
     <Pestanas />
     <AvisoSinConexion />
     {#if aviso===hoy.pintado}
-      <p role="status">{txt("No hay previsión para la fecha del mapa. Se muestra la primera fecha disponible.","No forecast for the map date. Showing the first available date.")}</p>
+      <p role="status">{txt("No hay previsión para la fecha elegida. Se muestra la primera fecha disponible.","No forecast for the selected date. Showing the first available date.")}</p>
     {/if}
     {#if hoy.pestana!=="luna"}<Dias />{/if}
-    <SinPrevision />
     <SalidaPlan>
       {#snippet children(accionSalida,planSalida)}
         <Panel {accionSalida} {planSalida} />
       {/snippet}
     </SalidaPlan>
+    <SinPrevision />
     {#if hoy.pestana==="luna"}<Dias />{/if}
 
-    {#if hoy.lugar && !planDisponible()}
+    {#if hoy.lugar && !hoy.sinPrevision && !planDisponible()}
       <p role="status">{txt("Selecciona un lugar, una fecha y una escena con previsión.","Select a place, date and scene with a forecast.")}</p>
     {/if}
     {#if hoy.prev}

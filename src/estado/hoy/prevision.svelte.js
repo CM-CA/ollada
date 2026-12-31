@@ -102,7 +102,7 @@ function sinPrevisionNueva(lat, lon, fallo) {
     hoy.vistaLista = false;
     hoy.listas = null;
     hoy.prev = null;
-    hoy.sinPrevision = fallo;
+    hoy.sinPrevision = {...fallo, fecha:fechaElegida};
     hoy.estado = t(CLAVES_FALLO[fallo.motivo] || CLAVES_FALLO.sinRed, { codigo: fallo.codigo });
   }
 }

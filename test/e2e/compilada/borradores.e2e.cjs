@@ -30,6 +30,9 @@ ejecutar("borradores",async({b,base})=>{
   ok(await p.innerText(".guardar-plan .notas")==="Original","Volver no modifica la salida guardada");
   await p.waitForSelector(".continuar-borrador");
   ok(await p.isVisible(".continuar-borrador"),"La flecha permite retomar la edición");
+  await p.click(".guardar-plan .marcar");
+  await p.waitForSelector(".guardar-plan [role=alert]");
+  ok((await p.innerText(".guardar-plan")).includes("Planificada"),"Completar no invalida el borrador pendiente");
   await p.reload();
   await p.waitForSelector(".completar");
   await p.waitForSelector(".continuar-borrador");
@@ -56,7 +59,8 @@ ejecutar("borradores",async({b,base})=>{
   await cerrar();
   await p.click(".descartar-borrador");
   await p.click(".confirmar-descarte");
-  await p.waitForSelector(".continuar-borrador",{state:"detached"});
+  // Continuar desaparece al pedir confirmación, antes de que termine el borrado.
+  await p.waitForSelector(".borradores",{state:"detached"});
   await p.reload();
   await p.click(".fila");
   ok(await p.innerText(".notas")==="A medio escribir" && !await p.isVisible(".continuar-borrador"),"Descartar deja intacta la última versión confirmada");

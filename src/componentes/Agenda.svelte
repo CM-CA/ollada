@@ -105,48 +105,50 @@
       {#if lugarManual}<a class="ruta" href={comoLlegar(lugarManual)} target="_blank" rel="noopener noreferrer">{txt("Abrir Google Maps","Open Google Maps")}</a>{/if}
     </details>
   {/if}
-  <details class="calendar">
-    <summary>{txt("Añadir a Google Calendar","Add to Google Calendar")}</summary>
-    {#if !conocido}
-      <p>{txt("Falta la hora exacta del plan. Indica el día y la hora de la foto en la zona del dispositivo.","No saved event time. Enter the photo date and time in your device’s time zone.")} ({zona})</p>
-      <label>{txt("Fecha de la foto","Photo date")}<input type="date" min="0001-01-01" max="9999-12-31" value={fechaPropuesta} oninput={e=>manual.fecha=e.currentTarget.value}/></label>
-      <label>{txt("Hora de la foto","Photo time")}<input type="time" bind:value={manual.hora}/></label>
-    {/if}
-    <label>{txt("Llegar antes de la foto (min)","Arrive before the photo (min)")}
-      <input type="number" min="0" max="1440" step="1" value={margen} oninput={cambiarMargen}/>
-    </label>
-    {#each etiquetas as etiqueta,i}
-      <label>{etiqueta} · {txt("antes de llegar","before arrival")}
-        <select bind:value={opciones[i]}>
-          <option value={0}>{txt("Sin aviso","No reminder")}</option>
-          {#each [15,30,60,120] as m}<option value={m}>{m} min</option>{/each}
-          <option value={-1}>{txt("Personalizado","Custom")}</option>
-        </select>
+  {#if salida.estado!=="realizada"}
+    <details class="calendar">
+      <summary>{txt("Añadir a Google Calendar","Add to Google Calendar")}</summary>
+      {#if !conocido}
+        <p>{txt("Falta la hora exacta del plan. Indica el día y la hora de la foto en la zona del dispositivo.","No saved event time. Enter the photo date and time in your device’s time zone.")} ({zona})</p>
+        <label>{txt("Fecha de la foto","Photo date")}<input type="date" min="0001-01-01" max="9999-12-31" value={fechaPropuesta} oninput={e=>manual.fecha=e.currentTarget.value}/></label>
+        <label>{txt("Hora de la foto","Photo time")}<input type="time" bind:value={manual.hora}/></label>
+      {/if}
+      <label>{txt("Llegar antes de la foto (min)","Arrive before the photo (min)")}
+        <input type="number" min="0" max="1440" step="1" value={margen} oninput={cambiarMargen}/>
       </label>
-      {#if opciones[i]===-1}
-        <label>{etiqueta} (min)<input type="number" min="1" max="1440" bind:value={minutos[i]}/></label>
+      {#each etiquetas as etiqueta,i}
+        <label>{etiqueta} · {txt("antes de llegar","before arrival")}
+          <select bind:value={opciones[i]}>
+            <option value={0}>{txt("Sin aviso","No reminder")}</option>
+            {#each [15,30,60,120] as m}<option value={m}>{m} min</option>{/each}
+            <option value={-1}>{txt("Personalizado","Custom")}</option>
+          </select>
+        </label>
+        {#if opciones[i]===-1}
+          <label>{etiqueta} (min)<input type="number" min="1" max="1440" bind:value={minutos[i]}/></label>
+        {/if}
+      {/each}
+      {#if punto}<label class="opcion"><input type="checkbox" bind:checked={incluirPunto}/>{txt("Incluir coordenadas","Include coordinates")}</label>{/if}
+      {#if salida.plan?.sugerencia}<label class="opcion"><input type="checkbox" bind:checked={incluirToma}/>{txt("Incluir ajustes sugeridos","Include suggested settings")}</label>{/if}
+      {#if evento && h}
+        <div class="resumen-agenda" aria-live="polite">
+          <strong>{evento.titulo}</strong>
+          {#if incluirPunto}<div>{evento.lugar}</div>{/if}
+          <div>{txt("Llegada","Arrival")} · {cuando(h.inicio)}</div>
+          <div>{evento.detalle}</div>
+        </div>
+        {#if h.inicio < Date.now() || h.avisos.some(t=>t!==null && t<Date.now())}
+          <p role="status">{txt("Hay horas que ya han pasado. Revísalas antes de guardar.","Some times have passed. Check before saving.")}</p>
+        {/if}
+        <p>{txt("Google Calendar abre un borrador. Añade allí las notificaciones indicadas antes de guardar. El sonido depende del móvil.","Google Calendar opens a draft. Add the listed notifications there before saving. Sound depends on your phone.")}</p>
+        <a class="crear" href={enlaceCalendar(evento)} onclick={confirmar} target="_blank" rel="noopener noreferrer">{txt("Abrir Google Calendar","Open Google Calendar")}</a>
+        <p>{txt("O descarga el evento con sus avisos. Comprueba que tu calendario los importe. Los cambios en Ollada no se sincronizan.","Or download the event with reminders. Check that your calendar imports them. Changes in Ollada do not sync.")}</p>
+        <button onclick={descargar}>{txt("Descargar evento (.ics)","Download event (.ics)")}</button>
+      {:else}
+        <p role="status">{txt("Revisa la fecha y los minutos. El aviso para prepararse debe ser anterior al de salida.","Check the date and minutes. The preparation reminder must come before departure.")}</p>
       {/if}
-    {/each}
-    {#if punto}<label class="opcion"><input type="checkbox" bind:checked={incluirPunto}/>{txt("Incluir coordenadas","Include coordinates")}</label>{/if}
-    {#if salida.plan?.sugerencia}<label class="opcion"><input type="checkbox" bind:checked={incluirToma}/>{txt("Incluir ajustes sugeridos","Include suggested settings")}</label>{/if}
-    {#if evento && h}
-      <div class="resumen-agenda" aria-live="polite">
-        <strong>{evento.titulo}</strong>
-        {#if incluirPunto}<div>{evento.lugar}</div>{/if}
-        <div>{txt("Llegada","Arrival")} · {cuando(h.inicio)}</div>
-        <div>{evento.detalle}</div>
-      </div>
-      {#if h.inicio < Date.now() || h.avisos.some(t=>t!==null && t<Date.now())}
-        <p role="status">{txt("Hay horas que ya han pasado. Revísalas antes de guardar.","Some times have passed. Check before saving.")}</p>
-      {/if}
-      <p>{txt("Google Calendar abre un borrador. Añade allí las notificaciones indicadas antes de guardar. El sonido depende del móvil.","Google Calendar opens a draft. Add the listed notifications there before saving. Sound depends on your phone.")}</p>
-      <a class="crear" href={enlaceCalendar(evento)} onclick={confirmar} target="_blank" rel="noopener noreferrer">{txt("Abrir Google Calendar","Open Google Calendar")}</a>
-      <p>{txt("O descarga el evento con sus avisos. Comprueba que tu calendario los importe. Los cambios en Ollada no se sincronizan.","Or download the event with reminders. Check that your calendar imports them. Changes in Ollada do not sync.")}</p>
-      <button onclick={descargar}>{txt("Descargar evento (.ics)","Download event (.ics)")}</button>
-    {:else}
-      <p role="status">{txt("Revisa la fecha y los minutos. El aviso para prepararse debe ser anterior al de salida.","Check the date and minutes. The preparation reminder must come before departure.")}</p>
-    {/if}
-  </details>
+    </details>
+  {/if}
 </section>
 <style>
   .agenda{margin-block:18px;border-block:1px solid var(--linea);font-size:1rem}

@@ -12,8 +12,8 @@
   import { locale } from "../idioma/index.js";
   import { listar, leerFoto, guardar, borrar, pintar, pintarMiniatura, ConflictoSalida } from "../proveedores/diario.js";
 
+  import EstadoSalida from "../componentes/EstadoSalida.svelte";
   import Agenda from "../componentes/Agenda.svelte";
-  import { descargarCopia, revisarCopia } from "../proveedores/copiaDiario.js";
 
   import { incorporar } from "../proveedores/diario.js";
   import { extrasCopia, pendientes, guardarExtras } from "../proveedores/copiaAjustes.js";
@@ -39,11 +39,6 @@
   let errorCarga = $state(false);
   let errorBorrado = $state("");
   const guardada = txt("Salida guardada en este dispositivo.","Outing saved on this device.");
-  function estadoSalida(salida) {
-    if (salida.estado === "planificada") return " · " + txt("Planificada","Planned");
-    if (salida.estado === "realizada") return " · " + txt("Realizada","Completed");
-    return "";
-  }
   let ocupado = $state(true);
   let aviso = $state("");
   let soloFavoritas = $state(false);
@@ -132,6 +127,7 @@
     estadoCopia = "";
     try {
       revision=null;
+      const { descargarCopia, revisarCopia } = await import("../proveedores/copiaDiario.js");
       if (!archivoCopia) {
         await descargarCopia(extras);
         estadoCopia = txt("Copia preparada. Comprueba tus descargas.","Backup prepared. Check your downloads.");
@@ -243,7 +239,7 @@
   {#if aviso}<small role="status">{aviso}</small>{/if}
   {#if actual}
     {#if actual.foto && foto}{#key foto}<canvas class="grande" use:pintar={foto} aria-label={actual.lugar}></canvas>{/key}{/if}
-    <p class="meta">{fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"})} · {escenas[actual.escena]}{estadoSalida(actual)}</p>
+    <p class="meta">{fecha(actual).toLocaleDateString(locale,{dateStyle:"medium"})} · {escenas[actual.escena]} <EstadoSalida estado={actual.estado}/></p>
     <ResumenToma salida={actual}/>
     {#if actual.notas}<p class="notas">{actual.notas}</p>{/if}
     {#if !actual.foto}
@@ -324,7 +320,8 @@
           {/if}
           <span class="datos">
             <strong>{salida.lugar}</strong>
-            <small>{dia.format(fecha(salida))} · {escenas[salida.escena]}{estadoSalida(salida)}</small>
+            <small>{dia.format(fecha(salida))} · {escenas[salida.escena]}</small>
+            <EstadoSalida estado={salida.estado}/>
           </span>
           {#if salida.favorita}<span class="marcada" role="img" aria-label={favorita}>★</span>{:else}<span aria-hidden="true">›</span>{/if}
         </button>

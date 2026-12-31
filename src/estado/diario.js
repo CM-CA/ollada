@@ -74,6 +74,44 @@ export function nuevaSalida() {
   return salida;
 }
 
+// Sin servicio, el mapa sigue teniendo prioridad sobre la última elección de esta pestaña.
+export function diaDeCampo() {
+  const dia = hoy.planMapa?.dia ?? hoy.sinPrevision?.fecha ?? fechaLocal();
+  return /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia >= "1900-01-01" &&
+    Number.isFinite(Date.parse(dia)) && new Date(dia).toISOString().startsWith(dia) ? dia : "";
+}
+export function escenaDeCampo() {
+  const plan = hoy.planMapa;
+  if (plan?.escena) return plan.escena;
+  if (plan?.lunar || (!plan && hoy.pestana==="luna")) return "luna";
+  return hoy.pestana==="amanecer" ? "amanecer" : "atardecer";
+}
+
+const claveCampo = "ollada:sin-prevision";
+export function recordarSeleccion(dia,escena) {
+  try {
+    const {lat,lon} = hoy.lugar;
+    sessionStorage.setItem(claveCampo,JSON.stringify({lat,lon,hoy:fechaLocal(),dia,escena}));
+  } catch { /* La selección sigue en memoria. */ }
+}
+export function recuperarSeleccion() {
+  try {
+    const dato = JSON.parse(sessionStorage.getItem(claveCampo));
+    if (dato?.lat===hoy.lugar.lat && dato.lon===hoy.lugar.lon && dato.hoy===fechaLocal() &&
+        dato.dia && ["luna","amanecer","atardecer"].includes(dato.escena)) {
+      return {dia:dato.dia,escena:dato.escena,lunar:dato.escena==="luna"};
+    }
+  } catch { /* Sesión no disponible. */ }
+  return null;
+}
+
+// El destino existe aunque no se conozcan la zona horaria, la hora ni el tiempo.
+export function salidaSinPrevision(fecha,escena) {
+  if (!hoy.lugar || !fecha) return null;
+  const {punto} = referenciaPlan({punto:hoy.lugar});
+  return {...nuevaSalida(),fecha,escena,punto,plan:null};
+}
+
 export function planDisponible() {
   return !!(hoy.vistaLista && hoy.prev && !hoy.consultando && itemActual() &&
     ["amanecer", "atardecer", "luna"].includes(hoy.pestana) && resultadoActual());
