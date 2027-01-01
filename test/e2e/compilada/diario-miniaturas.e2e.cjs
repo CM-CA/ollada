@@ -31,20 +31,35 @@ ejecutar("diario-miniaturas", async ({ b, base }) => {
     db.close();
   }, cantidad);
   await p.addInitScript(() => {
-    window.lecturas = 0;
+    window.lecturas = 0; window.activas = 0; window.maxActivas = 0;
     const original = window.createImageBitmap;
-    window.createImageBitmap = (...args) => { window.lecturas++; return original(...args); };
+    window.createImageBitmap = async (...args) => {
+      window.lecturas++;
+      window.maxActivas = Math.max(window.maxActivas,++window.activas);
+      try {
+        await new Promise(r=>setTimeout(r,35));
+        return await original(...args);
+      } finally { window.activas--; }
+    };
   });
   await p.reload();
   await p.waitForFunction(() => document.querySelector(".fila canvas")?.width === 360);
   const lecturas = await p.evaluate(() => window.lecturas);
   ok(lecturas > 0 && lecturas < cantidad / 4, "Al abrir solo se decodifican las miniaturas cercanas ("+lecturas+" de "+cantidad+")");
+  ok(await p.evaluate(()=>[...document.querySelectorAll(".fila canvas")].filter(c=>c.width===0&&c.height===0).length>75),
+    "Las miniaturas lejanas no reservan el lienzo inicial");
+  // Saltos rápidos por la lista generan trabajos que dejan de ser visibles antes de terminar.
+  for(const i of [25,75,10,90]) {
+    await p.locator(".fila").nth(i).scrollIntoViewIfNeeded();
+  }
   await p.locator(".fila").last().scrollIntoViewIfNeeded();
   await p.waitForFunction(() => [...document.querySelectorAll(".fila canvas")].at(-1)?.width === 360);
   ok(await p.locator(".fila").count() === cantidad, "La última miniatura se ve al desplazarse");
   await p.waitForFunction(() => document.querySelector(".fila canvas")?.width === 0);
   await p.locator(".fila").first().scrollIntoViewIfNeeded();
   await p.waitForFunction(() => document.querySelector(".fila canvas")?.width === 360);
+  const maxActivas = await p.evaluate(()=>window.maxActivas);
+  ok(maxActivas===2,"Como máximo dos decodificaciones de miniaturas simultáneas ("+maxActivas+")");
   ok(!p.errores.length, "Al volver al principio se recupera la primera miniatura sin errores");
   await p.locator(".fila").first().click();
   await p.click("header .estrella");

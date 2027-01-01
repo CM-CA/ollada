@@ -10,8 +10,9 @@
   import PrevisionSalida from "../componentes/PrevisionSalida.svelte";
   import { txt } from "../nucleo/salida.js";
   import { locale } from "../idioma/index.js";
-  import { listar, leerFoto, guardar, borrar, pintar, pintarMiniatura, ConflictoSalida } from "../proveedores/diario.js";
+  import { consultarDiario, leerPagina, leerFoto, guardar, borrar, pintar, pintarMiniatura, ConflictoSalida } from "../proveedores/diario.js";
 
+  import { resumenSalida, ordenarCatalogo, seleccionarPagina, POR_PAGINA } from "../nucleo/catalogoDiario.js";
   import EstadoSalida from "../componentes/EstadoSalida.svelte";
   import Agenda from "../componentes/Agenda.svelte";
 
@@ -29,7 +30,8 @@
   const dia = new Intl.DateTimeFormat(locale, {day:"numeric",month:"short"});
   const fecha = s => new Date(s.fecha+"T12:00:00");
   const fallo = txt("No se pudo acceder al diario. Revisa el espacio libre y los permisos de almacenamiento.","Cannot access the journal. Check storage permissions and free space.");
-  let entradas = $state.raw([]);
+  let entradas = $state.raw([]); // catálogo ligero, no fichas completas
+  let filasPagina = $state.raw([]);
   let actual = $state.raw(null);
   const punto = $derived(puntoDeSalida(actual));
   let editando = $state(false);
@@ -44,7 +46,7 @@
   let soloFavoritas = $state(false);
   // Conservar el acceso a todas las salidas sin montar miles de tarjetas a la vez.
   // El filtro se aplica antes del corte, y la copia de seguridad no depende de la página.
-  const porPagina = 100;
+  const porPagina = POR_PAGINA;
   let pagina = $state(1);
   let inicioLista;
   const filtradas = $derived(soloFavoritas ? entradas.filter(s=>s.favorita) : entradas);
@@ -81,36 +83,61 @@
   }
   let grupos = $derived.by(() => {
     const lista = [];
-    for (const salida of filtradas.slice(desde, hasta)) {
+    for (const salida of filasPagina) {
       const mesClave = salida.fecha.slice(0,7);
       if (lista.at(-1)?.clave !== mesClave) lista.push({ clave: mesClave, titulo: mes.format(fecha(salida)), items: [] });
       lista.at(-1).items.push(salida);
     }
     return lista;
   });
-  const ordenar = items => items.sort((a,b) => b.fecha.localeCompare(a.fecha) || b.creada-a.creada);
 
   async function enfocar() {
     await tick();
     window.scrollTo(0,0);
     titulo?.focus({preventScroll:true});
   }
+  async function aplicarPagina(numero, favoritas=soloFavoritas, id=null) {
+    ocupado = true;
+    aviso = "";
+    errorCarga = false;
+    filasPagina = [];
+    try {
+      const seleccion = seleccionarPagina(entradas,numero,favoritas,id);
+      try {
+        filasPagina = await leerPagina(seleccion.seleccion);
+        pagina = seleccion.pagina;
+      } catch (causa) {
+        if (!(causa instanceof ConflictoSalida)) throw causa;
+        const datos = await consultarDiario(numero,favoritas,id);
+        entradas = datos.catalogo;
+        filasPagina = datos.filas;
+        pagina = datos.pagina;
+      }
+      soloFavoritas = favoritas;
+    } catch { errorCarga = true; aviso = fallo; }
+    finally { ocupado = false; }
+  }
   async function cambiarPagina(numero) {
     if (ocupado || numero < 1 || numero > totalPaginas || numero === paginaVisible) return;
-    pagina = numero;
+    await aplicarPagina(numero);
     await tick();
     inicioLista?.scrollIntoView({block:"start"});
     inicioLista?.querySelector("select")?.focus({preventScroll:true});
   }
-  function filtrarFavoritas() {
-    soloFavoritas = !soloFavoritas;
-    pagina = 1;
+  async function filtrarFavoritas() {
+    if (!ocupado) await aplicarPagina(1,!soloFavoritas);
   }
   async function cargar() {
     aviso = "";
     ocupado = true;
     errorCarga = false;
-    try { entradas = ordenar(await listar()); }
+    filasPagina = [];
+    try {
+      const datos=await consultarDiario(pagina,soloFavoritas);
+      entradas=datos.catalogo;
+      filasPagina=datos.filas;
+      pagina=datos.pagina;
+    }
     catch { errorCarga = true; aviso = fallo; }
     finally { ocupado = false; }
   }
@@ -127,6 +154,7 @@
     try {
       foto = salida.foto ? await leerFoto(salida) : null;
       actual = salida;
+      filasPagina = [];
       if (salida.foto && !foto) aviso = txt("La foto no está disponible.","Photo unavailable.");
       await enfocar();
     } catch (causa) {
@@ -137,13 +165,11 @@
   }
   async function volver() {
     const id = actual?.id;
-    const indice = filtradas.findIndex(s=>s.id===id);
-    // Una edición puede cambiar la fecha y, por tanto, la página de una ficha.
-    pagina = indice < 0 ? paginaVisible : Math.floor(indice / porPagina) + 1;
+    // La edición puede cambiar la página; nunca conservar las 100 fichas anteriores.
     actual = foto = null;
-    aviso = "";
+    await aplicarPagina(paginaVisible,soloFavoritas,id);
     await tick();
-    const fila = id && [...document.querySelectorAll(".registro button.fila")].find(b=>b.dataset.salida===id);
+    const fila = !errorCarga && id && [...document.querySelectorAll(".registro button.fila")].find(b=>b.dataset.salida===id);
     if (fila && !fila.disabled) {
       fila.scrollIntoView({block:"nearest"});
       fila.focus({preventScroll:true});
@@ -164,7 +190,7 @@
     try {
       const fila = await guardar({ ...actual, favorita:!actual.favorita }, null, actual);
       actual = fila;
-      entradas = entradas.map(s => s.id === fila.id ? fila : s);
+      entradas = entradas.map(s => s.id === fila.id ? resumenSalida(fila) : s);
     } catch (causa) {
       if (causa instanceof ConflictoSalida) await actualizarDiario();
       else aviso = fallo;
@@ -231,8 +257,9 @@
   function editar() { editando = true; }
   function guardadaEnDiario(fila, imagen) {
     editando = false;
-    entradas = ordenar([fila,...entradas.filter(e=>e.id!==fila.id)]);
+    entradas = ordenarCatalogo([resumenSalida(fila),...entradas.filter(e=>e.id!==fila.id)]);
     actual = fila;
+    filasPagina = [];
     foto = imagen;
     aviso = guardada;
     enfocar();
@@ -259,8 +286,8 @@
       confirmacion.close();
       entradas = entradas.filter(e => e.id !== id);
       if (!entradas.length) { soloFavoritas = false; pagina = 1; }
-      volver();
-      aviso = errorBorrado || txt("Salida eliminada.","Outing deleted.");
+      await volver();
+      if (!errorCarga) aviso = errorBorrado || txt("Salida eliminada.","Outing deleted.");
     } catch (causa) {
       if (causa instanceof ConflictoSalida) {
         confirmacion.close();
@@ -357,10 +384,11 @@
     </dialog>
   {:else}
     <button class="principal" onclick={editar} disabled={ocupado}>＋ {nueva}</button>
-    {#if !entradas.length && !ocupado}
-      {#if errorCarga}
-        <button class="editar" onclick={cargar}>{txt("Reintentar","Try again")}</button>
-      {:else}
+    {#if ocupado && !filasPagina.length && !progresoCopia}<small role="status">{txt("Cargando salidas…","Loading outings…")}</small>{/if}
+    {#if errorCarga && !ocupado}
+      <button class="editar" onclick={cargar}>{txt("Reintentar","Try again")}</button>
+    {/if}
+    {#if !entradas.length && !ocupado && !errorCarga}
         <section class="vacio">
           <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
             <rect x="7" y="5" width="34" height="38" rx="5"/><path d="M14 5v38M18 33l6-9 4 5 4-4 5 8Z"/><circle cx="31" cy="16" r="4"/>
@@ -369,13 +397,12 @@
           <p>{txt("Elige lugar, día y escena en Planificar y pulsa Guardar salida en el diario. Podrás añadir tus fotos más tarde.","Choose a place, day and scene in Plan, then tap Save outing to journal. Add your photos later.")}</p>
           <a href="#/hoy">{txt("Ir a Planificar","Go to Plan")}</a>
         </section>
-      {/if}
     {/if}
     {#if entradas.length}
-      <button class="filtro" aria-pressed={soloFavoritas} onclick={filtrarFavoritas}>
+      <button class="filtro" disabled={ocupado} aria-pressed={soloFavoritas} onclick={filtrarFavoritas}>
         <span aria-hidden="true">{soloFavoritas ? "★" : "☆"}</span> {txt("Solo favoritas","Favorites only")}
       </button>
-      {#if soloFavoritas && !grupos.length}
+      {#if soloFavoritas && !grupos.length && !ocupado && !errorCarga}
         <p>{txt("Abre una salida y toca la estrella para guardarla aquí.","Open an outing and tap the star to save it here.")}</p>
       {/if}
     {/if}

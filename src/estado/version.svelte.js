@@ -85,7 +85,15 @@ export function registrarServiceWorker(base = import.meta.env.BASE_URL) {
       if (nuevo) nuevo.addEventListener("statechange", () => { if (nuevo.state === "installed") avisarSiHayNuevo(reg); });
     });
     // Se busca una versión nueva al volver a la app (el móvil la deja abierta días) y cada hora
-    const buscar = () => { reg.update().catch(() => {}); };
+    const liberar = () => {
+      const controla = navigator.serviceWorker.controller;
+      if (controla?.scriptURL === urlPropia) {
+        try { controla.postMessage({tipo:"liberar-anteriores"}); } catch { /* el worker pudo cambiar */ }
+      }
+    };
+    const buscar = () => { liberar(); reg.update().catch(() => {}); };
+    // Incluso sin navegar ni recargar, una pestaña anterior puede haberse cerrado.
+    liberar();
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") buscar(); });
     setInterval(buscar, 60 * 60 * 1000);
     return reg;

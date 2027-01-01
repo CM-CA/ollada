@@ -54,6 +54,7 @@ ejecutar("actualizacion-pestanas", async ({ b, base }) => {
       try { await import(url); return true; } catch { return false; }
     }, base + "assets/" + recurso);
     ok(carga, "la pestaña antigua puede importar el módulo que ya no existe en el servidor, sin conexión");
+    await p.evaluate(()=>navigator.serviceWorker.controller.postMessage({tipo:"liberar-anteriores"}));
     ok((await activos(p)).length === 2, "conserva ambas cachés mientras hay una pestaña antigua");
     ok(await otra.inputValue("dialog textarea") === "Borrador durante la actualización", "no interrumpe una edición abierta");
     await otra.click("dialog .atras");
@@ -77,9 +78,22 @@ ejecutar("actualizacion-pestanas", async ({ b, base }) => {
     await heredada.waitForSelector(".registro");
     ok(await versionDe(heredada) === "2", "el aviso de actualización anterior a la beta también permite recargar");
     await heredada.close();
-    await p.reload(); await p.waitForSelector("[data-tab]");
-    await p.waitForFunction(async () => (await caches.keys()).filter(k => k.startsWith("luz-y-foto-")).length === 1);
-    ok((await activos(p))[0] === "luz-y-foto-" + nueva.version, "libera la caché antigua cuando ya no se necesita");
+    // Una caché ajena y otra que aparece después de activar el worker no se deben tocar.
+    await p.evaluate(async()=>{
+      await caches.open("blog-prueba");
+      await caches.open("luz-y-foto-prueba-en-espera");
+      window.sinRecargar=true;
+    });
+    await p.bringToFront();
+    await p.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
+    await p.waitForFunction(async version=>{
+      const claves=await caches.keys();
+      return claves.includes("luz-y-foto-"+version)&&claves.includes("luz-y-foto-prueba-en-espera")&&
+        claves.filter(k=>k.startsWith("luz-y-foto-")).length===2;
+    },nueva.version);
+    ok(await p.evaluate(async()=>window.sinRecargar&&(await caches.keys()).includes("blog-prueba")),
+      "libera la caché antigua al volver a la app, sin recargar ni borrar cachés ajenas o posteriores");
+    ok(await versionDe(p)==="2","Se mantiene la versión activa sin conexión");
     await ctx.close();
   } finally { fs.rmSync(copia, { recursive: true, force: true }); }
 }, { carpeta: copia, prefijo: "/ollada/", cacheControl: "no-store" });

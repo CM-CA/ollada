@@ -42,7 +42,7 @@ async function liberarAnteriores() {
   if (!registro) return;
   const abiertas = await ventanas();
   if (abiertas.some(c => registro.clientes.includes(c.id))) return;
-  await Promise.all(registro.claves.map(k => caches.delete(k)));
+  await Promise.all(registro.claves.filter(k => k.startsWith(PREFIJO) && k !== CACHE).map(k => caches.delete(k)));
   await cache.delete(RETENIDAS);
 }
 
@@ -91,6 +91,10 @@ self.addEventListener("message", (evento) => {
   const tipo = evento.data && evento.data.tipo;
   if (tipo === "saltar-espera") {
     evento.waitUntil(actualizarCliente(evento.source));
+  } else if (tipo === "liberar-anteriores" && evento.source?.url?.startsWith(self.registration.scope)) {
+    // Volver a una PWA ya abierta no provoca una navegación. Liberar solo
+    // las cachés que quedaron retenidas, nunca la actual ni la que se instala.
+    evento.waitUntil(liberarAnteriores());
   } else if (tipo === "version") {
     // La respuesta va por el canal que manda quien pregunta (así no depende de cuál sea la página ni de quién controle a quién)
     const puerto = evento.ports && evento.ports[0];
