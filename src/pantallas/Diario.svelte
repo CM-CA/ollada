@@ -42,6 +42,17 @@
   let ocupado = $state(true);
   let aviso = $state("");
   let soloFavoritas = $state(false);
+  // Conservar el acceso a todas las salidas sin montar miles de tarjetas a la vez.
+  // El filtro se aplica antes del corte, y la copia de seguridad no depende de la página.
+  const porPagina = 100;
+  let pagina = $state(1);
+  let inicioLista;
+  const filtradas = $derived(soloFavoritas ? entradas.filter(s=>s.favorita) : entradas);
+  const totalPaginas = $derived(Math.max(1, Math.ceil(filtradas.length / porPagina)));
+  const paginaVisible = $derived(Math.min(pagina, totalPaginas));
+  const desde = $derived((paginaVisible - 1) * porPagina);
+  const hasta = $derived(Math.min(desde + porPagina, filtradas.length));
+  const paginas = $derived(Array.from({length:totalPaginas}, (_,i)=>i+1));
   let copia = $state();
   let conLugares=$state(false), conEquipo=$state(false), revision=$state.raw(null);
   const extras=$derived.by(()=>{
@@ -51,8 +62,7 @@
   let estadoCopia = $state("");
   let grupos = $derived.by(() => {
     const lista = [];
-    for (const salida of entradas) {
-      if (soloFavoritas && !salida.favorita) continue;
+    for (const salida of filtradas.slice(desde, hasta)) {
       const mesClave = salida.fecha.slice(0,7);
       if (lista.at(-1)?.clave !== mesClave) lista.push({ clave: mesClave, titulo: mes.format(fecha(salida)), items: [] });
       lista.at(-1).items.push(salida);
@@ -65,6 +75,17 @@
     await tick();
     window.scrollTo(0,0);
     titulo?.focus({preventScroll:true});
+  }
+  async function cambiarPagina(numero) {
+    if (ocupado || numero < 1 || numero > totalPaginas || numero === paginaVisible) return;
+    pagina = numero;
+    await tick();
+    inicioLista?.scrollIntoView({block:"start"});
+    inicioLista?.querySelector("select")?.focus({preventScroll:true});
+  }
+  function filtrarFavoritas() {
+    soloFavoritas = !soloFavoritas;
+    pagina = 1;
   }
   async function cargar() {
     aviso = "";
@@ -95,14 +116,25 @@
     }
     finally { ocupado = false; }
   }
-  function volver() {
+  async function volver() {
+    const id = actual?.id;
+    const indice = filtradas.findIndex(s=>s.id===id);
+    // Una edición puede cambiar la fecha y, por tanto, la página de una ficha.
+    pagina = indice < 0 ? paginaVisible : Math.floor(indice / porPagina) + 1;
     actual = foto = null;
     aviso = "";
-    enfocar();
+    await tick();
+    const fila = id && [...document.querySelectorAll(".registro button.fila")].find(b=>b.dataset.salida===id);
+    if (fila && !fila.disabled) {
+      fila.scrollIntoView({block:"nearest"});
+      fila.focus({preventScroll:true});
+    } else await enfocar();
   }
   async function actualizarDiario() {
-    volver();
+    actual = foto = null;
     await cargar();
+    pagina = paginaVisible;
+    await enfocar();
     if (!errorCarga) aviso = txt("La salida cambió o se eliminó en otra pestaña. Se ha actualizado el diario.",
       "The outing was changed or deleted in another tab. The journal has been refreshed.");
   }
@@ -157,6 +189,7 @@
       }
       if(!copia) return;
       soloFavoritas=false;
+      pagina=1;
       await cargar();
       estadoCopia=txt("Salidas añadidas","Outings added")+" · "+datos.nuevas.length+
         (resultado.completo ? txt(". Copia restaurada.",". Backup restored.") :
@@ -203,7 +236,7 @@
       catch { errorBorrado = txt("No se pudo retirar el borrador local.","Could not remove the local draft."); }
       confirmacion.close();
       entradas = entradas.filter(e => e.id !== id);
-      if (!entradas.length) soloFavoritas = false;
+      if (!entradas.length) { soloFavoritas = false; pagina = 1; }
       volver();
       aviso = errorBorrado || txt("Salida eliminada.","Outing deleted.");
     } catch (causa) {
@@ -217,6 +250,21 @@
     } finally { ocupado = false; }
   }
 </script>
+
+{#snippet paginador(superior)}
+  <nav class="paginar" aria-label={superior ? txt("Páginas del diario","Journal pages") : txt("Más páginas del diario","More journal pages")}>
+    {#if superior}
+      <small class="rango" aria-live="polite">{txt("Salidas","Outings")} {desde+1}–{hasta} {txt("de","of")} {filtradas.length}</small>
+    {/if}
+    <button class="anterior" type="button" disabled={ocupado || paginaVisible===1} onclick={()=>cambiarPagina(paginaVisible-1)}>{txt("Anterior","Previous")}</button>
+    <select aria-label={txt("Página del diario","Journal page")} disabled={ocupado} value={paginaVisible} onchange={e=>cambiarPagina(Number(e.currentTarget.value))}>
+      {#each paginas as n}
+        <option value={n}>{n} / {totalPaginas}</option>
+      {/each}
+    </select>
+    <button class="siguiente" type="button" disabled={ocupado || paginaVisible===totalPaginas} onclick={()=>cambiarPagina(paginaVisible+1)}>{txt("Siguiente","Next")}</button>
+  </nav>
+{/snippet}
 
 <div class="pagina registro">
   <header>
@@ -302,17 +350,20 @@
       {/if}
     {/if}
     {#if entradas.length}
-      <button class="filtro" aria-pressed={soloFavoritas} onclick={()=>soloFavoritas=!soloFavoritas}>
+      <button class="filtro" aria-pressed={soloFavoritas} onclick={filtrarFavoritas}>
         <span aria-hidden="true">{soloFavoritas ? "★" : "☆"}</span> {txt("Solo favoritas","Favorites only")}
       </button>
       {#if soloFavoritas && !grupos.length}
         <p>{txt("Abre una salida y toca la estrella para guardarla aquí.","Open an outing and tap the star to save it here.")}</p>
       {/if}
     {/if}
-    {#each grupos as grupo}
+    {#if totalPaginas>1}
+      <div bind:this={inicioLista} class="inicio-lista">{@render paginador(true)}</div>
+    {/if}
+    {#each grupos as grupo (grupo.clave)}
       <h2>{grupo.titulo}</h2>
       {#each grupo.items as salida (salida.id)}
-        <button class="fila" class:destacada={salida===grupos[0].items[0] && salida.miniatura} onclick={()=>ver(salida)} disabled={ocupado}>
+        <button class="fila" data-salida={salida.id} class:destacada={salida===grupos[0].items[0] && salida.miniatura} onclick={()=>ver(salida)} disabled={ocupado}>
           {#if salida.miniatura}
             {#key salida.miniatura}<canvas use:pintarMiniatura={salida.miniatura} aria-hidden="true"></canvas>{/key}
           {:else}
@@ -327,6 +378,7 @@
         </button>
       {/each}
     {/each}
+    {#if totalPaginas>1}{@render paginador(false)}{/if}
     <details class="copia">
       <summary>{txt("Copia de seguridad","Backup and restore")}</summary>
       <small>{txt("El archivo .ollada incluye notas, coordenadas de los puntos planificados y fotos reducidas. Guárdalo en privado. Al restaurar se añaden solo las salidas que faltan.","The .ollada file includes notes, planned photo spot coordinates and reduced photos. Keep it private. Restoring only adds missing outings.")}</small>
@@ -400,6 +452,13 @@
   .estrella[aria-pressed=false] {color:var(--suave)}
   .filtro {margin:14px 0 0;border-radius:22px}
   .filtro[aria-pressed=true] {color:var(--fondo);background:var(--acento)}
+  .inicio-lista {scroll-margin-top:12px}
+  .paginar {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;margin:12px 0}
+  .paginar .rango {grid-column:1/-1;color:var(--suave);text-align:center}
+  .paginar button,.paginar select {min-width:0;min-height:44px;width:100%;padding:6px 4px;font-size:.95rem;text-align:center;border-radius:10px}
+  .paginar button:not(:disabled) {border-color:var(--accion-borde);background:var(--accion-fondo);color:var(--accion-texto)}
+  .paginar button:disabled {opacity:.55}
+  .paginar select {font:inherit;background:var(--tarjeta);color:var(--texto);border:1px solid var(--borde)}
   .incluir{display:flex;align-items:center;gap:8px;min-height:44px}
   .incluir input{width:21px;height:21px;accent-color:var(--acento)}
   .revision{border:1px solid var(--borde);border-radius:14px;padding:12px}
