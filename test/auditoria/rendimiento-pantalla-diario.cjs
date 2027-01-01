@@ -41,6 +41,8 @@ ejecutar("auditoria-rendimiento", async({b,base})=>{
   await cdp.send("Emulation.setCPUThrottlingRate",{rate:4});
   const t=Date.now();await p.reload();await p.waitForFunction(n=>document.querySelectorAll(".registro button.fila").length===n,paginado?Math.min(n,100):n);await p.waitForFunction(()=>document.querySelector(".registro button.fila canvas")?.width===360);
   const carga=Date.now()-t;
+  // Opcional: comparar memoria retenida tras GC explícita, no el pico de carga.
+  if(process.env.OLLADA_AUDIT_GC==="1") await cdp.send("HeapProfiler.collectGarbage");
   const metricas=Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map(x=>[x.name,x.value]));
   const inicial=await p.evaluate(()=>({lecturas:window.lecturas,nodos:document.querySelectorAll("*").length,lienzos:[...document.querySelectorAll(".registro button.fila canvas")].filter(c=>c.width===360).length}));
   const tf=Date.now();if(paginado&&n>100) await p.locator(".inicio-lista select").selectOption(String(Math.ceil(n/100)));await p.locator(".registro button.fila").last().scrollIntoViewIfNeeded();await p.waitForFunction(()=>[...document.querySelectorAll(".registro button.fila canvas")].at(-1)?.width===360);

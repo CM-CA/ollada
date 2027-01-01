@@ -1,3 +1,4 @@
+import { resumenSalida, ordenarCatalogo, seleccionarPagina, POR_PAGINA } from "../nucleo/catalogoDiario.js";
 import { colaImagenes } from "../nucleo/colaImagenes.js";
 import { margenValido } from "../nucleo/agenda.js";
 import { mismaSalida, puntoDeSalida } from "../nucleo/referenciaPlan.js";
@@ -6,12 +7,16 @@ import { mismaSalida, puntoDeSalida } from "../nucleo/referenciaPlan.js";
 // La ficha y su foto siempre se escriben o se eliminan en la misma transacción.
 function abrir() {
   return new Promise((resolve, reject) => {
-    const peticion = indexedDB.open("ollada-diario", 1);
+    const peticion = indexedDB.open("ollada-diario");
     peticion.onupgradeneeded = () => {
       peticion.result.createObjectStore("salidas", {keyPath: "id"});
       peticion.result.createObjectStore("fotos");
     };
-    peticion.onsuccess = () => resolve(peticion.result);
+    peticion.onsuccess = () => {
+      const db = peticion.result;
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
     peticion.onerror = () => reject(peticion.error);
     peticion.onblocked = () => reject(new Error("IndexedDB blocked"));
   });
@@ -62,7 +67,64 @@ async function transaccion(modo, tarea, anterior = null) {
   } finally { db.close(); }
 }
 
-export const listar = () => operar("readonly", salidas => salidas.getAll());
+// En el esquema actual la clave primaria es el id, no la fecha. Recorrer
+// en lotes acotados, conservar solo el catálogo ligero y recuperar las fichas
+// de la página elegida dentro de la misma instantánea.
+function leerSeleccion(salidas, seleccion, terminar) {
+  if (!seleccion.length) return terminar([]);
+  const filas = new Array(seleccion.length);
+  let pendientes = seleccion.length;
+  for (const [i,s] of seleccion.entries()) {
+    const peticion = salidas.get(s.id);
+    peticion.onsuccess = () => {
+      const fila = peticion.result;
+      filas[i] = fila && fila.revision===s.revision && fila.fecha===s.fecha &&
+        fila.favorita===s.favorita && fila.creada===s.creada ? fila : null;
+      if (--pendientes===0) terminar(filas.some(f=>!f) ? null : filas);
+    };
+  }
+}
+
+export function consultarDiario(numero=1,favoritas=false,id=null) {
+  return operar("readonly", salidas => {
+    const respuesta = {};
+    const catalogo = [];
+    function siguiente(rango) {
+      const lectura = salidas.getAll(rango,POR_PAGINA);
+      lectura.onsuccess = () => {
+        try {
+          const lote=lectura.result;
+          const unicoLote = catalogo.length===0 && lote.length<POR_PAGINA;
+          for (const fila of lote) catalogo.push(resumenSalida(fila));
+          if (lote.length===POR_PAGINA) return siguiente(IDBKeyRange.lowerBound(lote.at(-1).id,true));
+          ordenarCatalogo(catalogo);
+          const {pagina,seleccion}=seleccionarPagina(catalogo,numero,favoritas,id);
+          const terminar=filas=>{ respuesta.result={catalogo,pagina,filas}; };
+          // Un diario pequeño no necesita una segunda lectura de sus fichas.
+          if (unicoLote) {
+            const porId=new Map(lote.map(f=>[f.id,f]));
+            return terminar(seleccion.map(s=>porId.get(s.id)));
+          }
+          leerSeleccion(salidas,seleccion,terminar);
+        } catch { salidas.transaction.abort(); }
+      };
+    }
+    siguiente(undefined);
+    return respuesta;
+  });
+}
+
+// El catálogo únicamente contiene resúmenes; nunca usar uno al guardar una ficha.
+// Si una pestaña cambió la salida, volver a consultar el catálogo.
+export async function leerPagina(seleccion) {
+  const filas = await operar("readonly", salidas=>{
+    const respuesta={};
+    leerSeleccion(salidas,seleccion,resultado=>{respuesta.result=resultado;});
+    return respuesta;
+  });
+  if (!filas) throw new ConflictoSalida();
+  return filas;
+}
 export const listarIds = () => operar("readonly", salidas => salidas.getAllKeys());
 export const leerFoto = salida => operar("readonly", (_, fotos) => fotos.get(salida.id), salida);
 export const borrar = salida => operar("readwrite", (salidas, fotos) => {
