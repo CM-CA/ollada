@@ -1,3 +1,4 @@
+import { colaImagenes } from "../nucleo/colaImagenes.js";
 import { margenValido } from "../nucleo/agenda.js";
 import { mismaSalida, puntoDeSalida } from "../nucleo/referenciaPlan.js";
 
@@ -208,16 +209,20 @@ async function conImagen(blob, usar) {
   } finally { URL.revokeObjectURL(url) }
 }
 
-function reducir(imagen, lado) {
+async function reducir(imagen, lado) {
   const escala = Math.min(1, lado / Math.max(imagen.width, imagen.height));
   const lienzo = document.createElement("canvas");
   lienzo.width = Math.max(1, Math.round(imagen.width * escala));
   lienzo.height = Math.max(1, Math.round(imagen.height * escala));
-  const ctx = lienzo.getContext("2d");
-  ctx.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-  return new Promise((resolve, reject) => {
-    lienzo.toBlob(blob => blob ? resolve(blob) : reject(new Error("jpeg")), "image/jpeg", .84);
-  });
+  try {
+    lienzo.getContext("2d").drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+    return await new Promise((resolve, reject) => {
+      lienzo.toBlob(blob => blob ? resolve(blob) : reject(new Error("jpeg")), "image/jpeg", .84);
+    });
+  } finally {
+    // Liberar explícitamente el búfer RGBA aunque la codificación falle.
+    lienzo.width = lienzo.height = 0;
+  }
 }
 
 export async function prepararFoto(archivo) {
@@ -236,15 +241,27 @@ export async function miniaturaDeCopia(archivo) {
   return conImagen(foto, imagen => reducir(imagen, 360));
 }
 
-export function pintar(lienzo, blob) {
+const encolarMiniatura = colaImagenes(2);
+export function pintar(lienzo, blob, encolar = null) {
   let activo = true;
-  conImagen(blob, imagen => {
+  async function dibujar() {
     if (!activo) return;
-    lienzo.width = imagen.width;
-    lienzo.height = imagen.height;
-    lienzo.getContext("2d").drawImage(imagen, 0, 0);
-  }).catch(() => { if (activo) lienzo.hidden = true });
-  return { destroy() { activo = false } };
+    try {
+      await conImagen(blob, imagen => {
+        if (!activo) return;
+        lienzo.hidden = false;
+        lienzo.width = imagen.width;
+        lienzo.height = imagen.height;
+        lienzo.getContext("2d").drawImage(imagen, 0, 0);
+      });
+    } catch { if (activo) lienzo.hidden = true; }
+  }
+  const retirar = encolar ? encolar(dibujar) : (dibujar(), null);
+  return { destroy() {
+    activo = false;
+    retirar?.();
+    lienzo.width = lienzo.height = 0;
+  } };
 }
 
 // Un único observador para todo el diario. Dejar un margen para el desplazamiento
@@ -252,17 +269,18 @@ export function pintar(lienzo, blob) {
 const miniaturas = new WeakMap();
 let observador;
 export function pintarMiniatura(lienzo, blob) {
-  if (typeof IntersectionObserver !== "function") return pintar(lienzo, blob);
+  // Las tarjetas sin decodificar tampoco necesitan el lienzo inicial de 300×150.
+  lienzo.width = lienzo.height = 0;
+  if (typeof IntersectionObserver !== "function") return pintar(lienzo, blob, encolarMiniatura);
   observador ??= new IntersectionObserver(entradas => {
     for (const {target, isIntersecting} of entradas) miniaturas.get(target)?.(isIntersecting);
   }, {rootMargin:"300px 0px"});
   let dibujo;
   miniaturas.set(lienzo, visible => {
-    if (visible && !dibujo) dibujo = pintar(lienzo, blob);
+    if (visible && !dibujo) dibujo = pintar(lienzo, blob, encolarMiniatura);
     if (!visible && dibujo) {
       dibujo.destroy();
       dibujo = null;
-      lienzo.width = 0;
     }
   });
   observador.observe(lienzo);
