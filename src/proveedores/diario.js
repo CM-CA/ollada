@@ -275,25 +275,63 @@ export function pintarMiniatura(lienzo, blob) {
   };
 }
 
-// Leer fichas y fotos en la misma transacción, incluso si hay otra pestaña abierta.
-export function instantanea() {
-  let filas, imagenes, claves;
+// Puede llegar un evento de éxito justo después de que otra petición haya
+// abortado la transacción. No lanzar un segundo error fuera de su promesa.
+function cancelarCopia(tx) {
+  try { tx.abort(); }
+  catch (error) { if (error.name !== "InvalidStateError") throw error; }
+}
+
+// Una única transacción de lectura garantiza una instantánea coherente incluso
+// con otras pestañas abiertas. Solo se solicita una ficha y una foto cada vez:
+// el consumidor conserva los datos exportables y los Blob, no las miniaturas.
+export function instantanea(visitar, progreso = () => {}) {
   return operar("readonly", (salidas, fotos) => {
-    filas = salidas.getAll();
-    claves = fotos.getAllKeys();
-    imagenes = fotos.getAll();
-  }).then(() => {
-    const mapa = new Map(claves.result.map((id,i) => [id,imagenes.result[i]]));
-    return filas.result.map(fila => ({fila, foto: mapa.get(fila.id)}));
+    const tx = salidas.transaction;
+    const segura = tarea => () => {
+      try { tarea(); } catch { cancelarCopia(tx); }
+    };
+    const cuenta = salidas.count();
+    cuenta.onsuccess = segura(() => {
+      const total = cuenta.result;
+      let hechas = 0;
+      progreso(hechas,total);
+      const lectura = salidas.openCursor();
+      lectura.onsuccess = segura(() => {
+        const cursor = lectura.result;
+        if (!cursor) return;
+        const fila = cursor.value;
+        function siguiente(foto) {
+          visitar(fila,foto);
+          progreso(++hechas,total);
+          cursor.continue();
+        }
+        if (!fila.foto) return siguiente();
+        const imagen = fotos.get(fila.id);
+        imagen.onsuccess = segura(() => siguiente(imagen.result));
+      });
+    });
   });
 }
 
 // add, no put: si aparece un conflicto entre leer y escribir se cancela todo.
-export function incorporar(nuevas) {
+// Encolar de una en una evita miles de escrituras pendientes simultáneamente.
+// La transacción sigue siendo única: ningún lote se confirma por separado.
+export function incorporar(nuevas, progreso = () => {}) {
   return operar("readwrite", (salidas, fotos) => {
-    for (const {fila,foto} of nuevas) {
-      salidas.add({...fila, revision:crypto.randomUUID()});
-      if (foto) fotos.add(foto, fila.id);
+    const tx = salidas.transaction;
+    let hechas = 0;
+    function siguiente() {
+      progreso(hechas,nuevas.length);
+      if (hechas === nuevas.length) return;
+      const {fila,foto} = nuevas[hechas];
+      const alta = salidas.add({...fila, revision:crypto.randomUUID()});
+      const ultima = foto ? fotos.add(foto, fila.id) : alta;
+      ultima.onsuccess = () => {
+        try { hechas++; siguiente(); }
+        catch { cancelarCopia(tx); }
+      };
     }
+    siguiente();
   });
 }
