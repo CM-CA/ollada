@@ -19,7 +19,7 @@ fallos=0
 
 correr() {
   local nombre="$1"; shift
-  if salida=$("$@" 2>&1); then echo "  ok     $nombre"; else echo "  FALLA  $nombre"; echo "$salida" | grep -v '^ok' | sed 's/^/         /'; fallos=$((fallos+1)); fi
+  if salida=$("$@" 2>&1); then echo "  ok     $nombre"; if [ "$nombre" = "diario-integridad" ]; then echo "$salida" | grep '^{"total":' || true; fi; else echo "  FALLA  $nombre"; echo "$salida" | grep -v '^ok' | sed 's/^/         /'; fallos=$((fallos+1)); fi
 }
 
 modo="${1:-todo}"
