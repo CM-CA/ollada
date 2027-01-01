@@ -6,7 +6,7 @@
 //     el navegador lo detecta y la app avisa de que hay una versión nueva.
 // Además lleva la «huella de la app»: la de todo lo que NO es una lección (ver huellaApp). Cuando solo se suben o se corrigen lecciones la
 // huella de la app no cambia, y la app sabe que esa versión nueva no necesita el aviso «Hay una versión nueva».
-// Se hizo a mano en vez de con vite-plugin-pwa: la plantilla son 50 líneas que se leen enteras y no depende de Workbox.
+// Se hizo a mano en vez de con vite-plugin-pwa: la plantilla se puede leer entera y no depende de Workbox.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

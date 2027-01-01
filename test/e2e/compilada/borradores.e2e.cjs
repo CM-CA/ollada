@@ -7,6 +7,9 @@ ejecutar("borradores",async({b,base})=>{
   const cerrar=()=>p.waitForSelector("dialog[open]",{state:"detached"});
   const continuar=()=>p.click(".borradores .continuar-borrador");
   const notas="dialog textarea";
+  // La cabecera de Planificar también usa .fila. Esperar a la fila del Diario
+  // evita comprobar el DOM de la pantalla anterior mientras cambia la ruta.
+  const filaDiario=".registro button.fila";
   await p.goto(base+"#/hoy");
   await p.getByTestId("guardar-plan-diario").click();
   await p.click(".completar");
@@ -44,9 +47,20 @@ ejecutar("borradores",async({b,base})=>{
   await p.click("dialog [type=submit]");
   await cerrar();
   await p.click(".marca .diario");
-  await p.waitForSelector(".fila");
-  ok(!await p.locator(".continuar-borrador").count() && await p.locator(".fila").count()===1,"Guardar retira el borrador sin duplicar la salida");
-  await p.click(".fila");
+  await p.waitForSelector(filaDiario);
+  const borradoresGuardados = await p.evaluate(() => new Promise((resolve,reject) => {
+    const apertura=indexedDB.open("ollada-borradores",1);
+    apertura.onerror=()=>reject(apertura.error);
+    apertura.onsuccess=()=>{
+      const db=apertura.result;
+      const tx=db.transaction("datos","readonly");
+      const cuenta=tx.objectStore("datos").count();
+      tx.oncomplete=()=>{db.close();resolve(cuenta.result);};
+      tx.onabort=()=>{db.close();reject(tx.error);};
+    };
+  }));
+  ok(borradoresGuardados===0 && !await p.locator(".continuar-borrador").count() && await p.locator(filaDiario).count()===1,"Guardar retira el borrador sin duplicar la salida");
+  await p.click(filaDiario);
   ok(await p.innerText(".notas")==="A medio escribir","El diario refleja los cambios confirmados");
   await p.click("header .editar");
   await p.fill(notas,"Cambios desde el Diario");
@@ -62,7 +76,7 @@ ejecutar("borradores",async({b,base})=>{
   // Continuar desaparece al pedir confirmación, antes de que termine el borrado.
   await p.waitForSelector(".borradores",{state:"detached"});
   await p.reload();
-  await p.click(".fila");
+  await p.click(filaDiario);
   ok(await p.innerText(".notas")==="A medio escribir" && !await p.isVisible(".continuar-borrador"),"Descartar deja intacta la última versión confirmada");
   ok(!p.errores.length,"Sin errores "+p.errores.join(", "));
   await ctx.close();
