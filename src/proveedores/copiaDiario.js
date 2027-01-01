@@ -72,16 +72,18 @@ function validar(s) {
   return fila;
 }
 
-export async function descargarCopia(extras={}) {
+export async function descargarCopia(extras={}, progreso = () => {}) {
   const fotos = [];
-  const salidas = (await instantanea()).map(({fila, foto}) => {
+  const salidas = [];
+  await instantanea((fila, foto) => {
     const datos = validar({hora:"", objetivo:"", favorita:false, ...fila});
     if (fila.foto) {
       comprobar(foto?.size);
       fotos.push(foto);
     }
-    return {...datos, bytes:fila.foto ? foto.size : 0};
-  });
+    salidas.push({...datos, bytes:fila.foto ? foto.size : 0});
+  }, (hechas,total) => progreso("exportar",hechas,total));
+  progreso("archivo");
   const indice = new TextEncoder().encode(JSON.stringify({formato, salidas,...extras}));
   comprobar(indice.length <= limiteIndice && (salidas.length || extras.lugares?.length || extras.equipo));
   const tamano = new DataView(new ArrayBuffer(4));
@@ -94,7 +96,7 @@ export async function descargarCopia(extras={}) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-export async function revisarCopia(archivo) {
+export async function revisarCopia(archivo, progreso = () => {}) {
   const longitud = new DataView(await archivo.slice(0,4).arrayBuffer()).getUint32(0);
   let inicio = 4 + longitud;
   comprobar(longitud > 0 && longitud <= limiteIndice && inicio <= archivo.size);
@@ -103,21 +105,32 @@ export async function revisarCopia(archivo) {
   const existentes = new Set(await listarIds());
   const leidas = new Set();
   const nuevas = [];
+  let hechas = 0;
+  progreso("validar",0,copia.salidas.length);
   for (const s of copia.salidas) {
     const fila = validar(s);
     comprobar(!leidas.has(fila.id));
     leidas.add(fila.id);
     comprobar(Number.isSafeInteger(s.bytes) && s.bytes >= 0 && s.bytes <= 25*1024*1024 &&
       fila.foto === (s.bytes > 0) && inicio + s.bytes <= archivo.size);
-    const imagen = archivo.slice(inicio, inicio + s.bytes, "image/jpeg");
+    if (!existentes.has(fila.id)) {
+      nuevas.push(fila.foto ? {fila, foto:archivo.slice(inicio, inicio + s.bytes, "image/jpeg")} : {fila});
+    }
     inicio += s.bytes;
-    if (existentes.has(fila.id)) continue;
-    if (fila.foto) {
-      fila.miniatura = await miniaturaDeCopia(imagen);
-      nuevas.push({fila, foto:imagen});
-    } else nuevas.push({fila});
+    progreso("validar",++hechas,copia.salidas.length);
+    // Devolver el control a la interfaz incluso en copias sin fotos.
+    if (hechas % 100 === 0) await new Promise(r=>setTimeout(r,0));
   }
   comprobar(inicio === archivo.size);
+  // No decodificar imágenes hasta comprobar el índice COMPLETO y su longitud.
+  // Se prepara una sola miniatura a la vez; las fotos son vistas del archivo.
+  const conFoto = nuevas.filter(n=>n.foto);
+  progreso("miniaturas",0,conFoto.length);
+  hechas = 0;
+  for (const {fila,foto} of conFoto) {
+    fila.miniatura = await miniaturaDeCopia(foto);
+    progreso("miniaturas",++hechas,conFoto.length);
+  }
   return {nuevas,lugares:copia.lugares,equipo:copia.equipo};
 }
 

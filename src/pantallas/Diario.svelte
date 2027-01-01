@@ -60,6 +60,25 @@
     catch {return null}
   });
   let estadoCopia = $state("");
+  let progresoCopia = $state.raw(null);
+  let ultimaActualizacion = 0;
+  const fasesCopia = {
+    preparando:txt("Preparando copia…","Preparing backup…"),
+    exportar:txt("Recogiendo salidas y fotos","Collecting outings and photos"),
+    archivo:txt("Preparando el archivo…","Preparing the file…"),
+    validar:txt("Comprobando la copia","Checking backup"),
+    miniaturas:txt("Preparando miniaturas","Preparing thumbnails"),
+    guardar:txt("Guardando salidas","Saving outings"),
+    finalizar:txt("Finalizando…","Finishing…")
+  };
+  function mostrarProgreso(fase, hechas=0, total=null) {
+    const ahora = performance.now();
+    // Limitar las actualizaciones visuales durante una operación masiva.
+    if (progresoCopia?.fase!==fase || hechas===total || ahora-ultimaActualizacion>=100) {
+      progresoCopia={fase,hechas,total};
+      ultimaActualizacion=ahora;
+    }
+  }
   let grupos = $derived.by(() => {
     const lista = [];
     for (const salida of filtradas.slice(desde, hasta)) {
@@ -157,21 +176,22 @@
     if (ocupado) return;
     ocupado = true;
     estadoCopia = "";
+    mostrarProgreso("preparando");
     try {
       revision=null;
       const { descargarCopia, revisarCopia } = await import("../proveedores/copiaDiario.js");
       if (!archivoCopia) {
-        await descargarCopia(extras);
+        await descargarCopia(extras,mostrarProgreso);
         estadoCopia = txt("Copia preparada. Comprueba tus descargas.","Backup prepared. Check your downloads.");
       } else {
-        const datos=pendientes(config.perfil,await revisarCopia(archivoCopia));
+        const datos=pendientes(config.perfil,await revisarCopia(archivoCopia,mostrarProgreso));
         if (!copia) return;
         if (datos.nuevas.length || datos.lugares.length || datos.equipo) revision=datos;
         else estadoCopia=txt("Ya tienes todas las salidas y favoritos. Se conserva tu equipo actual.","All outings and places are already saved. Your current gear stays unchanged.");
       }
     } catch {
       estadoCopia = archivoCopia ? txt("No se pudo restaurar. Revisa el archivo y el espacio disponible.","Could not restore. Check the file and available storage.") : fallo;
-    } finally { ocupado = false; }
+    } finally { progresoCopia = null; ocupado = false; }
   }
 
   async function confirmarCopia(){
@@ -180,7 +200,9 @@
     const datos=revision;
     revision=null;
     try{
-      if(datos.nuevas.length) await incorporar(datos.nuevas);
+      mostrarProgreso("guardar",0,datos.nuevas.length);
+      if(datos.nuevas.length) await incorporar(datos.nuevas,(hechas,total)=>mostrarProgreso("guardar",hechas,total));
+      mostrarProgreso("finalizar");
       const resultado=guardarExtras(config.perfil,datos);
       if(resultado.equipo){
         hoy.perfil=resultado.equipo;
@@ -196,7 +218,7 @@
         txt(". No se han podido guardar todos los ajustes. Revisa el almacenamiento.",". Some settings could not be saved. Check storage."));
     }catch{
       estadoCopia=txt("No se pudo completar la restauración. Revisa el espacio disponible.","Restore could not be completed. Check available storage.");
-    }finally{ocupado=false}
+    }finally{progresoCopia=null;ocupado=false}
   }
 
   function elegirCopia(evento) {
@@ -396,8 +418,8 @@
           </div>
         </section>
       {:else}
-        <label class="incluir"><input type="checkbox" bind:checked={conLugares}/>{txt("Incluir lugares favoritos","Include saved places")}</label>
-        <label class="incluir"><input type="checkbox" bind:checked={conEquipo}/>{txt("Incluir equipo","Include gear")}</label>
+        <label class="incluir"><input type="checkbox" bind:checked={conLugares} disabled={ocupado}/>{txt("Incluir lugares favoritos","Include saved places")}</label>
+        <label class="incluir"><input type="checkbox" bind:checked={conEquipo} disabled={ocupado}/>{txt("Incluir equipo","Include gear")}</label>
         {#if !extras}<small role="alert">{txt("Revisa los favoritos o desmarca la opción para continuar.","Review saved places or uncheck the option to continue.")}</small>{/if}
         <div class="opcionesDiario">
           <button class="exportar" disabled={ocupado || !extras || !(entradas.length || extras.lugares?.length || extras.equipo)} onclick={()=>gestionarCopia()}>{txt("Descargar copia","Download backup")}</button>
@@ -405,6 +427,18 @@
         </div>
       {/if}
       <input hidden type="file" bind:this={copia} onchange={elegirCopia}>
+      {#if progresoCopia}
+        <div class="progreso-copia">
+          <strong role="status">{fasesCopia[progresoCopia.fase]}</strong>
+          {#if progresoCopia.total > 0}
+            <progress aria-label={fasesCopia[progresoCopia.fase]} max={progresoCopia.total} value={progresoCopia.hechas}></progress>
+            <small>{progresoCopia.hechas} / {progresoCopia.total}</small>
+          {:else}
+            <progress aria-label={fasesCopia[progresoCopia.fase]}></progress>
+          {/if}
+          <small>{txt("Mantén Ollada abierta hasta que termine.","Keep Ollada open until finished.")}</small>
+        </div>
+      {/if}
       {#if estadoCopia}<small role="status">{estadoCopia}</small>{/if}
     </details>
     <small class="privacidad">{txt("El diario se guarda en este navegador. Descarga una copia antes de borrar los datos o cambiar de móvil.","Your journal stays in this browser. Download a backup before clearing site data or changing phones.")}</small>
@@ -461,6 +495,9 @@
   .paginar select {font:inherit;background:var(--tarjeta);color:var(--texto);border:1px solid var(--borde)}
   .incluir{display:flex;align-items:center;gap:8px;min-height:44px}
   .incluir input{width:21px;height:21px;accent-color:var(--acento)}
+  .progreso-copia {display:grid;gap:6px;padding:12px;border:1px solid var(--borde);border-radius:12px;margin:12px 0;color:var(--texto)}
+  .progreso-copia progress {width:100%;height:12px;accent-color:var(--acento)}
+  .progreso-copia small {color:var(--suave)}
   .revision{border:1px solid var(--borde);border-radius:14px;padding:12px}
   .copia {margin:20px 0 0;border-top:1px solid var(--linea)}
   .punto-plan {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
