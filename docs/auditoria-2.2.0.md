@@ -49,3 +49,9 @@ No modifica código de producción. Los hallazgos quedan para propuestas de mejo
 ## Regresión de compatibilidad y servicios
 
 Los diez guiones compilados siguientes pasaron en Chromium: accesibilidad, lector-y-teclado, maquetacion, luna-icono-mapa, ubicacion-mapa, copia-ajustes, diario-pestanas, prevision-guardada, sin-prevision y seguridad. Cubren varios tamaños de pantalla, teclado, recuperación de previsión y caché, orientación lunar, ubicación simulada y conflicto entre pestañas. No se ha comprobado el sensor físico, los servicios externos reales ni VoiceOver/TalkBack reales. Los errores esperados de red en las pruebas sin conexión no representan fallos propios de JS.
+
+## Medición aislada de la consulta del plan
+
+Se instrumentó openCursor de la base del diario desde el navegador, sin modificar la aplicación. Con fichas artificiales sin foto y CPU a 4× de ralentización, la búsqueda recorrió todas las fichas: 100 en 56 ms, 500 en 135 ms, 1000 en 302 ms y 5000 en 705 ms. Una única medición por escala, no un percentil. Confirma la oportunidad de optimizar el índice, pero no justifica asumir que esa consulta es el único cuello de botella de Planificar.
+
+Reproducir: `node test/auditoria/consulta-plan.cjs` tras compilar.
